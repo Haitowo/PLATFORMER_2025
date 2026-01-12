@@ -9,7 +9,7 @@ using UnityEngine;
 // Author : Florian MAJCHER - Isart DIGITAL
 // DATE : 00/00/0000 - Beginning of the class
 
-namespace Com.IsartDigital.ProjectName
+namespace Com.IsartDigital.RainbowRage.Login
 {
 
     public class LoginManager : MonoBehaviour
@@ -20,7 +20,7 @@ namespace Com.IsartDigital.ProjectName
         [SerializeField] private string _Username;
         [SerializeField] private string _Password;
 
-        public Dictionary<string, DataUsername> LoggingDico { get; private set; } = new Dictionary<string, DataUsername>();
+        public Dictionary<string, DataUsername> LoginDico { get; private set; } = new Dictionary<string, DataUsername>();
         public DataUsername CurrentUsername { get; private set; }
 
         private List<DataUsername> _Users = new List<DataUsername>();
@@ -28,8 +28,6 @@ namespace Com.IsartDigital.ProjectName
         private string _UsernamePath = Application.streamingAssetsPath + Utils.USERNAME_PATH;
 
         private const int MIN_NUMBER_OF_LETTERS = 8;
-
-        private const string ERR_PASSWORD = "The password isn't complete. Try to add a capital letter, a lower letter, or a special character.";
 
         // ----------------~~~~~~~~~~~~~~~~~~~==========================# // READY
         private void Awake()
@@ -58,23 +56,23 @@ namespace Com.IsartDigital.ProjectName
             if (!File.Exists(_UsernamePath)) return;
 
             string lJson = File.ReadAllText(Application.streamingAssetsPath + Utils.USERNAME_PATH);
-            LoggingDico = JsonConvert.DeserializeObject<Dictionary<string, DataUsername>>(lJson) ?? new Dictionary<string, DataUsername>();
+            LoginDico = JsonConvert.DeserializeObject<Dictionary<string, DataUsername>>(lJson) ?? new Dictionary<string, DataUsername>();
 
-            _Users = new List<DataUsername>(LoggingDico.Values);
+            _Users = new List<DataUsername>(LoginDico.Values);
         }
 
         private void CreateOrSelectUser(string pUsername, string pPassword)
         {
-            if (LoggingDico.ContainsKey(pUsername)) CurrentUsername = LoggingDico[pUsername];
+            if (LoginDico.ContainsKey(pUsername)) CurrentUsername = LoginDico[pUsername];
             else
             {
                 if (!ConditionConnection(pPassword))
                 {
-                    Debug.LogError(ERR_PASSWORD);
+                    Debug.LogError(Utils.ERR_PASSWORD);
                     return;
                 }
                 DataUsername lNewUser = new DataUsername(pUsername, pPassword);
-                LoggingDico[pUsername] = lNewUser;
+                LoginDico[pUsername] = lNewUser;
                 _Users.Add(lNewUser);
                 CurrentUsername = lNewUser;
             }
@@ -84,11 +82,12 @@ namespace Com.IsartDigital.ProjectName
         {
             if (!File.Exists(_UsernamePath)) File.Create(_UsernamePath);
 
-            string lValueJson = JsonConvert.SerializeObject(LoggingDico, Formatting.Indented);
+            string lValueJson = JsonConvert.SerializeObject(LoginDico, Formatting.Indented);
             string lPath = Application.streamingAssetsPath + Utils.USERNAME_PATH;
             Write(lPath, lValueJson);
         }
 
+        //TODO : Dynamic response when player is missing a capital letter, a small letter or a specific character + Maybe don't use linq to check this.
         private bool ConditionConnection(string pPassword)
         {
             if (pPassword.Length < MIN_NUMBER_OF_LETTERS || !pPassword.Any(char.IsUpper) || !pPassword.Any(char.IsLower) ||

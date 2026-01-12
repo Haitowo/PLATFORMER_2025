@@ -22,7 +22,7 @@ namespace Com.IsartDigital.RainbowRage.Login
         }
     }
 
-    public abstract class ObjectData : DataSave //If you want to save other thing that gameobject doesn't have on every obejct (colors, component, materials etc ...)
+    public abstract class ObjectData : DataSave //If you want to save other thing that gameobject doesn't have on every object (colors, component, materials etc ...)
     {
         public ObjectData(Vector3 pPosition, float pSpeed) : base(pPosition, pSpeed)
         {
