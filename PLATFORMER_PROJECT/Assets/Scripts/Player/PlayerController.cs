@@ -1,3 +1,4 @@
+using System.Collections;
 using Com.IsartDigital.RainbowRage.Controller.State;
 using Com.IsartDigital.RainbowRage.Manager;
 using UnityEngine;
@@ -40,6 +41,7 @@ namespace Com.IsartDigital.RainbowRage.Controller
         private RaycastHit2D _GroundHitLeftFoot, _GroundHitRightFoot;
         private StateMachine _StateMachine;
         private Vector2 _MoveVelocity;
+        private bool _IsFacingRight = true, _IsRotating;
 
         private void Awake()
         {
@@ -77,6 +79,9 @@ namespace Com.IsartDigital.RainbowRage.Controller
 
         public void Move(float pAcceleration, float pDeceleration)
         {
+            if(_IsFacingRight && InputManager.Movement.x < 0) TurnPlayer(false);
+            else if(!_IsFacingRight && InputManager.Movement.x > 0) TurnPlayer(true);
+
             if(InputManager.Movement != Vector2.zero)
             {
                 Vector2 lTargetVelocity = new Vector2(InputManager.Movement.x, 0f) * moveSpeed;
@@ -92,6 +97,39 @@ namespace Com.IsartDigital.RainbowRage.Controller
 
                 if(_MoveVelocity == Vector2.zero) _StateMachine.ChangeState(EState.Idle);
             }
+        }
+
+        private void TurnPlayer(bool pTurnRight)
+        {
+            if(!_IsRotating)
+            {
+                _IsFacingRight = pTurnRight;
+                StartCoroutine(SmoothRotate(pTurnRight));
+            }
+        }
+
+        private IEnumerator SmoothRotate(bool pTurnRight)
+        {
+            _IsRotating = true;
+            
+            Quaternion lStartRotation = transform.rotation;
+            Quaternion lEndRotation = lStartRotation * Quaternion.Euler(0f, pTurnRight ? 180f : -180f, 0f);
+            
+            float lElapsedTime = 0f;
+            while (lElapsedTime < 0.75f)
+            {
+                lElapsedTime += Time.fixedDeltaTime;
+                float lTime = lElapsedTime / 0.75f;
+                
+                // SMOOTHSTEP
+                lTime = lTime * lTime * (3f - 2f * lTime);
+                
+                transform.rotation = Quaternion.Lerp(lStartRotation, lEndRotation, lTime);
+                yield return null;
+            }
+            
+            transform.rotation = lEndRotation;
+            _IsRotating = false;
         }
     }
 }

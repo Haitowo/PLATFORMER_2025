@@ -13,6 +13,7 @@ namespace Com.IsartDigital.RainbowRage.Controller.State
         public override void OnEnter()
         {
             base.OnEnter();
+            
             Debug.Log("JUMP");
         }
 

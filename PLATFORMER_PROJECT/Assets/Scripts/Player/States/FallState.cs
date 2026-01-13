@@ -12,7 +12,9 @@ namespace Com.IsartDigital.RainbowRage.Controller.State
         public override void OnEnter()
         {
             base.OnEnter();
+
             Debug.Log("FALL");
+            m_Animator.SetBool("IsFalling", true);
         }
 
         public override void Update()
