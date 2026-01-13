@@ -23,10 +23,13 @@ namespace Com.IsartDigital.RainbowRage.Gameplay.ModularCam
         private Vector2 _Direction;
         public Vector2 basePos;
         public Vector2 endPos;
-
+        public Vector3 baseYOffset;
+        private float zPos = -5.0f;
+        private float _BaseYPos = 2.0f;
 
         void Start()
         {
+            baseYOffset = new Vector3(0,_BaseYPos,0);
             _MainCam = GetComponent<Camera>();
         }
 
@@ -65,11 +68,11 @@ namespace Com.IsartDigital.RainbowRage.Gameplay.ModularCam
                 basePos = transform.localPosition;
                 if (pDir == Vector2.zero)
                 {
-                    endPos = Vector2.zero;
+                    endPos = new Vector2(0, _BaseYPos);
                 }
                 else
                 {
-                    endPos = new Vector3(pDir.x, pDir.y, 0) * _CamOffset;
+                    endPos = new Vector3(pDir.x, pDir.y, zPos) * _CamOffset + baseYOffset;
                 }
                 StartCoroutine(SmoothCameraMove());
             }
@@ -84,7 +87,7 @@ namespace Com.IsartDigital.RainbowRage.Gameplay.ModularCam
             {
                 lElapsed += Time.deltaTime * _Speed;
                 lCurrentPos = Vector2.Lerp(basePos, endPos, Mathf.Sin(Mathf.PI/2*lElapsed));
-                transform.localPosition = new Vector3(lCurrentPos.x,lCurrentPos.y,0);
+                transform.localPosition = new Vector3(lCurrentPos.x,lCurrentPos.y,zPos);
                 yield return null;
             }
         }
@@ -96,7 +99,7 @@ namespace Com.IsartDigital.RainbowRage.Gameplay.ModularCam
             {
                 lElapsed += Time.deltaTime * _Speed;
                 lCurrentPos = Vector2.Lerp(basePos, endPos, Mathf.Sin(Mathf.PI/2*lElapsed));
-                transform.position = new Vector3(lCurrentPos.x,lCurrentPos.y,0);
+                transform.position = new Vector3(lCurrentPos.x,lCurrentPos.y, zPos);
                 yield return null;
             }
         }

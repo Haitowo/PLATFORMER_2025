@@ -35,7 +35,7 @@ namespace Com.IsartDigital.RainbowRage.Gameplay.CameraHolder
             {
                 lGameCamera.StopAllCoroutines();
                 lGameCamera.basePos = lGameCamera.transform.localPosition;
-                lGameCamera.endPos = Vector2.zero;
+                lGameCamera.endPos = new Vector2(0, lGameCamera.baseYOffset.y);
                 lGameCamera.StartCoroutine(lGameCamera.SmoothCameraMove());
             }
         }
