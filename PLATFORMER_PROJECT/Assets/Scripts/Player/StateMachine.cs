@@ -8,7 +8,7 @@ namespace Com.IsartDigital.RainbowRage.Controller.State
 {
     public enum EState { None, Idle, Walk, Jump, Fall }
     
-    public class StateMachine : MonoBehaviour
+    public class StateMachine
     {
         private BaseState _CurrentState;
         private readonly Dictionary<EState, BaseState> _States;
@@ -38,12 +38,12 @@ namespace Com.IsartDigital.RainbowRage.Controller.State
             _CurrentState.OnEnter();
         }
 
-        private void Update()
+        public void Update()
         {
             _CurrentState?.Update();
         }
 
-        private void FixedUpdate()
+        public void FixedUpdate()
         {
             _CurrentState?.FixedUpdate();
         }

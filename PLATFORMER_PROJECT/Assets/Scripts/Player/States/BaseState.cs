@@ -5,7 +5,7 @@ using UnityEngine;
 
 namespace Com.IsartDigital.RainbowRage.Controller.State
 {
-    public abstract class BaseState : MonoBehaviour
+    public abstract class BaseState
     {
         protected readonly PlayerController m_Player;
         protected readonly StateMachine m_StateMachine;
