@@ -28,8 +28,7 @@ namespace Com.IsartDigital.RainbowRage.Controller.State
 
             ComputeGravity();
 
-            m_Player.Move(m_Player.isGrounded ? m_Player.groundAccelerationLerpSpeed : m_Player.airAccelerationLerpSpeed, 
-                m_Player.isGrounded ? m_Player.groundDecelerationLerpSpeed : m_Player.airDecelerationLerpSpeed);
+            m_Player.Move();
         }
 
         public override void OnExit()

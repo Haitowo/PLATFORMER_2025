@@ -13,9 +13,7 @@ namespace Com.IsartDigital.RainbowRage.Controller
         [Header("Walk")]
         [Range(1f, 100f)] public float moveSpeed = 12.5f;
         [Range(0.25f, 50f)] public float groundAccelerationLerpSpeed = 5f;
-        [Range(0.25f, 50f)] public float groundDecelerationLerpSpeed = 20f;
         [Range(0.25f, 50f)] public float airAccelerationLerpSpeed = 5f;
-        [Range(0.25f, 50f)] public float airDecelerationLerpSpeed = 5f;
 
         [Header("Grounded")]
         [SerializeField] private LayerMask _GroundLayer;
@@ -23,7 +21,7 @@ namespace Com.IsartDigital.RainbowRage.Controller
         [SerializeField] private float _GroundDetectionRayLength = 0.2f;
 
         [Header("Jump")]
-        public float jumpForce = 10f;
+        public float jumpForce = 8.5f;
 
         [Header("Gravity")]
         public float gravityStrength = 9.81f;
@@ -77,7 +75,7 @@ namespace Com.IsartDigital.RainbowRage.Controller
             }
         }
 
-        public void Move(float pAcceleration, float pDeceleration)
+        public void Move()
         {
             if(_IsFacingRight && InputManager.Movement.x < 0) TurnPlayer(false);
             else if(!_IsFacingRight && InputManager.Movement.x > 0) TurnPlayer(true);
@@ -85,17 +83,16 @@ namespace Com.IsartDigital.RainbowRage.Controller
             if(InputManager.Movement != Vector2.zero)
             {
                 Vector2 lTargetVelocity = new Vector2(InputManager.Movement.x, 0f) * moveSpeed;
-                _MoveVelocity = Vector2.Lerp(_MoveVelocity, lTargetVelocity, pAcceleration * Time.fixedDeltaTime);
+                _MoveVelocity = Vector2.Lerp(_MoveVelocity, lTargetVelocity,
+                    isGrounded ? groundAccelerationLerpSpeed : airAccelerationLerpSpeed * Time.fixedDeltaTime);
 
                 rigidBody2D.linearVelocity = new Vector2(_MoveVelocity.x, rigidBody2D.linearVelocity.y);
             }
             else if(InputManager.Movement == Vector2.zero)
             {
-                _MoveVelocity = Vector2.Lerp(_MoveVelocity, Vector2.zero, pDeceleration * Time.fixedDeltaTime);
+                rigidBody2D.linearVelocity = new Vector2(0f, rigidBody2D.linearVelocity.y);
 
-                rigidBody2D.linearVelocity = new Vector2(_MoveVelocity.x, rigidBody2D.linearVelocity.y);
-
-                if(_MoveVelocity == Vector2.zero) _StateMachine.ChangeState(EState.Idle);
+                if(rigidBody2D.linearVelocity.x == 0f) _StateMachine.ChangeState(EState.Idle);
             }
         }
 
@@ -116,10 +113,10 @@ namespace Com.IsartDigital.RainbowRage.Controller
             Quaternion lEndRotation = lStartRotation * Quaternion.Euler(0f, pTurnRight ? 180f : -180f, 0f);
             
             float lElapsedTime = 0f;
-            while (lElapsedTime < 0.75f)
+            while (lElapsedTime < 1.2f)
             {
                 lElapsedTime += Time.fixedDeltaTime;
-                float lTime = lElapsedTime / 0.75f;
+                float lTime = lElapsedTime / 1.2f;
                 
                 // SMOOTHSTEP
                 lTime = lTime * lTime * (3f - 2f * lTime);
