@@ -4,7 +4,7 @@ using UnityEngine;
 
 public class UIManager : MonoBehaviour
 {
-    [SerializeField] private Dictionary<string, GameObject> _AlreadyLoadedMenus = new Dictionary<string, GameObject>();
+    private Dictionary<string, GameObject> _AlreadyLoadedMenus = new Dictionary<string, GameObject>();
 
     private Stack<GameObject> _InteractibleMenus = new Stack<GameObject>();
     private EventManager _EventManager;
@@ -23,7 +23,7 @@ public class UIManager : MonoBehaviour
 
     private void Update()
     {
-        //if (Input.GetMouseButtonDown(0)) ExitMenu();
+ 
     }
 
     private void ShowMenu(GameObject pMenuPrefab)
@@ -56,8 +56,6 @@ public class UIManager : MonoBehaviour
     private void OnStartGameButtonPress(GameObject pMenuPrefab)
     {
         ShowMenu(pMenuPrefab);
-
-        Debug.Log("SPAWN");
     }
 
     private void DisconnectEvents()
