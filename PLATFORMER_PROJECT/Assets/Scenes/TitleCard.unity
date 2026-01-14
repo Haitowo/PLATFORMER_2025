@@ -171,6 +171,10 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 0}
     m_Modifications:
+    - target: {fileID: 837943372621516413, guid: 53abb299fe4e06d43a4c29fd2f7a8f10, type: 3}
+      propertyPath: m_Name
+      value: Username - Text
+      objectReference: {fileID: 0}
     - target: {fileID: 904840864786614053, guid: 53abb299fe4e06d43a4c29fd2f7a8f10, type: 3}
       propertyPath: m_Pivot.x
       value: 0
@@ -251,15 +255,57 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 954422488201197729, guid: 53abb299fe4e06d43a4c29fd2f7a8f10, type: 3}
+      propertyPath: m_Name
+      value: Password - Title
+      objectReference: {fileID: 0}
     - target: {fileID: 2113781662977366538, guid: 53abb299fe4e06d43a4c29fd2f7a8f10, type: 3}
       propertyPath: m_Name
       value: Login - Main
+      objectReference: {fileID: 0}
+    - target: {fileID: 3310219589313633969, guid: 53abb299fe4e06d43a4c29fd2f7a8f10, type: 3}
+      propertyPath: m_text
+      value: Username
+      objectReference: {fileID: 0}
+    - target: {fileID: 7652501993240472277, guid: 53abb299fe4e06d43a4c29fd2f7a8f10, type: 3}
+      propertyPath: m_Name
+      value: Password - Text
+      objectReference: {fileID: 0}
+    - target: {fileID: 8394952820234346703, guid: 53abb299fe4e06d43a4c29fd2f7a8f10, type: 3}
+      propertyPath: m_Name
+      value: Username - Title
+      objectReference: {fileID: 0}
+    - target: {fileID: 8479981096327384881, guid: 53abb299fe4e06d43a4c29fd2f7a8f10, type: 3}
+      propertyPath: m_Name
+      value: Username
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
     m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: 53abb299fe4e06d43a4c29fd2f7a8f10, type: 3}
+--- !u!114 &1552200530 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 1116953925002515990, guid: 53abb299fe4e06d43a4c29fd2f7a8f10, type: 3}
+  m_PrefabInstance: {fileID: 435419749}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: f4688fdb7df04437aeb418b961361dc5, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+--- !u!114 &1659609221 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 3967099155715885537, guid: 53abb299fe4e06d43a4c29fd2f7a8f10, type: 3}
+  m_PrefabInstance: {fileID: 435419749}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: f4688fdb7df04437aeb418b961361dc5, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
 --- !u!1 &1787672847
 GameObject:
   m_ObjectHideFlags: 0
@@ -426,8 +472,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: de35cd9d56838104ba79047f98f99e02, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  _Username: 
-  _Password: 
+  _Username: {fileID: 1659609221}
+  _Password: {fileID: 1552200530}
 --- !u!4 &1792539190
 Transform:
   m_ObjectHideFlags: 0

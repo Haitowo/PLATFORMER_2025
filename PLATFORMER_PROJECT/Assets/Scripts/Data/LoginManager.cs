@@ -4,6 +4,8 @@ using System.Collections.Generic;
 using System.IO;
 using System.Linq;
 using UnityEngine;
+using TMPro;
+using UnityEngine.UI;
 
 // Author : Florian MAJCHER - Isart DIGITAL
 // DATE : 00/00/0000 - Beginning of the class
@@ -16,8 +18,10 @@ namespace Com.IsartDigital.RainbowRage.Login
         // ----------------~~~~~~~~~~~~~~~~~~~==========================# // VARIABLES
         public static LoginManager Instance { get; private set; }
 
-        [SerializeField] private string _Username;
-        [SerializeField] private string _Password;
+        [SerializeField] private TextMeshProUGUI _Username;
+        [SerializeField] private TextMeshProUGUI _Password;
+
+        [SerializeField] private Button _ConfirmLoginButton;
 
         public Dictionary<string, DataUsername> LoginDico { get; private set; } = new Dictionary<string, DataUsername>();
         public DataUsername CurrentUsername { get; private set; }
@@ -44,8 +48,8 @@ namespace Com.IsartDigital.RainbowRage.Login
             #endregion
 
             LoadExistingUsers();
-            CreateOrSelectUser(_Username, _Password);
-            SaveUsers();
+
+            _ConfirmLoginButton.onClick.AddListener(() => SelectUser(_Username.text, _Password.text));
         }
 
         private void Write(string pPath, string pValue) => File.WriteAllText(pPath, pValue);
@@ -60,7 +64,7 @@ namespace Com.IsartDigital.RainbowRage.Login
             _Users = new List<DataUsername>(LoginDico.Values);
         }
 
-        private void CreateOrSelectUser(string pUsername, string pPassword)
+        private void SelectUser(string pUsername, string pPassword)
         {
             if (LoginDico.ContainsKey(pUsername))
             {
@@ -75,11 +79,7 @@ namespace Com.IsartDigital.RainbowRage.Login
                 Debug.LogError(Utils.ERR_PASSWORD_INCOMPLETE);
                 return;
             }
-            DataUsername lNewUser = new DataUsername(pUsername, pPassword);
-            LoginDico[pUsername] = lNewUser;
-            _Users.Add(lNewUser);
-            CurrentUsername = lNewUser;
-            
+            SaveUsers();
         }
 
         private void SaveUsers()
@@ -112,6 +112,15 @@ namespace Com.IsartDigital.RainbowRage.Login
 
             CurrentUsername = lExistingUsername;
             return true;
+        }
+
+        //NOTE : Need to seperate Creation of a user, and selection of a user.
+        private void CreateUser(string pUsername, string pPassword)
+        {
+            DataUsername lNewUser = new DataUsername(pUsername, pPassword);
+            LoginDico[pUsername] = lNewUser;
+            _Users.Add(lNewUser);
+            CurrentUsername = lNewUser;
         }
     }
 }
