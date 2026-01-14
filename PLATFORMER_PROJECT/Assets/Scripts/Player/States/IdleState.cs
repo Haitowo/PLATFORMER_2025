@@ -1,0 +1,41 @@
+using Com.IsartDigital.RainbowRage.Manager;
+using UnityEngine;
+
+// Author : Arnaud PARTAKELIDIS - Isart DIGITAL
+// DATE : 12/01/2026 - Beginning of the class
+
+namespace Com.IsartDigital.RainbowRage.Controller.State
+{
+    public class IdleState : BaseState
+    {
+        public IdleState(PlayerController pPlayer, StateMachine pStateMachine, Animator pAnimator) : base(pPlayer, pStateMachine, pAnimator) {}
+
+        public override void OnEnter()
+        {
+            base.OnEnter();
+
+            Debug.Log("IDLE");
+            m_Animator.SetBool("IsMoving", false);
+            m_Animator.SetBool("IsFalling", false);
+        }
+
+        public override void Update()
+        {
+            base.Update();
+
+            if(InputManager.Movement != Vector2.zero) m_StateMachine.ChangeState(EState.Walk);
+            else if(!m_Player.isGrounded) m_StateMachine.ChangeState(EState.Fall);
+            else if(InputManager.IsJumping) m_StateMachine.ChangeState(EState.Jump);
+        }
+
+        public override void FixedUpdate()
+        {
+            base.FixedUpdate();
+        }
+
+        public override void OnExit()
+        {
+            base.OnExit();
+        }
+    }
+}
