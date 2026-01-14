@@ -40,7 +40,7 @@ namespace Com.IsartDigital.RainbowRage.Controller
         [HideInInspector] public bool isGrounded;
         private RaycastHit2D _GroundHitLeftFoot, _GroundHitRightFoot;
         private StateMachine _StateMachine;
-        private Vector2 _MoveVelocity;
+        public Vector2 _MoveVelocity;
         private bool _IsFacingRight = true, _IsRotating;
 
         private void Awake()
