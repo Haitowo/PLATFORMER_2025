@@ -6,6 +6,7 @@ public class StartGameButton : AButton
 
     protected override void OnClick()
     {
-        
+        EventManager lEventManager = EventManager.GetInstance();
+        lEventManager.onStartGameButtonPress?.Invoke(_LevelSelectorPrefab);        
     }
 }

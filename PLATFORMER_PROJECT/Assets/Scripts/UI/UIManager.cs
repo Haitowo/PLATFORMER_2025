@@ -4,35 +4,65 @@ using UnityEngine;
 
 public class UIManager : MonoBehaviour
 {
-    [SerializeField] private GameObject _PausePrefab;
-    [SerializeField] private GameObject _TitlecardPrefab;
-    [SerializeField] private GameObject _SettingsPrefab;
-    [SerializeField] private GameObject _LevelSelectorPrefab;
-    [SerializeField] private GameObject _WinScreenPrefab;
-    [SerializeField] private GameObject _GameOverPrefab;
+    [SerializeField] private Dictionary<string, GameObject> _AlreadyLoadedMenus = new Dictionary<string, GameObject>();
 
-    private Stack<GameObject> _ExistingMenus;
+    private Stack<GameObject> _InteractibleMenus = new Stack<GameObject>();
+    private EventManager _EventManager;
 
     private void Start()
     {
-        _ExistingMenus = new Stack<GameObject>();
+        ConnectEvents();
+    }
 
-        _ExistingMenus.Push(Instantiate(_TitlecardPrefab));
-        _ExistingMenus.Push(Instantiate(_PausePrefab));
-
+    private void ConnectEvents()
+    {
+        _EventManager = EventManager.GetInstance();
+        _EventManager.onStartGameButtonPress += OnStartGameButtonPress;
     }
 
 
     private void Update()
     {
-        if (Input.GetMouseButtonDown(0)) ExitMenu();
+        //if (Input.GetMouseButtonDown(0)) ExitMenu();
+    }
+
+    private void ShowMenu(GameObject pMenuPrefab)
+    {
+        GameObject lMenu;
+        bool lIsAlreadyOnDictionnary = _AlreadyLoadedMenus.ContainsKey(pMenuPrefab.name);
+
+        if (lIsAlreadyOnDictionnary)
+        {
+            lMenu = _AlreadyLoadedMenus[pMenuPrefab.name].gameObject;
+            lMenu.SetActive(true);
+        }
+        else
+        {
+            lMenu = Instantiate(pMenuPrefab); 
+            _AlreadyLoadedMenus.Add(pMenuPrefab.name, lMenu);
+        }
+
+        _InteractibleMenus.Push(pMenuPrefab);
     }
 
     private void ExitMenu()
     {
-        Destroy(_ExistingMenus.Peek());
-        _ExistingMenus.Pop();
+        GameObject lMenu = _InteractibleMenus.Peek();
+        lMenu.SetActive(false);
+
+        _InteractibleMenus.Pop();
     }
 
+    private void OnStartGameButtonPress(GameObject pMenuPrefab)
+    {
+        ShowMenu(pMenuPrefab);
+
+        Debug.Log("SPAWN");
+    }
+
+    private void DisconnectEvents()
+    {
+        _EventManager.onStartGameButtonPress -= OnStartGameButtonPress;
+    }
 
 }

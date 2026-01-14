@@ -1,11 +1,13 @@
 using UnityEngine;
 using UnityEngine.UI;
 
-public abstract class AButton : Button
+public abstract class AButton : MonoBehaviour
 {
-    public void Awake()
+    private Button _Button;
+    private void Awake()
     {
-        onClick.AddListener(OnClick);
+        _Button = GetComponent<Button>();
+        _Button.onClick.AddListener(OnClick);
     }
 
     protected abstract void OnClick();

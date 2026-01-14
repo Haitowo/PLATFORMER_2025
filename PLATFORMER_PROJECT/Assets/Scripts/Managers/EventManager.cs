@@ -8,7 +8,7 @@ public class EventManager : MonoBehaviour
     private const string NAME = "EventManager";
     private const string ERROR_MESSAGE = "Another EventManager instance has been detected and destroyed.";
 
-    public Action onStartGameButtonPress;
+    public Action<GameObject> onStartGameButtonPress;
     public Action onLoadLevelButtonPress;
     public Action onSettingsButtonPress;
     public Action onExitMenuButtonPress;
