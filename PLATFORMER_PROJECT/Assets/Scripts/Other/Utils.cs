@@ -14,7 +14,8 @@ namespace Com.IsartDigital.RainbowRage.Other
         public const string DEBUG_PASSWORD = "The new password is : ";
 
         //ERROR
-        public const string ERR_PASSWORD = "The password isn't complete. Try to add a capital letter, a lower letter, or a special character.";
+        public const string ERR_PASSWORD_INCOMPLETE = "The password isn't complete. Try to add a capital letter, a lower letter, or a special character.";
+        public const string ERR_WRONG_PASSWORD = "The password isn't correct.";
 
         //PATH
         public const string DATA_PATH = "/Data/Data.json";

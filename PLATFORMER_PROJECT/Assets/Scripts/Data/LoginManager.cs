@@ -1,4 +1,3 @@
-using Com.IsartDigital.RainbowRage.Login;
 using Com.IsartDigital.RainbowRage.Other;
 using Newtonsoft.Json;
 using System.Collections.Generic;
@@ -63,19 +62,24 @@ namespace Com.IsartDigital.RainbowRage.Login
 
         private void CreateOrSelectUser(string pUsername, string pPassword)
         {
-            if (LoginDico.ContainsKey(pUsername)) CurrentUsername = LoginDico[pUsername];
-            else
+            if (LoginDico.ContainsKey(pUsername))
             {
-                if (!ConditionConnection(pPassword))
-                {
-                    Debug.LogError(Utils.ERR_PASSWORD);
+                if (!CheckUsernameWithPassword(pUsername, pPassword))
                     return;
-                }
-                DataUsername lNewUser = new DataUsername(pUsername, pPassword);
-                LoginDico[pUsername] = lNewUser;
-                _Users.Add(lNewUser);
-                CurrentUsername = lNewUser;
+
+                return;
             }
+
+            if (!ConditionConnection(pPassword))
+            {
+                Debug.LogError(Utils.ERR_PASSWORD_INCOMPLETE);
+                return;
+            }
+            DataUsername lNewUser = new DataUsername(pUsername, pPassword);
+            LoginDico[pUsername] = lNewUser;
+            _Users.Add(lNewUser);
+            CurrentUsername = lNewUser;
+            
         }
 
         private void SaveUsers()
@@ -93,6 +97,21 @@ namespace Com.IsartDigital.RainbowRage.Login
             if (pPassword.Length < MIN_NUMBER_OF_LETTERS || !pPassword.Any(char.IsUpper) || !pPassword.Any(char.IsLower) ||
                 !pPassword.Any(char.IsLetterOrDigit)) return false;
             else return true;
+        }
+
+        private bool CheckUsernameWithPassword(string pCheckUsername, string pCheckPassword)
+        {
+            if (!LoginDico.TryGetValue(pCheckUsername, out DataUsername lExistingUsername))
+                return false;
+
+            if (!lExistingUsername.Password.Equals(pCheckPassword))
+            {
+                Debug.LogError(Utils.ERR_WRONG_PASSWORD);
+                return false;
+            }
+
+            CurrentUsername = lExistingUsername;
+            return true;
         }
     }
 }
