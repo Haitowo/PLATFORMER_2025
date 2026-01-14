@@ -1,0 +1,135 @@
+using System.Collections;
+using Com.IsartDigital.RainbowRage.Controller.State;
+using Com.IsartDigital.RainbowRage.Manager;
+using UnityEngine;
+
+// Author : Arnaud PARTAKELIDIS - Isart DIGITAL
+// DATE : 12/01/2026 - Beginning of the class
+
+namespace Com.IsartDigital.RainbowRage.Controller
+{
+    public class PlayerController : MonoBehaviour
+    {
+        [Header("Walk")]
+        [Range(1f, 100f)] public float moveSpeed = 12.5f;
+        [Range(0.25f, 50f)] public float groundAccelerationLerpSpeed = 5f;
+        [Range(0.25f, 50f)] public float groundDecelerationLerpSpeed = 20f;
+        [Range(0.25f, 50f)] public float airAccelerationLerpSpeed = 5f;
+        [Range(0.25f, 50f)] public float airDecelerationLerpSpeed = 5f;
+
+        [Header("Grounded")]
+        [SerializeField] private LayerMask _GroundLayer;
+        [SerializeField] private GameObject _LeftFootTracePos, _RightFootTracePos;
+        [SerializeField] private float _GroundDetectionRayLength = 0.2f;
+
+        [Header("Jump")]
+        public float jumpForce = 10f;
+
+        [Header("Gravity")]
+        public float gravityStrength = 9.81f;
+        public Vector2 gravityDirection = Vector2.down;
+        public float maxFallSpeed = 20f;
+
+        [Header("Debug")]
+        [SerializeField] private bool _DebugShowIsGroundedFeetTrace;
+
+        [Header("References")]
+        [SerializeField] private Animator _Animator;
+        public Rigidbody2D rigidBody2D;
+
+        [HideInInspector] public bool isGrounded;
+        private RaycastHit2D _GroundHitLeftFoot, _GroundHitRightFoot;
+        private StateMachine _StateMachine;
+        private Vector2 _MoveVelocity;
+        private bool _IsFacingRight = true, _IsRotating;
+
+        private void Awake()
+        {
+            _StateMachine = new StateMachine(this, _Animator);
+            _StateMachine.InitState(EState.Idle);
+        }
+
+        private void Update()
+        {
+            _StateMachine?.Update();
+        }
+
+        private void FixedUpdate()
+        {
+            IsGrounded();
+
+            _StateMachine?.FixedUpdate();
+        }
+
+        private void IsGrounded()
+        {
+            _GroundHitLeftFoot = Physics2D.Raycast(_LeftFootTracePos.transform.position, Vector2.down, _GroundDetectionRayLength, _GroundLayer);
+            _GroundHitRightFoot = Physics2D.Raycast(_RightFootTracePos.transform.position, Vector2.down, _GroundDetectionRayLength, _GroundLayer);
+
+            isGrounded = _GroundHitLeftFoot.collider != null || _GroundHitRightFoot.collider != null;
+
+            if(_DebugShowIsGroundedFeetTrace)
+            {
+                Color lRayColor = isGrounded ? Color.green : Color.red;
+
+                Debug.DrawRay(_LeftFootTracePos.transform.position, Vector2.down * _GroundDetectionRayLength, lRayColor);
+                Debug.DrawRay(_RightFootTracePos.transform.position, Vector2.down * _GroundDetectionRayLength, lRayColor);
+            }
+        }
+
+        public void Move(float pAcceleration, float pDeceleration)
+        {
+            if(_IsFacingRight && InputManager.Movement.x < 0) TurnPlayer(false);
+            else if(!_IsFacingRight && InputManager.Movement.x > 0) TurnPlayer(true);
+
+            if(InputManager.Movement != Vector2.zero)
+            {
+                Vector2 lTargetVelocity = new Vector2(InputManager.Movement.x, 0f) * moveSpeed;
+                _MoveVelocity = Vector2.Lerp(_MoveVelocity, lTargetVelocity, pAcceleration * Time.fixedDeltaTime);
+
+                rigidBody2D.linearVelocity = new Vector2(_MoveVelocity.x, rigidBody2D.linearVelocity.y);
+            }
+            else if(InputManager.Movement == Vector2.zero)
+            {
+                _MoveVelocity = Vector2.Lerp(_MoveVelocity, Vector2.zero, pDeceleration * Time.fixedDeltaTime);
+
+                rigidBody2D.linearVelocity = new Vector2(_MoveVelocity.x, rigidBody2D.linearVelocity.y);
+
+                if(_MoveVelocity == Vector2.zero) _StateMachine.ChangeState(EState.Idle);
+            }
+        }
+
+        private void TurnPlayer(bool pTurnRight)
+        {
+            if(!_IsRotating)
+            {
+                _IsFacingRight = pTurnRight;
+                StartCoroutine(SmoothRotate(pTurnRight));
+            }
+        }
+
+        private IEnumerator SmoothRotate(bool pTurnRight)
+        {
+            _IsRotating = true;
+            
+            Quaternion lStartRotation = transform.rotation;
+            Quaternion lEndRotation = lStartRotation * Quaternion.Euler(0f, pTurnRight ? 180f : -180f, 0f);
+            
+            float lElapsedTime = 0f;
+            while (lElapsedTime < 0.75f)
+            {
+                lElapsedTime += Time.fixedDeltaTime;
+                float lTime = lElapsedTime / 0.75f;
+                
+                // SMOOTHSTEP
+                lTime = lTime * lTime * (3f - 2f * lTime);
+                
+                transform.rotation = Quaternion.Lerp(lStartRotation, lEndRotation, lTime);
+                yield return null;
+            }
+            
+            transform.rotation = lEndRotation;
+            _IsRotating = false;
+        }
+    }
+}
