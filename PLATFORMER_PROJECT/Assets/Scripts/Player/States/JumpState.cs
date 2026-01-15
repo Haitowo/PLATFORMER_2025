@@ -20,8 +20,6 @@ namespace Com.IsartDigital.RainbowRage.Controller.State
         public override void Update()
         {
             base.Update();
-
-            if(!InputManager.IsJumping) m_StateMachine.ChangeState(EState.Fall);
         }
 
         public override void FixedUpdate()
@@ -30,8 +28,7 @@ namespace Com.IsartDigital.RainbowRage.Controller.State
 
             Jump();
 
-            m_Player.Move(m_Player.isGrounded ? m_Player.groundAccelerationLerpSpeed : m_Player.airAccelerationLerpSpeed, 
-                m_Player.isGrounded ? m_Player.groundDecelerationLerpSpeed : m_Player.airDecelerationLerpSpeed);
+            m_Player.Move();
         }
 
         public override void OnExit()
@@ -41,11 +38,8 @@ namespace Com.IsartDigital.RainbowRage.Controller.State
 
         private void Jump()
         {
-            float lCurrentVelocity = Vector2.Dot(m_Player.rigidBody2D.linearVelocity, Vector2.up);
-            if(lCurrentVelocity > 0)
-                m_Player.rigidBody2D.linearVelocity -= Vector2.up * lCurrentVelocity;
-
-            m_Player.rigidBody2D.linearVelocity += Vector2.up * m_Player.jumpForce;
+            m_Player.rigidBody2D.linearVelocity += new Vector2(m_Player.rigidBody2D.linearVelocity.x, m_Player.jumpForce);
+            m_StateMachine.ChangeState(EState.Fall);
         }
     }
 }
