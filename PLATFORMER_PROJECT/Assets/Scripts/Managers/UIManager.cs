@@ -4,14 +4,16 @@ using UnityEngine;
 
 public class UIManager : MonoBehaviour
 {
-    private Dictionary<string, GameObject> _AlreadyLoadedMenus = new Dictionary<string, GameObject>();
+    [SerializeField] private GameObject _LoginMenu;
 
+    private Dictionary<string, GameObject> _AlreadyLoadedMenus = new Dictionary<string, GameObject>();
     private Stack<GameObject> _InteractibleMenus = new Stack<GameObject>();
     private EventManager _EventManager;
 
     private void Start()
     {
         ConnectEvents();
+        ShowLoginMenu();
     }
 
     private void ConnectEvents()
@@ -26,12 +28,17 @@ public class UIManager : MonoBehaviour
  
     }
 
+    private void ShowLoginMenu() 
+    {
+        ShowMenu(_LoginMenu);
+    }
+
     private void ShowMenu(GameObject pMenuPrefab)
     {
         GameObject lMenu;
-        bool lIsAlreadyOnDictionnary = _AlreadyLoadedMenus.ContainsKey(pMenuPrefab.name);
+        bool lHasMenuAlreadyBeenLoaded = _AlreadyLoadedMenus.ContainsKey(pMenuPrefab.name);
 
-        if (lIsAlreadyOnDictionnary)
+        if (lHasMenuAlreadyBeenLoaded)
         {
             lMenu = _AlreadyLoadedMenus[pMenuPrefab.name].gameObject;
             lMenu.SetActive(true);
@@ -63,4 +70,8 @@ public class UIManager : MonoBehaviour
         _EventManager.onStartGameButtonPress -= OnStartGameButtonPress;
     }
 
+    private void OnDisable()
+    {
+        DisconnectEvents();
+    }
 }
