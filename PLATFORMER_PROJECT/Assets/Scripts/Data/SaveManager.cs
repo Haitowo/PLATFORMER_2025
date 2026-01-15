@@ -45,7 +45,7 @@ namespace Com.IsartDigital.RainbowRage.Login
         private void Start()
         {
             //Call HandleSave when you want to save all the ISaveable values
-            Invoke(nameof(HandleSave), 2f);
+            //Invoke(nameof(HandleSave), 2f);
         }
 
         private void CheckSave()

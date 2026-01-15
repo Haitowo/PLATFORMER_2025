@@ -15,7 +15,8 @@ namespace Com.IsartDigital.RainbowRage.Other
 
         //ERROR
         public const string ERR_PASSWORD_INCOMPLETE = "The password isn't complete. Try to add a capital letter, a lower letter, or a special character.";
-        public const string ERR_WRONG_PASSWORD = "The password isn't correct.";
+        public const string ERR_PASSWORD_CONFIRM = "The password doesn't match with the Confirm Password section.";
+        public const string ERR_CONNEXION = "The Username or the password isn't correct.";
 
         //PATH
         public const string DATA_PATH = "/Data/Data.json";

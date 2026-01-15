@@ -18,10 +18,12 @@ namespace Com.IsartDigital.RainbowRage.Login
         // ----------------~~~~~~~~~~~~~~~~~~~==========================# // VARIABLES
         public static LoginManager Instance { get; private set; }
 
-        [SerializeField] private TextMeshProUGUI _Username;
-        [SerializeField] private TextMeshProUGUI _Password;
+        [SerializeField] private TMP_InputField _Username, _CreateUsername;
+        [SerializeField] private TMP_InputField _Password, _CreatePassword, _ConfirmPassword;
 
+        [Header("Buttons")]
         [SerializeField] private Button _ConfirmLoginButton;
+        [SerializeField] private Button _ConfirmCreationButton;
 
         public Dictionary<string, DataUsername> LoginDico { get; private set; } = new Dictionary<string, DataUsername>();
         public DataUsername CurrentUsername { get; private set; }
@@ -50,6 +52,7 @@ namespace Com.IsartDigital.RainbowRage.Login
             LoadExistingUsers();
 
             _ConfirmLoginButton.onClick.AddListener(() => SelectUser(_Username.text, _Password.text));
+            _ConfirmCreationButton.onClick.AddListener(() => CreateUser(_CreateUsername.text, _CreatePassword.text));
         }
 
         private void Write(string pPath, string pValue) => File.WriteAllText(pPath, pValue);
@@ -71,15 +74,9 @@ namespace Com.IsartDigital.RainbowRage.Login
                 if (!CheckUsernameWithPassword(pUsername, pPassword))
                     return;
 
+                Debug.Log($"Utilisateur connecté : {CurrentUsername.Username}");
                 return;
             }
-
-            if (!ConditionConnection(pPassword))
-            {
-                Debug.LogError(Utils.ERR_PASSWORD_INCOMPLETE);
-                return;
-            }
-            SaveUsers();
         }
 
         private void SaveUsers()
@@ -104,23 +101,37 @@ namespace Com.IsartDigital.RainbowRage.Login
             if (!LoginDico.TryGetValue(pCheckUsername, out DataUsername lExistingUsername))
                 return false;
 
-            if (!lExistingUsername.Password.Equals(pCheckPassword))
+            string lInputHash = Hashing.HashString(pCheckPassword);
+
+            if (!lExistingUsername.Password.Equals(lInputHash))
             {
-                Debug.LogError(Utils.ERR_WRONG_PASSWORD);
+                Debug.LogError(Utils.ERR_CONNEXION);
                 return false;
-            }
+            } 
 
             CurrentUsername = lExistingUsername;
             return true;
         }
 
-        //NOTE : Need to seperate Creation of a user, and selection of a user.
         private void CreateUser(string pUsername, string pPassword)
         {
+            if (!ConditionConnection(pPassword))
+            {
+                Debug.LogError(Utils.ERR_PASSWORD_INCOMPLETE);
+                return;
+            }
+            else if (_CreatePassword.text != _ConfirmPassword.text)
+            {
+                Debug.LogError(Utils.ERR_PASSWORD_CONFIRM);
+                return;
+            }
+
             DataUsername lNewUser = new DataUsername(pUsername, pPassword);
             LoginDico[pUsername] = lNewUser;
             _Users.Add(lNewUser);
             CurrentUsername = lNewUser;
+            Debug.Log($"Utilisateur créé : {pUsername}");
+            SaveUsers();
         }
     }
 }
