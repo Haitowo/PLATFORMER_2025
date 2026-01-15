@@ -20,6 +20,7 @@ public class UIManager : MonoBehaviour
     {
         _EventManager = EventManager.GetInstance();
         _EventManager.onStartGameButtonPress += OnStartGameButtonPress;
+        _EventManager.onExitMenuButtonPress += OnExitMenuButtonPress;
     }
 
 
@@ -49,10 +50,10 @@ public class UIManager : MonoBehaviour
             _AlreadyLoadedMenus.Add(pMenuPrefab.name, lMenu);
         }
 
-        _InteractibleMenus.Push(pMenuPrefab);
+        _InteractibleMenus.Push(lMenu);
     }
 
-    private void ExitMenu()
+    private void ExitCurrentMenu()
     {
         GameObject lMenu = _InteractibleMenus.Peek();
         lMenu.SetActive(false);
@@ -63,6 +64,11 @@ public class UIManager : MonoBehaviour
     private void OnStartGameButtonPress(GameObject pMenuPrefab)
     {
         ShowMenu(pMenuPrefab);
+    }
+
+    private void OnExitMenuButtonPress()
+    {
+        ExitCurrentMenu();
     }
 
     private void DisconnectEvents()
