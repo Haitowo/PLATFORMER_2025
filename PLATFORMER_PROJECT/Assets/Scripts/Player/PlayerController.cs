@@ -14,6 +14,7 @@ namespace Com.IsartDigital.RainbowRage.Controller
         [Range(1f, 100f)] public float moveSpeed = 12.5f;
         [Range(0.25f, 50f)] public float groundAccelerationLerpSpeed = 5f;
         [Range(0.25f, 50f)] public float airAccelerationLerpSpeed = 5f;
+        [SerializeField] private float _TurnSpeed = 1f;
 
         [Header("Grounded")]
         [SerializeField] private LayerMask _GroundLayer;
@@ -113,10 +114,10 @@ namespace Com.IsartDigital.RainbowRage.Controller
             Quaternion lEndRotation = lStartRotation * Quaternion.Euler(0f, pTurnRight ? 180f : -180f, 0f);
             
             float lElapsedTime = 0f;
-            while (lElapsedTime < 1.2f)
+            while (lElapsedTime < _TurnSpeed)
             {
                 lElapsedTime += Time.fixedDeltaTime;
-                float lTime = lElapsedTime / 1.2f;
+                float lTime = lElapsedTime / _TurnSpeed;
                 
                 // SMOOTHSTEP
                 lTime = lTime * lTime * (3f - 2f * lTime);

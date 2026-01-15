@@ -23,7 +23,7 @@ namespace Com.IsartDigital.RainbowRage.Controller.State
         {
             base.Update();
 
-            if(InputManager.Movement != Vector2.zero) m_StateMachine.ChangeState(EState.Walk);
+            if(InputManager.Movement.x != 0) m_StateMachine.ChangeState(EState.Walk);
             else if(!m_Player.isGrounded) m_StateMachine.ChangeState(EState.Fall);
             else if(InputManager.IsJumping) m_StateMachine.ChangeState(EState.Jump);
         }

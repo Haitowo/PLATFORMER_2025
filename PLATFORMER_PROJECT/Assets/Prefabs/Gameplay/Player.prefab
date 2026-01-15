@@ -198,21 +198,20 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: dd1f601f18da1df48bed3fdfc3d93e18, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  moveSpeed: 4
+  moveSpeed: 3
   groundAccelerationLerpSpeed: 5
-  groundDecelerationLerpSpeed: 100
   airAccelerationLerpSpeed: 5
-  airDecelerationLerpSpeed: 5
+  _TurnSpeed: 1
   _GroundLayer:
     serializedVersion: 2
     m_Bits: 8
   _LeftFootTracePos: {fileID: 3083839518604777055}
   _RightFootTracePos: {fileID: 2601864848975553175}
   _GroundDetectionRayLength: 0.2
-  jumpForce: 10
-  gravityStrength: 9.81
+  jumpForce: 8
+  gravityStrength: 11.772
   gravityDirection: {x: 0, y: -1}
-  maxFallSpeed: 18
+  maxFallSpeed: 25
   _DebugShowIsGroundedFeetTrace: 0
   _Animator: {fileID: 1225845589310916970}
   rigidBody2D: {fileID: 9119661966965230450}
