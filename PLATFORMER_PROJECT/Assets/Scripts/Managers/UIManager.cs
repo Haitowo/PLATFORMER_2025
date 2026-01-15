@@ -9,6 +9,7 @@ public class UIManager : MonoBehaviour
 
     private Dictionary<string, GameObject> _AlreadyLoadedMenus = new Dictionary<string, GameObject>();
     private Stack<GameObject> _InteractibleMenus = new Stack<GameObject>();
+
     private EventManager _EventManager;
 
     private void Start()
@@ -63,6 +64,14 @@ public class UIManager : MonoBehaviour
         _InteractibleMenus.Pop();
     }
 
+    private void HideAllMenus()
+    {
+        while (_AlreadyLoadedMenus.Count > 0)
+        {
+            ExitCurrentMenu();
+        }
+    }
+
     private void OnStartGameButtonPress(GameObject pMenuPrefab)
     {
         ShowMenu(pMenuPrefab);
@@ -76,6 +85,7 @@ public class UIManager : MonoBehaviour
     private void OnLoadLevelButtonPress(int pLevelNumber)
     {
         Instantiate(_Levels[pLevelNumber]);
+        HideAllMenus();
     }
 
     private void DisconnectEvents()
