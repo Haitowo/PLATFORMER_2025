@@ -21,24 +21,26 @@ namespace Com.IsartDigital.RainbowRage.Gameplay.ModularCam
         [SerializeField] private float _CamOffset = 2.0f;
         private Camera _MainCam;
 
-        private Vector2 _Direction;
+
         public Vector2 basePos;
         public Vector2 endPos;
         public Vector3 baseYOffset;
         private float zPos = -5.0f;
         private float _BaseYPos = 2.0f;
-        private bool _Moving = false;
+
 
         private Vector2 _TargetDirection;
         private Coroutine _MoveRoutine;
 
+        private Vector3 _CurrentOffset;
 
-        private Quaternion _BaseRotation;
+
+
+
         void Start()
         {
             baseYOffset = new Vector3(0,_BaseYPos,0);
             _MainCam = GetComponent<Camera>();
-            _BaseRotation = transform.rotation;
         }
 
         void Update()
@@ -46,58 +48,65 @@ namespace Com.IsartDigital.RainbowRage.Gameplay.ModularCam
             UpdateCameraDirection(playerController._MoveVelocity);
         }
 
+        void LateUpdate()
+        {
+            if (_MoveRoutine != null)
+                return;
+
+            Vector3 targetPos = playerController.transform.position + _CurrentOffset;
+            transform.position = new Vector3(targetPos.x, targetPos.y, zPos);
+        }
+
         // Call this function when player changes directions with the new direction (normalized pDir)
         public void UpdateCameraDirection(Vector2 pDir)
         {
+            if (pDir.sqrMagnitude < 0.001f)
+                return;
+
             Vector2 normalizedDir = pDir.normalized;
 
-            if (Vector2.Distance(_TargetDirection, normalizedDir) < 0.01f)
+            int newX = Mathf.RoundToInt(Mathf.Sign(normalizedDir.x));
+            int currentX = Mathf.RoundToInt(Mathf.Sign(_TargetDirection.x));
+
+            if (newX == currentX)
                 return;
 
             _TargetDirection = normalizedDir;
 
-            basePos = transform.position;
-
             if (_MoveRoutine != null)
                 StopCoroutine(_MoveRoutine);
 
-            ComputeEndPos();
             _MoveRoutine = StartCoroutine(SmoothCameraMove());
         }
 
-        private void ComputeEndPos()
+
+        private void ComputeOffset()
         {
             if (_TargetDirection.x == 0)
-            {
-                endPos = new Vector3(
-                    playerController.transform.position.x,
-                    playerController.transform.position.y + _BaseYPos,
-                    zPos
-                );
-            }
+                _CurrentOffset = new Vector3(0, _BaseYPos, 0);
             else
-            {
-                endPos = new Vector3(
-                    playerController.transform.position.x + _TargetDirection.x * _CamOffset,
-                    playerController.transform.position.y + _BaseYPos,
-                    zPos
-                );
-            }
+                _CurrentOffset = new Vector3(_TargetDirection.x * _CamOffset, _BaseYPos, 0);
         }
 
 
-        private IEnumerator SmoothCameraMove()
-        {
-            float lElapsed = 0f;
 
-            while (lElapsed < 1f)
+        public IEnumerator SmoothCameraMove()
+        {
+            float elapsed = 0f;
+            Vector3 startOffset = _CurrentOffset;
+
+            ComputeOffset();
+            Vector3 targetOffset = _CurrentOffset;
+
+            while (elapsed < 1f)
             {
-                lElapsed += Time.deltaTime * _Speed;
+                elapsed += Time.deltaTime * _Speed;
                 float t = Mathf.Sin(Mathf.PI * 0.5f * elapsed);
 
-                Vector2 pos = Vector2.Lerp(basePos, endPos, t);
-                transform.position = new Vector3(pos.x, pos.y, zPos);
+                Vector3 offset = Vector3.Lerp(startOffset, targetOffset, t);
+                Vector3 targetPos = playerController.transform.position + offset;
 
+                transform.position = new Vector3(targetPos.x, targetPos.y, zPos);
                 yield return null;
             }
 

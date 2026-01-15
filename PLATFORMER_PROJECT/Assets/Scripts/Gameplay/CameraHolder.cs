@@ -25,7 +25,7 @@ namespace Com.IsartDigital.RainbowRage.Gameplay.CameraHolder
                 lGameCamera.StopAllCoroutines();
                 lGameCamera.basePos = lGameCamera.transform.position;
                 lGameCamera.endPos = transform.position;
-                lGameCamera.StartCoroutine(lGameCamera.SmoothCameraMoveToHolder());
+                lGameCamera.StartCoroutine(lGameCamera.SmoothCameraMove());
             }
         }
         private void OnTriggerExit2D(Collider2D collision)
