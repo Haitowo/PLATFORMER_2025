@@ -5,6 +5,7 @@ using UnityEngine;
 public class UIManager : MonoBehaviour
 {
     [SerializeField] private GameObject _LoginMenu;
+    [SerializeField] private GameObject[] _Levels;
 
     private Dictionary<string, GameObject> _AlreadyLoadedMenus = new Dictionary<string, GameObject>();
     private Stack<GameObject> _InteractibleMenus = new Stack<GameObject>();
@@ -21,6 +22,7 @@ public class UIManager : MonoBehaviour
         _EventManager = EventManager.GetInstance();
         _EventManager.onStartGameButtonPress += OnStartGameButtonPress;
         _EventManager.onExitMenuButtonPress += OnExitMenuButtonPress;
+        _EventManager.onLoadLevelButtonPress += OnLoadLevelButtonPress;
     }
 
 
@@ -71,9 +73,16 @@ public class UIManager : MonoBehaviour
         ExitCurrentMenu();
     }
 
+    private void OnLoadLevelButtonPress(int pLevelNumber)
+    {
+        Instantiate(_Levels[pLevelNumber]);
+    }
+
     private void DisconnectEvents()
     {
         _EventManager.onStartGameButtonPress -= OnStartGameButtonPress;
+        _EventManager.onExitMenuButtonPress -= OnExitMenuButtonPress;
+        _EventManager.onLoadLevelButtonPress -= OnLoadLevelButtonPress;
     }
 
     private void OnDisable()
