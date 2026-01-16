@@ -33,6 +33,8 @@ namespace Com.IsartDigital.RainbowRage.Login
         private string _UsernamePath = Application.streamingAssetsPath + Utils.USERNAME_PATH;
 
         private const int MIN_NUMBER_OF_LETTERS = 8;
+        
+        private EventManager _EventManager => EventManager.GetInstance();
 
         // ----------------~~~~~~~~~~~~~~~~~~~==========================# // READY
         private void Awake()
@@ -75,6 +77,7 @@ namespace Com.IsartDigital.RainbowRage.Login
                     return;
 
                 Debug.Log($"Utilisateur connecté : {CurrentUsername.Username}");
+                _EventManager.onPlayerLoggedIn?.Invoke();
                 return;
             }
         }
