@@ -19,26 +19,26 @@ namespace Com.IsartDigital.RainbowRage.Gameplay.CameraHolder
         // Update is called once per frame
         private void OnTriggerEnter2D(Collider2D collision)
         {
-            ModularCamera lGameCamera = collision.gameObject.GetComponent<ModularCamera>();
-            if (collision.gameObject.GetComponent<ModularCamera>() != null) 
+            if (collision.gameObject.CompareTag("Player"))
             {
-                lGameCamera.StopAllCoroutines();
-                lGameCamera.basePos = lGameCamera.transform.position;
-                lGameCamera.endPos = transform.position;
-                lGameCamera.StartCoroutine(lGameCamera.SmoothCameraMove());
-            }
-        }
-        private void OnTriggerExit2D(Collider2D collision)
-        {
-            ModularCamera lGameCamera = collision.gameObject.GetComponent<ModularCamera>();
-            if (collision.gameObject.GetComponent<ModularCamera>() != null) 
-            {
-                lGameCamera.StopAllCoroutines();
-                lGameCamera.basePos = lGameCamera.transform.localPosition;
-                lGameCamera.endPos = new Vector2(0, lGameCamera.baseYOffset.y);
-                lGameCamera.StartCoroutine(lGameCamera.SmoothCameraMove());
+                ModularCamera cam = Camera.main.GetComponent<ModularCamera>();
+                if (cam == null)
+                    return;
+
+                cam.LockCamera(transform.position);
             }
         }
 
+        private void OnTriggerExit2D(Collider2D collision)
+        {
+            if (collision.gameObject.CompareTag("Player"))
+            {
+                ModularCamera cam = Camera.main.GetComponent<ModularCamera>();
+                if (cam == null)
+                    return;
+
+                cam.UnlockCamera();
+            }
+        }
     }
 }

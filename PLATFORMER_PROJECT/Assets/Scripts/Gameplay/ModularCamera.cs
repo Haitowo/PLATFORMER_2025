@@ -21,10 +21,6 @@ namespace Com.IsartDigital.RainbowRage.Gameplay.ModularCam
         [SerializeField] private float _CamOffset = 2.0f;
         private Camera _MainCam;
 
-
-        public Vector2 basePos;
-        public Vector2 endPos;
-        public Vector3 baseYOffset;
         private float zPos = -5.0f;
         private float _BaseYPos = 2.0f;
 
@@ -33,13 +29,12 @@ namespace Com.IsartDigital.RainbowRage.Gameplay.ModularCam
         private Coroutine _MoveRoutine;
 
         private Vector3 _CurrentOffset;
-
-
+        private bool _IsLocked = false;
+        private Vector3 _LockedPosition;
 
 
         void Start()
         {
-            baseYOffset = new Vector3(0,_BaseYPos,0);
             _MainCam = GetComponent<Camera>();
         }
 
@@ -50,6 +45,16 @@ namespace Com.IsartDigital.RainbowRage.Gameplay.ModularCam
 
         void LateUpdate()
         {
+            if (_IsLocked)
+            {
+                transform.position = new Vector3(
+                    _LockedPosition.x,
+                    _LockedPosition.y,
+                    zPos
+                );
+                return;
+            }
+
             if (_MoveRoutine != null)
                 return;
 
@@ -57,11 +62,28 @@ namespace Com.IsartDigital.RainbowRage.Gameplay.ModularCam
             transform.position = new Vector3(targetPos.x, targetPos.y, zPos);
         }
 
+        public void LockCamera(Vector3 pPosition)
+        {
+            if (_MoveRoutine != null)
+                StopCoroutine(_MoveRoutine);
+
+            _IsLocked = true;
+            _LockedPosition = pPosition;
+        }
+
+        public void UnlockCamera()
+        {
+            _IsLocked = false;
+        }
+
+
         // Call this function when player changes directions with the new direction (normalized pDir)
         public void UpdateCameraDirection(Vector2 pDir)
         {
             if (pDir.sqrMagnitude < 0.001f)
+            {
                 return;
+            }
 
             Vector2 normalizedDir = pDir.normalized;
 
@@ -69,7 +91,9 @@ namespace Com.IsartDigital.RainbowRage.Gameplay.ModularCam
             int currentX = Mathf.RoundToInt(Mathf.Sign(_TargetDirection.x));
 
             if (newX == currentX)
+            {
                 return;
+            }
 
             _TargetDirection = normalizedDir;
 
@@ -83,9 +107,13 @@ namespace Com.IsartDigital.RainbowRage.Gameplay.ModularCam
         private void ComputeOffset()
         {
             if (_TargetDirection.x == 0)
+            {
                 _CurrentOffset = new Vector3(0, _BaseYPos, 0);
+            }
             else
+            {
                 _CurrentOffset = new Vector3(_TargetDirection.x * _CamOffset, _BaseYPos, 0);
+            }
         }
 
 
