@@ -1,10 +1,17 @@
+using Com.IsartDigital.RainbowRage.Manager;
 using UnityEngine;
 
-public class ExitMenuButton : AButton
+
+// Author : Maïtson PIERRE
+
+namespace Com.IsartDigital.RainbowRage.UI.Buttons
 {
-    protected override void OnClick()
+    public class ExitMenuButton : AButton
     {
-        EventManager lEventManager = EventManager.GetInstance();
-        lEventManager.onExitMenuButtonPress?.Invoke();
+        protected override void OnClick()
+        {
+            EventManager lEventManager = EventManager.GetInstance();
+            lEventManager.onExitMenuButtonPress?.Invoke();
+        }
     }
 }

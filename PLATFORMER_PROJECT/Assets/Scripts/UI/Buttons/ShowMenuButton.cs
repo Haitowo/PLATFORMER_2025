@@ -1,13 +1,19 @@
+using Com.IsartDigital.RainbowRage.Manager;
 using UnityEngine;
 
-public class ShowMenuButton : AButton
+// Author : Maïtson PIERRE
+
+namespace Com.IsartDigital.RainbowRage.UI.Buttons
 {
-
-    [SerializeField] GameObject _MenuPrefab;
-
-    protected override void OnClick()
+    public class ShowMenuButton : AButton
     {
-        EventManager lEventManager = EventManager.GetInstance();
-        lEventManager.onShowMenuButtonPress?.Invoke(_MenuPrefab);
+
+        [SerializeField] GameObject _MenuPrefab;
+
+        protected override void OnClick()
+        {
+            EventManager lEventManager = EventManager.GetInstance();
+            lEventManager.onShowMenuButtonPress?.Invoke(_MenuPrefab);
+        }
     }
 }

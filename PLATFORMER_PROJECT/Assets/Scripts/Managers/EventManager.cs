@@ -2,7 +2,12 @@ using System;
 using System.Xml.Linq;
 using UnityEngine;
 
-public class EventManager : MonoBehaviour
+
+// Author : Maïtson PIERRE
+
+namespace Com.IsartDigital.RainbowRage.Manager
+{
+    public class EventManager : MonoBehaviour
 {
     private static EventManager _Instance;
     private const string NAME = "EventManager";
