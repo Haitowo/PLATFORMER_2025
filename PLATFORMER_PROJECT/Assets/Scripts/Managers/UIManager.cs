@@ -26,6 +26,7 @@ public class UIManager : MonoBehaviour
     private void ConnectEvents()
     {
         _EventManager = EventManager.GetInstance();
+        
         _EventManager.onShowMenuButtonPress += OnShowMenuButtonPress;
         _EventManager.onExitMenuButtonPress += OnExitMenuButtonPress;
         _EventManager.onLoadLevelButtonPress += OnLoadLevelButtonPress;
@@ -106,6 +107,7 @@ public class UIManager : MonoBehaviour
         _EventManager.onShowMenuButtonPress -= OnShowMenuButtonPress;
         _EventManager.onExitMenuButtonPress -= OnExitMenuButtonPress;
         _EventManager.onLoadLevelButtonPress -= OnLoadLevelButtonPress;
+        _EventManager.onPlayerLoggedIn -= OnPlayerLoggedIn;
     }
 
     private void OnDisable()
