@@ -33,17 +33,17 @@ namespace Com.IsartDigital.RainbowRage.Gameplay.ModularCam
         private Vector3 _LockedPosition;
 
 
-        void Start()
+        private void Start()
         {
             _MainCam = GetComponent<Camera>();
         }
 
-        void Update()
+        private void Update()
         {
             UpdateCameraDirection(playerController._MoveVelocity);
         }
 
-        void LateUpdate()
+        private void LateUpdate()
         {
             if (_IsLocked)
             {
@@ -55,8 +55,11 @@ namespace Com.IsartDigital.RainbowRage.Gameplay.ModularCam
                 return;
             }
 
+
             if (_MoveRoutine != null)
+            {
                 return;
+            }
 
             Vector3 targetPos = playerController.transform.position + _CurrentOffset;
             transform.position = new Vector3(targetPos.x, targetPos.y, zPos);
@@ -64,8 +67,10 @@ namespace Com.IsartDigital.RainbowRage.Gameplay.ModularCam
 
         public void LockCamera(Vector3 pPosition)
         {
-            if (_MoveRoutine != null)
-                StopCoroutine(_MoveRoutine);
+            if (_MoveRoutine != null) 
+            {
+                StopAllCoroutines();
+            }
 
             _IsLocked = true;
             _LockedPosition = pPosition;
@@ -74,12 +79,15 @@ namespace Com.IsartDigital.RainbowRage.Gameplay.ModularCam
         public void UnlockCamera()
         {
             _IsLocked = false;
+            UpdateCameraDirection(playerController._MoveVelocity);
+            StartCoroutine(SmoothCameraMove());
         }
 
 
         // Call this function when player changes directions with the new direction (normalized pDir)
         public void UpdateCameraDirection(Vector2 pDir)
         {
+
             if (pDir.sqrMagnitude < 0.001f)
             {
                 return;
@@ -98,7 +106,9 @@ namespace Com.IsartDigital.RainbowRage.Gameplay.ModularCam
             _TargetDirection = normalizedDir;
 
             if (_MoveRoutine != null)
+            {
                 StopCoroutine(_MoveRoutine);
+            }
 
             _MoveRoutine = StartCoroutine(SmoothCameraMove());
         }

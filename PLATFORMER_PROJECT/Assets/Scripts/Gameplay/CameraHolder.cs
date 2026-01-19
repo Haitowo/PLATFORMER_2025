@@ -35,8 +35,9 @@ namespace Com.IsartDigital.RainbowRage.Gameplay.CameraHolder
             {
                 ModularCamera cam = Camera.main.GetComponent<ModularCamera>();
                 if (cam == null)
+                {
                     return;
-
+                }
                 cam.UnlockCamera();
             }
         }
