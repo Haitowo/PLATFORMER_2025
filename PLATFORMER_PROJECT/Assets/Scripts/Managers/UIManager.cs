@@ -7,6 +7,9 @@ public class UIManager : MonoBehaviour
 {
     [SerializeField] private GameObject _LoginMenu;
     [SerializeField] private GameObject _CreateAccountMenu;
+
+    [SerializeField] private GameObject _Titlecard;
+
     [SerializeField] private GameObject[] _Levels;
 
     private Dictionary<string, GameObject> _AlreadyLoadedMenus = new Dictionary<string, GameObject>();
@@ -26,6 +29,7 @@ public class UIManager : MonoBehaviour
         _EventManager.onShowMenuButtonPress += OnShowMenuButtonPress;
         _EventManager.onExitMenuButtonPress += OnExitMenuButtonPress;
         _EventManager.onLoadLevelButtonPress += OnLoadLevelButtonPress;
+        _EventManager.onPlayerLoggedIn += OnPlayerLoggedIn;
     }
 
     private void GetLoginMenus()
@@ -90,6 +94,11 @@ public class UIManager : MonoBehaviour
     {
         Instantiate(_Levels[pLevelNumber]);
         HideAllMenus();
+    }
+
+    private void OnPlayerLoggedIn()
+    {
+        ShowMenu(_Titlecard);
     }
 
     private void DisconnectEvents()
