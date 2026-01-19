@@ -2,6 +2,7 @@ using System;
 using System.Collections.Generic;
 using UnityEditor;
 using UnityEngine;
+using UnityEngine.SceneManagement;
 
 
 // Author : Maïtson PIERRE
@@ -98,7 +99,8 @@ namespace Com.IsartDigital.RainbowRage.Manager
 
         private void OnLoadLevelButtonPress(int pLevelNumber)
         {
-            Instantiate(_Levels[pLevelNumber]);
+            SceneManager.LoadScene("LVL1_PROTO"); // J'ai add ca pour test mais voila
+            //Instantiate(_Levels[pLevelNumber]);
             HideAllMenus();
         }
 

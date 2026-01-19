@@ -32,6 +32,7 @@ namespace Com.IsartDigital.RainbowRage.Controller.State
 
         public void ChangeState(EState pNewState)
         {
+            if (_CurrentState == _States[pNewState]) return;
             _CurrentState.OnExit();
 
             _CurrentState = _States[pNewState];
