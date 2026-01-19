@@ -37,6 +37,9 @@ namespace Com.IsartDigital.RainbowRage.Controller
         [SerializeField] private GameObject _Visual;
         public Rigidbody2D rigidBody2D;
 
+        [Header("GroundSmash")]
+        public float groundSmashStrength = 10f;
+
         [HideInInspector] public bool isGrounded;
         private RaycastHit2D _GroundHitLeftFoot, _GroundHitRightFoot;
         private StateMachine _StateMachine;
@@ -130,5 +133,11 @@ namespace Com.IsartDigital.RainbowRage.Controller
             _Visual.transform.rotation = lEndRotation;
             _IsRotating = false;
         }
+
+        public void GroundSmash()
+        {
+            Debug.Log("Ground Smash action - completed !");
+        }
+
     }
 }
