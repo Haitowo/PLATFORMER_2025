@@ -31,7 +31,7 @@ namespace Com.IsartDigital.RainbowRage.Gameplay.ModularCam
         private Vector3 _CurrentOffset;
         private bool _IsLocked = false;
         private Vector3 _LockedPosition;
-
+        private Vector3 _TargetPos;
 
         private void Start()
         {
@@ -61,8 +61,8 @@ namespace Com.IsartDigital.RainbowRage.Gameplay.ModularCam
                 return;
             }
 
-            Vector3 targetPos = playerController.transform.position + _CurrentOffset;
-            transform.position = new Vector3(targetPos.x, targetPos.y, zPos);
+            _TargetPos = playerController.transform.position + _CurrentOffset;
+            transform.position = new Vector3(_TargetPos.x, _TargetPos.y, zPos);
         }
 
         public void LockCamera(Vector3 pPosition)
@@ -93,17 +93,17 @@ namespace Com.IsartDigital.RainbowRage.Gameplay.ModularCam
                 return;
             }
 
-            Vector2 normalizedDir = pDir.normalized;
+            Vector2 lNormalizedDir = pDir.normalized;
 
-            int newX = Mathf.RoundToInt(Mathf.Sign(normalizedDir.x));
-            int currentX = Mathf.RoundToInt(Mathf.Sign(_TargetDirection.x));
+            int lNewX = Mathf.RoundToInt(Mathf.Sign(lNormalizedDir.x));
+            int lCurrentX = Mathf.RoundToInt(Mathf.Sign(_TargetDirection.x));
 
-            if (newX == currentX)
+            if (lNewX == lCurrentX)
             {
                 return;
             }
 
-            _TargetDirection = normalizedDir;
+            _TargetDirection = lNormalizedDir;
 
             if (_MoveRoutine != null)
             {
@@ -130,21 +130,22 @@ namespace Com.IsartDigital.RainbowRage.Gameplay.ModularCam
 
         public IEnumerator SmoothCameraMove()
         {
-            float elapsed = 0f;
-            Vector3 startOffset = _CurrentOffset;
+            float lTime;
+            float lElapsed = 0f;
+            Vector3 lStartOffset = _CurrentOffset;
 
             ComputeOffset();
-            Vector3 targetOffset = _CurrentOffset;
+            Vector3 lTargetOffset = _CurrentOffset;
 
-            while (elapsed < 1f)
+            while (lElapsed < 1f)
             {
-                elapsed += Time.deltaTime * _Speed;
-                float t = Mathf.Sin(Mathf.PI * 0.5f * elapsed);
+                lElapsed += Time.deltaTime * _Speed;
+                lTime = Mathf.Sin(Mathf.PI * 0.5f * lElapsed);
 
-                Vector3 offset = Vector3.Lerp(startOffset, targetOffset, t);
-                Vector3 targetPos = playerController.transform.position + offset;
+                Vector3 lOffset = Vector3.Lerp(lStartOffset, lTargetOffset, lTime);
+                Vector3 lTargetPos = playerController.transform.position + lOffset;
 
-                transform.position = new Vector3(targetPos.x, targetPos.y, zPos);
+                transform.position = new Vector3(lTargetPos.x, lTargetPos.y, zPos);
                 yield return null;
             }
 

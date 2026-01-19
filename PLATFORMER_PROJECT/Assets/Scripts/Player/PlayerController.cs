@@ -106,6 +106,10 @@ namespace Com.IsartDigital.RainbowRage.Controller
             }
         }
 
+        public void Charge()
+        {
+            Debug.Log("PasMal");
+        }
         private IEnumerator SmoothRotate(bool pTurnRight)
         {
             _IsRotating = true;
