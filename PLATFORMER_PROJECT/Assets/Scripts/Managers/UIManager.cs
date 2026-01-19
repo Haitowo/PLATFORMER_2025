@@ -1,10 +1,12 @@
 using System;
 using System.Collections.Generic;
+using UnityEditor;
 using UnityEngine;
 
 public class UIManager : MonoBehaviour
 {
     [SerializeField] private GameObject _LoginMenu;
+    [SerializeField] private GameObject _CreateAccountMenu;
     [SerializeField] private GameObject[] _Levels;
 
     private Dictionary<string, GameObject> _AlreadyLoadedMenus = new Dictionary<string, GameObject>();
@@ -12,29 +14,31 @@ public class UIManager : MonoBehaviour
 
     private EventManager _EventManager;
 
-    private void Start()
+    private void Awake()
     {
         ConnectEvents();
-        ShowLoginMenu();
+        GetLoginMenus();
     }
 
     private void ConnectEvents()
     {
         _EventManager = EventManager.GetInstance();
-        _EventManager.onStartGameButtonPress += OnStartGameButtonPress;
+        _EventManager.onShowMenuButtonPress += OnShowMenuButtonPress;
         _EventManager.onExitMenuButtonPress += OnExitMenuButtonPress;
         _EventManager.onLoadLevelButtonPress += OnLoadLevelButtonPress;
     }
 
-
-    private void Update()
+    private void GetLoginMenus()
     {
- 
+        GetAndLogExistingMenu(_CreateAccountMenu);
+        GetAndLogExistingMenu(_LoginMenu);
     }
 
-    private void ShowLoginMenu() 
+    private void GetAndLogExistingMenu(GameObject pMenuPrefab) 
     {
-        ShowMenu(_LoginMenu);
+        _AlreadyLoadedMenus.Add(pMenuPrefab.name, pMenuPrefab);
+        GameObject lMenu = _AlreadyLoadedMenus[pMenuPrefab.name].gameObject;
+        _InteractibleMenus.Push(lMenu);
     }
 
     private void ShowMenu(GameObject pMenuPrefab)
@@ -72,7 +76,7 @@ public class UIManager : MonoBehaviour
         }
     }
 
-    private void OnStartGameButtonPress(GameObject pMenuPrefab)
+    private void OnShowMenuButtonPress(GameObject pMenuPrefab)
     {
         ShowMenu(pMenuPrefab);
     }
@@ -90,7 +94,7 @@ public class UIManager : MonoBehaviour
 
     private void DisconnectEvents()
     {
-        _EventManager.onStartGameButtonPress -= OnStartGameButtonPress;
+        _EventManager.onShowMenuButtonPress -= OnShowMenuButtonPress;
         _EventManager.onExitMenuButtonPress -= OnExitMenuButtonPress;
         _EventManager.onLoadLevelButtonPress -= OnLoadLevelButtonPress;
     }
