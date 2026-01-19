@@ -9,7 +9,11 @@ namespace Com.IsartDigital.RainbowRage.Manager
 
         private void Awake()
         {
-            Instantiate(Application.isMobilePlatform ? _HUDMobilePrefab : _HUDWindowsPrefab);
+#if UNITY_ANDROID
+            Instantiate(_HUDMobilePrefab);
+#else
+            Instantiate(_HUDWindowsPrefab);
+#endif
         }
     }
 }
