@@ -34,6 +34,7 @@ namespace Com.IsartDigital.RainbowRage.Controller
 
         [Header("References")]
         [SerializeField] private Animator _Animator;
+        [SerializeField] private GameObject _Visual;
         public Rigidbody2D rigidBody2D;
 
         [HideInInspector] public bool isGrounded;
@@ -110,7 +111,7 @@ namespace Com.IsartDigital.RainbowRage.Controller
         {
             _IsRotating = true;
             
-            Quaternion lStartRotation = transform.rotation;
+            Quaternion lStartRotation = _Visual.transform.rotation;
             Quaternion lEndRotation = lStartRotation * Quaternion.Euler(0f, pTurnRight ? 180f : -180f, 0f);
             
             float lElapsedTime = 0f;
@@ -121,12 +122,12 @@ namespace Com.IsartDigital.RainbowRage.Controller
                 
                 // SMOOTHSTEP
                 lTime = lTime * lTime * (3f - 2f * lTime);
-                
-                transform.rotation = Quaternion.Lerp(lStartRotation, lEndRotation, lTime);
+
+                _Visual.transform.rotation = Quaternion.Lerp(lStartRotation, lEndRotation, lTime);
                 yield return null;
             }
-            
-            transform.rotation = lEndRotation;
+
+            _Visual.transform.rotation = lEndRotation;
             _IsRotating = false;
         }
     }
