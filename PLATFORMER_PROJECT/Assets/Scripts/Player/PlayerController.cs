@@ -105,7 +105,7 @@ namespace Com.IsartDigital.RainbowRage.Controller
             {
                 rigidBody2D.linearVelocity = new Vector2(0f, rigidBody2D.linearVelocity.y);
 
-                if(rigidBody2D.linearVelocity.x == 0f) _StateMachine.ChangeState(EState.Idle);
+                if(rigidBody2D.linearVelocity.x == 0f && isGrounded) _StateMachine.ChangeState(EState.Idle);
             }
         }
 
@@ -135,7 +135,6 @@ namespace Com.IsartDigital.RainbowRage.Controller
             }
             else
             {
-                Debug.Log("ERROR");
                 currentChargeAcceleration = -currentChargeDirection.x*speedDecay;
             }
 
@@ -156,7 +155,9 @@ namespace Com.IsartDigital.RainbowRage.Controller
                 float lSpeedInGravityDirection = Vector2.Dot(rigidBody2D.linearVelocity, gravityDirection.normalized);
 
                 if (lSpeedInGravityDirection > maxFallSpeed)
+                {
                     rigidBody2D.linearVelocity -= gravityDirection.normalized * (lSpeedInGravityDirection - maxFallSpeed);
+                }
             }
         }
         private IEnumerator SmoothRotate(bool pTurnRight)

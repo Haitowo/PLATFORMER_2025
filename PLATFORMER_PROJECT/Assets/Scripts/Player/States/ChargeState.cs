@@ -17,7 +17,10 @@ namespace Com.IsartDigital.RainbowRage.Controller.State
             base.OnEnter();
 
             m_Player.Charge();
-            m_Player.rigidBody2D.linearVelocityX = m_Player.currentChargeDirection.x * m_Player.minChargeSpeed;
+            if (Mathf.Abs(m_Player.rigidBody2D.linearVelocityX) < m_Player.moveSpeed)
+            {
+                m_Player.rigidBody2D.linearVelocityX = m_Player.currentChargeDirection.x * m_Player.minChargeSpeed;
+            }
             Debug.Log("CHARGE");
         }
         public override void Update()
@@ -25,7 +28,7 @@ namespace Com.IsartDigital.RainbowRage.Controller.State
             base.Update();
 
 
-            if (InputManager.IsJumping) m_StateMachine.ChangeState(EState.Jump);
+            if (InputManager.IsJumping && m_Player.isGrounded) m_StateMachine.ChangeState(EState.Jump);
         }
 
         public override void FixedUpdate()

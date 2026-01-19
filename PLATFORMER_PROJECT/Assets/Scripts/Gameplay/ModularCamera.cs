@@ -21,7 +21,7 @@ namespace Com.IsartDigital.RainbowRage.Gameplay.ModularCam
         [SerializeField] private float _CamOffset = 2.0f;
         private Camera _MainCam;
 
-        private float zPos = -5.0f;
+        private float zPos = -8.0f;
         private float _BaseYPos = 2.0f;
 
 
