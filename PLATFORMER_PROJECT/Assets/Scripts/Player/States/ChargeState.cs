@@ -2,7 +2,7 @@ using Com.IsartDigital.RainbowRage.Manager;
 using UnityEngine;
 
 
-// Author : Axel SECLET Isart DIGITAL
+// Author : Axel SECLET - Isart DIGITAL
 // Date : 13/01/2026 - Afternoon
 
 namespace Com.IsartDigital.RainbowRage.Controller.State
@@ -16,23 +16,28 @@ namespace Com.IsartDigital.RainbowRage.Controller.State
         {
             base.OnEnter();
 
+            m_Player.Charge();
+            m_Player.rigidBody2D.linearVelocityX = m_Player.currentChargeDirection.x * m_Player.minChargeSpeed;
             Debug.Log("CHARGE");
         }
         public override void Update()
         {
             base.Update();
 
-            if (InputManager.IsCharging)
-            {
-                m_StateMachine.ChangeState(EState.Charge);
-            }
+
+            if (InputManager.IsJumping) m_StateMachine.ChangeState(EState.Jump);
         }
 
         public override void FixedUpdate()
         {
             base.FixedUpdate();
-
+            
             m_Player.Charge();
+        }
+
+        public override void OnExit()
+        {
+            base.OnExit();
         }
     }
 

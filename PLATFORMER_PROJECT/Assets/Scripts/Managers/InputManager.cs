@@ -19,7 +19,7 @@ namespace Com.IsartDigital.RainbowRage.Manager
         {
             Movement = new Vector2(Input.GetAxisRaw(_MoveHorizontalName), Input.GetAxisRaw(_MoveVerticalName));
             IsJumping = Input.GetButtonDown(_JumpName);
-            IsCharging = Input.GetButtonDown(_ChargeName);
+            IsCharging = Input.GetButton(_ChargeName);
         }
     }
 }
