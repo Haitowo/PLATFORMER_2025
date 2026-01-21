@@ -1,3 +1,4 @@
+using Com.IsartDigital.RainbowRage.Manager;
 using UnityEngine;
 
 // Author : Arnaud PARTAKELIDIS - Isart DIGITAL
@@ -27,6 +28,7 @@ namespace Com.IsartDigital.RainbowRage.Controller.State
             base.FixedUpdate();
 
             ComputeGravity();
+            if (InputManager.IsDoingGroundSmash) m_StateMachine.ChangeState(EState.GroundSmash);
 
             m_Player.Move();
         }

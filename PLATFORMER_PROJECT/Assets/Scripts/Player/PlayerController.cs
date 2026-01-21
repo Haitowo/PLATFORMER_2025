@@ -38,7 +38,9 @@ namespace Com.IsartDigital.RainbowRage.Controller
         public Rigidbody2D rigidBody2D;
 
         [Header("GroundSmash")]
-        public float groundSmashStrength = 10f;
+        public float groundSmashStrength = 20f;
+        private const float GROUND_DISTANCE_RAYCAST = 10f;
+        private const int DESTROYABLE_OBSTACLE_LAYER = 6;
 
         [HideInInspector] public bool isGrounded;
         private RaycastHit2D _GroundHitLeftFoot, _GroundHitRightFoot;
@@ -136,6 +138,16 @@ namespace Com.IsartDigital.RainbowRage.Controller
 
         public void GroundSmash()
         {
+            if (_IsRotating) return;
+            Ray2D lRay = new Ray2D(transform.position, Vector2.down);
+
+            rigidBody2D.linearVelocity = new Vector2(rigidBody2D.linearVelocity.x, -groundSmashStrength);
+
+            if(Physics2D.Raycast(transform.position, Vector2.down, GROUND_DISTANCE_RAYCAST, DESTROYABLE_OBSTACLE_LAYER))
+            {
+                //TODO : Destruction Obstacle here
+            }
+
             Debug.Log("Ground Smash action - completed !");
         }
 

@@ -19,8 +19,8 @@ namespace Com.IsartDigital.RainbowRage.Controller.State
         {
             base.OnEnter();
 
-            m_Animator.SetBool("IsDoingGroundSmash", true);
             Debug.Log("GROUND SMASH");
+            m_Player.GroundSmash();
         }
 
         public override void Update()
@@ -30,19 +30,12 @@ namespace Com.IsartDigital.RainbowRage.Controller.State
 
         public override void FixedUpdate()
         {
-            DoActionGroundSmash();
-            m_Player.GroundSmash();
             base.FixedUpdate();
         }
 
         public override void OnExit()
         {
             base.OnExit();
-        }
-
-        private void DoActionGroundSmash()
-        {
-            m_StateMachine.ChangeState(EState.GroundSmash);
         }
     }
 }

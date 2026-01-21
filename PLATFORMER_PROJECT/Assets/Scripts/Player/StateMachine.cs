@@ -1,3 +1,4 @@
+using Com.IsartDigital.RainbowRage.Manager;
 using System.Collections.Generic;
 using UnityEngine;
 
