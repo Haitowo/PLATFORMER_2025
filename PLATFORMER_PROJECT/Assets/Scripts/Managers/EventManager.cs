@@ -15,7 +15,7 @@ public class EventManager : MonoBehaviour
     public Action onLevelRestartButtonPress;
     public Action onPause;
     public Action onPlayerLoggedIn;
-    
+    public Action onPlayerDestroyObstacle;
 
     private void Awake()
     {

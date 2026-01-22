@@ -31,6 +31,9 @@ namespace Com.IsartDigital.RainbowRage.Controller.State
         public override void FixedUpdate()
         {
             base.FixedUpdate();
+            m_Player.rigidBody2D.linearVelocityX = 0f;
+
+            if (m_Player.isGrounded) m_StateMachine.ChangeState(EState.Idle);
         }
 
         public override void OnExit()

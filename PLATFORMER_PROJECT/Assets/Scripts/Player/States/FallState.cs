@@ -28,7 +28,12 @@ namespace Com.IsartDigital.RainbowRage.Controller.State
             base.FixedUpdate();
 
             ComputeGravity();
-            if (InputManager.IsDoingGroundSmash) m_StateMachine.ChangeState(EState.GroundSmash);
+
+            if (InputManager.IsDoingGroundSmash)
+            {
+                m_StateMachine.ChangeState(EState.GroundSmash);
+                return;
+            }
 
             m_Player.Move();
         }
