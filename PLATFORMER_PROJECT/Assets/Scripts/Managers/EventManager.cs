@@ -20,6 +20,7 @@ namespace Com.IsartDigital.RainbowRage.Manager
         public Action onLevelRestartButtonPress;
         public Action onPause;
         public Action onPlayerLoggedIn;
+        public Action onCollectibleCollected;
 
 
         private void Awake()

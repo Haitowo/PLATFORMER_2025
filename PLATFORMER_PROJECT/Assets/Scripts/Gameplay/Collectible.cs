@@ -1,23 +1,22 @@
 using Com.IsartDigital.RainbowRage.Controller;
+using Com.IsartDigital.RainbowRage.Gameplay.Collidable;
+using Com.IsartDigital.RainbowRage.Manager;
+using Com.IsartDigital.RainbowRage.Other;
 using UnityEngine;
 
-public class Collectible : MonoBehaviour
+// Author : Maïtson PIERRE
+
+namespace Com.IsartDigital.RainbowRage.Gameplay.Collidable
 {
-    private void Start()
+    [RequireComponent(typeof(BoxCollider2D))]
+
+    public class Collectible : CollidableObject
     {
-
-    }
-
-    private void Update()
-    {
-
-    }
-
-    private void OnTriggerEnter(Collider other)
-    {
-        if (other.TryGetComponent<PlayerController>(out PlayerController lPlayer))
+        protected override void OnCollision()
         {
             Destroy(gameObject);
+            EventManager.GetInstance().onCollectibleCollected?.Invoke();
+            Debug.Log("COLLECTED");
         }
     }
 }

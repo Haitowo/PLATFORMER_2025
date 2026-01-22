@@ -22,5 +22,8 @@ namespace Com.IsartDigital.RainbowRage.Other
         public const string DATA_PATH = "/Data/Data.json";
         public const string USERNAME_PATH = "/Data/Username.json";
 
+        //TAG
+        public const string PLAYER_TAG = "Player";
+
     }
 }
