@@ -94,7 +94,7 @@ namespace Com.IsartDigital.RainbowRage.Controller
             {
                 rigidBody2D.linearVelocity = new Vector2(0f, rigidBody2D.linearVelocity.y);
 
-                if(rigidBody2D.linearVelocity.x == 0f) _StateMachine.ChangeState(EState.Idle);
+                if(rigidBody2D.linearVelocity.x == 0f && isGrounded) _StateMachine.ChangeState(EState.Idle);
             }
         }
 

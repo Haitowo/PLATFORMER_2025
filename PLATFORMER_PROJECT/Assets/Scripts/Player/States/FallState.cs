@@ -46,7 +46,7 @@ namespace Com.IsartDigital.RainbowRage.Controller.State
             if(lSpeedInGravityDirection > m_Player.maxFallSpeed)
                 m_Player.rigidBody2D.linearVelocity -= m_Player.gravityDirection.normalized * (lSpeedInGravityDirection - m_Player.maxFallSpeed);
 
-            if(m_Player.isGrounded) m_StateMachine.ChangeState(EState.Idle);
+            if (m_Player.isGrounded) m_StateMachine.ChangeState(EState.Idle);
         }
     }
 }

@@ -243,10 +243,6 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 0}
     m_Modifications:
-    - target: {fileID: 417427788437786491, guid: 54f553f3da1f5884abe1ed8691f6f6bf, type: 3}
-      propertyPath: m_Name
-      value: Confirm Password - Creation
-      objectReference: {fileID: 0}
     - target: {fileID: 904840864786614053, guid: 54f553f3da1f5884abe1ed8691f6f6bf, type: 3}
       propertyPath: m_Pivot.x
       value: 0
@@ -327,29 +323,12 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
-    - target: {fileID: 2087471539374302595, guid: 54f553f3da1f5884abe1ed8691f6f6bf, type: 3}
-      propertyPath: m_Name
-      value: Background
-      objectReference: {fileID: 0}
     - target: {fileID: 2113781662977366538, guid: 54f553f3da1f5884abe1ed8691f6f6bf, type: 3}
       propertyPath: m_Name
       value: Login - Creation
       objectReference: {fileID: 0}
-    - target: {fileID: 2113781662977366538, guid: 54f553f3da1f5884abe1ed8691f6f6bf, type: 3}
-      propertyPath: m_IsActive
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 4653013286883402921, guid: 54f553f3da1f5884abe1ed8691f6f6bf, type: 3}
-      propertyPath: m_Name
-      value: Password - Creation
-      objectReference: {fileID: 0}
-    - target: {fileID: 8479981096327384881, guid: 54f553f3da1f5884abe1ed8691f6f6bf, type: 3}
-      propertyPath: m_Name
-      value: Account - Creation
-      objectReference: {fileID: 0}
     m_RemovedComponents: []
-    m_RemovedGameObjects:
-    - {fileID: 3486420415918094819, guid: 54f553f3da1f5884abe1ed8691f6f6bf, type: 3}
+    m_RemovedGameObjects: []
     m_AddedGameObjects: []
     m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: 54f553f3da1f5884abe1ed8691f6f6bf, type: 3}
@@ -542,6 +521,7 @@ MonoBehaviour:
   _ConfirmPassword: {fileID: 543369385}
   _ConfirmLoginButton: {fileID: 2070481648}
   _ConfirmCreationButton: {fileID: 266469476}
+  _SkipLoginButton: {fileID: 2070481652}
 --- !u!4 &1792539190
 Transform:
   m_ObjectHideFlags: 0
@@ -692,6 +672,17 @@ GameObject:
   m_CorrespondingSourceObject: {fileID: 2113781662977366538, guid: 53abb299fe4e06d43a4c29fd2f7a8f10, type: 3}
   m_PrefabInstance: {fileID: 2070481647}
   m_PrefabAsset: {fileID: 0}
+--- !u!114 &2070481652 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 5968742993509811027, guid: 53abb299fe4e06d43a4c29fd2f7a8f10, type: 3}
+  m_PrefabInstance: {fileID: 2070481647}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 4e29b1a8efbd4b44bb3f3716e73f07ff, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
 --- !u!114 &2101985214 stripped
 MonoBehaviour:
   m_CorrespondingSourceObject: {fileID: 9187402941562333548, guid: 54f553f3da1f5884abe1ed8691f6f6bf, type: 3}
