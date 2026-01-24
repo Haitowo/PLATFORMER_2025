@@ -6,7 +6,7 @@ using UnityEngine;
 
 namespace Com.IsartDigital.RainbowRage.Controller.State
 {
-    public enum EState { None, Idle, Walk, Jump, Fall }
+    public enum EState { None, Idle, Walk, Jump, Fall, Charge}
     
     public class StateMachine
     {
@@ -20,7 +20,8 @@ namespace Com.IsartDigital.RainbowRage.Controller.State
                 { EState.Idle, new IdleState(pPlayer, this, pAnimator) },
                 { EState.Walk, new WalkState(pPlayer, this, pAnimator) },
                 { EState.Jump, new JumpState(pPlayer, this, pAnimator) },
-                { EState.Fall, new FallState(pPlayer, this, pAnimator) }
+                { EState.Fall, new FallState(pPlayer, this, pAnimator) },
+                { EState.Charge, new ChargeState(pPlayer, this, pAnimator) }
             };
         }
 
