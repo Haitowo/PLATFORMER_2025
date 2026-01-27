@@ -17,7 +17,7 @@ namespace Com.IsartDigital.RainbowRage.Manager
         public Action<int> onLoadLevelButtonPress;
         public Action onSettingsButtonPress;
         public Action onExitMenuButtonPress;
-        public Action onLevelRestartButtonPress;
+        public Action<GameObject, int> onLevelRestartButtonPress;
         public Action onPause;
         public Action onPlayerLoggedIn;
         public Action onCollectibleCollected;
