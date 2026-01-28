@@ -1,7 +1,9 @@
+using Com.IsartDigital.RainbowRage.Other;
 using System;
 using System.Collections.Generic;
 using UnityEditor;
 using UnityEngine;
+using UnityEngine.SceneManagement;
 
 
 // Author : Maïtson PIERRE
@@ -22,6 +24,7 @@ namespace Com.IsartDigital.RainbowRage.Manager
 
         private EventManager _EventManager;
 
+
         private void Awake()
         {
             ConnectEvents();
@@ -36,6 +39,7 @@ namespace Com.IsartDigital.RainbowRage.Manager
             _EventManager.onExitMenuButtonPress += OnExitMenuButtonPress;
             _EventManager.onLoadLevelButtonPress += OnLoadLevelButtonPress;
             _EventManager.onPlayerLoggedIn += OnPlayerLoggedIn;
+            _EventManager.onRestartLevelRequest += OnRestartLevelRequest;
         }
 
         private void GetLoginMenus()
@@ -80,7 +84,8 @@ namespace Com.IsartDigital.RainbowRage.Manager
 
         private void HideAllMenus()
         {
-            while (_AlreadyLoadedMenus.Count > 0)
+            int lLength = _AlreadyLoadedMenus.Count - 1; 
+            for (int i = 0; i < _AlreadyLoadedMenus.Count; i++)
             {
                 ExitCurrentMenu();
             }
@@ -98,6 +103,7 @@ namespace Com.IsartDigital.RainbowRage.Manager
 
         private void OnLoadLevelButtonPress(int pLevelNumber)
         {
+            //SceneManager.LoadScene("LVL1_PROTO"); // J'ai add ca pour test mais voila
             Instantiate(_Levels[pLevelNumber]);
             HideAllMenus();
         }
@@ -107,12 +113,21 @@ namespace Com.IsartDigital.RainbowRage.Manager
             ShowMenu(_Titlecard);
         }
 
+        private void OnRestartLevelRequest(GameObject pLevel, int pLevelNumber)
+        {
+            GameObject lHud = GameObject.Find(Utils.PC_HUD);
+            if (lHud == null) lHud = GameObject.Find(Utils.MOBILE_HUD);
+
+            Destroy(lHud);
+        }
+
         private void DisconnectEvents()
         {
             _EventManager.onShowMenuButtonPress -= OnShowMenuButtonPress;
             _EventManager.onExitMenuButtonPress -= OnExitMenuButtonPress;
             _EventManager.onLoadLevelButtonPress -= OnLoadLevelButtonPress;
             _EventManager.onPlayerLoggedIn -= OnPlayerLoggedIn;
+            _EventManager.onRestartLevelRequest -= OnRestartLevelRequest;
         }
 
         private void OnDisable()

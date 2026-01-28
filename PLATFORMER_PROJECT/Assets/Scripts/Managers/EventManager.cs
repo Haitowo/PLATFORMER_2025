@@ -8,43 +8,46 @@ using UnityEngine;
 namespace Com.IsartDigital.RainbowRage.Manager
 {
     public class EventManager : MonoBehaviour
-{
-    private static EventManager _Instance;
-    private const string NAME = "EventManager";
-    private const string ERROR_MESSAGE = "Another EventManager instance has been detected and destroyed.";
-
-    public Action<GameObject> onShowMenuButtonPress;
-    public Action<int> onLoadLevelButtonPress;
-    public Action onSettingsButtonPress;
-    public Action onExitMenuButtonPress;
-    public Action onLevelRestartButtonPress;
-    public Action onPause;
-    public Action onPlayerLoggedIn;
-    
-
-    private void Awake()
     {
-       CheckInstance();
-    }
-    
-    private void CheckInstance()
-    {
-        if (_Instance != null && _Instance == this)
+        private static EventManager _Instance;
+        private const string NAME = "EventManager";
+        private const string ERROR_MESSAGE = "Another EventManager instance has been detected and destroyed.";
+
+        public Action<GameObject> onShowMenuButtonPress;
+        public Action<int> onLoadLevelButtonPress;
+        public Action onSettingsButtonPress;
+        public Action onExitMenuButtonPress;
+        public Action onLevelRestartButtonPress;
+        public Action<GameObject, int> onRestartLevelRequest;
+        public Action onPause;
+        public Action onPlayerLoggedIn;
+        public Action onCollectibleCollected;
+
+
+        private void Awake()
         {
-            Destroy(gameObject);
-            Debug.LogError(ERROR_MESSAGE);
+            CheckInstance();
         }
-        else _Instance = this;
-    }
 
-    public static EventManager GetInstance()
-    {
-        if (_Instance == null) _Instance = new GameObject(NAME).AddComponent<EventManager>();
-        return _Instance;
-    }
+        private void CheckInstance()
+        {
+            if (_Instance != null && _Instance == this)
+            {
+                Destroy(gameObject);
+                Debug.LogError(ERROR_MESSAGE);
+            }
+            else _Instance = this;
+        }
 
-    private void OnDisable()
-    {
-        _Instance = null;
+        public static EventManager GetInstance()
+        {
+            if (_Instance == null) _Instance = new GameObject(NAME).AddComponent<EventManager>();
+            return _Instance;
+        }
+
+        private void OnDisable()
+        {
+            _Instance = null;
+        }
     }
 }
