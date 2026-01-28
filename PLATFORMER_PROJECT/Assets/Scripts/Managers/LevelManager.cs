@@ -19,7 +19,7 @@ public class LevelManager : MonoBehaviour
     
     private void Update()
     {
-        
+        if (Input.GetKeyUp(KeyCode.Escape)) EventManager.GetInstance().onLevelRestartButtonPress?.Invoke(gameObject, _LevelNumber);
     }
 
 

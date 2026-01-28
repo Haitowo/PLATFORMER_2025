@@ -25,5 +25,9 @@ namespace Com.IsartDigital.RainbowRage.Other
         //TAG
         public const string PLAYER_TAG = "Player";
 
+        //PREFAB NAMES
+        public const string PC_HUD = "PC HUD(Clone)";
+        public const string MOBILE_HUD = "MobileHUD(Clone)";
+
     }
 }

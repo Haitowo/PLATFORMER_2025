@@ -4,7 +4,6 @@ using UnityEngine;
 public class GameManager : MonoBehaviour
 {
     [SerializeField] private GameObject[] _LevelsPrefab;
-    [SerializeField] private GameObject _Level;
     private EventManager _EventManager;
 
     private void Start()

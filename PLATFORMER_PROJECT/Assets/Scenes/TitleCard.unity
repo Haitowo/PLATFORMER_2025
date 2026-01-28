@@ -327,6 +327,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: Login - Creation
       objectReference: {fileID: 0}
+    - target: {fileID: 2113781662977366538, guid: 54f553f3da1f5884abe1ed8691f6f6bf, type: 3}
+      propertyPath: m_IsActive
+      value: 0
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -337,6 +341,53 @@ GameObject:
   m_CorrespondingSourceObject: {fileID: 2113781662977366538, guid: 54f553f3da1f5884abe1ed8691f6f6bf, type: 3}
   m_PrefabInstance: {fileID: 931783276}
   m_PrefabAsset: {fileID: 0}
+--- !u!1 &1496035637
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1496035639}
+  - component: {fileID: 1496035638}
+  m_Layer: 0
+  m_Name: GameManager
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!114 &1496035638
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1496035637}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 6d5eef38548dd854696653ebd72e97a1, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  _LevelsPrefab:
+  - {fileID: 5745124024158229746, guid: 4aef1c6a99f2d874dbf36c7293cefd69, type: 3}
+  - {fileID: 6396912123606696856, guid: 787919e72c9c8cc42b4ffe3c6cbb9e38, type: 3}
+--- !u!4 &1496035639
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1496035637}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: -15.641135, y: 6.931455, z: -2.708375}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!114 &1581236678 stripped
 MonoBehaviour:
   m_CorrespondingSourceObject: {fileID: 2105599958840627620, guid: 54f553f3da1f5884abe1ed8691f6f6bf, type: 3}
@@ -699,6 +750,7 @@ SceneRoots:
   m_ObjectHideFlags: 0
   m_Roots:
   - {fileID: 1787672851}
+  - {fileID: 1496035639}
   - {fileID: 2070481647}
   - {fileID: 931783276}
   - {fileID: 1792539190}
