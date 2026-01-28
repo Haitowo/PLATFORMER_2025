@@ -28,7 +28,10 @@ namespace Com.IsartDigital.RainbowRage.Controller.State
 
             Jump();
 
-            m_Player.Move();
+            if (!InputManager.IsCharging)
+            {
+                m_Player.Move();
+            }
         }
 
         public override void OnExit()
@@ -38,8 +41,15 @@ namespace Com.IsartDigital.RainbowRage.Controller.State
 
         private void Jump()
         {
-            m_Player.rigidBody2D.linearVelocity += new Vector2(m_Player.rigidBody2D.linearVelocity.x, m_Player.jumpForce);
-            m_StateMachine.ChangeState(EState.Fall);
+            m_Player.rigidBody2D.linearVelocity = new Vector2(m_Player.rigidBody2D.linearVelocity.x, m_Player.jumpForce);
+            if (InputManager.IsCharging)
+            {
+                m_StateMachine.ChangeState(EState.Charge);
+            }
+            else
+            {
+                m_StateMachine.ChangeState(EState.Fall);
+            }
         }
     }
 }
