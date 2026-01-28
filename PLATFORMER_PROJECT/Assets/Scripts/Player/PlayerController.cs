@@ -38,7 +38,7 @@ namespace Com.IsartDigital.RainbowRage.Controller
         public Rigidbody2D rigidBody2D;
 
         [Header("GroundSmash")]
-        public float groundSmashStrength = 20f;
+        public float groundSmashStrength = 400f;
         private const float FOOT_HALF_ORIGIN = .5f;
         private const float GROUND_DISTANCE_RAYCAST = 10f;
         private const int DESTROYABLE_OBSTACLE_LAYER = 6;
