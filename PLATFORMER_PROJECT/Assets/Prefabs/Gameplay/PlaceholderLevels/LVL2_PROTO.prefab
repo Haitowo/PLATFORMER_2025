@@ -146,8 +146,9 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 4134663098845084199}
+  - component: {fileID: 5107656707729132831}
   m_Layer: 0
-  m_Name: Level2
+  m_Name: LVL2_PROTO
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -171,6 +172,19 @@ Transform:
   - {fileID: 8259653976394012498}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &5107656707729132831
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 6396912123606696856}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 38e040043b505864b822854b8df1365e, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  _LevelNumber: 0
 --- !u!1 &7814090351695501827
 GameObject:
   m_ObjectHideFlags: 0
@@ -543,6 +557,10 @@ PrefabInstance:
     - target: {fileID: 8218728683940043337, guid: 0459c4f88d3a2ca4ab530841590b490a, type: 3}
       propertyPath: m_Name
       value: Player
+      objectReference: {fileID: 0}
+    - target: {fileID: 8863494138569820670, guid: bece168ae0d8c4644987bf6d72e30112, type: 3}
+      propertyPath: _GroundSmashName
+      value: GroundSmash
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []

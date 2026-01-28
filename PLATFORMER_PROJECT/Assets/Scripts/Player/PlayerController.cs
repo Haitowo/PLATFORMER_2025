@@ -16,6 +16,16 @@ namespace Com.IsartDigital.RainbowRage.Controller
         [Range(0.25f, 50f)] public float airAccelerationLerpSpeed = 5f;
         [SerializeField] private float _TurnSpeed = 1f;
 
+
+        [Header("Charge")]
+        [Range(0.25f, 50f)] public float maxChargeSpeed = 25f;
+        [Range(0.25f, 500f)] public float speedDecay = 5f;
+        [Range(0.25f, 500f)] public float speedAccel = 5f;
+        [Range(0.25f, 50f)] public float minChargeSpeed = 3f;
+        private float currentChargeAcceleration;
+        private float currentChargeSpeed;
+        [HideInInspector] public Vector2 currentChargeDirection;
+
         [Header("Grounded")]
         [SerializeField] private LayerMask _GroundLayer;
         [SerializeField] private GameObject _LeftFootTracePos, _RightFootTracePos;
@@ -28,6 +38,8 @@ namespace Com.IsartDigital.RainbowRage.Controller
         public float gravityStrength = 9.81f;
         public Vector2 gravityDirection = Vector2.down;
         public float maxFallSpeed = 20f;
+
+
 
         [Header("Debug")]
         [SerializeField] private bool _DebugShowIsGroundedFeetTrace;
@@ -101,7 +113,7 @@ namespace Com.IsartDigital.RainbowRage.Controller
             {
                 rigidBody2D.linearVelocity = new Vector2(0f, rigidBody2D.linearVelocity.y);
 
-                if(rigidBody2D.linearVelocity.x == 0f) _StateMachine.ChangeState(EState.Idle);
+                if(rigidBody2D.linearVelocity.x == 0f && isGrounded) _StateMachine.ChangeState(EState.Idle);
             }
         }
 
@@ -114,6 +126,48 @@ namespace Com.IsartDigital.RainbowRage.Controller
             }
         }
 
+        public void Charge()
+        {
+            if (_IsFacingRight) 
+            {
+                currentChargeDirection = Vector2.right;
+            }
+            else
+            {
+                currentChargeDirection = Vector2.left;
+            }
+
+            if (InputManager.IsCharging)
+            {
+                currentChargeAcceleration = currentChargeDirection.x*speedAccel;
+            }
+            else
+            {
+                currentChargeAcceleration = -currentChargeDirection.x*speedDecay;
+            }
+
+            rigidBody2D.linearVelocityX += currentChargeAcceleration * Time.fixedDeltaTime * Time.fixedDeltaTime;
+            rigidBody2D.linearVelocity = Vector2.ClampMagnitude(rigidBody2D.linearVelocity, maxChargeSpeed);
+
+            if (!InputManager.IsCharging && Mathf.Abs(rigidBody2D.linearVelocityX) < minChargeSpeed)
+            {
+                Debug.Log("StopChargeWow");
+                _StateMachine.ChangeState(EState.Walk);
+            }
+
+            if (!isGrounded)
+            {
+                Vector2 lGravity = gravityDirection.normalized * gravityStrength * Time.fixedDeltaTime;
+                rigidBody2D.linearVelocity += lGravity;
+
+                float lSpeedInGravityDirection = Vector2.Dot(rigidBody2D.linearVelocity, gravityDirection.normalized);
+
+                if (lSpeedInGravityDirection > maxFallSpeed)
+                {
+                    rigidBody2D.linearVelocity -= gravityDirection.normalized * (lSpeedInGravityDirection - maxFallSpeed);
+                }
+            }
+        }
         private IEnumerator SmoothRotate(bool pTurnRight)
         {
             _IsRotating = true;

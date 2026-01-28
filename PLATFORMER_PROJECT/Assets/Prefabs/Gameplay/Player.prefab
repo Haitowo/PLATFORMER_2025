@@ -201,7 +201,12 @@ MonoBehaviour:
   moveSpeed: 3
   groundAccelerationLerpSpeed: 5
   airAccelerationLerpSpeed: 5
-  _TurnSpeed: 3
+  _TurnSpeed: 2
+  maxChargeSpeed: 25
+  speedDecay: 400
+  speedAccel: 200
+  minChargeSpeed: 5
+  currentChargeDirection: {x: 0, y: 0}
   _GroundLayer:
     serializedVersion: 2
     m_Bits: 8
