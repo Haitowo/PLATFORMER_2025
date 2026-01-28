@@ -16,7 +16,6 @@ namespace Com.IsartDigital.RainbowRage.Controller
         [Range(0.25f, 50f)] public float airAccelerationLerpSpeed = 5f;
         [SerializeField] private float _TurnSpeed = 1f;
 
-
         [Header("Charge")]
         [Range(0.25f, 50f)] public float maxChargeSpeed = 25f;
         [Range(0.25f, 500f)] public float speedDecay = 5f;
@@ -24,6 +23,8 @@ namespace Com.IsartDigital.RainbowRage.Controller
         [Range(0.25f, 50f)] public float minChargeSpeed = 3f;
         private float currentChargeAcceleration;
         private float currentChargeSpeed;
+        //private const float OBSTACLE_DISTANCE_DESTRUCTION = .3f;
+        private const float OBSTACLE_DISTANCE_DESTRUCTION = 1f;
         [HideInInspector] public Vector2 currentChargeDirection;
 
         [Header("Grounded")]
@@ -39,8 +40,6 @@ namespace Com.IsartDigital.RainbowRage.Controller
         public Vector2 gravityDirection = Vector2.down;
         public float maxFallSpeed = 20f;
 
-
-
         [Header("Debug")]
         [SerializeField] private bool _DebugShowIsGroundedFeetTrace;
 
@@ -50,16 +49,15 @@ namespace Com.IsartDigital.RainbowRage.Controller
         public Rigidbody2D rigidBody2D;
 
         [Header("GroundSmash")]
+        [SerializeField] private LayerMask _ObstaclesLayerMask;
         public float groundSmashStrength = 400f;
-        private const float FOOT_HALF_ORIGIN = .5f;
-        private const float GROUND_DISTANCE_RAYCAST = 10f;
-        private const int DESTROYABLE_OBSTACLE_LAYER = 6;
 
         [HideInInspector] public bool isGrounded;
         private RaycastHit2D _GroundHitLeftFoot, _GroundHitRightFoot;
         private StateMachine _StateMachine;
         public Vector2 _MoveVelocity;
         private bool _IsFacingRight = true, _IsRotating;
+        public bool IsFacingRight => _IsFacingRight;
 
         private EventManager _EventManager => EventManager.GetInstance();
 
@@ -129,22 +127,15 @@ namespace Com.IsartDigital.RainbowRage.Controller
         public void Charge()
         {
             if (_IsFacingRight) 
-            {
                 currentChargeDirection = Vector2.right;
-            }
             else
-            {
                 currentChargeDirection = Vector2.left;
-            }
-
+            
             if (InputManager.IsCharging)
-            {
-                currentChargeAcceleration = currentChargeDirection.x*speedAccel;
-            }
+                currentChargeAcceleration = currentChargeDirection.x * speedAccel;
             else
-            {
-                currentChargeAcceleration = -currentChargeDirection.x*speedDecay;
-            }
+                currentChargeAcceleration = -currentChargeDirection.x * speedDecay;
+            
 
             rigidBody2D.linearVelocityX += currentChargeAcceleration * Time.fixedDeltaTime * Time.fixedDeltaTime;
             rigidBody2D.linearVelocity = Vector2.ClampMagnitude(rigidBody2D.linearVelocity, maxChargeSpeed);
@@ -163,11 +154,12 @@ namespace Com.IsartDigital.RainbowRage.Controller
                 float lSpeedInGravityDirection = Vector2.Dot(rigidBody2D.linearVelocity, gravityDirection.normalized);
 
                 if (lSpeedInGravityDirection > maxFallSpeed)
-                {
                     rigidBody2D.linearVelocity -= gravityDirection.normalized * (lSpeedInGravityDirection - maxFallSpeed);
-                }
             }
+
+            CheckForObstacles(rigidBody2D.position, _IsFacingRight ? Vector2.right : Vector2.left);
         }
+
         private IEnumerator SmoothRotate(bool pTurnRight)
         {
             _IsRotating = true;
@@ -192,14 +184,11 @@ namespace Com.IsartDigital.RainbowRage.Controller
             _IsRotating = false;
         }
 
-        public void GroundSmash()
+        public void GroundSmash() => rigidBody2D.linearVelocity = gravityDirection * groundSmashStrength * Time.fixedDeltaTime;
+        
+        public void CheckForObstacles(Vector2 pCurrentPosition, Vector2 pDirectionToCheck)
         {
-            Vector2 lOrigin = (_LeftFootTracePos.transform.position + _RightFootTracePos.transform.position) * FOOT_HALF_ORIGIN;
-            Ray2D lRay = new Ray2D(lOrigin, Vector2.down);
-
-            rigidBody2D.linearVelocity = gravityDirection * groundSmashStrength * Time.fixedDeltaTime;
-
-            if(Physics2D.Raycast(lOrigin, Vector2.down, GROUND_DISTANCE_RAYCAST, DESTROYABLE_OBSTACLE_LAYER))
+            if (Physics2D.Raycast(pCurrentPosition, pDirectionToCheck, OBSTACLE_DISTANCE_DESTRUCTION, _ObstaclesLayerMask))
                 _EventManager.onPlayerDestroyObstacle?.Invoke();
         }
     }

@@ -27,7 +27,6 @@ namespace Com.IsartDigital.RainbowRage.Controller.State
         {
             base.Update();
 
-
             if (InputManager.IsJumping && m_Player.isGrounded) m_StateMachine.ChangeState(EState.Jump);
         }
 
@@ -36,6 +35,7 @@ namespace Com.IsartDigital.RainbowRage.Controller.State
             base.FixedUpdate();
             
             m_Player.Charge();
+            m_Player.CheckForObstacles(m_Player.rigidBody2D.position, m_Player.IsFacingRight ? Vector2.right : Vector2.left);
         }
 
         public override void OnExit()

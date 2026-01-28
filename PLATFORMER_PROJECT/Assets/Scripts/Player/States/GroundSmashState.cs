@@ -34,6 +34,8 @@ namespace Com.IsartDigital.RainbowRage.Controller.State
             m_Player.rigidBody2D.linearVelocityX = 0f;
 
             if (m_Player.isGrounded) m_StateMachine.ChangeState(EState.Idle);
+
+            m_Player.CheckForObstacles(m_Player.rigidBody2D.position, Vector2.down);
         }
 
         public override void OnExit()
