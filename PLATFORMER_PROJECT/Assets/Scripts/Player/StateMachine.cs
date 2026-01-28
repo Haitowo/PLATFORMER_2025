@@ -22,7 +22,7 @@ namespace Com.IsartDigital.RainbowRage.Controller.State
                 { EState.Walk, new WalkState(pPlayer, this, pAnimator) },
                 { EState.Jump, new JumpState(pPlayer, this, pAnimator) },
                 { EState.Fall, new FallState(pPlayer, this, pAnimator) },
-                { EState.Charge, new ChargeState(pPlayer, this, pAnimator) }
+                { EState.Charge, new ChargeState(pPlayer, this, pAnimator) },
                 { EState.GroundSmash, new GroundSmashState(pPlayer, this, pAnimator) }
             };
         }
