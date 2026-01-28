@@ -1,3 +1,4 @@
+using Com.IsartDigital.RainbowRage.Manager;
 using UnityEngine;
 
 // Author : Arnaud PARTAKELIDIS - Isart DIGITAL
@@ -20,6 +21,12 @@ namespace Com.IsartDigital.RainbowRage.Controller.State
         public override void Update()
         {
             base.Update();
+
+            if (InputManager.IsDoingGroundSmash)
+            {
+                m_StateMachine.ChangeState(EState.GroundSmash);
+                return;
+            }
         }
 
         public override void FixedUpdate()

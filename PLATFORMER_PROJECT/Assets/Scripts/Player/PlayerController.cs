@@ -29,7 +29,7 @@ namespace Com.IsartDigital.RainbowRage.Controller
         [Header("Grounded")]
         [SerializeField] private LayerMask _GroundLayer;
         [SerializeField] private GameObject _LeftFootTracePos, _RightFootTracePos;
-        [SerializeField] private float _GroundDetectionRayLength = 0.2f;
+        [SerializeField] private float _GroundDetectionRayLength = 0.4f;
 
         [Header("Jump")]
         public float jumpForce = 8.5f;
@@ -49,11 +49,19 @@ namespace Com.IsartDigital.RainbowRage.Controller
         [SerializeField] private GameObject _Visual;
         public Rigidbody2D rigidBody2D;
 
+        [Header("GroundSmash")]
+        public float groundSmashStrength = 400f;
+        private const float FOOT_HALF_ORIGIN = .5f;
+        private const float GROUND_DISTANCE_RAYCAST = 10f;
+        private const int DESTROYABLE_OBSTACLE_LAYER = 6;
+
         [HideInInspector] public bool isGrounded;
         private RaycastHit2D _GroundHitLeftFoot, _GroundHitRightFoot;
         private StateMachine _StateMachine;
         public Vector2 _MoveVelocity;
         private bool _IsFacingRight = true, _IsRotating;
+
+        private EventManager _EventManager => EventManager.GetInstance();
 
         private void Awake()
         {
@@ -68,9 +76,8 @@ namespace Com.IsartDigital.RainbowRage.Controller
 
         private void FixedUpdate()
         {
-            IsGrounded();
-
             _StateMachine?.FixedUpdate();
+            IsGrounded();
         }
 
         private void IsGrounded()
@@ -78,7 +85,7 @@ namespace Com.IsartDigital.RainbowRage.Controller
             _GroundHitLeftFoot = Physics2D.Raycast(_LeftFootTracePos.transform.position, Vector2.down, _GroundDetectionRayLength, _GroundLayer);
             _GroundHitRightFoot = Physics2D.Raycast(_RightFootTracePos.transform.position, Vector2.down, _GroundDetectionRayLength, _GroundLayer);
 
-            isGrounded = _GroundHitLeftFoot.collider != null || _GroundHitRightFoot.collider != null;
+            isGrounded = (_GroundHitLeftFoot.collider != null || _GroundHitRightFoot.collider != null) && rigidBody2D.linearVelocity.y <= .01f;
 
             if(_DebugShowIsGroundedFeetTrace)
             {
@@ -183,6 +190,17 @@ namespace Com.IsartDigital.RainbowRage.Controller
 
             _Visual.transform.rotation = lEndRotation;
             _IsRotating = false;
+        }
+
+        public void GroundSmash()
+        {
+            Vector2 lOrigin = (_LeftFootTracePos.transform.position + _RightFootTracePos.transform.position) * FOOT_HALF_ORIGIN;
+            Ray2D lRay = new Ray2D(lOrigin, Vector2.down);
+
+            rigidBody2D.linearVelocity = gravityDirection * groundSmashStrength * Time.fixedDeltaTime;
+
+            if(Physics2D.Raycast(lOrigin, Vector2.down, GROUND_DISTANCE_RAYCAST, DESTROYABLE_OBSTACLE_LAYER))
+                _EventManager.onPlayerDestroyObstacle?.Invoke();
         }
     }
 }

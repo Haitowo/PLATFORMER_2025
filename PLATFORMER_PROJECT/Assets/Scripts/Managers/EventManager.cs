@@ -3,7 +3,7 @@ using System.Xml.Linq;
 using UnityEngine;
 
 
-// Author : Maïtson PIERRE
+// Author : Maï¿½tson PIERRE
 
 namespace Com.IsartDigital.RainbowRage.Manager
 {
@@ -22,6 +22,7 @@ namespace Com.IsartDigital.RainbowRage.Manager
         public Action onPause;
         public Action onPlayerLoggedIn;
         public Action onCollectibleCollected;
+        public Action onPlayerDestroyObstacle;
 
 
         private void Awake()
