@@ -1,6 +1,6 @@
-using System.Collections;
 using Com.IsartDigital.RainbowRage.Controller.State;
 using Com.IsartDigital.RainbowRage.Manager;
+using System.Collections;
 using UnityEngine;
 
 // Author : Arnaud PARTAKELIDIS - Isart DIGITAL
@@ -16,7 +16,6 @@ namespace Com.IsartDigital.RainbowRage.Controller
         [Range(0.25f, 50f)] public float airAccelerationLerpSpeed = 5f;
         [SerializeField] private float _TurnSpeed = 1f;
 
-
         [Header("Charge")]
         [Range(0.25f, 50f)] public float maxChargeSpeed = 25f;
         [Range(0.25f, 500f)] public float speedDecay = 5f;
@@ -24,6 +23,8 @@ namespace Com.IsartDigital.RainbowRage.Controller
         [Range(0.25f, 50f)] public float minChargeSpeed = 3f;
         private float currentChargeAcceleration;
         private float currentChargeSpeed;
+        private const float OBSTACLE_DISTANCE_DESTRUCTION = .3f;
+        //private const float OBSTACLE_DISTANCE_DESTRUCTION = 10f;
         [HideInInspector] public Vector2 currentChargeDirection;
 
         [Header("Grounded")]
@@ -39,8 +40,6 @@ namespace Com.IsartDigital.RainbowRage.Controller
         public Vector2 gravityDirection = Vector2.down;
         public float maxFallSpeed = 20f;
 
-
-
         [Header("Debug")]
         [SerializeField] private bool _DebugShowIsGroundedFeetTrace;
 
@@ -50,16 +49,19 @@ namespace Com.IsartDigital.RainbowRage.Controller
         public Rigidbody2D rigidBody2D;
 
         [Header("GroundSmash")]
+        [SerializeField] private LayerMask _ObstaclesLayerMask;
         public float groundSmashStrength = 400f;
-        private const float FOOT_HALF_ORIGIN = .5f;
-        private const float GROUND_DISTANCE_RAYCAST = 10f;
-        private const int DESTROYABLE_OBSTACLE_LAYER = 6;
 
         [HideInInspector] public bool isGrounded;
         private RaycastHit2D _GroundHitLeftFoot, _GroundHitRightFoot;
         private StateMachine _StateMachine;
         public Vector2 _MoveVelocity;
         private bool _IsFacingRight = true, _IsRotating;
+        public bool IsFacingRight => _IsFacingRight;
+
+        private const float HALF_DIRECTION_CHECK = .5f;
+
+        [SerializeField] private Collider2D _PlayerCollider;
 
         private EventManager _EventManager => EventManager.GetInstance();
 
@@ -87,7 +89,7 @@ namespace Com.IsartDigital.RainbowRage.Controller
 
             isGrounded = (_GroundHitLeftFoot.collider != null || _GroundHitRightFoot.collider != null) && rigidBody2D.linearVelocity.y <= .01f;
 
-            if(_DebugShowIsGroundedFeetTrace)
+            if (_DebugShowIsGroundedFeetTrace)
             {
                 Color lRayColor = isGrounded ? Color.green : Color.red;
 
@@ -98,10 +100,10 @@ namespace Com.IsartDigital.RainbowRage.Controller
 
         public void Move()
         {
-            if(_IsFacingRight && InputManager.Movement.x < 0) TurnPlayer(false);
-            else if(!_IsFacingRight && InputManager.Movement.x > 0) TurnPlayer(true);
+            if (_IsFacingRight && InputManager.Movement.x < 0) TurnPlayer(false);
+            else if (!_IsFacingRight && InputManager.Movement.x > 0) TurnPlayer(true);
 
-            if(InputManager.Movement != Vector2.zero)
+            if (InputManager.Movement != Vector2.zero)
             {
                 Vector2 lTargetVelocity = new Vector2(InputManager.Movement.x, 0f) * moveSpeed;
                 _MoveVelocity = Vector2.Lerp(_MoveVelocity, lTargetVelocity,
@@ -109,17 +111,17 @@ namespace Com.IsartDigital.RainbowRage.Controller
 
                 rigidBody2D.linearVelocity = new Vector2(_MoveVelocity.x, rigidBody2D.linearVelocity.y);
             }
-            else if(InputManager.Movement == Vector2.zero)
+            else if (InputManager.Movement == Vector2.zero)
             {
                 rigidBody2D.linearVelocity = new Vector2(0f, rigidBody2D.linearVelocity.y);
 
-                if(rigidBody2D.linearVelocity.x == 0f && isGrounded) _StateMachine.ChangeState(EState.Idle);
+                if (rigidBody2D.linearVelocity.x == 0f && isGrounded) _StateMachine.ChangeState(EState.Idle);
             }
         }
 
         private void TurnPlayer(bool pTurnRight)
         {
-            if(!_IsRotating)
+            if (!_IsRotating)
             {
                 _IsFacingRight = pTurnRight;
                 StartCoroutine(SmoothRotate(pTurnRight));
@@ -128,23 +130,16 @@ namespace Com.IsartDigital.RainbowRage.Controller
 
         public void Charge()
         {
-            if (_IsFacingRight) 
-            {
+            if (_IsFacingRight)
                 currentChargeDirection = Vector2.right;
-            }
             else
-            {
                 currentChargeDirection = Vector2.left;
-            }
 
             if (InputManager.IsCharging)
-            {
-                currentChargeAcceleration = currentChargeDirection.x*speedAccel;
-            }
+                currentChargeAcceleration = currentChargeDirection.x * speedAccel;
             else
-            {
-                currentChargeAcceleration = -currentChargeDirection.x*speedDecay;
-            }
+                currentChargeAcceleration = -currentChargeDirection.x * speedDecay;
+
 
             rigidBody2D.linearVelocityX += currentChargeAcceleration * Time.fixedDeltaTime * Time.fixedDeltaTime;
             rigidBody2D.linearVelocity = Vector2.ClampMagnitude(rigidBody2D.linearVelocity, maxChargeSpeed);
@@ -163,24 +158,23 @@ namespace Com.IsartDigital.RainbowRage.Controller
                 float lSpeedInGravityDirection = Vector2.Dot(rigidBody2D.linearVelocity, gravityDirection.normalized);
 
                 if (lSpeedInGravityDirection > maxFallSpeed)
-                {
                     rigidBody2D.linearVelocity -= gravityDirection.normalized * (lSpeedInGravityDirection - maxFallSpeed);
-                }
             }
         }
+
         private IEnumerator SmoothRotate(bool pTurnRight)
         {
             _IsRotating = true;
-            
+
             Quaternion lStartRotation = _Visual.transform.rotation;
             Quaternion lEndRotation = lStartRotation * Quaternion.Euler(0f, pTurnRight ? 180f : -180f, 0f);
-            
+
             float lElapsedTime = 0f;
             while (lElapsedTime < _TurnSpeed)
             {
                 lElapsedTime += Time.fixedDeltaTime;
                 float lTime = lElapsedTime / _TurnSpeed;
-                
+
                 // SMOOTHSTEP
                 lTime = lTime * lTime * (3f - 2f * lTime);
 
@@ -192,15 +186,24 @@ namespace Com.IsartDigital.RainbowRage.Controller
             _IsRotating = false;
         }
 
-        public void GroundSmash()
+        public void GroundSmash() => rigidBody2D.linearVelocity = gravityDirection * groundSmashStrength * Time.fixedDeltaTime;
+
+        private void RaycastObstacle(Vector2 pOrigin, Vector2 pDirection)
         {
-            Vector2 lOrigin = (_LeftFootTracePos.transform.position + _RightFootTracePos.transform.position) * FOOT_HALF_ORIGIN;
-            Ray2D lRay = new Ray2D(lOrigin, Vector2.down);
-
-            rigidBody2D.linearVelocity = gravityDirection * groundSmashStrength * Time.fixedDeltaTime;
-
-            if(Physics2D.Raycast(lOrigin, Vector2.down, GROUND_DISTANCE_RAYCAST, DESTROYABLE_OBSTACLE_LAYER))
+            if (Physics2D.Raycast(pOrigin, pDirection, OBSTACLE_DISTANCE_DESTRUCTION, _ObstaclesLayerMask))
                 _EventManager.onPlayerDestroyObstacle?.Invoke();
+        }
+
+        public void CheckForObstacles(Vector2 pOrigin, Vector2 pDirection) => RaycastObstacle(pOrigin, pDirection);
+       
+        public Vector2 GetFrontRayOrigin()
+        {
+            Bounds lBounds = _PlayerCollider.bounds;
+
+            float x = IsFacingRight ? lBounds.max.x : lBounds.min.x;
+            float y = lBounds.center.y;
+
+            return new Vector2(x, y);
         }
     }
 }

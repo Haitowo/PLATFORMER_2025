@@ -11,7 +11,6 @@ namespace Com.IsartDigital.RainbowRage.Controller.State
     {
         public ChargeState(PlayerController pPlayer, StateMachine pStateMachine, Animator pAnimator) : base(pPlayer, pStateMachine, pAnimator) { }
 
-
         public override void OnEnter()
         {
             base.OnEnter();
@@ -23,10 +22,10 @@ namespace Com.IsartDigital.RainbowRage.Controller.State
             }
             Debug.Log("CHARGE");
         }
+
         public override void Update()
         {
             base.Update();
-
 
             if (InputManager.IsJumping && m_Player.isGrounded) m_StateMachine.ChangeState(EState.Jump);
         }
@@ -36,6 +35,7 @@ namespace Com.IsartDigital.RainbowRage.Controller.State
             base.FixedUpdate();
             
             m_Player.Charge();
+            m_Player.CheckForObstacles(m_Player.GetFrontRayOrigin(), m_Player.IsFacingRight ? Vector2.right : Vector2.left);
         }
 
         public override void OnExit()
@@ -43,6 +43,4 @@ namespace Com.IsartDigital.RainbowRage.Controller.State
             base.OnExit();
         }
     }
-
-
 }

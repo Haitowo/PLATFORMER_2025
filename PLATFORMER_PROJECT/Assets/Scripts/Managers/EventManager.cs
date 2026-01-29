@@ -24,7 +24,6 @@ namespace Com.IsartDigital.RainbowRage.Manager
         public Action onCollectibleCollected;
         public Action onPlayerDestroyObstacle;
 
-
         private void Awake()
         {
             CheckInstance();
