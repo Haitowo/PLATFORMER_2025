@@ -11,6 +11,7 @@ GameObject:
   - component: {fileID: 5846292608397087138}
   - component: {fileID: 8863494138569820670}
   - component: {fileID: 3069533858195669591}
+  - component: {fileID: 4531157161253057065}
   m_Layer: 0
   m_Name: Managers
   m_TagString: Untagged
@@ -48,6 +49,8 @@ MonoBehaviour:
   _MoveHorizontalName: Horizontal
   _MoveVerticalName: Vertical
   _JumpName: Jump
+  _ChargeName: Charge
+  _GroundSmashName: GroundSmash
 --- !u!114 &3069533858195669591
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -62,3 +65,16 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   _HUDMobilePrefab: {fileID: 2779496357809074331, guid: a6a800642d0d28645a2026b21b67a1e4, type: 3}
   _HUDWindowsPrefab: {fileID: 149019529357320102, guid: 12f362c6934e26344948e753b6693117, type: 3}
+--- !u!114 &4531157161253057065
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 6414357151141242907}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 6d5eef38548dd854696653ebd72e97a1, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  _LevelsPrefab: []

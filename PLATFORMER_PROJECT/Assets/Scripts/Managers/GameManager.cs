@@ -58,6 +58,8 @@ namespace Com.IsartDigital.RainbowRage.Manager
         {
             if(_CheckPointLastPositionSaved != null)
                 _CheckPointLastPositionSaved = pCurrentPlayerPosition;
+
+            Debug.Log($"Position saved : {_CheckPointLastPositionSaved}");
         }
     }
 }

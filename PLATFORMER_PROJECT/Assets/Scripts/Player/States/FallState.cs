@@ -1,4 +1,5 @@
 using Com.IsartDigital.RainbowRage.Manager;
+using Com.IsartDigital.RainbowRage.Other;
 using UnityEngine;
 
 // Author : Arnaud PARTAKELIDIS - Isart DIGITAL
@@ -36,6 +37,7 @@ namespace Com.IsartDigital.RainbowRage.Controller.State
             ComputeGravity();
 
             m_Player.Move();
+            m_Player.CheckLayers(m_Player.rigidBody2D.position, Vector2.down, ELayers.KILLZONE);
         }
 
         public override void OnExit()

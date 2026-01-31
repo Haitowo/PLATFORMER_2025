@@ -2,6 +2,7 @@ using Com.IsartDigital.RainbowRage.Controller.State;
 using Com.IsartDigital.RainbowRage.Manager;
 using Com.IsartDigital.RainbowRage.Other;
 using System.Collections;
+using System.Collections.Generic;
 using UnityEngine;
 
 // Author : Arnaud PARTAKELIDIS - Isart DIGITAL
@@ -25,7 +26,6 @@ namespace Com.IsartDigital.RainbowRage.Controller
         private float currentChargeAcceleration;
         private float currentChargeSpeed;
         private const float OBSTACLE_DISTANCE_DESTRUCTION = .3f;
-        //private const float OBSTACLE_DISTANCE_DESTRUCTION = 10f;
         [HideInInspector] public Vector2 currentChargeDirection;
 
         [Header("Grounded")]
@@ -47,10 +47,11 @@ namespace Com.IsartDigital.RainbowRage.Controller
         [Header("References")]
         [SerializeField] private Animator _Animator;
         [SerializeField] private GameObject _Visual;
+        public LayerMask ObstaclesLayerMask { get; private set; }
+        public LayerMask KillZoneLayerMask { get; private set; }
         public Rigidbody2D rigidBody2D;
 
         [Header("GroundSmash")]
-        [SerializeField] private LayerMask _ObstaclesLayerMask;
         public float groundSmashStrength = 400f;
 
         [HideInInspector] public bool isGrounded;
@@ -189,13 +190,25 @@ namespace Com.IsartDigital.RainbowRage.Controller
 
         public void GroundSmash() => rigidBody2D.linearVelocity = gravityDirection * groundSmashStrength * Time.fixedDeltaTime;
 
-        private void RaycastObstacle(Vector2 pOrigin, Vector2 pDirection)
-        {
-            if (Physics2D.Raycast(pOrigin, pDirection, OBSTACLE_DISTANCE_DESTRUCTION, _ObstaclesLayerMask))
-                _EventManager.onPlayerDestroyObstacle?.Invoke();
-        }
+        private bool RaycastCheck(Vector2 pOrigin, Vector2 pDirection, ELayers pLayer) => Physics2D.Raycast(pOrigin, pDirection, OBSTACLE_DISTANCE_DESTRUCTION, 1 << (int)pLayer);
 
-        public void CheckForObstacles(Vector2 pOrigin, Vector2 pDirection) => RaycastObstacle(pOrigin, pDirection);
+        public void CheckLayers(Vector2 pOrigin, Vector2 pDirection, ELayers pLayer)
+        {
+            if(RaycastCheck(pOrigin, pDirection, pLayer))
+            {
+                switch (pLayer)
+                {
+                    case ELayers.OBSTACLE:
+                        _EventManager.onPlayerDestroyObstacle?.Invoke();
+                        break;
+                    case ELayers.KILLZONE:
+                        _EventManager.onPlayerDied?.Invoke();
+                        break;
+                    default:
+                        break;
+                }
+            }
+        }
        
         public Vector2 GetFrontRayOrigin()
         {
@@ -210,9 +223,7 @@ namespace Com.IsartDigital.RainbowRage.Controller
         private void OnTriggerEnter2D(Collider2D pCollision)
         {
             if (pCollision.CompareTag(Utils.CHECKPOINT_TAG))
-            {
                 _EventManager.onPlayerCollideCheckpoints?.Invoke(rigidBody2D.position);
-            }
         }
     }
 }
