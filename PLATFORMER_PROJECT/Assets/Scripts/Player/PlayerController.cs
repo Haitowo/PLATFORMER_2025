@@ -1,5 +1,6 @@
 using Com.IsartDigital.RainbowRage.Controller.State;
 using Com.IsartDigital.RainbowRage.Manager;
+using Com.IsartDigital.RainbowRage.Other;
 using System.Collections;
 using UnityEngine;
 
@@ -204,6 +205,14 @@ namespace Com.IsartDigital.RainbowRage.Controller
             float y = lBounds.center.y;
 
             return new Vector2(x, y);
+        }
+
+        private void OnTriggerEnter2D(Collider2D pCollision)
+        {
+            if (pCollision.CompareTag(Utils.CHECKPOINT_TAG))
+            {
+                _EventManager.onPlayerCollideCheckpoints?.Invoke(rigidBody2D.position);
+            }
         }
     }
 }
