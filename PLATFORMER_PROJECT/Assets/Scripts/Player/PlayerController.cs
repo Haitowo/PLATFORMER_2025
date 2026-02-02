@@ -69,12 +69,15 @@ namespace Com.IsartDigital.RainbowRage.Controller
 
         [SerializeField] private Collider2D _PlayerCollider;
 
+        private RaycastHit2D _PlatformRay;
+        private Transform _OriginParent;
         private EventManager _EventManager => EventManager.GetInstance();
 
         private void Awake()
         {
             _StateMachine = new StateMachine(this, _Animator);
             _StateMachine.InitState(EState.Idle);
+            _OriginParent = transform.parent;
         }
 
         private void Update()
@@ -86,11 +89,18 @@ namespace Com.IsartDigital.RainbowRage.Controller
         {
             _StateMachine?.FixedUpdate();
             IsGrounded();
-            if (_currentPlatform != null)
+
+            _PlatformRay = Physics2D.Raycast(transform.position - new Vector3(0, transform.localScale.y / 2.01f), Vector2.down, 0.1f, LayerMask.GetMask("Ground"));
+            if (_PlatformRay && _PlatformRay.collider.gameObject.CompareTag("MovingPlatform"))
             {
-                _MoveVelocity += _currentPlatform.Velocity;
+                transform.SetParent(_PlatformRay.collider.transform);
+                rigidBody2D.bodyType = RigidbodyType2D.Kinematic;
             }
-            rigidBody2D.linearVelocity = _MoveVelocity;
+            else if(transform.parent != _OriginParent)
+            {
+                transform.SetParent(_OriginParent);
+                rigidBody2D.bodyType = RigidbodyType2D.Dynamic;
+            }
         }
 
         private void IsGrounded()
@@ -238,23 +248,6 @@ namespace Com.IsartDigital.RainbowRage.Controller
         {
             if (pCollision.CompareTag(Utils.CHECKPOINT_TAG))
                 _EventManager.onPlayerCollideCheckpoints?.Invoke(rigidBody2D.position);
-        }
-
-        private void OnCollisionEnter2D(Collision2D pCollision)
-        {
-            if (pCollision.gameObject.CompareTag("MovingPlatform"))
-            {
-                _currentPlatform = pCollision.gameObject.GetComponent<MovingPlatform>();
-                Debug.Log("OnPlatform");
-            }
-        }
-
-        private void OnCollisionExit2D(Collision2D pCollision)
-        {
-            if (pCollision.gameObject.CompareTag("MovingPlatform"))
-            {
-                _currentPlatform = null;
-            }
         }
     }
 }
