@@ -1,5 +1,4 @@
 using Com.IsartDigital.RainbowRage.Controller;
-using Com.IsartDigital.RainbowRage.Juiciness.ScreenShake;
 using Com.IsartDigital.RainbowRage.Manager;
 using System.Collections;
 using TMPro;
@@ -43,10 +42,7 @@ namespace Com.IsartDigital.RainbowRage.Gameplay.ModularCam
 
         private void Update()
         {
-            if (!ScreenShake.Instance.isShaking)
-            {
-                UpdateCameraDirection(playerController._MoveVelocity);
-            }
+            UpdateCameraDirection(playerController._MoveVelocity);
         }
 
         private void LateUpdate()
@@ -68,12 +64,7 @@ namespace Com.IsartDigital.RainbowRage.Gameplay.ModularCam
             }
 
             _TargetPos = playerController.transform.position + _CurrentOffset;
-
             transform.position = new Vector3(_TargetPos.x, _TargetPos.y, zPos);
-            if (ScreenShake.Instance.isShaking)
-            {
-                ScreenShake.Instance.Shake();
-            }
         }
 
         public void LockCamera(Vector3 pPosition)
