@@ -1,47 +1,67 @@
 using Com.IsartDigital.RainbowRage.Manager;
+using System.Collections.Generic;
 using UnityEngine;
 
-public class GameManager : MonoBehaviour
+// Author : Florian MAJCHER - Isart DIGITAL
+// DATE : 00/00/0000 - Beginning of the class
+
+namespace Com.IsartDigital.RainbowRage.Manager
 {
-    [SerializeField] private GameObject[] _LevelsPrefab;
-    private EventManager _EventManager;
-
-    private void Start()
+    public class GameManager : MonoBehaviour
     {
-        ConnectEvents();
-    }
+        // ----------------~~~~~~~~~~~~~~~~~~~==========================# // VARIABLES
+        [SerializeField] private GameObject[] _LevelsPrefab;
 
-    
-    private void Update()
-    {
-        
-    }
+        private Vector2 _CheckPointLastPositionSaved;
+
+        private EventManager _EventManager => EventManager.GetInstance();
 
 
-    private void ConnectEvents()
-    {
-        _EventManager = EventManager.GetInstance();
-        _EventManager.onRestartLevelRequest += OnRestartLevelRequest;
-    }
+        // ----------------~~~~~~~~~~~~~~~~~~~==========================# // READY
+        private void Start()
+        {
+            ConnectEvents();
+        }
 
-    private void RestartLevel(GameObject pLevel, int pLevelNumber)
-    {
-        Destroy(pLevel);
-        Instantiate(_LevelsPrefab[pLevelNumber]);
-    }
+        // ----------------~~~~~~~~~~~~~~~~~~~==========================# // PROCESS
+        private void Update()
+        {
 
-    private void OnRestartLevelRequest(GameObject pLevel, int pLevelNumber)
-    {
-        RestartLevel(pLevel, pLevelNumber);
-    }
+        }
 
-    private void DisconnectEvents()
-    {
-        _EventManager.onRestartLevelRequest -= OnRestartLevelRequest;
-    }
+        private void ConnectEvents()
+        {
+            _EventManager.onRestartLevelRequest += OnRestartLevelRequest;
+            _EventManager.onPlayerCollideCheckpoints += SavePlayerPos;
+        }
 
-    private void OnDisable()
-    {
-        DisconnectEvents();
+        private void RestartLevel(GameObject pLevel, int pLevelNumber)
+        {
+            Destroy(pLevel);
+            Instantiate(_LevelsPrefab[pLevelNumber]);
+        }
+
+        private void OnRestartLevelRequest(GameObject pLevel, int pLevelNumber)
+        {
+            RestartLevel(pLevel, pLevelNumber);
+        }
+
+        private void DisconnectEvents()
+        {
+            _EventManager.onRestartLevelRequest -= OnRestartLevelRequest;
+        }
+
+        private void OnDisable()
+        {
+            DisconnectEvents();
+        }
+
+        private void SavePlayerPos(Vector2 pCurrentPlayerPosition)
+        {
+            if(_CheckPointLastPositionSaved != null)
+                _CheckPointLastPositionSaved = pCurrentPlayerPosition;
+
+            Debug.Log($"Position saved : {_CheckPointLastPositionSaved}");
+        }
     }
 }

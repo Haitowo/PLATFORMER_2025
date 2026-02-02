@@ -1,6 +1,8 @@
 using Com.IsartDigital.RainbowRage.Controller.State;
 using Com.IsartDigital.RainbowRage.Manager;
+using Com.IsartDigital.RainbowRage.Other;
 using System.Collections;
+using System.Collections.Generic;
 using UnityEngine;
 
 // Author : Arnaud PARTAKELIDIS - Isart DIGITAL
@@ -24,7 +26,6 @@ namespace Com.IsartDigital.RainbowRage.Controller
         private float currentChargeAcceleration;
         private float currentChargeSpeed;
         private const float OBSTACLE_DISTANCE_DESTRUCTION = .3f;
-        //private const float OBSTACLE_DISTANCE_DESTRUCTION = 10f;
         [HideInInspector] public Vector2 currentChargeDirection;
 
         [Header("Grounded")]
@@ -46,10 +47,11 @@ namespace Com.IsartDigital.RainbowRage.Controller
         [Header("References")]
         [SerializeField] private Animator _Animator;
         [SerializeField] private GameObject _Visual;
+        public LayerMask ObstaclesLayerMask { get; private set; }
+        public LayerMask KillZoneLayerMask { get; private set; }
         public Rigidbody2D rigidBody2D;
 
         [Header("GroundSmash")]
-        [SerializeField] private LayerMask _ObstaclesLayerMask;
         public float groundSmashStrength = 400f;
 
         [HideInInspector] public bool isGrounded;
@@ -58,6 +60,8 @@ namespace Com.IsartDigital.RainbowRage.Controller
         public Vector2 _MoveVelocity;
         private bool _IsFacingRight = true, _IsRotating;
         public bool IsFacingRight => _IsFacingRight;
+
+        public LayerMask layersToCheck = (1 << (int)ELayers.OBSTACLE) | (1 << (int)ELayers.KILLZONE);
 
         private const float HALF_DIRECTION_CHECK = .5f;
 
@@ -188,22 +192,45 @@ namespace Com.IsartDigital.RainbowRage.Controller
 
         public void GroundSmash() => rigidBody2D.linearVelocity = gravityDirection * groundSmashStrength * Time.fixedDeltaTime;
 
-        private void RaycastObstacle(Vector2 pOrigin, Vector2 pDirection)
-        {
-            if (Physics2D.Raycast(pOrigin, pDirection, OBSTACLE_DISTANCE_DESTRUCTION, _ObstaclesLayerMask))
-                _EventManager.onPlayerDestroyObstacle?.Invoke();
-        }
+        private RaycastHit2D RaycastCheck(Vector2 pOrigin, Vector2 pDirection, LayerMask pLayer) => Physics2D.Raycast(pOrigin, pDirection, OBSTACLE_DISTANCE_DESTRUCTION, pLayer);
 
-        public void CheckForObstacles(Vector2 pOrigin, Vector2 pDirection) => RaycastObstacle(pOrigin, pDirection);
+        public void CheckLayers(Vector2 pOrigin, Vector2 pDirection, LayerMask pLayer)
+        {
+            RaycastHit2D lHit = RaycastCheck(pOrigin, pDirection, pLayer);
+
+            if (!lHit)
+                return;
+
+            int lHitLayer = lHit.collider.gameObject.layer;
+
+            switch ((ELayers)lHitLayer)
+            {
+                case ELayers.OBSTACLE:
+                    _EventManager.onPlayerDestroyObstacle?.Invoke();
+                    break;
+                case ELayers.KILLZONE:
+                    _EventManager.onPlayerDied?.Invoke();
+                    break;
+                default:
+                    break;
+            }
+            
+        }
        
         public Vector2 GetFrontRayOrigin()
         {
             Bounds lBounds = _PlayerCollider.bounds;
 
-            float x = IsFacingRight ? lBounds.max.x : lBounds.min.x;
-            float y = lBounds.center.y;
+            float lX = IsFacingRight ? lBounds.max.x : lBounds.min.x;
+            float lY = lBounds.center.y;
 
-            return new Vector2(x, y);
+            return new Vector2(lX, lY);
+        }
+
+        private void OnTriggerEnter2D(Collider2D pCollision)
+        {
+            if (pCollision.CompareTag(Utils.CHECKPOINT_TAG))
+                _EventManager.onPlayerCollideCheckpoints?.Invoke(rigidBody2D.position);
         }
     }
 }

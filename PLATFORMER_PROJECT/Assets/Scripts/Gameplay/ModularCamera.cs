@@ -22,7 +22,7 @@ namespace Com.IsartDigital.RainbowRage.Gameplay.ModularCam
         private Camera _MainCam;
 
         private float zPos = -8.0f;
-        private float _BaseYPos = 2.0f;
+        private float _BaseYPos = 1.0f;
 
 
         private Vector2 _TargetDirection;
@@ -36,6 +36,8 @@ namespace Com.IsartDigital.RainbowRage.Gameplay.ModularCam
         private void Start()
         {
             _MainCam = GetComponent<Camera>();
+            ComputeOffset();
+            UpdateCameraDirection(playerController._MoveVelocity);
         }
 
         private void Update()
