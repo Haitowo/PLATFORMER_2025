@@ -22,6 +22,7 @@ namespace Com.IsartDigital.RainbowRage.Manager
         public Action onPause;
         public Action onPlayerLoggedIn;
         public Action onCollectibleCollected;
+        public Action onGraphicTrigger;
         public Action onPlayerDestroyObstacle;
 
         private void Awake()
@@ -40,6 +41,7 @@ namespace Com.IsartDigital.RainbowRage.Manager
         }
 
         public static EventManager GetInstance()
+
         {
             if (_Instance == null) _Instance = new GameObject(NAME).AddComponent<EventManager>();
             return _Instance;
