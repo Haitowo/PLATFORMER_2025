@@ -14,33 +14,49 @@ namespace Com.IsartDigital.RainbowRage.Juiciness.ScreenShake
 
         private Vector3 _ShakeStartPos;
 
+        public static ScreenShake Instance;
 
-        // Update is called once per frame
-        void Update()
+        public float _ElapsedTime = 0f;
+
+        public bool isShaking = false;
+        private void Start()
         {
-            if (_Start) 
+            Instance = this;
+        }
+
+        private void Update()
+        {
+            if (isShaking)
             {
-                _Start = false;
-                StartCoroutine(Shake());
+                _ElapsedTime += Time.deltaTime;
+            }
+            else
+            {
+                _ElapsedTime = 0f;
             }
         }
 
-        private IEnumerator Shake()
+        public void StartShake()
+        {
+            isShaking = true;
+        }
+        public void Shake()
         {
             _ShakeStartPos = transform.position;
-            float lElapsed = 0f;
             float lStrength = 0f;
             Vector2 lRandom;
-            while (lElapsed < duration)
+
+            if (_ElapsedTime < duration)
             {
-                lRandom = Random.insideUnitCircle;
-                lElapsed += Time.deltaTime;
-                lStrength = animCurve.Evaluate(lElapsed/duration);
+                lRandom = Random.insideUnitCircle * 0.25f;
+                lStrength = animCurve.Evaluate(_ElapsedTime/duration);
                 transform.position = _ShakeStartPos + new Vector3(lRandom.x, lRandom.y, 0) * lStrength;
-                yield return null;
+            }
+            else
+            {
+                isShaking = false;
             }
 
-            transform.position = _ShakeStartPos;
         }
     }
 }

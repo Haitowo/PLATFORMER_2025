@@ -1,3 +1,4 @@
+using Com.IsartDigital.RainbowRage.Juiciness.ScreenShake;
 using Com.IsartDigital.RainbowRage.Manager;
 using Com.IsartDigital.RainbowRage.Other;
 using UnityEngine;
@@ -55,7 +56,11 @@ namespace Com.IsartDigital.RainbowRage.Controller.State
             if(lSpeedInGravityDirection > m_Player.maxFallSpeed)
                 m_Player.rigidBody2D.linearVelocity -= m_Player.gravityDirection.normalized * (lSpeedInGravityDirection - m_Player.maxFallSpeed);
 
-            if (m_Player.isGrounded) m_StateMachine.ChangeState(EState.Idle);
+            if (m_Player.isGrounded)
+            {
+                ScreenShake.Instance.isShaking = true;
+                m_StateMachine.ChangeState(EState.Idle);
+            }
         }
     }
 }
