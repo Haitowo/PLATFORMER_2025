@@ -94,12 +94,10 @@ namespace Com.IsartDigital.RainbowRage.Controller
             if (_PlatformRay && _PlatformRay.collider.gameObject.CompareTag("MovingPlatform"))
             {
                 transform.SetParent(_PlatformRay.collider.transform);
-                rigidBody2D.bodyType = RigidbodyType2D.Kinematic;
             }
             else if(transform.parent != _OriginParent)
             {
                 transform.SetParent(_OriginParent);
-                rigidBody2D.bodyType = RigidbodyType2D.Dynamic;
             }
         }
 
@@ -167,7 +165,6 @@ namespace Com.IsartDigital.RainbowRage.Controller
 
             if (!InputManager.IsCharging && Mathf.Abs(rigidBody2D.linearVelocityX) < minChargeSpeed)
             {
-                Debug.Log("StopChargeWow");
                 _StateMachine.ChangeState(EState.Walk);
             }
 
