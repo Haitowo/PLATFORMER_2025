@@ -58,6 +58,7 @@ namespace Com.IsartDigital.RainbowRage.UI
             _Ranking.Sort(CompareScores);
         }
 
+        //TODO : Put current username in yellow
         private void SetOnScoreboard()
         {
             for (int i = 0; i < _AllNames.Count; i++)
@@ -66,7 +67,6 @@ namespace Com.IsartDigital.RainbowRage.UI
                     _AllNames[i].text = (i + 1) + ". " + _Ranking[i].Username + " - " + _Ranking[i].Score;
                 else
                     _AllNames[i].text = "";
-
             }
         }
 
