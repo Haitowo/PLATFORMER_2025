@@ -23,6 +23,8 @@ namespace Com.IsartDigital.RainbowRage.Manager
         public Action onPlayerLoggedIn;
         public Action onCollectibleCollected;
         public Action onPlayerDestroyObstacle;
+        public Action onPlayerDied;
+        public Action<Vector2> onPlayerCollideCheckpoints;
 
         private void Awake()
         {

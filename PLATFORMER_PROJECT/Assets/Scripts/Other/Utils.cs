@@ -24,6 +24,7 @@ namespace Com.IsartDigital.RainbowRage.Other
 
         //TAG
         public const string PLAYER_TAG = "Player";
+        public const string CHECKPOINT_TAG = "Checkpoint";
 
         //PREFAB NAMES
         public const string PC_HUD = "PC HUD(Clone)";

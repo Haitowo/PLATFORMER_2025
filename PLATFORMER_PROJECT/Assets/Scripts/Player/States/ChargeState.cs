@@ -1,4 +1,5 @@
 using Com.IsartDigital.RainbowRage.Manager;
+using Com.IsartDigital.RainbowRage.Other;
 using UnityEngine;
 
 
@@ -35,7 +36,7 @@ namespace Com.IsartDigital.RainbowRage.Controller.State
             base.FixedUpdate();
             
             m_Player.Charge();
-            m_Player.CheckForObstacles(m_Player.GetFrontRayOrigin(), m_Player.IsFacingRight ? Vector2.right : Vector2.left);
+            m_Player.CheckLayers(m_Player.GetFrontRayOrigin(), m_Player.IsFacingRight ? Vector2.right : Vector2.left, m_Player.layersToCheck);
         }
 
         public override void OnExit()

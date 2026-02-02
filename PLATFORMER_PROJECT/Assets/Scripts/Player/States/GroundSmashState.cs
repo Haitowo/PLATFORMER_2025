@@ -1,3 +1,4 @@
+using Com.IsartDigital.RainbowRage.Other;
 using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
@@ -35,7 +36,7 @@ namespace Com.IsartDigital.RainbowRage.Controller.State
 
             if (m_Player.isGrounded) m_StateMachine.ChangeState(EState.Idle);
 
-            m_Player.CheckForObstacles(m_Player.rigidBody2D.position, Vector2.down);
+            m_Player.CheckLayers(m_Player.rigidBody2D.position, Vector2.down, m_Player.layersToCheck);
         }
 
         public override void OnExit()
