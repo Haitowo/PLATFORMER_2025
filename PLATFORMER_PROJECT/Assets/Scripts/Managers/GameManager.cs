@@ -11,9 +11,11 @@ namespace Com.IsartDigital.RainbowRage.Manager
     {
         // ----------------~~~~~~~~~~~~~~~~~~~==========================# // VARIABLES
         [SerializeField] private GameObject[] _LevelsPrefab;
-        private EventManager _EventManager => EventManager.GetInstance();
 
         private Vector2 _CheckPointLastPositionSaved;
+
+        private EventManager _EventManager => EventManager.GetInstance();
+
 
         // ----------------~~~~~~~~~~~~~~~~~~~==========================# // READY
         private void Start()

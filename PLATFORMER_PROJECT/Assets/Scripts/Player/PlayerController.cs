@@ -61,6 +61,8 @@ namespace Com.IsartDigital.RainbowRage.Controller
         private bool _IsFacingRight = true, _IsRotating;
         public bool IsFacingRight => _IsFacingRight;
 
+        public LayerMask layersToCheck = (1 << (int)ELayers.OBSTACLE) | (1 << (int)ELayers.KILLZONE);
+
         private const float HALF_DIRECTION_CHECK = .5f;
 
         [SerializeField] private Collider2D _PlayerCollider;
@@ -190,34 +192,39 @@ namespace Com.IsartDigital.RainbowRage.Controller
 
         public void GroundSmash() => rigidBody2D.linearVelocity = gravityDirection * groundSmashStrength * Time.fixedDeltaTime;
 
-        private bool RaycastCheck(Vector2 pOrigin, Vector2 pDirection, ELayers pLayer) => Physics2D.Raycast(pOrigin, pDirection, OBSTACLE_DISTANCE_DESTRUCTION, 1 << (int)pLayer);
+        private RaycastHit2D RaycastCheck(Vector2 pOrigin, Vector2 pDirection, LayerMask pLayer) => Physics2D.Raycast(pOrigin, pDirection, OBSTACLE_DISTANCE_DESTRUCTION, pLayer);
 
-        public void CheckLayers(Vector2 pOrigin, Vector2 pDirection, ELayers pLayer)
+        public void CheckLayers(Vector2 pOrigin, Vector2 pDirection, LayerMask pLayer)
         {
-            if(RaycastCheck(pOrigin, pDirection, pLayer))
+            RaycastHit2D lHit = RaycastCheck(pOrigin, pDirection, pLayer);
+
+            if (!lHit)
+                return;
+
+            int lHitLayer = lHit.collider.gameObject.layer;
+
+            switch ((ELayers)lHitLayer)
             {
-                switch (pLayer)
-                {
-                    case ELayers.OBSTACLE:
-                        _EventManager.onPlayerDestroyObstacle?.Invoke();
-                        break;
-                    case ELayers.KILLZONE:
-                        _EventManager.onPlayerDied?.Invoke();
-                        break;
-                    default:
-                        break;
-                }
+                case ELayers.OBSTACLE:
+                    _EventManager.onPlayerDestroyObstacle?.Invoke();
+                    break;
+                case ELayers.KILLZONE:
+                    _EventManager.onPlayerDied?.Invoke();
+                    break;
+                default:
+                    break;
             }
+            
         }
        
         public Vector2 GetFrontRayOrigin()
         {
             Bounds lBounds = _PlayerCollider.bounds;
 
-            float x = IsFacingRight ? lBounds.max.x : lBounds.min.x;
-            float y = lBounds.center.y;
+            float lX = IsFacingRight ? lBounds.max.x : lBounds.min.x;
+            float lY = lBounds.center.y;
 
-            return new Vector2(x, y);
+            return new Vector2(lX, lY);
         }
 
         private void OnTriggerEnter2D(Collider2D pCollision)

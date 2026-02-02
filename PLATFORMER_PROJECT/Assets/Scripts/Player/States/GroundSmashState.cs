@@ -36,7 +36,7 @@ namespace Com.IsartDigital.RainbowRage.Controller.State
 
             if (m_Player.isGrounded) m_StateMachine.ChangeState(EState.Idle);
 
-            m_Player.CheckLayers(m_Player.rigidBody2D.position, Vector2.down, ELayers.OBSTACLE);
+            m_Player.CheckLayers(m_Player.rigidBody2D.position, Vector2.down, m_Player.layersToCheck);
         }
 
         public override void OnExit()
