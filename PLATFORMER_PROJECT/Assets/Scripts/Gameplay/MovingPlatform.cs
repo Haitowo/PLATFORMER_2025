@@ -1,16 +1,26 @@
 using UnityEngine;
 
-public class MovingPlatform : MonoBehaviour
+namespace Com.IsartDigital.RainbowRage.Gameplay.MovingPlatform
 {
-    // Start is called once before the first execution of Update after the MonoBehaviour is created
-    void Start()
+    public class MovingPlatform : MonoBehaviour
     {
-        
+        public Vector2 Velocity { get; private set; }
+
+        private Vector2 _lastPosition;
+        private Rigidbody2D rb;
+
+        private void Awake()
+        {
+            rb = GetComponent<Rigidbody2D>();
+            _lastPosition = rb.position;
+        }
+
+        private void FixedUpdate()
+        {
+            Velocity = (rb.position - _lastPosition) / Time.fixedDeltaTime;
+            _lastPosition = rb.position;
+        }
     }
 
-    // Update is called once per frame
-    void Update()
-    {
-        
-    }
 }
+

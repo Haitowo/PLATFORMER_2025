@@ -1,4 +1,5 @@
 using Com.IsartDigital.RainbowRage.Controller.State;
+using Com.IsartDigital.RainbowRage.Gameplay.MovingPlatform;
 using Com.IsartDigital.RainbowRage.Manager;
 using Com.IsartDigital.RainbowRage.Other;
 using System.Collections;
@@ -32,6 +33,7 @@ namespace Com.IsartDigital.RainbowRage.Controller
         [SerializeField] private LayerMask _GroundLayer;
         [SerializeField] private GameObject _LeftFootTracePos, _RightFootTracePos;
         [SerializeField] private float _GroundDetectionRayLength = 0.4f;
+        private MovingPlatform _currentPlatform;
 
         [Header("Jump")]
         public float jumpForce = 8.5f;
@@ -84,6 +86,11 @@ namespace Com.IsartDigital.RainbowRage.Controller
         {
             _StateMachine?.FixedUpdate();
             IsGrounded();
+            if (_currentPlatform != null)
+            {
+                _MoveVelocity += _currentPlatform.Velocity;
+            }
+            rigidBody2D.linearVelocity = _MoveVelocity;
         }
 
         private void IsGrounded()
@@ -231,6 +238,23 @@ namespace Com.IsartDigital.RainbowRage.Controller
         {
             if (pCollision.CompareTag(Utils.CHECKPOINT_TAG))
                 _EventManager.onPlayerCollideCheckpoints?.Invoke(rigidBody2D.position);
+        }
+
+        private void OnCollisionEnter2D(Collision2D pCollision)
+        {
+            if (pCollision.gameObject.CompareTag("MovingPlatform"))
+            {
+                _currentPlatform = pCollision.gameObject.GetComponent<MovingPlatform>();
+                Debug.Log("OnPlatform");
+            }
+        }
+
+        private void OnCollisionExit2D(Collision2D pCollision)
+        {
+            if (pCollision.gameObject.CompareTag("MovingPlatform"))
+            {
+                _currentPlatform = null;
+            }
         }
     }
 }
