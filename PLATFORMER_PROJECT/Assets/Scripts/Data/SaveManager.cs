@@ -48,6 +48,11 @@ namespace Com.IsartDigital.RainbowRage.Login
             //Invoke(nameof(HandleSave), 2f);
         }
 
+        private void Update()
+        {
+            if(Input.GetKeyDown(KeyCode.Tab)) HandleSave();
+        }
+
         private void CheckSave()
         {
             string lJson;
@@ -61,7 +66,7 @@ namespace Com.IsartDigital.RainbowRage.Login
             else File.Create(_DataPath);
         }
 
-        private void CheckCurrentUser()
+        public void CheckCurrentUser()
         {
             if (!File.Exists(_DataPath)) return;
             string lExistingJson = File.ReadAllText(_DataPath);
