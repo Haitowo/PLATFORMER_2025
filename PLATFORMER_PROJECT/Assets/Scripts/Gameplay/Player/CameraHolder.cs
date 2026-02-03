@@ -11,16 +11,23 @@ namespace Com.IsartDigital.RainbowRage.Gameplay.CameraHolder
     {
         [SerializeField] private Vector3 lockPosition;
 
-        private void OnTriggerEnter2D(Collider2D collision)
+        private ModularCamera _Camera;
+
+        private void Awake()
         {
-            ModularCamera cam = Camera.main.GetComponent<ModularCamera>();
-            cam?.GetComponent<CameraLockModule>()?.Lock(lockPosition);
+            _Camera = Camera.main.GetComponent<ModularCamera>();
         }
 
-        private void OnTriggerExit2D(Collider2D collision)
+        private void OnTriggerEnter2D(Collider2D pCollision)
         {
-            ModularCamera cam = Camera.main.GetComponent<ModularCamera>();
-            cam?.GetComponent<CameraLockModule>()?.Unlock();
+            if (!pCollision.CompareTag("Player")) return;
+            _Camera.LockCamera(lockPosition);
+        }
+
+        private void OnTriggerExit2D(Collider2D pCollision)
+        {
+            if (!pCollision.CompareTag("Player")) return;
+            _Camera.UnlockCamera();
         }
     }
 }

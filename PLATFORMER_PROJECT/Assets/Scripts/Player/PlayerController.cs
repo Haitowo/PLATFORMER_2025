@@ -156,7 +156,6 @@ namespace Com.IsartDigital.RainbowRage.Controller
 
             if (!InputManager.IsCharging && Mathf.Abs(rigidBody2D.linearVelocityX) < minChargeSpeed)
             {
-                Debug.Log("StopChargeWow");
                 _StateMachine.ChangeState(EState.Walk);
             }
 
@@ -212,7 +211,8 @@ namespace Com.IsartDigital.RainbowRage.Controller
             switch ((ELayers)lHitLayer)
             {
                 case ELayers.OBSTACLE:
-                    _EventManager.onPlayerDestroyObstacle?.Invoke();
+                    _EventManager.onPlayerDestroyObstacle?.Invoke(lHit.collider);
+                    _Camera.Shake(0.6f);
                     break;
                 case ELayers.KILLZONE:
                     _EventManager.onPlayerDied?.Invoke();

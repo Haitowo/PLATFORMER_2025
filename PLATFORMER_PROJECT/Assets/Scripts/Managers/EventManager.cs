@@ -22,7 +22,7 @@ namespace Com.IsartDigital.RainbowRage.Manager
         public Action onPause;
         public Action onPlayerLoggedIn;
         public Action onCollectibleCollected;
-        public Action onPlayerDestroyObstacle;
+        public Action<Collider2D> onPlayerDestroyObstacle;
         public Action onPlayerDied;
         public Action<Vector2> onPlayerCollideCheckpoints;
 
