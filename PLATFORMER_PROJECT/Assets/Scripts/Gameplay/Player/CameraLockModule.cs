@@ -3,7 +3,7 @@ using UnityEngine;
 namespace Com.IsartDigital.RainbowRage.Gameplay.ModularCam
 {
     [System.Serializable]
-    public class CameraLockModule
+    public class CameraLockModule : MonoBehaviour
     {
         public bool IsLocked { get; private set; }
         public Vector3 LockedPosition { get; private set; }

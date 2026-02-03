@@ -12,6 +12,8 @@ namespace Com.IsartDigital.RainbowRage.Gameplay.ModularCam
         [SerializeField] public CameraOffsetModule offsetModule;
         [SerializeField] private CameraSmoothingModule smoothingModule;
         [SerializeField] private CameraLockModule lockModule;
+        [SerializeField] private CameraShakeModule shakeModule;
+
 
         [Header("Depth")]
         [SerializeField] private float zPosition = -8f;
@@ -22,27 +24,48 @@ namespace Com.IsartDigital.RainbowRage.Gameplay.ModularCam
 
         private void LateUpdate()
         {
+            shakeModule?.Update();
+
             if (lockModule != null && lockModule.IsLocked)
             {
-                transform.position = lockModule.LockedPosition.WithZ(zPosition);
+                transform.position = lockModule.LockedPosition
+                    .WithZ(zPosition)
+                    + shakeModule.CurrentOffset;
                 return;
             }
 
             if (target == null) return;
 
-            _Target = target.position + Vector3.up;
+            _Target = target.position;
 
             if (offsetModule != null)
-            {
                 _Target += offsetModule.CurrentOffset;
-            }
 
             Vector3 finalPos = smoothingModule != null ? smoothingModule.Smooth(transform.position, _Target) : _Target;
 
-            transform.position = finalPos.WithZ(zPosition);
+            transform.position = (finalPos + shakeModule.CurrentOffset).WithZ(zPosition);
         }
 
+
         public void SetTarget(Transform pTarget) => target = pTarget;
+
+
+        public void Shake(float pAmplitude)
+        {
+            shakeModule?.AddShake(pAmplitude);
+        }
+
+        public void LockCamera(Vector3 pPosition)
+        {
+            lockModule?.Lock(pPosition);
+        }
+
+        public void UnlockCamera()
+        {
+            lockModule?.Unlock();
+        }
+
+        public bool IsCameraLocked => lockModule != null && lockModule.IsLocked;
     }
 
     public static class VectorExtension

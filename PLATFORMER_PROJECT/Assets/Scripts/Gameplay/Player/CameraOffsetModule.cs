@@ -14,7 +14,6 @@ namespace Com.IsartDigital.RainbowRage.Gameplay.ModularCam
         {
             if (pDirection.sqrMagnitude < 0.001f) return;
 
-            Debug.Log("PasmAL");
             float x = Mathf.Sign(pDirection.x);
             CurrentOffset = new Vector3(x * _HorizontalOffset, _BaseY, 0);
         }
