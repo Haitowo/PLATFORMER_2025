@@ -212,7 +212,7 @@ namespace Com.IsartDigital.RainbowRage.Controller
             {
                 case ELayers.OBSTACLE:
                     _EventManager.onPlayerDestroyObstacle?.Invoke(lHit.collider);
-                    _Camera.Shake(0.6f);
+                    _Camera.Shake(0.5f);
                     break;
                 case ELayers.KILLZONE:
                     _EventManager.onPlayerDied?.Invoke();

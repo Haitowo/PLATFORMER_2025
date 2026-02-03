@@ -28,9 +28,12 @@ namespace Com.IsartDigital.RainbowRage.Gameplay.ModularCam
 
             if (lockModule != null && lockModule.IsLocked)
             {
-                transform.position = lockModule.LockedPosition
+                _Target = lockModule.LockedPosition
                     .WithZ(zPosition)
                     + shakeModule.CurrentOffset;
+                Vector3 lPos = smoothingModule != null ? smoothingModule.Smooth(transform.position, _Target) : _Target;
+
+                transform.position = (lPos + shakeModule.CurrentOffset).WithZ(zPosition);
                 return;
             }
 
