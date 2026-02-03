@@ -984,7 +984,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 5630569193655514628, guid: 1899d19fc38e0074e9ff69279cb67039, type: 3}
       propertyPath: offsetModule._HorizontalOffset
-      value: 0.5
+      value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 8335366193566743991, guid: 1899d19fc38e0074e9ff69279cb67039, type: 3}
       propertyPath: orthographic
@@ -2485,12 +2485,16 @@ PrefabInstance:
       value: 
       objectReference: {fileID: 1863759150}
     - target: {fileID: 4053893719115501769, guid: 0459c4f88d3a2ca4ab530841590b490a, type: 3}
+      propertyPath: moveSpeed
+      value: 5
+      objectReference: {fileID: 0}
+    - target: {fileID: 4053893719115501769, guid: 0459c4f88d3a2ca4ab530841590b490a, type: 3}
       propertyPath: speedAccel
       value: 200
       objectReference: {fileID: 0}
     - target: {fileID: 4053893719115501769, guid: 0459c4f88d3a2ca4ab530841590b490a, type: 3}
       propertyPath: speedDecay
-      value: 400
+      value: 500
       objectReference: {fileID: 0}
     - target: {fileID: 4053893719115501769, guid: 0459c4f88d3a2ca4ab530841590b490a, type: 3}
       propertyPath: minChargeSpeed
