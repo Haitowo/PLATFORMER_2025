@@ -951,6 +951,10 @@ PrefabInstance:
       value: 2
       objectReference: {fileID: 0}
     - target: {fileID: 5630569193655514628, guid: 1899d19fc38e0074e9ff69279cb67039, type: 3}
+      propertyPath: target
+      value: 
+      objectReference: {fileID: 776483769}
+    - target: {fileID: 5630569193655514628, guid: 1899d19fc38e0074e9ff69279cb67039, type: 3}
       propertyPath: _CamOffset
       value: 1
       objectReference: {fileID: 0}
@@ -958,9 +962,37 @@ PrefabInstance:
       propertyPath: playerController
       value: 
       objectReference: {fileID: 776483765}
+    - target: {fileID: 5630569193655514628, guid: 1899d19fc38e0074e9ff69279cb67039, type: 3}
+      propertyPath: offsetModule.baseY
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 5630569193655514628, guid: 1899d19fc38e0074e9ff69279cb67039, type: 3}
+      propertyPath: offsetModule._BaseY
+      value: 0.5
+      objectReference: {fileID: 0}
+    - target: {fileID: 5630569193655514628, guid: 1899d19fc38e0074e9ff69279cb67039, type: 3}
+      propertyPath: smoothingModule.speed
+      value: 7
+      objectReference: {fileID: 0}
+    - target: {fileID: 5630569193655514628, guid: 1899d19fc38e0074e9ff69279cb67039, type: 3}
+      propertyPath: smoothingModule.smoothing
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 5630569193655514628, guid: 1899d19fc38e0074e9ff69279cb67039, type: 3}
+      propertyPath: offsetModule.horizontalOffset
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 5630569193655514628, guid: 1899d19fc38e0074e9ff69279cb67039, type: 3}
+      propertyPath: offsetModule._HorizontalOffset
+      value: 0.5
+      objectReference: {fileID: 0}
     - target: {fileID: 8335366193566743991, guid: 1899d19fc38e0074e9ff69279cb67039, type: 3}
       propertyPath: orthographic
       value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 8335366193566743991, guid: 1899d19fc38e0074e9ff69279cb67039, type: 3}
+      propertyPath: orthographic size
+      value: 4.5
       objectReference: {fileID: 0}
     - target: {fileID: 8335366193566743991, guid: 1899d19fc38e0074e9ff69279cb67039, type: 3}
       propertyPath: m_BackGroundColor.b
@@ -2449,6 +2481,10 @@ PrefabInstance:
       value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 4053893719115501769, guid: 0459c4f88d3a2ca4ab530841590b490a, type: 3}
+      propertyPath: _Camera
+      value: 
+      objectReference: {fileID: 1863759150}
+    - target: {fileID: 4053893719115501769, guid: 0459c4f88d3a2ca4ab530841590b490a, type: 3}
       propertyPath: speedAccel
       value: 200
       objectReference: {fileID: 0}
@@ -2821,6 +2857,17 @@ PrefabInstance:
     m_AddedGameObjects: []
     m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: d90d48036a695e749944dd15df9b646c, type: 3}
+--- !u!114 &1863759150 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 5630569193655514628, guid: 1899d19fc38e0074e9ff69279cb67039, type: 3}
+  m_PrefabInstance: {fileID: 401717637}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 20fb02d52c58c5b4eb0b45cf9e3717c1, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
 --- !u!1001 &1928364077
 PrefabInstance:
   m_ObjectHideFlags: 0
