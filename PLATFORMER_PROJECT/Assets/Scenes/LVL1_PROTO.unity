@@ -1733,6 +1733,11 @@ Transform:
   m_CorrespondingSourceObject: {fileID: 5654357191764620925, guid: 97223f49f9db6a54588baf57e66bd538, type: 3}
   m_PrefabInstance: {fileID: 1762604473}
   m_PrefabAsset: {fileID: 0}
+--- !u!1 &588198119 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 6414357151141242907, guid: bece168ae0d8c4644987bf6d72e30112, type: 3}
+  m_PrefabInstance: {fileID: 3934141928501945581}
+  m_PrefabAsset: {fileID: 0}
 --- !u!1 &597513381 stripped
 GameObject:
   m_CorrespondingSourceObject: {fileID: 8644378211040473806, guid: 97223f49f9db6a54588baf57e66bd538, type: 3}
@@ -3764,6 +3769,10 @@ PrefabInstance:
       propertyPath: minChargeSpeed
       value: 5
       objectReference: {fileID: 0}
+    - target: {fileID: 4053893719115501769, guid: 0459c4f88d3a2ca4ab530841590b490a, type: 3}
+      propertyPath: _GroundLayer.m_Bits
+      value: 72
+      objectReference: {fileID: 0}
     - target: {fileID: 8218728683940043337, guid: 0459c4f88d3a2ca4ab530841590b490a, type: 3}
       propertyPath: m_Name
       value: Player
@@ -5013,13 +5022,28 @@ PrefabInstance:
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
-    m_AddedComponents: []
+    m_AddedComponents:
+    - targetCorrespondingSourceObject: {fileID: 6414357151141242907, guid: bece168ae0d8c4644987bf6d72e30112, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 3934141928501945586}
   m_SourcePrefab: {fileID: 100100000, guid: bece168ae0d8c4644987bf6d72e30112, type: 3}
 --- !u!4 &3934141928501945582 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: 5846292608397087138, guid: bece168ae0d8c4644987bf6d72e30112, type: 3}
   m_PrefabInstance: {fileID: 3934141928501945581}
   m_PrefabAsset: {fileID: 0}
+--- !u!114 &3934141928501945586
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 588198119}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 81e8050637afe7043b2889a2b6016ccc, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
 --- !u!1001 &7523635301484066305
 PrefabInstance:
   m_ObjectHideFlags: 0
