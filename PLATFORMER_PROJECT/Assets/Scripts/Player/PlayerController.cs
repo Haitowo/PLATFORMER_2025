@@ -30,7 +30,7 @@ namespace Com.IsartDigital.RainbowRage.Controller
         [Range(0.25f, 50f)] public float minChargeSpeed = 3f;
         private float currentChargeAcceleration;
         private float currentChargeSpeed;
-        private const float OBSTACLE_DISTANCE_DESTRUCTION = .3f;
+        private const float OBSTACLE_DISTANCE_DESTRUCTION = .5f;
         [HideInInspector] public Vector2 currentChargeDirection;
 
         [Header("Grounded")]
@@ -238,9 +238,8 @@ namespace Com.IsartDigital.RainbowRage.Controller
                 default:
                     break;
             }
-            
         }
-       
+
         public Vector2 GetFrontRayOrigin()
         {
             Bounds lBounds = _PlayerCollider.bounds;
