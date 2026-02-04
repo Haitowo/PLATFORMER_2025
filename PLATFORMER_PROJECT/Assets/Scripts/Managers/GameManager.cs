@@ -35,8 +35,8 @@ namespace Com.IsartDigital.RainbowRage.Manager
 
         private void TogglePause()
         {
-            _Paused = !_Paused;
             Time.timeScale = _Paused ? UNPAUSED_TIME_VALUE : PAUSED_TIME_VALUE;
+            _Paused = !_Paused;
         }
 
         private void ConnectEvents()
