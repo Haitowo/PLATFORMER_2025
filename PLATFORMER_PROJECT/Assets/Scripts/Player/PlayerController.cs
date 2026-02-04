@@ -62,17 +62,19 @@ namespace Com.IsartDigital.RainbowRage.Controller
         private RaycastHit2D _GroundHitLeftFoot, _GroundHitRightFoot;
         private StateMachine _StateMachine;
         public Vector2 _MoveVelocity;
+
         private bool _IsFacingRight = true, _IsRotating;
         public bool IsFacingRight => _IsFacingRight;
 
         public LayerMask layersToCheck = (1 << (int)ELayers.OBSTACLE) | (1 << (int)ELayers.KILLZONE);
 
-
-        private const float HALF_DIRECTION_CHECK = .5f;
+        private const float SHAKE_POWER = .5f;
+        private const float FRAME_STOP_POWER = .05f;
 
         [SerializeField] private Collider2D _PlayerCollider;
 
         private EventManager _EventManager => EventManager.GetInstance();
+        private HitStopManager _HitStopManager => HitStopManager.Instance;
 
         private void Awake()
         {
@@ -212,7 +214,8 @@ namespace Com.IsartDigital.RainbowRage.Controller
             {
                 case ELayers.OBSTACLE:
                     _EventManager.onPlayerDestroyObstacle?.Invoke(lHit.collider);
-                    _Camera.Shake(0.5f);
+                    _Camera.Shake(SHAKE_POWER);
+                    _HitStopManager.HitStop(FRAME_STOP_POWER);
                     break;
                 case ELayers.KILLZONE:
                     _EventManager.onPlayerDied?.Invoke();

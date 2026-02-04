@@ -1,5 +1,6 @@
 using Com.IsartDigital.RainbowRage.Manager;
 using UnityEngine;
+using static UnityEngine.ParticleSystem;
 
 // Author : Florian MAJCHER - Isart DIGITAL
 // DATE : 00/00/0000 - Beginning of the class
@@ -10,21 +11,24 @@ namespace Com.IsartDigital.RainbowRage.Gameplay.Collidable
     public class DestroyableObstacles : MonoBehaviour
     {
         // ----------------~~~~~~~~~~~~~~~~~~~==========================# // VARIABLES
+        [SerializeField] private ParticleSystem _DestroyParticles;
         private EventManager _EventManager => EventManager.GetInstance();
 
         // ----------------~~~~~~~~~~~~~~~~~~~==========================# // READY
         private void Start() => _EventManager.onPlayerDestroyObstacle += PlayerDestroyObstacle;
-        
+
         private void PlayerDestroyObstacle(Collider2D pCollider)
         {
-            //TODO : Add particles + ScreenShake here
             if (pCollider != GetComponent<Collider2D>())
-            {
                 return;
-            }
 
+            _DestroyParticles.transform.parent = null;
+            _DestroyParticles.Play();
+
+            Destroy(_DestroyParticles.gameObject, _DestroyParticles.main.duration + _DestroyParticles.main.startLifetime.constantMax);
             Destroy(gameObject);
         }
+
 
         private void OnDestroy()
         {
