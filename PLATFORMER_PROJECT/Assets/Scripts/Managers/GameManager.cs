@@ -31,27 +31,12 @@ namespace Com.IsartDigital.RainbowRage.Manager
         private void Update()
         {
             if (Input.GetKeyUp(KeyCode.Escape)) TogglePause();
-
-            if (_Paused)
-            {
-                PauseGame();
-            }
-            else ResumeGame();  
         }
 
         private void TogglePause()
         {
+            Time.timeScale = _Paused ? UNPAUSED_TIME_VALUE : PAUSED_TIME_VALUE;
             _Paused = !_Paused;
-        }
-
-        private void PauseGame()
-        {
-            Time.timeScale = PAUSED_TIME_VALUE;
-        }
-
-        private void ResumeGame()
-        {
-            Time.timeScale = UNPAUSED_TIME_VALUE;
         }
 
         private void ConnectEvents()
