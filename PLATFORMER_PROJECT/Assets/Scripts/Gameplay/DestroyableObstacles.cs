@@ -15,16 +15,20 @@ namespace Com.IsartDigital.RainbowRage.Gameplay.Collidable
         // ----------------~~~~~~~~~~~~~~~~~~~==========================# // READY
         private void Start() => _EventManager.onPlayerDestroyObstacle += PlayerDestroyObstacle;
         
-        private void PlayerDestroyObstacle()
+        private void PlayerDestroyObstacle(Collider2D pCollider)
         {
             //TODO : Add particles + ScreenShake here
+            if (pCollider != GetComponent<Collider2D>())
+            {
+                return;
+            }
+
             Destroy(gameObject);
         }
 
         private void OnDestroy()
         {
             _EventManager.onPlayerDestroyObstacle -= PlayerDestroyObstacle;
-            _EventManager.onPlayerDestroyObstacle = null;
         }
     }
 }

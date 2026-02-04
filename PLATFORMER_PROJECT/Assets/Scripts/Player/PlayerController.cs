@@ -1,4 +1,5 @@
 using Com.IsartDigital.RainbowRage.Controller.State;
+using Com.IsartDigital.RainbowRage.Gameplay.ModularCam;
 using Com.IsartDigital.RainbowRage.Manager;
 using Com.IsartDigital.RainbowRage.Other;
 using System.Collections;
@@ -12,6 +13,9 @@ namespace Com.IsartDigital.RainbowRage.Controller
 {
     public class PlayerController : MonoBehaviour
     {
+        [Header("Camera")]
+        [SerializeField] private ModularCamera _Camera;
+
         [Header("Walk")]
         [Range(1f, 100f)] public float moveSpeed = 12.5f;
         [Range(0.25f, 50f)] public float groundAccelerationLerpSpeed = 5f;
@@ -63,6 +67,7 @@ namespace Com.IsartDigital.RainbowRage.Controller
 
         public LayerMask layersToCheck = (1 << (int)ELayers.OBSTACLE) | (1 << (int)ELayers.KILLZONE);
 
+
         private const float HALF_DIRECTION_CHECK = .5f;
 
         [SerializeField] private Collider2D _PlayerCollider;
@@ -78,6 +83,7 @@ namespace Com.IsartDigital.RainbowRage.Controller
         private void Update()
         {
             _StateMachine?.Update();
+            _Camera.offsetModule.UpdateDirection(_MoveVelocity);
         }
 
         private void FixedUpdate()
@@ -150,7 +156,6 @@ namespace Com.IsartDigital.RainbowRage.Controller
 
             if (!InputManager.IsCharging && Mathf.Abs(rigidBody2D.linearVelocityX) < minChargeSpeed)
             {
-                Debug.Log("StopChargeWow");
                 _StateMachine.ChangeState(EState.Walk);
             }
 
@@ -206,7 +211,8 @@ namespace Com.IsartDigital.RainbowRage.Controller
             switch ((ELayers)lHitLayer)
             {
                 case ELayers.OBSTACLE:
-                    _EventManager.onPlayerDestroyObstacle?.Invoke();
+                    _EventManager.onPlayerDestroyObstacle?.Invoke(lHit.collider);
+                    _Camera.Shake(0.5f);
                     break;
                 case ELayers.KILLZONE:
                     _EventManager.onPlayerDied?.Invoke();
