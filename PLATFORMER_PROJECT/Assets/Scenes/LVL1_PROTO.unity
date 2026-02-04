@@ -1375,6 +1375,14 @@ PrefabInstance:
       value: 
       objectReference: {fileID: 776483769}
     - target: {fileID: 5630569193655514628, guid: 1899d19fc38e0074e9ff69279cb67039, type: 3}
+      propertyPath: _Camera
+      value: 
+      objectReference: {fileID: 401717638}
+    - target: {fileID: 5630569193655514628, guid: 1899d19fc38e0074e9ff69279cb67039, type: 3}
+      propertyPath: _Target
+      value: 
+      objectReference: {fileID: 776483769}
+    - target: {fileID: 5630569193655514628, guid: 1899d19fc38e0074e9ff69279cb67039, type: 3}
       propertyPath: _CamOffset
       value: 1
       objectReference: {fileID: 0}
@@ -1382,6 +1390,10 @@ PrefabInstance:
       propertyPath: lockModule
       value: 
       objectReference: {fileID: 1863759157}
+    - target: {fileID: 5630569193655514628, guid: 1899d19fc38e0074e9ff69279cb67039, type: 3}
+      propertyPath: _TargetZoom
+      value: 5
+      objectReference: {fileID: 0}
     - target: {fileID: 5630569193655514628, guid: 1899d19fc38e0074e9ff69279cb67039, type: 3}
       propertyPath: playerController
       value: 
@@ -1438,6 +1450,11 @@ PrefabInstance:
       insertIndex: -1
       addedObject: {fileID: 1863759157}
   m_SourcePrefab: {fileID: 100100000, guid: 1899d19fc38e0074e9ff69279cb67039, type: 3}
+--- !u!20 &401717638 stripped
+Camera:
+  m_CorrespondingSourceObject: {fileID: 8335366193566743991, guid: 1899d19fc38e0074e9ff69279cb67039, type: 3}
+  m_PrefabInstance: {fileID: 401717637}
+  m_PrefabAsset: {fileID: 0}
 --- !u!1 &434536009
 GameObject:
   m_ObjectHideFlags: 0
