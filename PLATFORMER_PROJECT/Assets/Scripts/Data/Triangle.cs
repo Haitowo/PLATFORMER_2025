@@ -13,7 +13,7 @@ namespace Com.IsartDigital.ProjectName
         // ----------------~~~~~~~~~~~~~~~~~~~==========================# // VARIABLES
         public string SaveKey => GetType().Name;
 
-        private float _Speed = 1f;
+        private int _Score = 1000;
 
         private SaveManager _SaveManager => SaveManager.Instance;
 
@@ -31,7 +31,7 @@ namespace Com.IsartDigital.ProjectName
 
         public DataSave GetSaveData()
         {
-            DataSave lData = new DataSave(transform.position, _Speed);
+            DataSave lData = new DataSave(transform.position, _Score);
             return lData;
         }
     }
