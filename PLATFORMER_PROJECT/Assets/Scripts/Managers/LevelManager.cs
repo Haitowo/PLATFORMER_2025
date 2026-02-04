@@ -29,9 +29,15 @@ public class LevelManager : MonoBehaviour
         _EventManager.onLevelRestartButtonPress += OnLevelRestartButtonPress;
     }
 
-    private void OnLevelRestartButtonPress()
+    private void RequestLevelRestart()
     {
         _EventManager.onRestartLevelRequest?.Invoke(gameObject, _LevelNumber);
+    }
+
+
+    private void OnLevelRestartButtonPress()
+    {
+        RequestLevelRestart();
     }
 
     private void DisconnectEvents()

@@ -33,6 +33,7 @@ namespace Com.IsartDigital.RainbowRage.Manager
         {
             _EventManager.onRestartLevelRequest += OnRestartLevelRequest;
             _EventManager.onPlayerCollideCheckpoints += SavePlayerPos;
+            _EventManager.onReturnToMenuPress += OnReturnToMenuPress;
         }
 
         private void RestartLevel(GameObject pLevel, int pLevelNumber)
@@ -46,9 +47,16 @@ namespace Com.IsartDigital.RainbowRage.Manager
             RestartLevel(pLevel, pLevelNumber);
         }
 
+        private void OnReturnToMenuPress(GameObject pLevel, GameObject pMenu)
+        {
+            Destroy(pLevel);
+        }
+
         private void DisconnectEvents()
         {
             _EventManager.onRestartLevelRequest -= OnRestartLevelRequest;
+            _EventManager.onPlayerCollideCheckpoints -= SavePlayerPos;
+            _EventManager.onReturnToMenuPress -= OnReturnToMenuPress;
         }
 
         private void OnDisable()
