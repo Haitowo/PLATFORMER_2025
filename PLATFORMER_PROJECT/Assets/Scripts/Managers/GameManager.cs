@@ -1,5 +1,6 @@
 using Com.IsartDigital.RainbowRage.Manager;
 using System.Collections.Generic;
+using Unity.VisualScripting;
 using UnityEngine;
 
 // Author : Florian MAJCHER - Isart DIGITAL
@@ -16,6 +17,9 @@ namespace Com.IsartDigital.RainbowRage.Manager
 
         private EventManager _EventManager => EventManager.GetInstance();
 
+        private bool _Paused;
+        private const float PAUSED_TIME_VALUE = 0.001f;
+        private const float UNPAUSED_TIME_VALUE = 1f;
 
         // ----------------~~~~~~~~~~~~~~~~~~~==========================# // READY
         private void Start()
@@ -26,13 +30,20 @@ namespace Com.IsartDigital.RainbowRage.Manager
         // ----------------~~~~~~~~~~~~~~~~~~~==========================# // PROCESS
         private void Update()
         {
+            if (Input.GetKeyUp(KeyCode.Escape)) TogglePause();
+        }
 
+        private void TogglePause()
+        {
+            _Paused = !_Paused;
+            Time.timeScale = _Paused ? UNPAUSED_TIME_VALUE : PAUSED_TIME_VALUE;
         }
 
         private void ConnectEvents()
         {
             _EventManager.onRestartLevelRequest += OnRestartLevelRequest;
             _EventManager.onPlayerCollideCheckpoints += SavePlayerPos;
+            _EventManager.onReturnToMenuPress += OnReturnToMenuPress;
         }
 
         private void RestartLevel(GameObject pLevel, int pLevelNumber)
@@ -46,9 +57,16 @@ namespace Com.IsartDigital.RainbowRage.Manager
             RestartLevel(pLevel, pLevelNumber);
         }
 
+        private void OnReturnToMenuPress(GameObject pLevel, GameObject pMenu)
+        {
+            Destroy(pLevel);
+        }
+
         private void DisconnectEvents()
         {
             _EventManager.onRestartLevelRequest -= OnRestartLevelRequest;
+            _EventManager.onPlayerCollideCheckpoints -= SavePlayerPos;
+            _EventManager.onReturnToMenuPress -= OnReturnToMenuPress;
         }
 
         private void OnDisable()

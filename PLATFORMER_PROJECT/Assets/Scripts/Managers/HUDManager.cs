@@ -7,13 +7,21 @@ namespace Com.IsartDigital.RainbowRage.Manager
         [SerializeField] private GameObject _HUDMobilePrefab;
         [SerializeField] private GameObject _HUDWindowsPrefab;
 
+        private GameObject _CurrentHUD;
+
         private void Awake()
         {
 #if UNITY_ANDROID
-            Instantiate(_HUDMobilePrefab);
+            _CurrentHUD = Instantiate(_HUDMobilePrefab);
 #else
-            Instantiate(_HUDWindowsPrefab);
+
+            _CurrentHUD = Instantiate(_HUDWindowsPrefab);
 #endif
+        }
+
+        private void Start()
+        {
+            EventManager.GetInstance().onHudSpawn?.Invoke(_CurrentHUD);
         }
     }
 }
