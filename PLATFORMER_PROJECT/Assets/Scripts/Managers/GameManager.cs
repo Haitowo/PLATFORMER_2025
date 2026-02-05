@@ -74,6 +74,8 @@ namespace Com.IsartDigital.RainbowRage.Manager
             _EventManager.onPlayerCollideCheckpoints -= SavePlayerPos;
             _EventManager.onReturnToMenuPress -= OnReturnToMenuPress;
             _EventManager.onPause -= OnPause;
+
+            TogglePause();
         }
 
         private void OnDisable()
