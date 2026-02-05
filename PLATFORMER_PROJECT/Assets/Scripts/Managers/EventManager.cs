@@ -17,12 +17,15 @@ namespace Com.IsartDigital.RainbowRage.Manager
         public Action<int> onLoadLevelButtonPress;
         public Action onSettingsButtonPress;
         public Action onExitMenuButtonPress;
+        public Action<GameObject, GameObject> onReturnToMenuPress;
         public Action onLevelRestartButtonPress;
         public Action<GameObject, int> onRestartLevelRequest;
+        public Action<GameObject> onHudSpawn;
         public Action onPause;
         public Action onPlayerLoggedIn;
         public Action onCollectibleCollected;
-        public Action onPlayerDestroyObstacle;
+        public Action onGraphicTrigger;
+        public Action<Collider2D> onPlayerDestroyObstacle;
         public Action onPlayerDied;
         public Action<Vector2> onPlayerCollideCheckpoints;
 
@@ -42,6 +45,7 @@ namespace Com.IsartDigital.RainbowRage.Manager
         }
 
         public static EventManager GetInstance()
+
         {
             if (_Instance == null) _Instance = new GameObject(NAME).AddComponent<EventManager>();
             return _Instance;

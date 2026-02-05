@@ -8,7 +8,7 @@ namespace Com.IsartDigital.RainbowRage.UI.Buttons
     public class ShowMenuButton : AButton
     {
 
-        [SerializeField] GameObject _MenuPrefab;
+        [SerializeField] protected GameObject _MenuPrefab;
 
         protected override void OnClick()
         {

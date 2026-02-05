@@ -1,4 +1,6 @@
 using Com.IsartDigital.RainbowRage.Controller.State;
+using Com.IsartDigital.RainbowRage.Gameplay.MovingPlatform;
+using Com.IsartDigital.RainbowRage.Gameplay.ModularCam;
 using Com.IsartDigital.RainbowRage.Manager;
 using Com.IsartDigital.RainbowRage.Other;
 using System.Collections;
@@ -12,6 +14,9 @@ namespace Com.IsartDigital.RainbowRage.Controller
 {
     public class PlayerController : MonoBehaviour
     {
+        [Header("Camera")]
+        [SerializeField] private ModularCamera _Camera;
+
         [Header("Walk")]
         [Range(1f, 100f)] public float moveSpeed = 12.5f;
         [Range(0.25f, 50f)] public float groundAccelerationLerpSpeed = 5f;
@@ -25,13 +30,14 @@ namespace Com.IsartDigital.RainbowRage.Controller
         [Range(0.25f, 50f)] public float minChargeSpeed = 3f;
         private float currentChargeAcceleration;
         private float currentChargeSpeed;
-        private const float OBSTACLE_DISTANCE_DESTRUCTION = .3f;
+        private const float OBSTACLE_DISTANCE_DESTRUCTION = .5f;
         [HideInInspector] public Vector2 currentChargeDirection;
 
         [Header("Grounded")]
         [SerializeField] private LayerMask _GroundLayer;
         [SerializeField] private GameObject _LeftFootTracePos, _RightFootTracePos;
         [SerializeField] private float _GroundDetectionRayLength = 0.4f;
+        private MovingPlatform _currentPlatform;
 
         [Header("Jump")]
         public float jumpForce = 8.5f;
@@ -58,32 +64,49 @@ namespace Com.IsartDigital.RainbowRage.Controller
         private RaycastHit2D _GroundHitLeftFoot, _GroundHitRightFoot;
         private StateMachine _StateMachine;
         public Vector2 _MoveVelocity;
+
         private bool _IsFacingRight = true, _IsRotating;
         public bool IsFacingRight => _IsFacingRight;
 
         public LayerMask layersToCheck = (1 << (int)ELayers.OBSTACLE) | (1 << (int)ELayers.KILLZONE);
 
-        private const float HALF_DIRECTION_CHECK = .5f;
+        private const float SHAKE_POWER = .3f;
+        private const float FRAME_STOP_POWER = .05f;
 
         [SerializeField] private Collider2D _PlayerCollider;
 
+        private RaycastHit2D _PlatformRay;
+        private Transform _OriginParent;
         private EventManager _EventManager => EventManager.GetInstance();
+        private HitStopManager _HitStopManager => HitStopManager.Instance;
 
         private void Awake()
         {
             _StateMachine = new StateMachine(this, _Animator);
             _StateMachine.InitState(EState.Idle);
+            _OriginParent = transform.parent;
         }
 
         private void Update()
         {
             _StateMachine?.Update();
+            _Camera.offsetModule.UpdateDirection(_MoveVelocity);
         }
 
         private void FixedUpdate()
         {
             _StateMachine?.FixedUpdate();
             IsGrounded();
+
+            _PlatformRay = Physics2D.Raycast(transform.position - new Vector3(0, transform.localScale.y / 2.01f), Vector2.down, 0.1f, LayerMask.GetMask("Ground"));
+            if (_PlatformRay && _PlatformRay.collider.gameObject.CompareTag("MovingPlatform"))
+            {
+                transform.SetParent(_PlatformRay.collider.transform);
+            }
+            else if(transform.parent != _OriginParent)
+            {
+                transform.SetParent(_OriginParent);
+            }
         }
 
         private void IsGrounded()
@@ -150,7 +173,6 @@ namespace Com.IsartDigital.RainbowRage.Controller
 
             if (!InputManager.IsCharging && Mathf.Abs(rigidBody2D.linearVelocityX) < minChargeSpeed)
             {
-                Debug.Log("StopChargeWow");
                 _StateMachine.ChangeState(EState.Walk);
             }
 
@@ -206,7 +228,9 @@ namespace Com.IsartDigital.RainbowRage.Controller
             switch ((ELayers)lHitLayer)
             {
                 case ELayers.OBSTACLE:
-                    _EventManager.onPlayerDestroyObstacle?.Invoke();
+                    _EventManager.onPlayerDestroyObstacle?.Invoke(lHit.collider);
+                    _Camera.Shake(SHAKE_POWER);
+                    _HitStopManager.HitStop(FRAME_STOP_POWER);
                     break;
                 case ELayers.KILLZONE:
                     _EventManager.onPlayerDied?.Invoke();
@@ -214,9 +238,8 @@ namespace Com.IsartDigital.RainbowRage.Controller
                 default:
                     break;
             }
-            
         }
-       
+
         public Vector2 GetFrontRayOrigin()
         {
             Bounds lBounds = _PlayerCollider.bounds;
