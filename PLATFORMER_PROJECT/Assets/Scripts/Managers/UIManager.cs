@@ -53,21 +53,29 @@ namespace Com.IsartDigital.RainbowRage.Manager
             GetAndLogExistingMenu(_LoginMenu);
         }
 
+        private bool IsMenuAlreadyLoaded(GameObject pMenuPrefab)
+        {
+            return _AlreadyLoadedMenus.ContainsKey(pMenuPrefab.name);
+        }
+
         private void GetAndLogExistingMenu(GameObject pMenuPrefab)
         {
-            _AlreadyLoadedMenus.Add(pMenuPrefab.name, pMenuPrefab);
+            if (!IsMenuAlreadyLoaded(pMenuPrefab))
+            {
+                _AlreadyLoadedMenus.Add(pMenuPrefab.name, pMenuPrefab);
+            }
+
             GameObject lMenu = _AlreadyLoadedMenus[pMenuPrefab.name].gameObject;
             _InteractibleMenus.Push(lMenu);
 
-            Debug.Log("DICO: " + _AlreadyLoadedMenus.Count + "STACK: " + _InteractibleMenus.Count);
+            //Debug.Log("DICO: " + _AlreadyLoadedMenus.Count + "STACK: " + _InteractibleMenus.Count);
         }
 
         private void ShowMenu(GameObject pMenuPrefab)
         {
             GameObject lMenu;
-            bool lHasMenuAlreadyBeenLoaded = _AlreadyLoadedMenus.ContainsKey(pMenuPrefab.name);
 
-            if (lHasMenuAlreadyBeenLoaded)
+            if (IsMenuAlreadyLoaded(pMenuPrefab))
             {
                 lMenu = _AlreadyLoadedMenus[pMenuPrefab.name].gameObject;
                 lMenu.SetActive(true);
@@ -114,8 +122,7 @@ namespace Com.IsartDigital.RainbowRage.Manager
         private void GetHudInstance(GameObject pHud)
         {
             _Hud = pHud;
-
-            GetAndLogExistingMenu(_Hud);
+            //Debug.Log("DICO: " + _AlreadyLoadedMenus.Count + "STACK: " + _InteractibleMenus.Count);
         }
 
         private void OnShowMenuButtonPress(GameObject pMenuPrefab)
@@ -148,6 +155,7 @@ namespace Com.IsartDigital.RainbowRage.Manager
         private void OnReturnToMenuPress(GameObject pLevel, GameObject pMenu)
         {
             HideAllMenus();
+            DestroyHud();
             ShowMenu(pMenu);
         }
 
@@ -164,6 +172,7 @@ namespace Com.IsartDigital.RainbowRage.Manager
             _EventManager.onPlayerLoggedIn -= OnPlayerLoggedIn;
             _EventManager.onRestartLevelRequest -= OnRestartLevelRequest;
             _EventManager.onReturnToMenuPress -= OnReturnToMenuPress;
+            _EventManager.onHudSpawn -= OnHudSpawn;
         }
 
         private void OnDisable()
