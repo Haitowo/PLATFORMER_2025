@@ -3948,7 +3948,7 @@ PrefabInstance:
     - target: {fileID: 5630569193655514628, guid: 1899d19fc38e0074e9ff69279cb67039, type: 3}
       propertyPath: _SpeedFX
       value: 
-      objectReference: {fileID: 0}
+      objectReference: {fileID: 411123311}
     - target: {fileID: 5630569193655514628, guid: 1899d19fc38e0074e9ff69279cb67039, type: 3}
       propertyPath: _CamOffset
       value: 1
@@ -4158,6 +4158,10 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 719867439}
     m_Modifications:
+    - target: {fileID: 1277322920361412713, guid: 3b4a92af437ba414e945353e55b426b1, type: 3}
+      propertyPath: playOnAwake
+      value: 0
+      objectReference: {fileID: 0}
     - target: {fileID: 3457292017906177959, guid: 3b4a92af437ba414e945353e55b426b1, type: 3}
       propertyPath: m_LocalPosition.x
       value: -0.10999966
@@ -4210,6 +4214,11 @@ PrefabInstance:
 --- !u!4 &411123309 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: 3457292017906177959, guid: 3b4a92af437ba414e945353e55b426b1, type: 3}
+  m_PrefabInstance: {fileID: 411123308}
+  m_PrefabAsset: {fileID: 0}
+--- !u!198 &411123311 stripped
+ParticleSystem:
+  m_CorrespondingSourceObject: {fileID: 1277322920361412713, guid: 3b4a92af437ba414e945353e55b426b1, type: 3}
   m_PrefabInstance: {fileID: 411123308}
   m_PrefabAsset: {fileID: 0}
 --- !u!4 &421460644 stripped
