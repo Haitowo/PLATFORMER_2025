@@ -29,15 +29,13 @@ namespace Com.IsartDigital.RainbowRage.Controller
         [Range(0.25f, 500f)] public float speedAccel = 5f;
         [Range(0.25f, 50f)] public float minChargeSpeed = 3f;
         private float currentChargeAcceleration;
-        private float currentChargeSpeed;
-        private const float OBSTACLE_DISTANCE_DESTRUCTION = .5f;
+        private const float OBSTACLE_DISTANCE_DESTRUCTION = .7f;
         [HideInInspector] public Vector2 currentChargeDirection;
 
         [Header("Grounded")]
         [SerializeField] private LayerMask _GroundLayer;
         [SerializeField] private GameObject _LeftFootTracePos, _RightFootTracePos;
         [SerializeField] private float _GroundDetectionRayLength = 0.4f;
-        private MovingPlatform _currentPlatform;
 
         [Header("Jump")]
         public float jumpForce = 8.5f;
@@ -75,6 +73,7 @@ namespace Com.IsartDigital.RainbowRage.Controller
 
         [SerializeField] private Collider2D _PlayerCollider;
 
+        private bool _IsFXAlreaydyPlayed;
         private RaycastHit2D _PlatformRay;
         private Transform _OriginParent;
         private EventManager _EventManager => EventManager.GetInstance();
@@ -186,6 +185,11 @@ namespace Com.IsartDigital.RainbowRage.Controller
                 if (lSpeedInGravityDirection > maxFallSpeed)
                     rigidBody2D.linearVelocity -= gravityDirection.normalized * (lSpeedInGravityDirection - maxFallSpeed);
             }
+
+            if (!_IsFXAlreaydyPlayed)
+                _EventManager.onPlayerCharging?.Invoke();
+
+            _IsFXAlreaydyPlayed = !_IsFXAlreaydyPlayed;
         }
 
         private IEnumerator SmoothRotate(bool pTurnRight)
@@ -255,5 +259,8 @@ namespace Com.IsartDigital.RainbowRage.Controller
             if (pCollision.CompareTag(Utils.CHECKPOINT_TAG))
                 _EventManager.onPlayerCollideCheckpoints?.Invoke(rigidBody2D.position);
         }
+
+        public void DisableVFX() => _EventManager.onPlayerStopCharging?.Invoke();
+        
     }
 }
