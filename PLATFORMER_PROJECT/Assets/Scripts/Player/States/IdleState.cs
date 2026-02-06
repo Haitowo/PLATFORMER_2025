@@ -17,6 +17,8 @@ namespace Com.IsartDigital.RainbowRage.Controller.State
             Debug.Log("IDLE");
             m_Animator.SetBool("IsMoving", false);
             m_Animator.SetBool("IsFalling", false);
+
+            m_Player.DisableVFX();
         }
 
         public override void Update()

@@ -1,3 +1,4 @@
+using Com.IsartDigital.RainbowRage.Manager;
 using UnityEngine;
 
 namespace Com.IsartDigital.RainbowRage.Gameplay.ModularCam
@@ -21,6 +22,17 @@ namespace Com.IsartDigital.RainbowRage.Gameplay.ModularCam
         private Vector3 _Velocity;
 
         private Vector3 _Target;
+
+        [Header("Effects")]
+        [SerializeField] private ParticleSystem _SpeedFX;
+
+        private EventManager _EventManager => EventManager.GetInstance();
+
+        private void Start()
+        {
+            _EventManager.onPlayerCharging += ActivateParticles;
+            _EventManager.onPlayerStopCharging += DisactivateParticles;
+        }
 
         private void LateUpdate()
         {
@@ -69,6 +81,10 @@ namespace Com.IsartDigital.RainbowRage.Gameplay.ModularCam
         }
 
         public bool IsCameraLocked => lockModule != null && lockModule.IsLocked;
+
+        private void ActivateParticles() => _SpeedFX?.Play();
+
+        private void DisactivateParticles() => _SpeedFX?.Stop();
     }
 
     public static class VectorExtension
