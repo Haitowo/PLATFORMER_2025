@@ -13,18 +13,18 @@ namespace Com.IsartDigital.RainbowRage.Login
     {
         [JsonConverter(typeof(JsonIntToVector))]
         [JsonProperty] public Vector3 Position { get; private set; }
-        [JsonProperty] public float Speed { get; private set; }
+        [JsonProperty] public int Score { get; private set; }
 
-        public DataSave(Vector3 pPosition, float pSpeed)
+        public DataSave(Vector3 pPosition, int pScore)
         {
             Position = pPosition;
-            Speed = pSpeed;
+            Score = pScore;
         }
     }
 
     public abstract class ObjectData : DataSave //If you want to save other thing that gameobject doesn't have on every object (colors, component, materials etc ...)
     {
-        public ObjectData(Vector3 pPosition, float pSpeed) : base(pPosition, pSpeed)
+        public ObjectData(Vector3 pPosition, int pScore) : base(pPosition, pScore)
         {
 
         }

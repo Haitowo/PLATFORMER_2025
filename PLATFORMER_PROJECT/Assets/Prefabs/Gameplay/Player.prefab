@@ -77,7 +77,7 @@ GameObject:
   - component: {fileID: 4053893719115501769}
   m_Layer: 0
   m_Name: Player
-  m_TagString: Untagged
+  m_TagString: Player
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -198,25 +198,36 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: dd1f601f18da1df48bed3fdfc3d93e18, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  moveSpeed: 4
+  moveSpeed: 3
   groundAccelerationLerpSpeed: 5
-  groundDecelerationLerpSpeed: 100
   airAccelerationLerpSpeed: 5
-  airDecelerationLerpSpeed: 5
+  _TurnSpeed: 2
+  maxChargeSpeed: 25
+  speedDecay: 400
+  speedAccel: 200
+  minChargeSpeed: 5
+  currentChargeDirection: {x: 0, y: 0}
   _GroundLayer:
     serializedVersion: 2
     m_Bits: 8
   _LeftFootTracePos: {fileID: 3083839518604777055}
   _RightFootTracePos: {fileID: 2601864848975553175}
-  _GroundDetectionRayLength: 0.2
-  jumpForce: 10
-  gravityStrength: 9.81
+  _GroundDetectionRayLength: 0.4
+  jumpForce: 8
+  gravityStrength: 11.772
   gravityDirection: {x: 0, y: -1}
-  maxFallSpeed: 18
+  maxFallSpeed: 25
   _DebugShowIsGroundedFeetTrace: 0
   _Animator: {fileID: 1225845589310916970}
+  _Visual: {fileID: 1927641007794443652}
   rigidBody2D: {fileID: 9119661966965230450}
+  _ObstaclesLayerMask:
+    serializedVersion: 2
+    m_Bits: 64
+  groundSmashStrength: 700
   isGrounded: 0
+  _MoveVelocity: {x: 0, y: 0}
+  _PlayerCollider: {fileID: 2850478386693332020}
 --- !u!1001 &1585604178403485909
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -269,6 +280,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: SM_Mutant
       objectReference: {fileID: 0}
+    - target: {fileID: 5613815499662603714, guid: 3bf93be3bc163be4daeabaa1aa2fd885, type: 3}
+      propertyPath: m_AABB.m_Center.x
+      value: 0
+      objectReference: {fileID: 0}
     m_RemovedComponents:
     - {fileID: 5866666021909216657, guid: 3bf93be3bc163be4daeabaa1aa2fd885, type: 3}
     m_RemovedGameObjects: []
@@ -278,5 +293,10 @@ PrefabInstance:
 --- !u!4 &1264257932021731134 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: -8679921383154817045, guid: 3bf93be3bc163be4daeabaa1aa2fd885, type: 3}
+  m_PrefabInstance: {fileID: 1585604178403485909}
+  m_PrefabAsset: {fileID: 0}
+--- !u!1 &1927641007794443652 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 919132149155446097, guid: 3bf93be3bc163be4daeabaa1aa2fd885, type: 3}
   m_PrefabInstance: {fileID: 1585604178403485909}
   m_PrefabAsset: {fileID: 0}

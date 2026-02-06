@@ -1,3 +1,5 @@
+using Com.IsartDigital.RainbowRage.Manager;
+using Com.IsartDigital.RainbowRage.Other;
 using UnityEngine;
 
 // Author : Arnaud PARTAKELIDIS - Isart DIGITAL
@@ -12,7 +14,7 @@ namespace Com.IsartDigital.RainbowRage.Controller.State
         public override void OnEnter()
         {
             base.OnEnter();
-
+            
             Debug.Log("FALL");
             m_Animator.SetBool("IsFalling", true);
         }
@@ -20,6 +22,12 @@ namespace Com.IsartDigital.RainbowRage.Controller.State
         public override void Update()
         {
             base.Update();
+
+            if (InputManager.IsDoingGroundSmash)
+            {
+                m_StateMachine.ChangeState(EState.GroundSmash);
+                return;
+            }
         }
 
         public override void FixedUpdate()
@@ -46,7 +54,7 @@ namespace Com.IsartDigital.RainbowRage.Controller.State
             if(lSpeedInGravityDirection > m_Player.maxFallSpeed)
                 m_Player.rigidBody2D.linearVelocity -= m_Player.gravityDirection.normalized * (lSpeedInGravityDirection - m_Player.maxFallSpeed);
 
-            if(m_Player.isGrounded) m_StateMachine.ChangeState(EState.Idle);
+            if (m_Player.isGrounded) m_StateMachine.ChangeState(EState.Idle);
         }
     }
 }
