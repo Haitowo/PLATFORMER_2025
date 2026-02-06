@@ -34,9 +34,9 @@ namespace Com.IsartDigital.RainbowRage.Controller.State
             base.FixedUpdate();
             m_Player.rigidBody2D.linearVelocityX = 0f;
 
-            if (m_Player.isGrounded) m_StateMachine.ChangeState(EState.Idle);
+            if (m_Player.playerCollision.IsGrounded) m_StateMachine.ChangeState(EState.Idle);
 
-            m_Player.CheckLayers(m_Player.rigidBody2D.position, Vector2.down, m_Player.layersToCheck);
+            m_Player.playerCollision.CheckLayers(m_Player.rigidBody2D.position, Vector2.down, m_Player.playerCollision.layersToCheck);
         }
 
         public override void OnExit()

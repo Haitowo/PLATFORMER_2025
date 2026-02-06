@@ -28,7 +28,7 @@ namespace Com.IsartDigital.RainbowRage.Controller.State
         {
             base.Update();
 
-            if (InputManager.IsJumping && m_Player.isGrounded) m_StateMachine.ChangeState(EState.Jump);
+            if (InputManager.IsJumping && m_Player.playerCollision.IsGrounded) m_StateMachine.ChangeState(EState.Jump);
         }
 
         public override void FixedUpdate()
@@ -36,7 +36,7 @@ namespace Com.IsartDigital.RainbowRage.Controller.State
             base.FixedUpdate();
             
             m_Player.Charge();
-            m_Player.CheckLayers(m_Player.GetFrontRayOrigin(), m_Player.IsFacingRight ? Vector2.right : Vector2.left, m_Player.layersToCheck);
+            m_Player.playerCollision.CheckLayers(m_Player.playerCollision.GetFrontRayOrigin(), m_Player.IsFacingRight ? Vector2.right : Vector2.left, m_Player.playerCollision.layersToCheck);
         }
 
         public override void OnExit()

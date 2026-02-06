@@ -28,7 +28,7 @@ namespace Com.IsartDigital.RainbowRage.Controller.State
                 return;
             }
 
-            if (!m_Player.isGrounded) m_StateMachine.ChangeState(EState.Fall);
+            if (!m_Player.playerCollision.IsGrounded) m_StateMachine.ChangeState(EState.Fall);
             else if(InputManager.IsJumping) m_StateMachine.ChangeState(EState.Jump);
         }
 

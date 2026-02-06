@@ -1,4 +1,3 @@
-using Com.IsartDigital.RainbowRage.Manager;
 using System.Collections.Generic;
 using UnityEngine;
 
@@ -40,6 +39,8 @@ namespace Com.IsartDigital.RainbowRage.Controller.State
 
             _CurrentState = _States[pNewState];
             _CurrentState.OnEnter();
+
+            Debug.Log(pNewState.ToString());
         }
 
         public void Update()
