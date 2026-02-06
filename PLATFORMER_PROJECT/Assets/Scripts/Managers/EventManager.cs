@@ -2,44 +2,60 @@ using System;
 using System.Xml.Linq;
 using UnityEngine;
 
-public class EventManager : MonoBehaviour
+
+// Author : Ma�tson PIERRE
+
+namespace Com.IsartDigital.RainbowRage.Manager
 {
-    private static EventManager _Instance;
-    private const string NAME = "EventManager";
-    private const string ERROR_MESSAGE = "Another EventManager instance has been detected and destroyed.";
-
-    public Action<GameObject> onStartGameButtonPress;
-    public Action<int> onLoadLevelButtonPress;
-    public Action onSettingsButtonPress;
-    public Action onExitMenuButtonPress;
-    public Action onLevelRestartButtonPress;
-    public Action onPause;
-    public Action onPlayerLoggedIn;
-    
-
-    private void Awake()
+    public class EventManager : MonoBehaviour
     {
-       CheckInstance();
-    }
-    
-    private void CheckInstance()
-    {
-        if (_Instance != null && _Instance == this)
+        private static EventManager _Instance;
+        private const string NAME = "EventManager";
+        private const string ERROR_MESSAGE = "Another EventManager instance has been detected and destroyed.";
+
+        public Action<GameObject> onShowMenuButtonPress;
+        public Action<int> onLoadLevelButtonPress;
+        public Action onSettingsButtonPress;
+        public Action onExitMenuButtonPress;
+        public Action<GameObject, GameObject> onReturnToMenuPress;
+        public Action onLevelRestartButtonPress;
+        public Action<GameObject, int> onRestartLevelRequest;
+        public Action<GameObject> onHudSpawn;
+        public Action onPause;
+        public Action onPlayerLoggedIn;
+        public Action onCollectibleCollected;
+        public Action onGraphicTrigger;
+        public Action<Collider2D> onPlayerDestroyObstacle;
+        public Action onPlayerDied;
+        public Action<Vector2> onPlayerCollideCheckpoints;
+        public Action onPlayerCharging;
+        public Action onPlayerStopCharging;
+
+        private void Awake()
         {
-            Destroy(gameObject);
-            Debug.LogError(ERROR_MESSAGE);
+            CheckInstance();
         }
-        else _Instance = this;
-    }
 
-    public static EventManager GetInstance()
-    {
-        if (_Instance == null) _Instance = new GameObject(NAME).AddComponent<EventManager>();
-        return _Instance;
-    }
+        private void CheckInstance()
+        {
+            if (_Instance != null && _Instance == this)
+            {
+                Destroy(gameObject);
+                Debug.LogError(ERROR_MESSAGE);
+            }
+            else _Instance = this;
+        }
 
-    private void OnDisable()
-    {
-        _Instance = null;
+        public static EventManager GetInstance()
+
+        {
+            if (_Instance == null) _Instance = new GameObject(NAME).AddComponent<EventManager>();
+            return _Instance;
+        }
+
+        private void OnDisable()
+        {
+            _Instance = null;
+        }
     }
 }

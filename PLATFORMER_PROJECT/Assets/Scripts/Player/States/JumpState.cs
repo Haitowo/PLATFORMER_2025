@@ -20,8 +20,6 @@ namespace Com.IsartDigital.RainbowRage.Controller.State
         public override void Update()
         {
             base.Update();
-
-            if(!InputManager.IsJumping) m_StateMachine.ChangeState(EState.Fall);
         }
 
         public override void FixedUpdate()
@@ -30,7 +28,10 @@ namespace Com.IsartDigital.RainbowRage.Controller.State
 
             Jump();
 
-            m_Player.Move();
+            if (!InputManager.IsCharging)
+            {
+                m_Player.Move();
+            }
         }
 
         public override void OnExit()
@@ -40,11 +41,15 @@ namespace Com.IsartDigital.RainbowRage.Controller.State
 
         private void Jump()
         {
-            float lCurrentVelocity = Vector2.Dot(m_Player.rigidBody2D.linearVelocity, Vector2.up);
-            if(lCurrentVelocity > 0)
-                m_Player.rigidBody2D.linearVelocity -= Vector2.up * lCurrentVelocity;
-
-            m_Player.rigidBody2D.linearVelocity += Vector2.up * m_Player.jumpForce;
+            m_Player.rigidBody2D.linearVelocity = new Vector2(m_Player.rigidBody2D.linearVelocity.x, m_Player.jumpForce);
+            if (InputManager.IsCharging)
+            {
+                m_StateMachine.ChangeState(EState.Charge);
+            }
+            else
+            {
+                m_StateMachine.ChangeState(EState.Fall);
+            }
         }
     }
 }

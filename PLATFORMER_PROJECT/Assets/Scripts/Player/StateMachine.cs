@@ -1,3 +1,4 @@
+using Com.IsartDigital.RainbowRage.Manager;
 using System.Collections.Generic;
 using UnityEngine;
 
@@ -6,7 +7,7 @@ using UnityEngine;
 
 namespace Com.IsartDigital.RainbowRage.Controller.State
 {
-    public enum EState { None, Idle, Walk, Jump, Fall }
+    public enum EState { None, Idle, Walk, Jump, Fall, GroundSmash, Charge }
     
     public class StateMachine
     {
@@ -20,7 +21,9 @@ namespace Com.IsartDigital.RainbowRage.Controller.State
                 { EState.Idle, new IdleState(pPlayer, this, pAnimator) },
                 { EState.Walk, new WalkState(pPlayer, this, pAnimator) },
                 { EState.Jump, new JumpState(pPlayer, this, pAnimator) },
-                { EState.Fall, new FallState(pPlayer, this, pAnimator) }
+                { EState.Fall, new FallState(pPlayer, this, pAnimator) },
+                { EState.Charge, new ChargeState(pPlayer, this, pAnimator) },
+                { EState.GroundSmash, new GroundSmashState(pPlayer, this, pAnimator) }
             };
         }
 
@@ -32,6 +35,7 @@ namespace Com.IsartDigital.RainbowRage.Controller.State
 
         public void ChangeState(EState pNewState)
         {
+            if (_CurrentState == _States[pNewState]) return;
             _CurrentState.OnExit();
 
             _CurrentState = _States[pNewState];
