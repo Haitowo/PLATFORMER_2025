@@ -29,6 +29,9 @@ namespace Com.IsartDigital.RainbowRage.Other
         //PREFAB NAMES
         public const string PC_HUD = "PC HUD(Clone)";
         public const string MOBILE_HUD = "MobileHUD(Clone)";
+        public const string LEVEL_ONE_NAME = "LVL1_PROTO(Clone)";
+        public const string LEVEL_TWO_NAME = "LVL2_PROTO(Clone)";
+
 
     }
 }
