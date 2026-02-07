@@ -61,7 +61,6 @@ namespace Com.IsartDigital.RainbowRage.Login
             {
                 lJson = File.ReadAllText(_DataPath);
                 UserSave = JsonConvert.DeserializeObject<Dictionary<string, DataSave>>(lJson);
-                if (UserSave.TryGetValue(KEY_PLAYER, out DataSave lData)) Debug.Log(PRINT_MESSAGE + lData.Position);
             }
             else File.Create(_DataPath);
         }
