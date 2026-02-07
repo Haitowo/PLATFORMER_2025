@@ -6,7 +6,7 @@ using UnityEngine;
 
 namespace Com.IsartDigital.RainbowRage.Controller.State
 {
-    public class WalkState : BaseState
+    public class WalkState : SuperGroundState
     {
         public WalkState(PlayerController pPlayer, StateMachine pStateMachine, Animator pAnimator) : base(pPlayer, pStateMachine, pAnimator) {}
 
@@ -14,24 +14,16 @@ namespace Com.IsartDigital.RainbowRage.Controller.State
         {
             base.OnEnter();
 
-            Debug.Log("WALK");
             m_Animator.SetBool("IsMoving", true);
         }
 
         public override void Update()
         {
             base.Update();
+
             if (InputManager.Movement.x == 0) m_StateMachine.ChangeState(EState.Idle);
 
-            if (InputManager.IsCharging)
-            {
-                m_StateMachine.ChangeState(EState.Charge);
-                return;
-            }
-
-            if (!m_Player.physics.IsGrounded) m_StateMachine.ChangeState(EState.Fall);
-            else if(InputManager.IsJumping) m_StateMachine.ChangeState(EState.Jump);
-
+            if (InputManager.IsCharging) m_StateMachine.ChangeState(EState.Charge);
         }
 
         public override void FixedUpdate()

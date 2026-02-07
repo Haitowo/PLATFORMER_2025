@@ -6,22 +6,19 @@ using UnityEngine;
 
 namespace Com.IsartDigital.RainbowRage.Controller.State
 {
-    public class JumpState : BaseState
+    public class JumpState : SuperInAirState
     {
         public JumpState(PlayerController pPlayer, StateMachine pStateMachine, Animator pAnimator) : base(pPlayer, pStateMachine, pAnimator) {}
 
         public override void OnEnter()
         {
             base.OnEnter();
-            
-            Debug.Log("JUMP");
 
             m_Player.physics.velocity.y = m_Player.jumpForce;
         }
 
         public override void Update()
         {
-            base.Update();
             if(m_Player.physics.velocity.magnitude <= 0.1f) m_StateMachine.ChangeState(EState.Fall);
         }
 
@@ -29,15 +26,7 @@ namespace Com.IsartDigital.RainbowRage.Controller.State
         {
             base.FixedUpdate();
 
-            // Jump();
-            
-
-            
-
-            if (!InputManager.IsCharging)
-            {
-                m_Player.Move();
-            }
+            if (!InputManager.IsCharging) m_Player.Move();
         }
 
         public override void OnExit()
@@ -45,17 +34,17 @@ namespace Com.IsartDigital.RainbowRage.Controller.State
             base.OnExit();
         }
 
-        private void Jump()
-        {
-            m_Player.rigidBody2D.linearVelocity = new Vector2(m_Player.rigidBody2D.linearVelocity.x, m_Player.jumpForce);
-            if (InputManager.IsCharging)
-            {
-                m_StateMachine.ChangeState(EState.Charge);
-            }
-            else
-            {
-                m_StateMachine.ChangeState(EState.Fall);
-            }
-        }
+        // private void Jump()
+        // {
+        //     m_Player.rigidBody2D.linearVelocity = new Vector2(m_Player.rigidBody2D.linearVelocity.x, m_Player.jumpForce);
+        //     if (InputManager.IsCharging)
+        //     {
+        //         m_StateMachine.ChangeState(EState.Charge);
+        //     }
+        //     else
+        //     {
+        //         m_StateMachine.ChangeState(EState.Fall);
+        //     }
+        // }
     }
 }
