@@ -6,8 +6,10 @@ namespace Com.IsartDigital.RainbowRage.Gameplay.ModularCam
     [RequireComponent(typeof(Camera))]
     public class ModularCamera : MonoBehaviour
     {
+        [SerializeField] private Camera _Camera;
         [Header("Target")]
-        [SerializeField] private Transform target;
+        [SerializeField] private Transform _Target;
+        [SerializeField] private float _TargetZoom;
 
         [Header("Modules")]
         [SerializeField] public CameraOffsetModule offsetModule;
@@ -21,7 +23,9 @@ namespace Com.IsartDigital.RainbowRage.Gameplay.ModularCam
 
         private Vector3 _Velocity;
 
-        private Vector3 _Target;
+        private Vector3 _TargetPos;
+
+        private float _Zoom;
 
         [Header("Effects")]
         [SerializeField] private ParticleSystem _SpeedFX;
@@ -40,30 +44,44 @@ namespace Com.IsartDigital.RainbowRage.Gameplay.ModularCam
 
             if (lockModule != null && lockModule.IsLocked)
             {
-                _Target = lockModule.LockedPosition
+                _TargetPos = lockModule.LockedPosition
                     .WithZ(zPosition)
                     + shakeModule.CurrentOffset;
-                Vector3 lPos = smoothingModule != null ? smoothingModule.Smooth(transform.position, _Target) : _Target;
+                Vector3 lPos = smoothingModule != null ? smoothingModule.Smooth(transform.position, _TargetPos) : _TargetPos;
 
                 transform.position = (lPos + shakeModule.CurrentOffset).WithZ(zPosition);
                 return;
             }
 
-            if (target == null) return;
+            if (_Target == null) return;
 
-            _Target = target.position;
+            _TargetPos = _Target.position;
+            _Zoom = _TargetZoom;
 
             if (offsetModule != null)
-                _Target += offsetModule.CurrentOffset;
+            {
+                _TargetPos += offsetModule.CurrentOffset;
+            }
 
-            Vector3 finalPos = smoothingModule != null ? smoothingModule.Smooth(transform.position, _Target) : _Target;
+            Vector3 finalPos = smoothingModule != null ? smoothingModule.Smooth(transform.position, _TargetPos) : _TargetPos;
+
+            float lZoom = smoothingModule != null ? smoothingModule.SmoothZoom(_Camera.orthographicSize, _Zoom) : _Zoom;
 
             transform.position = (finalPos + shakeModule.CurrentOffset).WithZ(zPosition);
+            _Camera.orthographicSize = lZoom;
         }
 
 
-        public void SetTarget(Transform pTarget) => target = pTarget;
+        public void SetTarget(Transform pTarget)
+        {
+            _Target = pTarget;
+        }
 
+
+        public void SetZoom(float pZoom)
+        {
+            _TargetZoom = pZoom;
+        }
 
         public void Shake(float pAmplitude)
         {
