@@ -3946,6 +3946,14 @@ PrefabInstance:
       value: 
       objectReference: {fileID: 776483769}
     - target: {fileID: 5630569193655514628, guid: 1899d19fc38e0074e9ff69279cb67039, type: 3}
+      propertyPath: _Camera
+      value: 
+      objectReference: {fileID: 1863759163}
+    - target: {fileID: 5630569193655514628, guid: 1899d19fc38e0074e9ff69279cb67039, type: 3}
+      propertyPath: _Target
+      value: 
+      objectReference: {fileID: 776483769}
+    - target: {fileID: 5630569193655514628, guid: 1899d19fc38e0074e9ff69279cb67039, type: 3}
       propertyPath: _SpeedFX
       value: 
       objectReference: {fileID: 411123311}
@@ -3957,6 +3965,10 @@ PrefabInstance:
       propertyPath: lockModule
       value: 
       objectReference: {fileID: 1863759157}
+    - target: {fileID: 5630569193655514628, guid: 1899d19fc38e0074e9ff69279cb67039, type: 3}
+      propertyPath: _TargetZoom
+      value: 6
+      objectReference: {fileID: 0}
     - target: {fileID: 5630569193655514628, guid: 1899d19fc38e0074e9ff69279cb67039, type: 3}
       propertyPath: playerController
       value: 
@@ -19504,6 +19516,11 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 2afba83ceb4d9314aac369ece690e875, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+--- !u!20 &1863759163 stripped
+Camera:
+  m_CorrespondingSourceObject: {fileID: 8335366193566743991, guid: 1899d19fc38e0074e9ff69279cb67039, type: 3}
+  m_PrefabInstance: {fileID: 401717637}
+  m_PrefabAsset: {fileID: 0}
 --- !u!1001 &1867233818
 PrefabInstance:
   m_ObjectHideFlags: 0
