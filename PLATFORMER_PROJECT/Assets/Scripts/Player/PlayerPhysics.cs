@@ -1,3 +1,5 @@
+using Com.IsartDigital.RainbowRage.Manager;
+using Com.IsartDigital.RainbowRage.Other;
 using UnityEngine;
 
 // Author : Arnaud PARTAKELIDIS - Isart DIGITAL
@@ -16,6 +18,9 @@ namespace Com.IsartDigital.RainbowRage.Controller
         [SerializeField] private float _CollisionBoundsOffset = 0.05f;
         
         private CapsuleCollider2D _CapsuleCollider;
+        private PlayerController _PlayerController;
+        private EventManager _EventManager => EventManager.GetInstance();
+        private HitStopManager _HitStopManager => HitStopManager.Instance;
         
         public bool IsGrounded { get; private set; }
         public bool HitLeft { get; private set; }
@@ -23,10 +28,16 @@ namespace Com.IsartDigital.RainbowRage.Controller
         public bool HitCeiling { get; private set; }
         
         public Vector2 velocity;
+        public LayerMask layersToCheck = (1 << (int)ELayers.OBSTACLE) | (1 << (int)ELayers.KILLZONE);
+
+        private const float OBSTACLE_DISTANCE_DESTRUCTION = .7f;
+        private const float SHAKE_POWER = .3f;
+        private const float FRAME_STOP_POWER = .05f;
 
         private void Awake()
         {
             _CapsuleCollider = GetComponent<CapsuleCollider2D>();
+            _PlayerController = GetComponent<PlayerController>();
         }
 
         private void Update()
@@ -109,6 +120,47 @@ namespace Com.IsartDigital.RainbowRage.Controller
         private void Move(float pDeltaTime)
         {
             transform.Translate(velocity * pDeltaTime);
+        }
+
+        private RaycastHit2D RaycastCheck(Vector2 pOrigin, Vector2 pDirection, LayerMask pLayer) => Physics2D.Raycast(pOrigin, pDirection, OBSTACLE_DISTANCE_DESTRUCTION, pLayer);
+    
+        public void CheckLayers(Vector2 pOrigin, Vector2 pDirection, LayerMask pLayer)
+        {
+            RaycastHit2D lHit = RaycastCheck(pOrigin, pDirection, pLayer);
+
+            if (!lHit) return;
+
+            int lHitLayer = lHit.collider.gameObject.layer;
+
+            switch ((ELayers)lHitLayer)
+            {
+                case ELayers.OBSTACLE:
+                    _EventManager.onPlayerDestroyObstacle?.Invoke(lHit.collider);
+                    _PlayerController.Camera.Shake(SHAKE_POWER);
+                    _HitStopManager.HitStop(FRAME_STOP_POWER);
+                    break;
+                case ELayers.KILLZONE:
+                    _EventManager.onPlayerDied?.Invoke();
+                    break;
+                default:
+                    break;
+            }
+        }
+
+        public Vector2 GetFrontRayOrigin()
+        {
+            Bounds lBounds = _CapsuleCollider.bounds;
+
+            float lX = _PlayerController.IsFacingRight ? lBounds.max.x : lBounds.min.x;
+            float lY = lBounds.center.y;
+
+            return new Vector2(lX, lY);
+        }
+
+        private void OnTriggerEnter2D(Collider2D pCollision)
+        {
+            if (pCollision.CompareTag(Utils.CHECKPOINT_TAG))
+                _EventManager.onPlayerCollideCheckpoints?.Invoke(transform.position);
         }
     }
 }
