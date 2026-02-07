@@ -30,6 +30,7 @@ namespace Com.IsartDigital.RainbowRage.Controller
 
         private Vector3 _PreviousPosition, _CurrentPosition;
         
+        public bool IsObstacleGrounded { get; private set; }
         public bool IsGrounded { get; private set; }
         public bool HitLeft { get; private set; }
         public bool HitRight { get; private set; }
@@ -85,10 +86,20 @@ namespace Com.IsartDigital.RainbowRage.Controller
             Vector2 lLeftGround = new Vector2(pBounds.min.x + _CollisionBoundsOffset, pBounds.min.y);
             Vector2 lRightGround = new Vector2(pBounds.max.x - _CollisionBoundsOffset, pBounds.min.y);
             
-            IsGrounded = Physics2D.Raycast(lLeftGround, Vector2.down, _GroundCheckDistance, _GroundLayer) ||
-                        Physics2D.Raycast(lRightGround, Vector2.down, _GroundCheckDistance, _GroundLayer);
+            RaycastHit2D lLeftHitInfo = Physics2D.Raycast(lLeftGround, Vector2.down, _GroundCheckDistance, _GroundLayer);
+            RaycastHit2D lRightHitInfo = Physics2D.Raycast(lRightGround, Vector2.down, _GroundCheckDistance, _GroundLayer);
+
+            IsGrounded = lLeftHitInfo.collider != null || lRightHitInfo.collider != null;
+
+            if (!IsGrounded) return;
+
+            if ((lLeftHitInfo.collider != null && (ELayers)lLeftHitInfo.collider.gameObject.layer == ELayers.OBSTACLE) ||
+            (lRightHitInfo.collider != null && (ELayers)lRightHitInfo.collider.gameObject.layer == ELayers.OBSTACLE))
+            {
+                if (_PlayerController.stateMachine.CheckCurrentState(State.EState.GroundSmash)) return;
+            }
             
-            if (IsGrounded && velocity.y <= 0) velocity.y = 0;
+            if (velocity.y <= 0) velocity.y = 0;
         }
 
         private void CeilingDetection(Bounds pBounds)

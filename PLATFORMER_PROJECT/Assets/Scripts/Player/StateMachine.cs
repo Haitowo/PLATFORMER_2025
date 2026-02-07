@@ -43,6 +43,11 @@ namespace Com.IsartDigital.RainbowRage.Controller.State
             Debug.Log(pNewState.ToString());
         }
 
+        public bool CheckCurrentState(EState pStateToCheck)
+        {
+            return _CurrentState == _States[pStateToCheck];
+        }
+
         public void Update()
         {
             _CurrentState?.Update();
