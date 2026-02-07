@@ -15,6 +15,8 @@ namespace Com.IsartDigital.RainbowRage.Controller.State
         {
             base.OnEnter();
 
+            m_Animator.SetBool("IsGroundSmash", true);
+
             m_Player.GroundSmash();
         }
 
@@ -34,6 +36,8 @@ namespace Com.IsartDigital.RainbowRage.Controller.State
         public override void OnExit()
         {
             base.OnExit();
+
+            m_Animator.SetBool("IsGroundSmash", false);
         }
     }
 }

@@ -34,7 +34,7 @@ namespace Com.IsartDigital.RainbowRage.Controller
         [Header("References")]
         [SerializeField] private Animator _Animator;
         [SerializeField] private GameObject _Visual;
-        private StateMachine _StateMachine;
+        public StateMachine stateMachine;
         public PlayerPhysics physics;
 
         private bool _IsFacingRight = true, _IsRotating;
@@ -51,19 +51,19 @@ namespace Com.IsartDigital.RainbowRage.Controller
             _OriginParent = transform.parent;
             physics = GetComponent<PlayerPhysics>();
             
-            _StateMachine = new StateMachine(this, _Animator);
-            _StateMachine.InitState(EState.Idle);
+            stateMachine = new StateMachine(this, _Animator);
+            stateMachine.InitState(EState.Idle);
         }
 
         private void Update()
         {
-            _StateMachine?.Update();
+            stateMachine?.Update();
             _Camera.offsetModule.UpdateDirection(physics.velocity);
         }
 
         private void FixedUpdate()
         {
-            _StateMachine?.FixedUpdate();
+            stateMachine?.FixedUpdate();
 
             _PlatformRay = Physics2D.Raycast(transform.position - new Vector3(0, transform.localScale.y / 2.01f), Vector2.down, 0.1f, LayerMask.GetMask("Ground"));
             if (_PlatformRay && _PlatformRay.collider.gameObject.CompareTag("MovingPlatform"))
