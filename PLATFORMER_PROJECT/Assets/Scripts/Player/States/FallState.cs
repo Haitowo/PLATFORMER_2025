@@ -28,13 +28,15 @@ namespace Com.IsartDigital.RainbowRage.Controller.State
                 m_StateMachine.ChangeState(EState.GroundSmash);
                 return;
             }
+
+            if (m_Player.physics.IsGrounded) m_StateMachine.ChangeState(EState.Idle);
         }
 
         public override void FixedUpdate()
         {
             base.FixedUpdate();
 
-            ComputeGravity();
+            // ComputeGravity();
 
             m_Player.Move();
         }

@@ -1,7 +1,6 @@
 using Com.IsartDigital.RainbowRage.Controller.State;
 using Com.IsartDigital.RainbowRage.Gameplay.ModularCam;
 using Com.IsartDigital.RainbowRage.Manager;
-using Com.IsartDigital.RainbowRage.Other;
 using System.Collections;
 using UnityEngine;
 
@@ -12,67 +11,53 @@ namespace Com.IsartDigital.RainbowRage.Controller
 {
     public class PlayerController : MonoBehaviour
     {
-        [Header("Camera")]
+        [Header("Global")]
+        [Range(1f, 100f)] public float moveSpeed = 12.5f;
+        [SerializeField] private float _TurnSpeed = 1f;
         [SerializeField] private ModularCamera _Camera;
         public ModularCamera Camera { get => _Camera; private set => _Camera = value; }
-
-        [Header("Walk")]
-        [Range(1f, 100f)] public float moveSpeed = 12.5f;
-        [Range(0.25f, 50f)] public float groundAccelerationLerpSpeed = 5f;
-        [Range(0.25f, 50f)] public float airAccelerationLerpSpeed = 5f;
-        [SerializeField] private float _TurnSpeed = 1f;
 
         [Header("Charge")]
         [Range(0.25f, 50f)] public float maxChargeSpeed = 25f;
         [Range(0.25f, 500f)] public float speedDecay = 5f;
         [Range(0.25f, 500f)] public float speedAccel = 5f;
         [Range(0.25f, 50f)] public float minChargeSpeed = 3f;
-        private float currentChargeAcceleration;
-        
         [HideInInspector] public Vector2 currentChargeDirection;
-
-        [Header("Jump")]
-        public float jumpForce = 8.5f;
-
-        [Header("Gravity")]
-        public float gravityStrength = 9.81f;
-        public Vector2 gravityDirection = Vector2.down;
-        public float maxFallSpeed = 20f;
-
-        [Header("References")]
-        [SerializeField] private Animator _Animator;
-        [SerializeField] private GameObject _Visual;
-        public Rigidbody2D rigidBody2D;
+        private float currentChargeAcceleration;
 
         [Header("GroundSmash")]
         public float groundSmashStrength = 400f;
 
+        [Header("Jump")]
+        public float jumpForce = 8.5f;
+
+        [Header("References")]
+        [SerializeField] private Animator _Animator;
+        [SerializeField] private GameObject _Visual;
         private StateMachine _StateMachine;
-        public Vector2 _MoveVelocity;
+        public PlayerPhysics physics;
 
         private bool _IsFacingRight = true, _IsRotating;
         public bool IsFacingRight => _IsFacingRight;
-
-        public PlayerCollision playerCollision;
 
         private bool _IsFXAlreaydyPlayed;
         private RaycastHit2D _PlatformRay;
         private Transform _OriginParent;
         private EventManager _EventManager => EventManager.GetInstance();
 
-        private void Awake()
+        private void Start()
         {
+            _OriginParent = transform.parent;
+            physics = GetComponent<PlayerPhysics>();
+            
             _StateMachine = new StateMachine(this, _Animator);
             _StateMachine.InitState(EState.Idle);
-            _OriginParent = transform.parent;
-
-            playerCollision = GetComponent<PlayerCollision>();
         }
 
         private void Update()
         {
             _StateMachine?.Update();
-            _Camera.offsetModule.UpdateDirection(_MoveVelocity);
+            _Camera.offsetModule.UpdateDirection(physics.velocity);
         }
 
         private void FixedUpdate()
@@ -90,27 +75,12 @@ namespace Com.IsartDigital.RainbowRage.Controller
             }
         }
 
-        
-
         public void Move()
         {
             if (_IsFacingRight && InputManager.Movement.x < 0) TurnPlayer(false);
             else if (!_IsFacingRight && InputManager.Movement.x > 0) TurnPlayer(true);
-
-            if (InputManager.Movement != Vector2.zero)
-            {
-                Vector2 lTargetVelocity = new Vector2(InputManager.Movement.x, 0f) * moveSpeed;
-                _MoveVelocity = Vector2.Lerp(_MoveVelocity, lTargetVelocity,
-                    playerCollision.IsGrounded ? groundAccelerationLerpSpeed : airAccelerationLerpSpeed * Time.fixedDeltaTime);
-
-                rigidBody2D.linearVelocity = new Vector2(_MoveVelocity.x, rigidBody2D.linearVelocity.y);
-            }
-            else if (InputManager.Movement == Vector2.zero)
-            {
-                rigidBody2D.linearVelocity = new Vector2(0f, rigidBody2D.linearVelocity.y);
-
-                if (rigidBody2D.linearVelocity.x == 0f && playerCollision.IsGrounded) _StateMachine.ChangeState(EState.Idle);
-            }
+            
+            physics.velocity = new Vector2(InputManager.Movement.x * moveSpeed, physics.velocity.y);
         }
 
         private void TurnPlayer(bool pTurnRight)
@@ -120,44 +90,6 @@ namespace Com.IsartDigital.RainbowRage.Controller
                 _IsFacingRight = pTurnRight;
                 StartCoroutine(SmoothRotate(pTurnRight));
             }
-        }
-
-        public void Charge()
-        {
-            if (_IsFacingRight)
-                currentChargeDirection = Vector2.right;
-            else
-                currentChargeDirection = Vector2.left;
-
-            if (InputManager.IsCharging)
-                currentChargeAcceleration = currentChargeDirection.x * speedAccel;
-            else
-                currentChargeAcceleration = -currentChargeDirection.x * speedDecay;
-
-
-            rigidBody2D.linearVelocityX += currentChargeAcceleration * Time.fixedDeltaTime * Time.fixedDeltaTime;
-            rigidBody2D.linearVelocity = Vector2.ClampMagnitude(rigidBody2D.linearVelocity, maxChargeSpeed);
-
-            if (!InputManager.IsCharging && Mathf.Abs(rigidBody2D.linearVelocityX) < minChargeSpeed)
-            {
-                _StateMachine.ChangeState(EState.Walk);
-            }
-
-            if (!playerCollision.IsGrounded)
-            {
-                Vector2 lGravity = gravityDirection.normalized * gravityStrength * Time.fixedDeltaTime;
-                rigidBody2D.linearVelocity += lGravity;
-
-                float lSpeedInGravityDirection = Vector2.Dot(rigidBody2D.linearVelocity, gravityDirection.normalized);
-
-                if (lSpeedInGravityDirection > maxFallSpeed)
-                    rigidBody2D.linearVelocity -= gravityDirection.normalized * (lSpeedInGravityDirection - maxFallSpeed);
-            }
-
-            if (!_IsFXAlreaydyPlayed)
-                _EventManager.onPlayerCharging?.Invoke();
-
-            _IsFXAlreaydyPlayed = !_IsFXAlreaydyPlayed;
         }
 
         private IEnumerator SmoothRotate(bool pTurnRight)
@@ -184,11 +116,45 @@ namespace Com.IsartDigital.RainbowRage.Controller
             _IsRotating = false;
         }
 
-        public void GroundSmash() => rigidBody2D.linearVelocity = gravityDirection * groundSmashStrength * Time.fixedDeltaTime;
+        public void Charge()
+        {
+            // if (_IsFacingRight)
+            //     currentChargeDirection = Vector2.right;
+            // else
+            //     currentChargeDirection = Vector2.left;
 
-        
+            // if (InputManager.IsCharging)
+            //     currentChargeAcceleration = currentChargeDirection.x * speedAccel;
+            // else
+            //     currentChargeAcceleration = -currentChargeDirection.x * speedDecay;
 
-        public void DisableVFX() => _EventManager.onPlayerStopCharging?.Invoke();
-        
+
+            // rigidBody2D.linearVelocityX += currentChargeAcceleration * Time.fixedDeltaTime * Time.fixedDeltaTime;
+            // rigidBody2D.linearVelocity = Vector2.ClampMagnitude(rigidBody2D.linearVelocity, maxChargeSpeed);
+
+            // if (!InputManager.IsCharging && Mathf.Abs(rigidBody2D.linearVelocityX) < minChargeSpeed)
+            // {
+            //     _StateMachine.ChangeState(EState.Walk);
+            // }
+
+            // if (!playerCollision.IsGrounded)
+            // {
+            //     Vector2 lGravity = gravityDirection.normalized * gravityStrength * Time.fixedDeltaTime;
+            //     rigidBody2D.linearVelocity += lGravity;
+
+            //     float lSpeedInGravityDirection = Vector2.Dot(rigidBody2D.linearVelocity, gravityDirection.normalized);
+
+            //     if (lSpeedInGravityDirection > maxFallSpeed)
+            //         rigidBody2D.linearVelocity -= gravityDirection.normalized * (lSpeedInGravityDirection - maxFallSpeed);
+            // }
+
+            // if (!_IsFXAlreaydyPlayed)
+            //     _EventManager.onPlayerCharging?.Invoke();
+
+            // _IsFXAlreaydyPlayed = !_IsFXAlreaydyPlayed;
+        }
+
+        public void GroundSmash() => physics.velocity = Vector2.down * groundSmashStrength * Time.fixedDeltaTime;
+        public void DisableVFX() => _EventManager.onPlayerStopCharging?.Invoke();   
     }
 }

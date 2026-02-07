@@ -15,18 +15,24 @@ namespace Com.IsartDigital.RainbowRage.Controller.State
             base.OnEnter();
             
             Debug.Log("JUMP");
+
+            m_Player.physics.velocity.y = m_Player.jumpForce;
         }
 
         public override void Update()
         {
             base.Update();
+            if(m_Player.physics.velocity.magnitude <= 0.1f) m_StateMachine.ChangeState(EState.Fall);
         }
 
         public override void FixedUpdate()
         {
             base.FixedUpdate();
 
-            Jump();
+            // Jump();
+            
+
+            
 
             if (!InputManager.IsCharging)
             {

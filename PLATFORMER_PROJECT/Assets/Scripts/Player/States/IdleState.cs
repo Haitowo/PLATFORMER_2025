@@ -13,17 +13,21 @@ namespace Com.IsartDigital.RainbowRage.Controller.State
         public override void OnEnter()
         {
             base.OnEnter();
+            m_Player.physics.velocity = Vector2.zero;
 
             Debug.Log("IDLE");
             m_Animator.SetBool("IsMoving", false);
             m_Animator.SetBool("IsFalling", false);
 
             m_Player.DisableVFX();
+
         }
 
         public override void Update()
         {
             base.Update();
+
+            // Debug.Log("aa");
 
             if (InputManager.IsCharging)
             {
@@ -31,11 +35,15 @@ namespace Com.IsartDigital.RainbowRage.Controller.State
                 return;
             }
 
+            // Debug.Log(InputManager.Movement.x != 0);
+
             if (InputManager.Movement.x != 0) m_StateMachine.ChangeState(EState.Walk);
-            else if(!m_Player.playerCollision.IsGrounded) m_StateMachine.ChangeState(EState.Fall);
+
+
+            if(!m_Player.physics.IsGrounded) m_StateMachine.ChangeState(EState.Fall);
             else if(InputManager.IsJumping) m_StateMachine.ChangeState(EState.Jump);
             
-            if(!m_Player.playerCollision.IsGrounded && InputManager.IsDoingGroundSmash) m_StateMachine.ChangeState(EState.GroundSmash);
+            if(!m_Player.physics.IsGrounded && InputManager.IsDoingGroundSmash) m_StateMachine.ChangeState(EState.GroundSmash);
             
         }
 

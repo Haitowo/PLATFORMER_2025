@@ -1,9 +1,114 @@
 using UnityEngine;
 
+// Author : Arnaud PARTAKELIDIS - Isart DIGITAL
+// DATE : 06/02/2026 - Beginning of the class
+
 namespace Com.IsartDigital.RainbowRage.Controller
 {
     public class PlayerPhysics : MonoBehaviour
     {
+        [Header("Physics")]
+        [SerializeField] private float _DefaultGravityStrength = -9.81f;
         
+        [Header("Collision")]
+        [SerializeField] private LayerMask _GroundLayer;
+        [SerializeField] private float _GroundCheckDistance = 0.1f;
+        [SerializeField] private float _CollisionBoundsOffset = 0.05f;
+        
+        private CapsuleCollider2D _CapsuleCollider;
+        
+        public bool IsGrounded { get; private set; }
+        public bool HitLeft { get; private set; }
+        public bool HitRight { get; private set; }
+        public bool HitCeiling { get; private set; }
+        
+        public Vector2 velocity;
+
+        private void Awake()
+        {
+            _CapsuleCollider = GetComponent<CapsuleCollider2D>();
+        }
+
+        private void Update()
+        {
+            float lDeltaTime = Time.deltaTime;
+
+            CheckCollisions();
+            ApplyGravity(lDeltaTime);
+            Move(lDeltaTime);
+        }
+        
+        private void CheckCollisions()
+        {
+            Bounds lBounds = _CapsuleCollider.bounds;
+            
+            GroundDetection(lBounds);
+            CeilingDetection(lBounds);
+            WallsDetection(lBounds);
+        }
+
+        private void GroundDetection(Bounds pBounds)
+        {
+            Vector2 lLeftGround = new Vector2(pBounds.min.x + _CollisionBoundsOffset, pBounds.min.y);
+            Vector2 lRightGround = new Vector2(pBounds.max.x - _CollisionBoundsOffset, pBounds.min.y);
+            
+            IsGrounded = Physics2D.Raycast(lLeftGround, Vector2.down, _GroundCheckDistance, _GroundLayer) ||
+                        Physics2D.Raycast(lRightGround, Vector2.down, _GroundCheckDistance, _GroundLayer);
+            
+            if (IsGrounded && velocity.y <= 0) velocity.y = 0;
+        }
+
+        private void CeilingDetection(Bounds pBounds)
+        {
+            if (velocity.y > 0)
+            {
+                Vector2 lLeftCeiling = new Vector2(pBounds.min.x + _CollisionBoundsOffset, pBounds.max.y);
+                Vector2 lRightCeiling = new Vector2(pBounds.max.x - _CollisionBoundsOffset, pBounds.max.y);
+                
+                HitCeiling = Physics2D.Raycast(lLeftCeiling, Vector2.up, _GroundCheckDistance, _GroundLayer) ||
+                            Physics2D.Raycast(lRightCeiling, Vector2.up, _GroundCheckDistance, _GroundLayer);
+                
+                if (HitCeiling) velocity.y = 0;
+            }
+            else HitCeiling = false;
+        }
+
+        private void WallsDetection(Bounds pBounds)
+        {
+            if (velocity.x < 0)
+            {
+                HitRight = false;
+
+                Vector2 lLeftTop = new Vector2(pBounds.min.x, pBounds.max.y - _CollisionBoundsOffset);
+                Vector2 lLeftBottom = new Vector2(pBounds.min.x, pBounds.min.y + _CollisionBoundsOffset);
+                
+                HitLeft = Physics2D.Raycast(lLeftTop, Vector2.left, _GroundCheckDistance, _GroundLayer) ||
+                        Physics2D.Raycast(lLeftBottom, Vector2.left, _GroundCheckDistance, _GroundLayer);
+                
+                if (HitLeft) velocity.x = 0;
+            }
+            else
+            {
+                HitLeft = false;
+
+                Vector2 lRightTop = new Vector2(pBounds.max.x, pBounds.max.y - _CollisionBoundsOffset);
+                Vector2 lRightBottom = new Vector2(pBounds.max.x, pBounds.min.y + _CollisionBoundsOffset);
+                
+                HitRight = Physics2D.Raycast(lRightTop, Vector2.right, _GroundCheckDistance, _GroundLayer) ||
+                        Physics2D.Raycast(lRightBottom, Vector2.right, _GroundCheckDistance, _GroundLayer);
+                
+                if (HitRight) velocity.x = 0;
+            }
+        }
+
+        private void ApplyGravity(float pDeltaTime)
+        {
+            if (!IsGrounded) velocity.y += _DefaultGravityStrength * pDeltaTime;
+        }
+        
+        private void Move(float pDeltaTime)
+        {
+            transform.Translate(velocity * pDeltaTime);
+        }
     }
 }

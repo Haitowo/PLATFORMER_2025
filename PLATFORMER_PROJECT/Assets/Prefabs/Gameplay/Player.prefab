@@ -71,7 +71,6 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 2364825786866207705}
-  - component: {fileID: 9119661966965230450}
   - component: {fileID: 2850478386693332020}
   - component: {fileID: 1225845589310916970}
   - component: {fileID: 4053893719115501769}
@@ -100,33 +99,6 @@ Transform:
   - {fileID: 1264257932021731134}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!50 &9119661966965230450
-Rigidbody2D:
-  serializedVersion: 5
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 8218728683940043337}
-  m_BodyType: 0
-  m_Simulated: 1
-  m_UseFullKinematicContacts: 0
-  m_UseAutoMass: 0
-  m_Mass: 0.0001
-  m_LinearDamping: 0
-  m_AngularDamping: 0
-  m_GravityScale: 0
-  m_Material: {fileID: 6200000, guid: 0e144536444ad3f41907016c7c897b43, type: 2}
-  m_IncludeLayers:
-    serializedVersion: 2
-    m_Bits: 0
-  m_ExcludeLayers:
-    serializedVersion: 2
-    m_Bits: 0
-  m_Interpolate: 1
-  m_SleepingMode: 1
-  m_CollisionDetection: 1
-  m_Constraints: 4
 --- !u!70 &2850478386693332020
 CapsuleCollider2D:
   m_ObjectHideFlags: 0
@@ -198,6 +170,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: dd1f601f18da1df48bed3fdfc3d93e18, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  _Camera: {fileID: 0}
   moveSpeed: 3
   groundAccelerationLerpSpeed: 5
   airAccelerationLerpSpeed: 5
@@ -207,27 +180,17 @@ MonoBehaviour:
   speedAccel: 200
   minChargeSpeed: 5
   currentChargeDirection: {x: 0, y: 0}
-  _GroundLayer:
-    serializedVersion: 2
-    m_Bits: 8
-  _LeftFootTracePos: {fileID: 3083839518604777055}
-  _RightFootTracePos: {fileID: 2601864848975553175}
-  _GroundDetectionRayLength: 0.4
   jumpForce: 8
   gravityStrength: 11.772
   gravityDirection: {x: 0, y: -1}
   maxFallSpeed: 25
-  _DebugShowIsGroundedFeetTrace: 0
   _Animator: {fileID: 1225845589310916970}
   _Visual: {fileID: 1927641007794443652}
-  rigidBody2D: {fileID: 9119661966965230450}
-  _ObstaclesLayerMask:
-    serializedVersion: 2
-    m_Bits: 64
+  rigidBody2D: {fileID: 0}
   groundSmashStrength: 700
-  isGrounded: 0
   _MoveVelocity: {x: 0, y: 0}
-  _PlayerCollider: {fileID: 2850478386693332020}
+  playerCollision: {fileID: 0}
+  physics: {fileID: 0}
 --- !u!1001 &1585604178403485909
 PrefabInstance:
   m_ObjectHideFlags: 0
