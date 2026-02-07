@@ -39,6 +39,7 @@ namespace Com.IsartDigital.RainbowRage.Controller
 
         [Header("Jump")]
         public float jumpForce = 8.5f;
+        public float chargeJumpPowerFactor = 2.0f;
 
         [Header("Gravity")]
         public float gravityStrength = 9.81f;
@@ -68,8 +69,8 @@ namespace Com.IsartDigital.RainbowRage.Controller
 
         public LayerMask layersToCheck = (1 << (int)ELayers.OBSTACLE) | (1 << (int)ELayers.KILLZONE);
 
-        private const float SHAKE_POWER = .3f;
-        private const float FRAME_STOP_POWER = .05f;
+        private const float SHAKE_POWER = 1.5f;
+        private const float FRAME_STOP_POWER = .03f;
 
         [SerializeField] private Collider2D _PlayerCollider;
 

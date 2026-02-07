@@ -41,13 +41,14 @@ namespace Com.IsartDigital.RainbowRage.Controller.State
 
         private void Jump()
         {
-            m_Player.rigidBody2D.linearVelocity = new Vector2(m_Player.rigidBody2D.linearVelocity.x, m_Player.jumpForce);
             if (InputManager.IsCharging)
             {
+                m_Player.rigidBody2D.linearVelocity = new Vector2(m_Player.rigidBody2D.linearVelocity.x, m_Player.jumpForce * m_Player.chargeJumpPowerFactor);
                 m_StateMachine.ChangeState(EState.Charge);
             }
             else
             {
+                m_Player.rigidBody2D.linearVelocity = new Vector2(m_Player.rigidBody2D.linearVelocity.x, m_Player.jumpForce);
                 m_StateMachine.ChangeState(EState.Fall);
             }
         }
