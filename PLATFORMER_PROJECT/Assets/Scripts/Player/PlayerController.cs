@@ -39,6 +39,7 @@ namespace Com.IsartDigital.RainbowRage.Controller
 
         private bool _IsFacingRight = true, _IsRotating;
         public bool IsFacingRight => _IsFacingRight;
+        private Coroutine _RotationCoroutine;
 
         private bool _IsFXAlreaydyPlayed;
         private RaycastHit2D _PlatformRay;
@@ -77,6 +78,8 @@ namespace Com.IsartDigital.RainbowRage.Controller
 
         public void Move()
         {
+            _Animator.SetBool("IsMovingX", InputManager.Movement.x != 0);
+
             if (_IsFacingRight && InputManager.Movement.x < 0) TurnPlayer(false);
             else if (!_IsFacingRight && InputManager.Movement.x > 0) TurnPlayer(true);
             
@@ -85,11 +88,14 @@ namespace Com.IsartDigital.RainbowRage.Controller
 
         private void TurnPlayer(bool pTurnRight)
         {
-            if (!_IsRotating)
+            if (_RotationCoroutine != null)
             {
-                _IsFacingRight = pTurnRight;
-                StartCoroutine(SmoothRotate(pTurnRight));
+                StopCoroutine(_RotationCoroutine);
+                _IsRotating = false;
             }
+            
+            _IsFacingRight = pTurnRight;
+            _RotationCoroutine = StartCoroutine(SmoothRotate(pTurnRight));
         }
 
         private IEnumerator SmoothRotate(bool pTurnRight)
@@ -97,12 +103,12 @@ namespace Com.IsartDigital.RainbowRage.Controller
             _IsRotating = true;
 
             Quaternion lStartRotation = _Visual.transform.rotation;
-            Quaternion lEndRotation = lStartRotation * Quaternion.Euler(0f, pTurnRight ? 180f : -180f, 0f);
+            Quaternion lEndRotation = Quaternion.Euler(0f, pTurnRight ? 90f : -90f, 0f);
 
             float lElapsedTime = 0f;
             while (lElapsedTime < _TurnSpeed)
             {
-                lElapsedTime += Time.fixedDeltaTime;
+                lElapsedTime += Time.deltaTime;
                 float lTime = lElapsedTime / _TurnSpeed;
 
                 // SMOOTHSTEP
@@ -114,6 +120,7 @@ namespace Com.IsartDigital.RainbowRage.Controller
 
             _Visual.transform.rotation = lEndRotation;
             _IsRotating = false;
+            _RotationCoroutine = null;
         }
 
         public void Charge()

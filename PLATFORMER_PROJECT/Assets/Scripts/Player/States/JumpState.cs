@@ -14,12 +14,15 @@ namespace Com.IsartDigital.RainbowRage.Controller.State
         {
             base.OnEnter();
 
+            m_Animator.SetBool("IsFalling", true);
+
+            m_Player.physics.currentGravity = m_Player.physics.JumpGravityStrength;
             m_Player.physics.velocity.y = m_Player.jumpForce;
         }
 
         public override void Update()
         {
-            if(m_Player.physics.velocity.magnitude <= 0.1f) m_StateMachine.ChangeState(EState.Fall);
+            if(m_Player.physics.velocity.y <= 0.5f) m_StateMachine.ChangeState(EState.Fall);
         }
 
         public override void FixedUpdate()

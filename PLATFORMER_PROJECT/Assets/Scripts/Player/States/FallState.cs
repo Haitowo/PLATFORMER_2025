@@ -14,6 +14,8 @@ namespace Com.IsartDigital.RainbowRage.Controller.State
         {
             base.OnEnter();
             
+            m_Player.physics.currentGravity = m_Player.physics.FallGravityStrength;
+
             m_Animator.SetBool("IsFalling", true);
         }
 

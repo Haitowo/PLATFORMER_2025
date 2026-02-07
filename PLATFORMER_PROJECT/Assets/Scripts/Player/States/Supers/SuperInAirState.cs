@@ -1,3 +1,4 @@
+using Com.IsartDigital.RainbowRage.Manager;
 using UnityEngine;
 
 // Author : Arnaud PARTAKELIDIS - Isart DIGITAL
@@ -18,7 +19,11 @@ namespace Com.IsartDigital.RainbowRage.Controller.State
         {
             base.Update();
 
-            if (m_Player.physics.IsGrounded) m_StateMachine.ChangeState(EState.Idle);
+            if (m_Player.physics.IsGrounded)
+            {
+                if(InputManager.Movement.x == 0) m_StateMachine.ChangeState(EState.Idle);
+                else m_StateMachine.ChangeState(EState.Walk);
+            }
         }
 
         public override void FixedUpdate()

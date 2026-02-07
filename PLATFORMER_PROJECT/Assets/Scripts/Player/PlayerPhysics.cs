@@ -11,6 +11,12 @@ namespace Com.IsartDigital.RainbowRage.Controller
     {
         [Header("Physics")]
         [SerializeField] private float _DefaultGravityStrength = -9.81f;
+        [SerializeField]  float _JumpGravityStrength = -25f;
+        [SerializeField] private float _FallGravityStrength = -40f;
+
+        public float JumpGravityStrength { get => _JumpGravityStrength; private set => _JumpGravityStrength = value; }
+        public float FallGravityStrength { get => _FallGravityStrength; private set => _FallGravityStrength = value; }
+        public float DefaultGravityStrength { get => _DefaultGravityStrength; private set => _DefaultGravityStrength = value; }
         
         [Header("Collision")]
         [SerializeField] private LayerMask _GroundLayer;
@@ -21,6 +27,8 @@ namespace Com.IsartDigital.RainbowRage.Controller
         private PlayerController _PlayerController;
         private EventManager _EventManager => EventManager.GetInstance();
         private HitStopManager _HitStopManager => HitStopManager.Instance;
+
+        private Vector3 _PreviousPosition, _CurrentPosition;
         
         public bool IsGrounded { get; private set; }
         public bool HitLeft { get; private set; }
@@ -28,6 +36,7 @@ namespace Com.IsartDigital.RainbowRage.Controller
         public bool HitCeiling { get; private set; }
         
         public Vector2 velocity;
+        public float currentGravity;
         public LayerMask layersToCheck = (1 << (int)ELayers.OBSTACLE) | (1 << (int)ELayers.KILLZONE);
 
         private const float OBSTACLE_DISTANCE_DESTRUCTION = .7f;
@@ -36,17 +45,30 @@ namespace Com.IsartDigital.RainbowRage.Controller
 
         private void Awake()
         {
+            currentGravity = _DefaultGravityStrength;
+            _PreviousPosition = transform.position;
+            _CurrentPosition = transform.position;
+
             _CapsuleCollider = GetComponent<CapsuleCollider2D>();
             _PlayerController = GetComponent<PlayerController>();
         }
 
-        private void Update()
+        private void FixedUpdate()
         {
-            float lDeltaTime = Time.deltaTime;
+            _PreviousPosition = transform.position;
+
+            float lDeltaTime = Time.fixedDeltaTime;
 
             CheckCollisions();
             ApplyGravity(lDeltaTime);
             Move(lDeltaTime);
+
+            _CurrentPosition = transform.position;
+        }
+
+        private void Update()
+        {
+            transform.position = Vector3.Lerp(_PreviousPosition, _CurrentPosition, (Time.time - Time.fixedTime) / Time.fixedDeltaTime);
         }
         
         private void CheckCollisions()
@@ -114,7 +136,7 @@ namespace Com.IsartDigital.RainbowRage.Controller
 
         private void ApplyGravity(float pDeltaTime)
         {
-            if (!IsGrounded) velocity.y += _DefaultGravityStrength * pDeltaTime;
+            if (!IsGrounded) velocity.y += currentGravity * pDeltaTime;
         }
         
         private void Move(float pDeltaTime)

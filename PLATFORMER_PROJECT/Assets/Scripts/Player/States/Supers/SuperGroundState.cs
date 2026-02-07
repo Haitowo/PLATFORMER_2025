@@ -13,6 +13,8 @@ namespace Com.IsartDigital.RainbowRage.Controller.State
         public override void OnEnter()
         {
             base.OnEnter();
+
+            m_Player.physics.currentGravity = m_Player.physics.DefaultGravityStrength;
         }
 
         public override void Update()

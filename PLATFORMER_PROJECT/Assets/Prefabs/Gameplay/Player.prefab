@@ -107,8 +107,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: dd1f601f18da1df48bed3fdfc3d93e18, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  moveSpeed: 5
-  _TurnSpeed: 2
+  moveSpeed: 6.5
+  _TurnSpeed: 0.35
   _Camera: {fileID: 0}
   maxChargeSpeed: 25
   speedDecay: 500
@@ -116,7 +116,7 @@ MonoBehaviour:
   minChargeSpeed: 5
   currentChargeDirection: {x: 0, y: 0}
   groundSmashStrength: 700
-  jumpForce: 8
+  jumpForce: 12
   _Animator: {fileID: 1225845589310916970}
   _Visual: {fileID: 1927641007794443652}
   physics: {fileID: 7430323086062146178}
@@ -133,12 +133,15 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   _DefaultGravityStrength: -9.81
+  _JumpGravityStrength: -25
+  _FallGravityStrength: -35
   _GroundLayer:
     serializedVersion: 2
     m_Bits: 8
-  _GroundCheckDistance: 0.1
-  _CollisionBoundsOffset: 0.05
+  _GroundCheckDistance: 0.15
+  _CollisionBoundsOffset: 0.1
   velocity: {x: 0, y: 0}
+  currentGravity: 0
   layersToCheck:
     serializedVersion: 2
     m_Bits: 192
