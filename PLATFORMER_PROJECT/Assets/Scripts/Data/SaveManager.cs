@@ -19,9 +19,6 @@ namespace Com.IsartDigital.RainbowRage.Login
         public Dictionary<string, DataSave> UserSave { get; private set; } = new Dictionary<string, DataSave>();
         public Dictionary<string, Dictionary<string, DataSave>> SetupDicoJson { get; private set; } = new Dictionary<string, Dictionary<string, DataSave>>();
 
-        private const string KEY_PLAYER = "Player";
-        private const string PRINT_MESSAGE = "Player Position : ";
-
         private string _DataPath = Application.streamingAssetsPath + Utils.DATA_PATH;
 
         private LoginManager _LoginManager => LoginManager.Instance;

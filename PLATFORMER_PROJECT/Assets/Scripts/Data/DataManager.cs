@@ -24,6 +24,7 @@ namespace Com.IsartDigital.RainbowRage.Data
 
         public string SaveKey => GetType().Name;
 
+        private const int SIXTY = 60;
         private const string ZERO_TIME = "00";
 
         private SaveManager _SaveManager => SaveManager.Instance;
@@ -43,8 +44,8 @@ namespace Com.IsartDigital.RainbowRage.Data
         private void Timer()
         {
             _CountTime += Time.deltaTime;
-            int lMinutes = Mathf.FloorToInt(_CountTime / 60);
-            int lSeconds = Mathf.FloorToInt(_CountTime % 60);
+            int lMinutes = Mathf.FloorToInt(_CountTime / SIXTY);
+            int lSeconds = Mathf.FloorToInt(_CountTime % SIXTY);
             _TimeText.text = lMinutes.ToString(ZERO_TIME) + ":" + lSeconds.ToString(ZERO_TIME);
         }
 
