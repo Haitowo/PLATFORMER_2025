@@ -8,10 +8,18 @@ namespace Com.IsartDigital.RainbowRage.Controller.State
         private float _ChargeTimer;
         private float _DashTimer;
 
-        private bool _IsDashing;
+        private bool _IsCharging;   
+        private bool _IsDecelerating; 
+
+        private float _CurrentSpeed;
+        private float _ChargeDirection;
 
         private const float CHARGE_TIME = 0.75f;
-        private const float MAX_DASH_DURATION = 1.2f;
+        private const float MAX_DASH_DURATION = 2.0f;
+
+        private const float STARTUP_ACCEL = 80f;
+        private const float DASH_ACCEL = 200f;
+        private const float DECELERATION_RATE = 24f;
 
         public ChargeState(PlayerController pPlayer, StateMachine pStateMachine, Animator pAnimator)
             : base(pPlayer, pStateMachine, pAnimator) { }
@@ -22,10 +30,11 @@ namespace Com.IsartDigital.RainbowRage.Controller.State
 
             _ChargeTimer = 0f;
             _DashTimer = 0f;
-            _IsDashing = false;
+            _IsCharging = false;
+            _IsDecelerating = false;
+            _CurrentSpeed = 0f;
 
-            // Stop total pendant le wind-up
-            m_Player.physics.velocity = new Vector2(0f, m_Player.physics.velocity.y);
+            _ChargeDirection = m_Player.IsFacingRight ? 1f : -1f;
 
             m_Animator.SetBool("IsCharging", true);
             EventManager.GetInstance().onPlayerCharging?.Invoke();
@@ -34,31 +43,82 @@ namespace Com.IsartDigital.RainbowRage.Controller.State
         public override void Update()
         {
             base.Update();
-
-            if (_IsDashing) return;
-
-            _ChargeTimer += Time.deltaTime;
-
-            if (_ChargeTimer >= CHARGE_TIME)
-                StartDash();
         }
 
         public override void FixedUpdate()
         {
             base.FixedUpdate();
 
-            if (!_IsDashing) return;
+
+            if (_IsDecelerating)
+            {
+                _CurrentSpeed = Mathf.MoveTowards(
+                    _CurrentSpeed,
+                    0f,
+                    DECELERATION_RATE * Time.fixedDeltaTime
+                );
+
+                m_Player.physics.velocity = new Vector2(
+                    _ChargeDirection * _CurrentSpeed,
+                    m_Player.physics.velocity.y
+                );
+
+                if (_CurrentSpeed <= 0f)
+                    m_StateMachine.ChangeState(EState.Idle);
+
+                return;
+            }
+
+
+            if (!_IsCharging)
+            {
+                _ChargeTimer += Time.fixedDeltaTime;
+
+                float t = Mathf.Clamp01(_ChargeTimer / CHARGE_TIME);
+                float curveValue = Mathf.Clamp01(m_Player.chargeCurve.Evaluate(t));
+                float targetSpeed = curveValue * m_Player.maxChargeSpeed;
+
+                _CurrentSpeed = Mathf.MoveTowards(
+                    _CurrentSpeed,
+                    targetSpeed,
+                    STARTUP_ACCEL * Time.fixedDeltaTime
+                );
+
+                m_Player.physics.velocity = new Vector2(
+                    _ChargeDirection * _CurrentSpeed,
+                    m_Player.physics.velocity.y
+                );
+
+                if (_ChargeTimer >= CHARGE_TIME)
+                    StartDash();
+
+                return;
+            }
+
 
             _DashTimer += Time.fixedDeltaTime;
 
-            float dir = m_Player.IsFacingRight ? 1f : -1f;
-            m_Player.physics.velocity = new Vector2(dir * m_Player.maxChargeSpeed, m_Player.physics.velocity.y);
+            _CurrentSpeed = Mathf.MoveTowards(
+                _CurrentSpeed,
+                m_Player.maxChargeSpeed,
+                DASH_ACCEL * Time.fixedDeltaTime
+            );
 
+            m_Player.physics.velocity = new Vector2(
+                _ChargeDirection * _CurrentSpeed,
+                m_Player.physics.velocity.y
+            );
 
-            // Conditions d’arrêt
+            m_Player.physics.CheckLayers(
+                m_Player.physics.GetFrontRayOrigin(),
+                _ChargeDirection > 0 ? Vector2.right : Vector2.left,
+                m_Player.physics.layersToCheck
+            );
+
             if (_DashTimer >= MAX_DASH_DURATION ||
                 m_Player.physics.HitLeft ||
-                m_Player.physics.HitRight)
+                m_Player.physics.HitRight || 
+                !InputManager.IsCharging)
             {
                 StopDash();
             }
@@ -72,21 +132,18 @@ namespace Com.IsartDigital.RainbowRage.Controller.State
 
         private void StartDash()
         {
-            _IsDashing = true;
+            _IsCharging = true;
             _DashTimer = 0f;
-
-            float dir = m_Player.IsFacingRight ? 1f : -1f;
-            m_Player.physics.velocity = new Vector2(dir * m_Player.maxChargeSpeed, m_Player.physics.velocity.y);
-
             m_Animator.SetTrigger("ChargeRelease");
         }
 
         private void StopDash()
         {
-            m_Player.physics.velocity = new Vector2(0f, m_Player.physics.velocity.y);
-            EventManager.GetInstance().onPlayerStopCharging?.Invoke();
+            _IsCharging = false;
+            _IsDecelerating = true;
+            _DashTimer = 0f;
 
-            m_StateMachine.ChangeState(EState.Idle);
+            EventManager.GetInstance().onPlayerStopCharging?.Invoke();
         }
     }
 }

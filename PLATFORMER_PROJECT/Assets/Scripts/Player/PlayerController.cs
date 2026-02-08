@@ -18,16 +18,11 @@ namespace Com.IsartDigital.RainbowRage.Controller
         public ModularCamera Camera { get => _Camera; private set => _Camera = value; }
 
         [Header("Charge")]
-        [SerializeField] private float chargeTime = 0.75f;
-        [SerializeField] private float chargeSpeed = 25f;
+        [SerializeField] public AnimationCurve chargeCurve;
         [SerializeField] private float maxChargeDuration = 1.2f;
         [SerializeField] public float maxChargeSpeed = 15f;
         [HideInInspector] public Vector2 currentChargeDirection;
 
-        private float _CurrentChargeTime;
-        private float _CurrentChargeDuration;
-        private bool _IsCharging;
-        private bool _IsChargeActive;
 
         [Header("GroundSmash")]
         public float groundSmashStrength = 400f;
