@@ -1,14 +1,11 @@
-using Com.IsartDigital.RainbowRage.Manager;
-using Com.IsartDigital.RainbowRage.Other;
 using UnityEngine;
-
 
 // Author : Axel SECLET - Isart DIGITAL
 // Date : 13/01/2026 - Afternoon
 
 namespace Com.IsartDigital.RainbowRage.Controller.State
 {
-    public class ChargeState : BaseState
+    public class ChargeState : SuperGroundState
     {
         public ChargeState(PlayerController pPlayer, StateMachine pStateMachine, Animator pAnimator) : base(pPlayer, pStateMachine, pAnimator) { }
 
@@ -17,18 +14,15 @@ namespace Com.IsartDigital.RainbowRage.Controller.State
             base.OnEnter();
 
             m_Player.Charge();
-            if (Mathf.Abs(m_Player.rigidBody2D.linearVelocityX) < m_Player.moveSpeed)
+            if (Mathf.Abs(m_Player.physics.velocity.x) < m_Player.moveSpeed)
             {
-                m_Player.rigidBody2D.linearVelocityX = m_Player.currentChargeDirection.x * m_Player.minChargeSpeed;
+                m_Player.physics.velocity.x = m_Player.currentChargeDirection.x * m_Player.minChargeSpeed;
             }
-            Debug.Log("CHARGE");
         }
 
         public override void Update()
         {
             base.Update();
-
-            if (InputManager.IsJumping && m_Player.isGrounded) m_StateMachine.ChangeState(EState.Jump);
         }
 
         public override void FixedUpdate()
@@ -36,7 +30,7 @@ namespace Com.IsartDigital.RainbowRage.Controller.State
             base.FixedUpdate();
             
             m_Player.Charge();
-            m_Player.CheckLayers(m_Player.GetFrontRayOrigin(), m_Player.IsFacingRight ? Vector2.right : Vector2.left, m_Player.layersToCheck);
+            m_Player.physics.CheckLayers(m_Player.physics.GetFrontRayOrigin(), m_Player.IsFacingRight ? Vector2.right : Vector2.left, m_Player.physics.layersToCheck);
         }
 
         public override void OnExit()
