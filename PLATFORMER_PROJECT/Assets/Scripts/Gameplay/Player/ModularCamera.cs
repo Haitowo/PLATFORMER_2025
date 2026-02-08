@@ -1,4 +1,3 @@
-using Com.IsartDigital.RainbowRage.Manager;
 using UnityEngine;
 
 namespace Com.IsartDigital.RainbowRage.Gameplay.ModularCam
@@ -6,10 +5,8 @@ namespace Com.IsartDigital.RainbowRage.Gameplay.ModularCam
     [RequireComponent(typeof(Camera))]
     public class ModularCamera : MonoBehaviour
     {
-        [SerializeField] private Camera _Camera;
         [Header("Target")]
-        [SerializeField] private Transform _Target;
-        [SerializeField] private float _TargetZoom;
+        [SerializeField] private Transform target;
 
         [Header("Modules")]
         [SerializeField] public CameraOffsetModule offsetModule;
@@ -23,20 +20,7 @@ namespace Com.IsartDigital.RainbowRage.Gameplay.ModularCam
 
         private Vector3 _Velocity;
 
-        private Vector3 _TargetPos;
-
-        private float _Zoom;
-
-        [Header("Effects")]
-        [SerializeField] private ParticleSystem _SpeedFX;
-
-        private EventManager _EventManager => EventManager.GetInstance();
-
-        private void Start()
-        {
-            _EventManager.onPlayerCharging += ActivateParticles;
-            _EventManager.onPlayerStopCharging += DisactivateParticles;
-        }
+        private Vector3 _Target;
 
         private void LateUpdate()
         {
@@ -44,44 +28,30 @@ namespace Com.IsartDigital.RainbowRage.Gameplay.ModularCam
 
             if (lockModule != null && lockModule.IsLocked)
             {
-                _TargetPos = lockModule.LockedPosition
+                _Target = lockModule.LockedPosition
                     .WithZ(zPosition)
                     + shakeModule.CurrentOffset;
-                Vector3 lPos = smoothingModule != null ? smoothingModule.Smooth(transform.position, _TargetPos) : _TargetPos;
+                Vector3 lPos = smoothingModule != null ? smoothingModule.Smooth(transform.position, _Target) : _Target;
 
                 transform.position = (lPos + shakeModule.CurrentOffset).WithZ(zPosition);
                 return;
             }
 
-            if (_Target == null) return;
+            if (target == null) return;
 
-            _TargetPos = _Target.position;
-            _Zoom = _TargetZoom;
+            _Target = target.position;
 
             if (offsetModule != null)
-            {
-                _TargetPos += offsetModule.CurrentOffset;
-            }
+                _Target += offsetModule.CurrentOffset;
 
-            Vector3 finalPos = smoothingModule != null ? smoothingModule.Smooth(transform.position, _TargetPos) : _TargetPos;
-
-            float lZoom = smoothingModule != null ? smoothingModule.SmoothZoom(_Camera.orthographicSize, _Zoom) : _Zoom;
+            Vector3 finalPos = smoothingModule != null ? smoothingModule.Smooth(transform.position, _Target) : _Target;
 
             transform.position = (finalPos + shakeModule.CurrentOffset).WithZ(zPosition);
-            _Camera.orthographicSize = lZoom;
         }
 
 
-        public void SetTarget(Transform pTarget)
-        {
-            _Target = pTarget;
-        }
+        public void SetTarget(Transform pTarget) => target = pTarget;
 
-
-        public void SetZoom(float pZoom)
-        {
-            _TargetZoom = pZoom;
-        }
 
         public void Shake(float pAmplitude)
         {
@@ -99,10 +69,6 @@ namespace Com.IsartDigital.RainbowRage.Gameplay.ModularCam
         }
 
         public bool IsCameraLocked => lockModule != null && lockModule.IsLocked;
-
-        private void ActivateParticles() => _SpeedFX?.Play();
-
-        private void DisactivateParticles() => _SpeedFX?.Stop();
     }
 
     public static class VectorExtension

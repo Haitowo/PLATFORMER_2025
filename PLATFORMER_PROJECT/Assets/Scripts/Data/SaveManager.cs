@@ -19,6 +19,9 @@ namespace Com.IsartDigital.RainbowRage.Login
         public Dictionary<string, DataSave> UserSave { get; private set; } = new Dictionary<string, DataSave>();
         public Dictionary<string, Dictionary<string, DataSave>> SetupDicoJson { get; private set; } = new Dictionary<string, Dictionary<string, DataSave>>();
 
+        private const string KEY_PLAYER = "Player";
+        private const string PRINT_MESSAGE = "Player Position : ";
+
         private string _DataPath = Application.streamingAssetsPath + Utils.DATA_PATH;
 
         private LoginManager _LoginManager => LoginManager.Instance;
@@ -58,6 +61,7 @@ namespace Com.IsartDigital.RainbowRage.Login
             {
                 lJson = File.ReadAllText(_DataPath);
                 UserSave = JsonConvert.DeserializeObject<Dictionary<string, DataSave>>(lJson);
+                if (UserSave.TryGetValue(KEY_PLAYER, out DataSave lData)) Debug.Log(PRINT_MESSAGE + lData.Position);
             }
             else File.Create(_DataPath);
         }

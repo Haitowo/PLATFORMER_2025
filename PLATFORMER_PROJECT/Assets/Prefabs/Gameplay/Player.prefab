@@ -1,5 +1,67 @@
 %YAML 1.1
 %TAG !u! tag:unity3d.com,2011:
+--- !u!1 &2601864848975553175
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 6656313324870564630}
+  m_Layer: 0
+  m_Name: RightFootTracePos
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &6656313324870564630
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2601864848975553175}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0.2, y: 0.071, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 2364825786866207705}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!1 &3083839518604777055
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 4791397974212778395}
+  m_Layer: 0
+  m_Name: LeftFootTracePos
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &4791397974212778395
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 3083839518604777055}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: -0.2, y: 0.071, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 2364825786866207705}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &8218728683940043337
 GameObject:
   m_ObjectHideFlags: 0
@@ -9,10 +71,10 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 2364825786866207705}
+  - component: {fileID: 9119661966965230450}
   - component: {fileID: 2850478386693332020}
   - component: {fileID: 1225845589310916970}
   - component: {fileID: 4053893719115501769}
-  - component: {fileID: 7430323086062146178}
   m_Layer: 0
   m_Name: Player
   m_TagString: Player
@@ -30,12 +92,41 @@ Transform:
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
   m_LocalPosition: {x: 0, y: 0, z: 0}
-  m_LocalScale: {x: 1.5, y: 1.5, z: 1.5}
+  m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:
+  - {fileID: 4791397974212778395}
+  - {fileID: 6656313324870564630}
   - {fileID: 1264257932021731134}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!50 &9119661966965230450
+Rigidbody2D:
+  serializedVersion: 5
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 8218728683940043337}
+  m_BodyType: 0
+  m_Simulated: 1
+  m_UseFullKinematicContacts: 0
+  m_UseAutoMass: 0
+  m_Mass: 0.0001
+  m_LinearDamping: 0
+  m_AngularDamping: 0
+  m_GravityScale: 0
+  m_Material: {fileID: 6200000, guid: 0e144536444ad3f41907016c7c897b43, type: 2}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_Interpolate: 1
+  m_SleepingMode: 1
+  m_CollisionDetection: 1
+  m_Constraints: 4
 --- !u!70 &2850478386693332020
 CapsuleCollider2D:
   m_ObjectHideFlags: 0
@@ -70,8 +161,8 @@ CapsuleCollider2D:
   m_UsedByEffector: 0
   m_CompositeOperation: 0
   m_CompositeOrder: 0
-  m_Offset: {x: 0.050644755, y: 0.8729172}
-  m_Size: {x: 0.5265883, y: 1.7103252}
+  m_Offset: {x: 0.050644755, y: 0.94535756}
+  m_Size: {x: 0.5265883, y: 1.8552058}
   m_Direction: 0
 --- !u!95 &1225845589310916970
 Animator:
@@ -107,44 +198,36 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: dd1f601f18da1df48bed3fdfc3d93e18, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  moveSpeed: 6.5
-  _TurnSpeed: 0.35
-  _Camera: {fileID: 0}
+  moveSpeed: 3
+  groundAccelerationLerpSpeed: 5
+  airAccelerationLerpSpeed: 5
+  _TurnSpeed: 2
   maxChargeSpeed: 25
-  speedDecay: 500
+  speedDecay: 400
   speedAccel: 200
   minChargeSpeed: 5
   currentChargeDirection: {x: 0, y: 0}
-  groundSmashStrength: 700
-  jumpForce: 13.5
-  _Animator: {fileID: 1225845589310916970}
-  _Visual: {fileID: 1927641007794443652}
-  physics: {fileID: 7430323086062146178}
---- !u!114 &7430323086062146178
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 8218728683940043337}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: b16e23eb06801e44ea1c0f33d17c7395, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  _DefaultGravityStrength: -9.81
-  _JumpGravityStrength: -25
-  _FallGravityStrength: -35
   _GroundLayer:
     serializedVersion: 2
-    m_Bits: 72
-  _GroundCheckDistance: 0.25
-  _CollisionBoundsOffset: 0.1
-  velocity: {x: 0, y: 0}
-  currentGravity: 0
-  layersToCheck:
+    m_Bits: 8
+  _LeftFootTracePos: {fileID: 3083839518604777055}
+  _RightFootTracePos: {fileID: 2601864848975553175}
+  _GroundDetectionRayLength: 0.4
+  jumpForce: 8
+  gravityStrength: 11.772
+  gravityDirection: {x: 0, y: -1}
+  maxFallSpeed: 25
+  _DebugShowIsGroundedFeetTrace: 0
+  _Animator: {fileID: 1225845589310916970}
+  _Visual: {fileID: 1927641007794443652}
+  rigidBody2D: {fileID: 9119661966965230450}
+  _ObstaclesLayerMask:
     serializedVersion: 2
-    m_Bits: 192
+    m_Bits: 64
+  groundSmashStrength: 700
+  isGrounded: 0
+  _MoveVelocity: {x: 0, y: 0}
+  _PlayerCollider: {fileID: 2850478386693332020}
 --- !u!1001 &1585604178403485909
 PrefabInstance:
   m_ObjectHideFlags: 0

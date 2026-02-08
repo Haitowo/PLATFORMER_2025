@@ -7,26 +7,19 @@ namespace Com.IsartDigital.RainbowRage.Gameplay.ModularCam
     [System.Serializable]
     public class CameraSmoothingModule
     {
-        [SerializeField] private float _FollowSpeed = 5f;
-        [SerializeField] private SmoothingType _Smoothing;
-        [SerializeField] private SmoothingType _SmoothingZoom;
+        [SerializeField] private float speed = 5f;
+        [SerializeField] private SmoothingType smoothing;
 
-        public float SmoothZoom(float pCurrent, float pTarget)
-        {
-            float t = Time.deltaTime * _FollowSpeed;
-            t = ApplySmoothing(t, _SmoothingZoom);
-            return Mathf.Lerp(pCurrent, pTarget, t);
-        }
         public Vector3 Smooth(Vector3 pCurrent, Vector3 pTarget)
         {
-            float t = Time.deltaTime * _FollowSpeed;
-            t = ApplySmoothing(t, _Smoothing);
+            float t = Time.deltaTime * speed;
+            t = ApplySmoothing(t);
             return Vector3.Lerp(pCurrent, pTarget, t);
         }
 
-        private float ApplySmoothing(float t, SmoothingType SmoothType)
+        private float ApplySmoothing(float t)
         {
-            switch (_Smoothing)
+            switch (smoothing)
             {
                 case SmoothingType.Squared:
                     return t * t;

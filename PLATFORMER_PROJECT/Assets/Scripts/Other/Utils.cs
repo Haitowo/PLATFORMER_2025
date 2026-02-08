@@ -32,9 +32,6 @@ namespace Com.IsartDigital.RainbowRage.Other
         public const string LEVEL_ONE_NAME = "LVL1_PROTO(Clone)";
         public const string LEVEL_TWO_NAME = "LVL2_PROTO(Clone)";
 
-        //KEY
-        public const string DATAMANAGER_KEY = "DataManager";
-
 
     }
 }

@@ -6,7 +6,7 @@ using UnityEngine;
 
 namespace Com.IsartDigital.RainbowRage.Controller.State
 {
-    public class IdleState : SuperGroundState
+    public class IdleState : BaseState
     {
         public IdleState(PlayerController pPlayer, StateMachine pStateMachine, Animator pAnimator) : base(pPlayer, pStateMachine, pAnimator) {}
 
@@ -14,21 +14,27 @@ namespace Com.IsartDigital.RainbowRage.Controller.State
         {
             base.OnEnter();
 
+            Debug.Log("IDLE");
             m_Animator.SetBool("IsMoving", false);
             m_Animator.SetBool("IsFalling", false);
-
-            m_Player.DisableVFX();
-            m_Player.physics.velocity = Vector2.zero;
         }
 
         public override void Update()
         {
             base.Update();
 
-            if (InputManager.Movement.x != 0) m_StateMachine.ChangeState(EState.Walk);
+            if (InputManager.IsCharging)
+            {
+                m_StateMachine.ChangeState(EState.Charge);
+                return;
+            }
 
-            if (InputManager.IsCharging) m_StateMachine.ChangeState(EState.Charge);  
-            if(!m_Player.physics.IsGrounded && InputManager.IsDoingGroundSmash) m_StateMachine.ChangeState(EState.GroundSmash);
+            if (InputManager.Movement.x != 0) m_StateMachine.ChangeState(EState.Walk);
+            else if(!m_Player.isGrounded) m_StateMachine.ChangeState(EState.Fall);
+            else if(InputManager.IsJumping) m_StateMachine.ChangeState(EState.Jump);
+            
+            if(!m_Player.isGrounded && InputManager.IsDoingGroundSmash) m_StateMachine.ChangeState(EState.GroundSmash);
+            
         }
 
         public override void FixedUpdate()
