@@ -70,6 +70,26 @@ MonoBehaviour:
   IsGlobal: 0
   Labels: []
   Exists: 1
+--- !u!114 &-8571511837711790577
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: c18180ecb35941f4682ae60107b85b7c, type: 3}
+  m_Name: bank:/MASTER.bank
+  m_EditorClassIdentifier: 
+  Path: FMOD/Build/Desktop/MASTER.bank
+  Name: MASTER
+  StudioPath: bank:/MASTER
+  lastModified: 639061750375739982
+  FileSizes:
+  - Name: Desktop
+    Value: 1276064
+  Exists: 1
 --- !u!114 &-8055658271374862328
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -164,7 +184,7 @@ MonoBehaviour:
     Data3: 1094255284
     Data4: -1870421443
   Banks:
-  - {fileID: -1333303371667213919}
+  - {fileID: -8571511837711790577}
   IsStream: 0
   Is3D: 0
   IsOneShot: 1
@@ -278,7 +298,7 @@ MonoBehaviour:
     Data3: 1244236687
     Data4: 595743019
   Banks:
-  - {fileID: -1333303371667213919}
+  - {fileID: -8571511837711790577}
   IsStream: 0
   Is3D: 0
   IsOneShot: 0
@@ -448,7 +468,7 @@ MonoBehaviour:
     Data3: -856088394
     Data4: -1552366533
   Banks:
-  - {fileID: -1333303371667213919}
+  - {fileID: -8571511837711790577}
   IsStream: 0
   Is3D: 0
   IsOneShot: 0
@@ -610,7 +630,7 @@ MonoBehaviour:
     Data3: -1869216072
     Data4: 201092544
   Banks:
-  - {fileID: -1333303371667213919}
+  - {fileID: -8571511837711790577}
   IsStream: 0
   Is3D: 0
   IsOneShot: 0
@@ -852,26 +872,6 @@ MonoBehaviour:
   MinDistance: 1
   MaxDistance: 20
   Length: 653
---- !u!114 &-1333303371667213919
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 0}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: c18180ecb35941f4682ae60107b85b7c, type: 3}
-  m_Name: bank:/Master.bank
-  m_EditorClassIdentifier: 
-  Path: FMOD/Build/Desktop/Master.bank
-  Name: Master
-  StudioPath: bank:/Master
-  lastModified: 639061748639224654
-  FileSizes:
-  - Name: Desktop
-    Value: 1276064
-  Exists: 1
 --- !u!114 &-1138246437086289474
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -989,7 +989,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   EditorBanks:
   - {fileID: 6956426585076189446}
-  - {fileID: -1333303371667213919}
+  - {fileID: -8571511837711790577}
   EditorEvents:
   - {fileID: -5197808660906377575}
   - {fileID: 2066144295354336233}
@@ -1002,12 +1002,11 @@ MonoBehaviour:
   - {fileID: 6970691112401984453}
   - {fileID: -3831826173274313507}
   EditorParameters: []
-  MasterBanks:
-  - {fileID: -1333303371667213919}
+  MasterBanks: []
   StringsBanks:
   - {fileID: 6956426585076189446}
   cacheVersion: 131857
-  cacheTime: 639061748639370453
+  cacheTime: 639061750375750012
   SerializableEventsDict:
   - key: snapshot:/Slow-Motion
     index: 0
@@ -1209,7 +1208,7 @@ MonoBehaviour:
     Data3: 1601971596
     Data4: 358798753
   Banks:
-  - {fileID: -1333303371667213919}
+  - {fileID: -8571511837711790577}
   IsStream: 1
   Is3D: 0
   IsOneShot: 0
@@ -1264,7 +1263,7 @@ MonoBehaviour:
     Data3: -144593015
     Data4: 1607421088
   Banks:
-  - {fileID: -1333303371667213919}
+  - {fileID: -8571511837711790577}
   IsStream: 0
   Is3D: 0
   IsOneShot: 0
@@ -1627,7 +1626,7 @@ MonoBehaviour:
     Data3: 285320894
     Data4: -418274124
   Banks:
-  - {fileID: -1333303371667213919}
+  - {fileID: -8571511837711790577}
   IsStream: 0
   Is3D: 0
   IsOneShot: 1
@@ -1654,7 +1653,7 @@ MonoBehaviour:
     Data3: -1368499021
     Data4: -693149788
   Banks:
-  - {fileID: -1333303371667213919}
+  - {fileID: -8571511837711790577}
   IsStream: 0
   Is3D: 0
   IsOneShot: 0
@@ -1677,9 +1676,11 @@ MonoBehaviour:
   Path: FMOD/Build/Desktop/Master.strings.bank
   Name: Master.strings
   StudioPath: bank:/Master.strings
-  lastModified: 639061748639370453
+  lastModified: 639061750375750012
   FileSizes:
   - Name: Desktop
+    Value: 1748
+  - Name: HTML5
     Value: 1748
   Exists: 1
 --- !u!114 &6970691112401984453
@@ -1701,7 +1702,7 @@ MonoBehaviour:
     Data3: 920544400
     Data4: -216265122
   Banks:
-  - {fileID: -1333303371667213919}
+  - {fileID: -8571511837711790577}
   IsStream: 0
   Is3D: 0
   IsOneShot: 1
@@ -2001,7 +2002,7 @@ MonoBehaviour:
     Data3: -26701164
     Data4: 1208754546
   Banks:
-  - {fileID: -1333303371667213919}
+  - {fileID: -8571511837711790577}
   IsStream: 0
   Is3D: 0
   IsOneShot: 0
