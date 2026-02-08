@@ -31,7 +31,6 @@ namespace Com.IsartDigital.RainbowRage.Data
         private int CheckPointIndex => _GameManager.currentCheckPointIndex;
 
         private SaveManager _SaveManager => SaveManager.Instance;
-
         private GameManager _GameManager => GameManager.Instance;
 
         // ----------------~~~~~~~~~~~~~~~~~~~==========================# // READY

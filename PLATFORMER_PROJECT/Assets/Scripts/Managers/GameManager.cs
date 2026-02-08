@@ -15,20 +15,24 @@ namespace Com.IsartDigital.RainbowRage.Manager
         [SerializeField] private GameObject[] _LevelsPrefab;
         [SerializeField] private List<CheckPoints> _CheckPointsList = new List<CheckPoints>();
 
-        private EventManager _EventManager => EventManager.GetInstance();
+        [HideInInspector] public int currentCheckPointIndex = 0;
 
         private bool _Paused;
-        private const float PAUSED_TIME_VALUE = 0.001f;
+        private const float PAUSED_TIME_VALUE = .001f;
         private const float UNPAUSED_TIME_VALUE = 1f;
 
-        public int currentCheckPointIndex = 0;
+        private EventManager _EventManager => EventManager.GetInstance();
 
         public static GameManager Instance { get; private set; }
 
         // ----------------~~~~~~~~~~~~~~~~~~~==========================# // READY
         private void Awake() => Instance = this;
 
-        private void Start() => ConnectEvents();
+        private void Start()
+        {
+            InitCheckpointsIndex();
+            ConnectEvents();
+        }
         
         // ----------------~~~~~~~~~~~~~~~~~~~==========================# // PROCESS
         private void Update()
@@ -88,10 +92,17 @@ namespace Com.IsartDigital.RainbowRage.Manager
 
         private void SavePlayerPos(int pCheckpointIndex)
         {
-            if (_CheckPointsList.Count == 0)
+            if (pCheckpointIndex < 0 || pCheckpointIndex >= _CheckPointsList.Count)
                 return;
 
-            currentCheckPointIndex++;
+            currentCheckPointIndex = pCheckpointIndex;
+            Debug.Log($"Checkpoint {currentCheckPointIndex} reached !");
+        }
+
+        private void InitCheckpointsIndex()
+        {
+            for (int i = 0; i < _CheckPointsList.Count; i++)
+                _CheckPointsList[i].index = i;
         }
     }
 }

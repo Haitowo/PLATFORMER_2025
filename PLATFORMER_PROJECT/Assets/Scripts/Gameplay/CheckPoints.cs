@@ -14,17 +14,15 @@ namespace Com.IsartDigital.RainbowRage.Gameplay.Collidable
     {
         // ----------------~~~~~~~~~~~~~~~~~~~==========================# // VARIABLES
         private EventManager _EventManager => EventManager.GetInstance();
+        [HideInInspector] public int index;
 
-        // ----------------~~~~~~~~~~~~~~~~~~~==========================# // READY
-        private void Awake()
+        private void OnTriggerEnter2D(Collider2D pCollision)
         {
+            if(!pCollision.CompareTag(Utils.PLAYER_TAG))
+                return;
 
-        }
-
-        // ----------------~~~~~~~~~~~~~~~~~~~==========================# // PROCESS
-        private void Update()
-        {
-
+            _EventManager.onPlayerCollideCheckpoints?.Invoke(index);
+            Debug.Log("Player collide checkpoint " + index);
         }
     }
 }
