@@ -30,7 +30,7 @@ namespace Com.IsartDigital.RainbowRage.Manager
         // ----------------~~~~~~~~~~~~~~~~~~~==========================# // PROCESS
         private void Update()
         {
-            if (Input.GetKeyUp(KeyCode.Escape)) TogglePause();
+            if (Input.GetKeyUp(KeyCode.Escape)) _EventManager.onPause?.Invoke();
         }
 
         private void TogglePause()
@@ -44,6 +44,7 @@ namespace Com.IsartDigital.RainbowRage.Manager
             _EventManager.onRestartLevelRequest += OnRestartLevelRequest;
             _EventManager.onPlayerCollideCheckpoints += SavePlayerPos;
             _EventManager.onReturnToMenuPress += OnReturnToMenuPress;
+            _EventManager.onPause += OnPause;
         }
 
         private void RestartLevel(GameObject pLevel, int pLevelNumber)
@@ -59,7 +60,12 @@ namespace Com.IsartDigital.RainbowRage.Manager
 
         private void OnReturnToMenuPress(GameObject pLevel, GameObject pMenu)
         {
-            Destroy(pLevel);
+            if (pLevel != null) Destroy(pLevel);
+        }
+
+        private void OnPause()
+        {
+            TogglePause();
         }
 
         private void DisconnectEvents()
@@ -67,6 +73,9 @@ namespace Com.IsartDigital.RainbowRage.Manager
             _EventManager.onRestartLevelRequest -= OnRestartLevelRequest;
             _EventManager.onPlayerCollideCheckpoints -= SavePlayerPos;
             _EventManager.onReturnToMenuPress -= OnReturnToMenuPress;
+            _EventManager.onPause -= OnPause;
+
+            TogglePause();
         }
 
         private void OnDisable()
