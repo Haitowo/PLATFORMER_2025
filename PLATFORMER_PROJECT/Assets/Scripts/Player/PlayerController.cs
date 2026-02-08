@@ -18,12 +18,16 @@ namespace Com.IsartDigital.RainbowRage.Controller
         public ModularCamera Camera { get => _Camera; private set => _Camera = value; }
 
         [Header("Charge")]
-        [Range(0.25f, 50f)] public float maxChargeSpeed = 25f;
-        [Range(0.25f, 500f)] public float speedDecay = 5f;
-        [Range(0.25f, 500f)] public float speedAccel = 5f;
-        [Range(0.25f, 50f)] public float minChargeSpeed = 3f;
+        [SerializeField] private float chargeTime = 0.75f;
+        [SerializeField] private float chargeSpeed = 25f;
+        [SerializeField] private float maxChargeDuration = 1.2f;
+        [SerializeField] public float maxChargeSpeed = 15f;
         [HideInInspector] public Vector2 currentChargeDirection;
-        private float currentChargeAcceleration;
+
+        private float _CurrentChargeTime;
+        private float _CurrentChargeDuration;
+        private bool _IsCharging;
+        private bool _IsChargeActive;
 
         [Header("GroundSmash")]
         public float groundSmashStrength = 400f;
@@ -121,44 +125,6 @@ namespace Com.IsartDigital.RainbowRage.Controller
             _Visual.transform.rotation = lEndRotation;
             _IsRotating = false;
             _RotationCoroutine = null;
-        }
-
-        public void Charge()
-        {
-            // if (_IsFacingRight)
-            //     currentChargeDirection = Vector2.right;
-            // else
-            //     currentChargeDirection = Vector2.left;
-
-            // if (InputManager.IsCharging)
-            //     currentChargeAcceleration = currentChargeDirection.x * speedAccel;
-            // else
-            //     currentChargeAcceleration = -currentChargeDirection.x * speedDecay;
-
-
-            // rigidBody2D.linearVelocityX += currentChargeAcceleration * Time.fixedDeltaTime * Time.fixedDeltaTime;
-            // rigidBody2D.linearVelocity = Vector2.ClampMagnitude(rigidBody2D.linearVelocity, maxChargeSpeed);
-
-            // if (!InputManager.IsCharging && Mathf.Abs(rigidBody2D.linearVelocityX) < minChargeSpeed)
-            // {
-            //     _StateMachine.ChangeState(EState.Walk);
-            // }
-
-            // if (!playerCollision.IsGrounded)
-            // {
-            //     Vector2 lGravity = gravityDirection.normalized * gravityStrength * Time.fixedDeltaTime;
-            //     rigidBody2D.linearVelocity += lGravity;
-
-            //     float lSpeedInGravityDirection = Vector2.Dot(rigidBody2D.linearVelocity, gravityDirection.normalized);
-
-            //     if (lSpeedInGravityDirection > maxFallSpeed)
-            //         rigidBody2D.linearVelocity -= gravityDirection.normalized * (lSpeedInGravityDirection - maxFallSpeed);
-            // }
-
-            // if (!_IsFXAlreaydyPlayed)
-            //     _EventManager.onPlayerCharging?.Invoke();
-
-            // _IsFXAlreaydyPlayed = !_IsFXAlreaydyPlayed;
         }
 
         public void GroundSmash() => physics.velocity = Vector2.down * groundSmashStrength * Time.fixedDeltaTime;
