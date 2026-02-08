@@ -21,17 +21,14 @@ namespace Com.IsartDigital.RainbowRage.Manager
         [SerializeField] private InputActionReference _OnScreenStickAction;
         private Vector2 _StickMovement;
 
-        private void OnEnable()
+        private void Start()
         {
-            _OnScreenStickAction.action?.Enable();
-
+            EnableOnScreenStick();
         }
 
         private void Update()
         {
             _StickMovement = _OnScreenStickAction.action.ReadValue<Vector2>();
-            Movement = _StickMovement;
-
 
             Movement = new Vector2(Input.GetAxisRaw(_MoveHorizontalName), Input.GetAxisRaw(_MoveVerticalName))
                        + _StickMovement;
@@ -41,9 +38,9 @@ namespace Com.IsartDigital.RainbowRage.Manager
             IsDoingGroundSmash = Input.GetButtonDown(_GroundSmashName);
         }
 
-        private void OnDisable()
+        private void EnableOnScreenStick()
         {
-            _OnScreenStickAction.action?.Disable();
+            _OnScreenStickAction.action?.Enable();
         }
     }
 }
