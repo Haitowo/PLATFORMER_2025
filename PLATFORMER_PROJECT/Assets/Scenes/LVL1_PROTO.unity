@@ -14280,7 +14280,7 @@ MonoBehaviour:
   m_CorrespondingSourceObject: {fileID: 4053893719115501769, guid: 0459c4f88d3a2ca4ab530841590b490a, type: 3}
   m_PrefabInstance: {fileID: 1533352741}
   m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 0}
+  m_GameObject: {fileID: 1832381153}
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: dd1f601f18da1df48bed3fdfc3d93e18, type: 3}
@@ -26771,10 +26771,14 @@ PrefabInstance:
       propertyPath: m_Name
       value: Player
       objectReference: {fileID: 0}
-    m_RemovedComponents: []
+    m_RemovedComponents:
+    - {fileID: 2850478386693332020, guid: 0459c4f88d3a2ca4ab530841590b490a, type: 3}
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
-    m_AddedComponents: []
+    m_AddedComponents:
+    - targetCorrespondingSourceObject: {fileID: 8218728683940043337, guid: 0459c4f88d3a2ca4ab530841590b490a, type: 3}
+      insertIndex: 2
+      addedObject: {fileID: 1832381156}
   m_SourcePrefab: {fileID: 100100000, guid: 0459c4f88d3a2ca4ab530841590b490a, type: 3}
 --- !u!1001 &1537321008
 PrefabInstance:
@@ -31203,6 +31207,57 @@ Transform:
   m_CorrespondingSourceObject: {fileID: 2489049860167081918, guid: 36a2cf3f8cf61d8409b8ac3c7b8c2101, type: 3}
   m_PrefabInstance: {fileID: 1814886463}
   m_PrefabAsset: {fileID: 0}
+--- !u!1 &1832381153 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 8218728683940043337, guid: 0459c4f88d3a2ca4ab530841590b490a, type: 3}
+  m_PrefabInstance: {fileID: 1533352741}
+  m_PrefabAsset: {fileID: 0}
+--- !u!61 &1832381156
+BoxCollider2D:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1832381153}
+  m_Enabled: 1
+  serializedVersion: 3
+  m_Density: 1
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_LayerOverridePriority: 0
+  m_ForceSendLayers:
+    serializedVersion: 2
+    m_Bits: 4294967295
+  m_ForceReceiveLayers:
+    serializedVersion: 2
+    m_Bits: 4294967295
+  m_ContactCaptureLayers:
+    serializedVersion: 2
+    m_Bits: 4294967295
+  m_CallbackLayers:
+    serializedVersion: 2
+    m_Bits: 4294967295
+  m_IsTrigger: 0
+  m_UsedByEffector: 0
+  m_CompositeOperation: 0
+  m_CompositeOrder: 0
+  m_Offset: {x: 0, y: 0.9}
+  m_SpriteTilingProperty:
+    border: {x: 0, y: 0, z: 0, w: 0}
+    pivot: {x: 0, y: 0}
+    oldSize: {x: 0, y: 0}
+    newSize: {x: 0, y: 0}
+    adaptiveTilingThreshold: 0
+    drawMode: 0
+    adaptiveTiling: 0
+  m_AutoTiling: 0
+  m_Size: {x: 0.6, y: 1.8}
+  m_EdgeRadius: 0
 --- !u!1001 &1841021690
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -32880,6 +32935,14 @@ PrefabInstance:
     - target: {fileID: 1352587850089521350, guid: d197fcbb3b42b254c8d273918e951e6d, type: 3}
       propertyPath: m_Creator
       value: 
+      objectReference: {fileID: 0}
+    - target: {fileID: 3241711820832218671, guid: d197fcbb3b42b254c8d273918e951e6d, type: 3}
+      propertyPath: m_LocalAABB.m_Center.y
+      value: 1.4558871
+      objectReference: {fileID: 0}
+    - target: {fileID: 3241711820832218671, guid: d197fcbb3b42b254c8d273918e951e6d, type: 3}
+      propertyPath: m_LocalAABB.m_Extent.y
+      value: 5.3297133
       objectReference: {fileID: 0}
     - target: {fileID: 6573496877260753492, guid: d197fcbb3b42b254c8d273918e951e6d, type: 3}
       propertyPath: m_Name
