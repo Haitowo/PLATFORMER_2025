@@ -22,8 +22,8 @@ namespace Com.IsartDigital.RainbowRage.Manager
         public Action<LevelManager> onLevelStart;
         public Action<int> onRestartLevelRequest;
         public Action<GameObject> onHudSpawn;
-        public Action onJumpScreenButtonPress;
-        public Action onChargeScreenButtonPress;
+        public Action<bool> onJumpScreenButtonPress;
+        public Action<bool> onChargeScreenButtonPress;
         public Action onGroundSmashScreenButtonPress;
         public Action onPause;
         public Action onPlayerLoggedIn;
