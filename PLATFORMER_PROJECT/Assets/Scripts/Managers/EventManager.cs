@@ -28,6 +28,7 @@ namespace Com.IsartDigital.RainbowRage.Manager
         public Action<Collider2D> onPlayerDestroyObstacle;
         public Action onPlayerDied;
         public Action<int> onPlayerCollideCheckpoints;
+        public Action onSavingInfos;
         public Action onPlayerCharging;
         public Action onPlayerStopCharging;
 

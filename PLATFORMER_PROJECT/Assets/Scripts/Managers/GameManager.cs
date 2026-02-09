@@ -1,4 +1,5 @@
 using Com.IsartDigital.RainbowRage.Gameplay.Collidable;
+using Com.IsartDigital.RainbowRage.Login;
 using Com.IsartDigital.RainbowRage.Manager;
 using System.Collections.Generic;
 using Unity.VisualScripting;
@@ -96,6 +97,7 @@ namespace Com.IsartDigital.RainbowRage.Manager
                 return;
 
             currentCheckPointIndex = pCheckpointIndex;
+            _EventManager.onSavingInfos?.Invoke();
             Debug.Log($"Checkpoint {currentCheckPointIndex} reached !");
         }
 
