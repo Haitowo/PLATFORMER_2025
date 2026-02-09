@@ -42,7 +42,7 @@ namespace Com.IsartDigital.RainbowRage.Manager
             _EventManager.onExitMenuButtonPress += OnExitMenuButtonPress;
             _EventManager.onLoadLevelButtonPress += OnLoadLevelButtonPress;
             _EventManager.onPlayerLoggedIn += OnPlayerLoggedIn;
-            _EventManager.onRestartLevelRequest += OnRestartLevelRequest;
+            _EventManager.onLevelRestartButtonPress += OnRestartLevelPress;
             _EventManager.onReturnToMenuPress += OnReturnToMenuPress;
             _EventManager.onHudSpawn += OnHudSpawn;
         }
@@ -147,12 +147,12 @@ namespace Com.IsartDigital.RainbowRage.Manager
             ShowMenu(_Titlecard);
         }
 
-        private void OnRestartLevelRequest(GameObject pLevel, int pLevelNumber)
+        private void OnRestartLevelPress()
         {
             DestroyHud();
         }
 
-        private void OnReturnToMenuPress(GameObject pLevel, GameObject pMenu)
+        private void OnReturnToMenuPress(GameObject pMenu)
         {
             HideAllMenus();
             DestroyHud();
@@ -170,7 +170,7 @@ namespace Com.IsartDigital.RainbowRage.Manager
             _EventManager.onExitMenuButtonPress -= OnExitMenuButtonPress;
             _EventManager.onLoadLevelButtonPress -= OnLoadLevelButtonPress;
             _EventManager.onPlayerLoggedIn -= OnPlayerLoggedIn;
-            _EventManager.onRestartLevelRequest -= OnRestartLevelRequest;
+            _EventManager.onLevelRestartButtonPress -= OnRestartLevelPress;
             _EventManager.onReturnToMenuPress -= OnReturnToMenuPress;
             _EventManager.onHudSpawn -= OnHudSpawn;
         }

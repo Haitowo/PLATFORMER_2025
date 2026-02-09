@@ -1,6 +1,8 @@
 using Com.IsartDigital.RainbowRage.Manager;
 using Com.IsartDigital.RainbowRage.UI.Buttons;
 
+// Author : Maïtson PIERRE 
+
 public class RestartLevelButton : ExitMenuButton
 {
 
@@ -8,8 +10,7 @@ public class RestartLevelButton : ExitMenuButton
     {
         base.OnClick();
 
-        EventManager lEventManager = EventManager.GetInstance();
-        lEventManager.onLevelRestartButtonPress?.Invoke();
+        m_EventManager.onLevelRestartButtonPress?.Invoke();
     }
 
 }

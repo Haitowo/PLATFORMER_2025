@@ -3,7 +3,7 @@ using System.Collections.Generic;
 using Unity.VisualScripting;
 using UnityEngine;
 
-// Author : Florian MAJCHER - Isart DIGITAL
+// Author : Florian MAJCHER, Maïtson PIERRE - Isart DIGITAL
 // DATE : 00/00/0000 - Beginning of the class
 
 namespace Com.IsartDigital.RainbowRage.Manager
@@ -21,6 +21,8 @@ namespace Com.IsartDigital.RainbowRage.Manager
         private const float PAUSED_TIME_VALUE = 0.001f;
         private const float UNPAUSED_TIME_VALUE = 1f;
 
+        LevelManager _CurrentLevel;
+
         // ----------------~~~~~~~~~~~~~~~~~~~==========================# // READY
         private void Start()
         {
@@ -30,7 +32,7 @@ namespace Com.IsartDigital.RainbowRage.Manager
         // ----------------~~~~~~~~~~~~~~~~~~~==========================# // PROCESS
         private void Update()
         {
-            if (Input.GetKeyUp(KeyCode.Escape)) _EventManager.onPause?.Invoke();
+  
         }
 
         private void TogglePause()
@@ -44,38 +46,57 @@ namespace Com.IsartDigital.RainbowRage.Manager
             _EventManager.onRestartLevelRequest += OnRestartLevelRequest;
             _EventManager.onPlayerCollideCheckpoints += SavePlayerPos;
             _EventManager.onReturnToMenuPress += OnReturnToMenuPress;
+            _EventManager.onLevelStart += OnLevelStart;
             _EventManager.onPause += OnPause;
         }
 
-        private void RestartLevel(GameObject pLevel, int pLevelNumber)
+        private void RestartLevel(int pLevelNumber)
         {
-            Destroy(pLevel);
+            if (_CurrentLevel != null)
+            {
+                Destroy(_CurrentLevel.gameObject); 
+            }
+
             Instantiate(_LevelsPrefab[pLevelNumber]);
         }
 
-        private void OnRestartLevelRequest(GameObject pLevel, int pLevelNumber)
+        private void OnRestartLevelRequest(int pLevelNumber)
         {
-            RestartLevel(pLevel, pLevelNumber);
+            RestartLevel(pLevelNumber);
         }
 
-        private void OnReturnToMenuPress(GameObject pLevel, GameObject pMenu)
+        private void OnReturnToMenuPress(GameObject pMenu)
         {
-            if (pLevel != null) Destroy(pLevel);
+            if (_CurrentLevel != null)
+            {
+                Destroy(_CurrentLevel.gameObject);
+            }
         }
 
         private void OnPause()
         {
-            TogglePause();
+            if (_CurrentLevel == null)
+            {
+                Debug.LogError("LEVEL INSTANCE INVALID! CAN'T PAUSE");
+                return;
+            }
+            else TogglePause();
+
         }
 
         private void DisconnectEvents()
         {
+
             _EventManager.onRestartLevelRequest -= OnRestartLevelRequest;
             _EventManager.onPlayerCollideCheckpoints -= SavePlayerPos;
             _EventManager.onReturnToMenuPress -= OnReturnToMenuPress;
+            _EventManager.onLevelStart -= OnLevelStart;
             _EventManager.onPause -= OnPause;
+        }
 
-            TogglePause();
+        private void OnLevelStart(LevelManager pLevel)
+        {
+            _CurrentLevel = pLevel;
         }
 
         private void OnDisable()
