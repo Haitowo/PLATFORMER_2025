@@ -5,6 +5,7 @@ using UnityEngine.UI;
 using TMPro;
 using Com.IsartDigital.RainbowRage.Login;
 using Newtonsoft.Json;
+using Com.IsartDigital.RainbowRage.Other;
 
 // Author : Florian MAJCHER - Isart DIGITAL
 // DATE : 00/00/0000 - Beginning of the class
@@ -21,6 +22,8 @@ namespace Com.IsartDigital.RainbowRage.UI
         private Dictionary<string, Dictionary<string, DataSave>> _AllUsers;
 
         private SaveManager _SaveManager => SaveManager.Instance;
+
+        private const string ZERO_TIME = "00";
 
         // ----------------~~~~~~~~~~~~~~~~~~~==========================# // READY
         private void Start()
@@ -46,11 +49,12 @@ namespace Com.IsartDigital.RainbowRage.UI
                 lUsername = lUsers.Key;
                 lData = lUsers.Value;
 
-                if (lUsers.Value.TryGetValue("Triangle", out DataSave lValue))
+                if (lUsers.Value.TryGetValue(Utils.DATAMANAGER_KEY, out DataSave lValue))
                 {
                     UserScore lEntry = new UserScore();
                     lEntry.Score = lValue.Score;
                     lEntry.Username = lUsername;
+                    lEntry.Time = lValue.Time;
                     _Ranking.Add(lEntry);
                 }
             }
@@ -64,7 +68,7 @@ namespace Com.IsartDigital.RainbowRage.UI
             for (int i = 0; i < _AllNames.Count; i++)
             {
                 if (i < _Ranking.Count)
-                    _AllNames[i].text = (i + 1) + ". " + _Ranking[i].Username + " - " + _Ranking[i].Score;
+                    _AllNames[i].text = $"{i + 1}. {_Ranking[i].Username} - {_Ranking[i].Score} - {FormatTime(_Ranking[i].Time)}";
                 else
                     _AllNames[i].text = "";
             }
@@ -75,6 +79,14 @@ namespace Com.IsartDigital.RainbowRage.UI
             if (lFirst.Score > lSecond.Score) return -1;
             if (lFirst.Score < lSecond.Score) return 1;
             return 0;
+        }
+
+        private string FormatTime(float pTimeInSeconds)
+        {
+            int lMinutes = Mathf.FloorToInt(pTimeInSeconds / 60f);
+            int lSeconds = Mathf.FloorToInt(pTimeInSeconds % 60f);
+
+            return lMinutes.ToString(ZERO_TIME) + ":" + lSeconds.ToString(ZERO_TIME);
         }
     }
 }
