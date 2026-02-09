@@ -15,11 +15,12 @@ namespace Com.IsartDigital.RainbowRage.Controller.State
         private float _ChargeDirection;
 
         private const float CHARGE_TIME = 0.75f;
-        private const float MAX_DASH_DURATION = 2.0f;
+        private const float MAX_DASH_DURATION = 5.0f;
 
         private const float STARTUP_ACCEL = 80f;
         private const float DASH_ACCEL = 200f;
         private const float DECELERATION_RATE = 24f;
+        private const float JUMP_POWER_FACTOR = 1.25f;
 
         public ChargeState(PlayerController pPlayer, StateMachine pStateMachine, Animator pAnimator)
             : base(pPlayer, pStateMachine, pAnimator) { }
@@ -49,6 +50,10 @@ namespace Com.IsartDigital.RainbowRage.Controller.State
         {
             base.FixedUpdate();
 
+            if (InputManager.IsJumping && m_Player.physics.IsGrounded)
+            {
+                m_Player.physics.velocity.y = m_Player.jumpForce * JUMP_POWER_FACTOR;
+            }
 
             if (_IsDecelerating)
             {
@@ -116,8 +121,6 @@ namespace Com.IsartDigital.RainbowRage.Controller.State
             );
 
             if (_DashTimer >= MAX_DASH_DURATION ||
-                m_Player.physics.HitLeft ||
-                m_Player.physics.HitRight || 
                 !InputManager.IsCharging)
             {
                 StopDash();

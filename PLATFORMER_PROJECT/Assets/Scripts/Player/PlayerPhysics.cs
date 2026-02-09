@@ -1,3 +1,4 @@
+using Com.IsartDigital.RainbowRage.Gameplay.MovingPlatform;
 using Com.IsartDigital.RainbowRage.Manager;
 using Com.IsartDigital.RainbowRage.Other;
 using UnityEngine;
@@ -44,6 +45,9 @@ namespace Com.IsartDigital.RainbowRage.Controller
         private const float SHAKE_POWER = .3f;
         private const float FRAME_STOP_POWER = .05f;
 
+        private Transform _OriginParent;
+        private RaycastHit2D _PlatformRay;
+
         private void Awake()
         {
             currentGravity = _DefaultGravityStrength;
@@ -52,6 +56,7 @@ namespace Com.IsartDigital.RainbowRage.Controller
 
             _CapsuleCollider = GetComponent<CapsuleCollider2D>();
             _PlayerController = GetComponent<PlayerController>();
+            _OriginParent = transform.parent;
         }
 
         private void FixedUpdate()

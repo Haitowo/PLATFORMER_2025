@@ -41,13 +41,10 @@ namespace Com.IsartDigital.RainbowRage.Controller
         private Coroutine _RotationCoroutine;
 
         private bool _IsFXAlreaydyPlayed;
-        private RaycastHit2D _PlatformRay;
-        private Transform _OriginParent;
         private EventManager _EventManager => EventManager.GetInstance();
 
         private void Start()
         {
-            _OriginParent = transform.parent;
             physics = GetComponent<PlayerPhysics>();
             
             stateMachine = new StateMachine(this, _Animator);
@@ -58,21 +55,13 @@ namespace Com.IsartDigital.RainbowRage.Controller
         {
             stateMachine?.Update();
             _Camera.offsetModule.UpdateDirection(physics.velocity);
+            
         }
 
         private void FixedUpdate()
         {
             stateMachine?.FixedUpdate();
 
-            _PlatformRay = Physics2D.Raycast(transform.position - new Vector3(0, transform.localScale.y / 2.01f), Vector2.down, 0.1f, LayerMask.GetMask("Ground"));
-            if (_PlatformRay && _PlatformRay.collider.gameObject.CompareTag("MovingPlatform"))
-            {
-                transform.SetParent(_PlatformRay.collider.transform);
-            }
-            else if(transform.parent != _OriginParent)
-            {
-                transform.SetParent(_OriginParent);
-            }
         }
 
         public void Move()
