@@ -12,8 +12,7 @@ namespace Com.IsartDigital.RainbowRage.UI.Buttons
 
         protected override void OnClick()
         {
-            EventManager lEventManager = EventManager.GetInstance();
-            lEventManager.onShowMenuButtonPress?.Invoke(_MenuPrefab);
+            m_EventManager.onShowMenuButtonPress?.Invoke(_MenuPrefab);
         }
     }
 }

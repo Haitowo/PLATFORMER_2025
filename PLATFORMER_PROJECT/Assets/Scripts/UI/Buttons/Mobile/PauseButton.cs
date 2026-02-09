@@ -3,6 +3,8 @@ using Com.IsartDigital.RainbowRage.UI.Buttons;
 using UnityEngine;
 using UnityEngine.Rendering;
 
+// Author : Maïtson PIERRE 
+
 public class PauseButton : ShowMenuButton
 {
     [SerializeField] private bool _IsSpawningPauseMenu = true;
@@ -13,8 +15,7 @@ public class PauseButton : ShowMenuButton
             base.OnClick();
         }
 
-        EventManager lEventManager = EventManager.GetInstance();
-        lEventManager.onPause?.Invoke();
+        m_EventManager.onPause?.Invoke();
     }
 
 }
