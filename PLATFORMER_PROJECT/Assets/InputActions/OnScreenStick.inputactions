@@ -1,0 +1,35 @@
+{
+    "version": 1,
+    "name": "OnScreenStick",
+    "maps": [
+        {
+            "name": "Player",
+            "id": "004d0dc3-7273-4abf-932e-069a9732bb79",
+            "actions": [
+                {
+                    "name": "Move",
+                    "type": "Value",
+                    "id": "f9430669-fe11-47d6-bfda-66c9c8c2a10d",
+                    "expectedControlType": "Vector2",
+                    "processors": "",
+                    "interactions": "",
+                    "initialStateCheck": true
+                }
+            ],
+            "bindings": [
+                {
+                    "name": "",
+                    "id": "2b55d1a1-fc19-429b-801a-595f789aa780",
+                    "path": "<Gamepad>/leftStick",
+                    "interactions": "",
+                    "processors": "",
+                    "groups": "",
+                    "action": "Move",
+                    "isComposite": false,
+                    "isPartOfComposite": false
+                }
+            ]
+        }
+    ],
+    "controlSchemes": []
+}
