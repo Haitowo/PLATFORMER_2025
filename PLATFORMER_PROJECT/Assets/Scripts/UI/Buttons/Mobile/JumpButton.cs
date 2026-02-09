@@ -10,7 +10,21 @@ public class JumpButton : AButton
 {
     protected override void OnClick()
     {
-        m_EventManager.onJumpScreenButtonPress?.Invoke();
-        Debug.Log("JUMP");
+        if (InputManager.IsJumping)
+        {
+            m_EventManager.onGroundSmashScreenButtonPress?.Invoke();
+            Debug.Log("GROUND SMASH");
+        }
+        else if (!InputManager.IsJumping) 
+        {
+            m_EventManager.onJumpScreenButtonPress?.Invoke();
+            Debug.Log("JUMP");
+        }
     }
+
+    private void Update()
+    {
+        Debug.Log("JUMPING : " + InputManager.IsJumping);
+    }
+
 }
