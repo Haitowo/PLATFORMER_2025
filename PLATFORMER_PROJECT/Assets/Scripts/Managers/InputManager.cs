@@ -35,7 +35,7 @@ namespace Com.IsartDigital.RainbowRage.Manager
 
             IsJumping = Input.GetButtonDown(_JumpName);
             IsCharging = Input.GetButton(_ChargeName);
-            IsDoingGroundSmash = Input.GetButtonDown(_GroundSmashName);
+            IsDoingGroundSmash = Input.GetButton(_GroundSmashName);
         }
 
         private void EnableOnScreenStick()
