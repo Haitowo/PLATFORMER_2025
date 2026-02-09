@@ -682,8 +682,8 @@ MonoBehaviour:
   switchSettingsMigration: 1
   HasSourceProject: 1
   HasPlatforms: 1
-  sourceProjectPath: FMOD/FMOD_PLATFORMER/FMOD_PLATFORMER.fspro
-  sourceBankPath: FMOD/FMOD_PLATFORMER/Build
+  sourceProjectPath: FMOD/FMOD.fspro
+  sourceBankPath: FMOD/Build
   sourceBankPathUnformatted: 
   BankRefreshCooldown: 5
   ShowBankRefreshWindow: 1
@@ -691,9 +691,9 @@ MonoBehaviour:
   BankLoadType: 0
   AutomaticSampleLoading: 0
   EncryptionKey: 
-  ImportType: 0
+  ImportType: 1
   TargetAssetPath: FMODBanks
-  TargetBankFolder: 
+  TargetBankFolder: FMOD/Build/Desktop
   EventLinkage: 0
   SerializeGUIDsOnly: 0
   LoggingLevel: 2
@@ -706,7 +706,8 @@ MonoBehaviour:
   RealChannelSettings: []
   Plugins: []
   MasterBanks: []
-  Banks: []
+  Banks:
+  - MASTER
   BanksToLoad: []
   LiveUpdatePort: 9264
   EnableMemoryTracking: 0

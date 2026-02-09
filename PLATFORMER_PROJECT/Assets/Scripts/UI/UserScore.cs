@@ -12,5 +12,6 @@ namespace Com.IsartDigital.RainbowRage.UI
     {
         public string Username;
         public int Score;
+        public int Time;
     }
 }
