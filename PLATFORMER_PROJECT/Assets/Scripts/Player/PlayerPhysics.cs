@@ -145,26 +145,59 @@ namespace Com.IsartDigital.RainbowRage.Controller
             if (velocity.x < 0)
             {
                 HitRight = false;
-
+                
+                Vector2 lCheckCenter = new Vector2(pBounds.min.x, pBounds.center.y);
+                Vector2 lCheckSize = new Vector2(_CollisionBoundsOffset, pBounds.size.y - _CollisionBoundsOffset * 2);
+                Collider2D lLeftCollider = Physics2D.OverlapBox(lCheckCenter, lCheckSize, 0f, _GroundLayer);
+                
                 Vector2 lLeftTop = new Vector2(pBounds.min.x, pBounds.max.y - _CollisionBoundsOffset);
                 Vector2 lLeftBottom = new Vector2(pBounds.min.x, pBounds.min.y + _CollisionBoundsOffset);
                 
-                HitLeft = Physics2D.Raycast(lLeftTop, Vector2.left, _GroundCheckDistance, _GroundLayer) ||
+                HitLeft = lLeftCollider != null ||
+                        Physics2D.Raycast(lLeftTop, Vector2.left, _GroundCheckDistance, _GroundLayer) ||
                         Physics2D.Raycast(lLeftBottom, Vector2.left, _GroundCheckDistance, _GroundLayer);
                 
-                if (HitLeft) velocity.x = 0;
+                if (HitLeft)
+                {
+                    velocity.x = 0;
+
+                    if (lLeftCollider != null)
+                    {
+                        float lPenetrationDepth = (pBounds.min.x - lLeftCollider.bounds.max.x);
+                        if (lPenetrationDepth < 0) transform.position += Vector3.right * Mathf.Abs(lPenetrationDepth + 0.01f);
+                    }
+                }
+            }
+            else if (velocity.x > 0)
+            {
+                HitLeft = false;
+                
+                Vector2 lCheckCenter = new Vector2(pBounds.max.x, pBounds.center.y);
+                Vector2 lCheckSize = new Vector2(_CollisionBoundsOffset, pBounds.size.y - _CollisionBoundsOffset * 2);
+                Collider2D lRightCollider = Physics2D.OverlapBox(lCheckCenter, lCheckSize, 0f, _GroundLayer);
+                
+                Vector2 lRightTop = new Vector2(pBounds.max.x, pBounds.max.y - _CollisionBoundsOffset);
+                Vector2 lRightBottom = new Vector2(pBounds.max.x, pBounds.min.y + _CollisionBoundsOffset);
+                
+                HitRight = lRightCollider != null ||
+                        Physics2D.Raycast(lRightTop, Vector2.right, _GroundCheckDistance, _GroundLayer) ||
+                        Physics2D.Raycast(lRightBottom, Vector2.right, _GroundCheckDistance, _GroundLayer);
+                
+                if (HitRight)
+                {
+                    velocity.x = 0;
+                    
+                    if (lRightCollider != null)
+                    {
+                        float lPenetrationDepth = (lRightCollider.bounds.min.x - pBounds.max.x);
+                        if (lPenetrationDepth < 0) transform.position += Vector3.left * Mathf.Abs(lPenetrationDepth + 0.01f);
+                    }
+                }
             }
             else
             {
                 HitLeft = false;
-
-                Vector2 lRightTop = new Vector2(pBounds.max.x, pBounds.max.y - _CollisionBoundsOffset);
-                Vector2 lRightBottom = new Vector2(pBounds.max.x, pBounds.min.y + _CollisionBoundsOffset);
-                
-                HitRight = Physics2D.Raycast(lRightTop, Vector2.right, _GroundCheckDistance, _GroundLayer) ||
-                        Physics2D.Raycast(lRightBottom, Vector2.right, _GroundCheckDistance, _GroundLayer);
-                
-                if (HitRight) velocity.x = 0;
+                HitRight = false;
             }
         }
 
