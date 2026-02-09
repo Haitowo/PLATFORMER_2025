@@ -18,12 +18,11 @@ namespace Com.IsartDigital.RainbowRage.Controller
         public ModularCamera Camera { get => _Camera; private set => _Camera = value; }
 
         [Header("Charge")]
-        [Range(0.25f, 50f)] public float maxChargeSpeed = 25f;
-        [Range(0.25f, 500f)] public float speedDecay = 5f;
-        [Range(0.25f, 500f)] public float speedAccel = 5f;
-        [Range(0.25f, 50f)] public float minChargeSpeed = 3f;
+        [SerializeField] public AnimationCurve chargeCurve;
+        [SerializeField] private float maxChargeDuration = 1.2f;
+        [SerializeField] public float maxChargeSpeed = 15f;
         [HideInInspector] public Vector2 currentChargeDirection;
-        private float currentChargeAcceleration;
+
 
         [Header("GroundSmash")]
         public float groundSmashStrength = 400f;
@@ -42,13 +41,10 @@ namespace Com.IsartDigital.RainbowRage.Controller
         private Coroutine _RotationCoroutine;
 
         private bool _IsFXAlreaydyPlayed;
-        private RaycastHit2D _PlatformRay;
-        private Transform _OriginParent;
         private EventManager _EventManager => EventManager.GetInstance();
 
         private void Start()
         {
-            _OriginParent = transform.parent;
             physics = GetComponent<PlayerPhysics>();
             
             stateMachine = new StateMachine(this, _Animator);
@@ -59,21 +55,13 @@ namespace Com.IsartDigital.RainbowRage.Controller
         {
             stateMachine?.Update();
             _Camera.offsetModule.UpdateDirection(physics.velocity);
+            
         }
 
         private void FixedUpdate()
         {
             stateMachine?.FixedUpdate();
 
-            _PlatformRay = Physics2D.Raycast(transform.position - new Vector3(0, transform.localScale.y / 2.01f), Vector2.down, 0.1f, LayerMask.GetMask("Ground"));
-            if (_PlatformRay && _PlatformRay.collider.gameObject.CompareTag("MovingPlatform"))
-            {
-                transform.SetParent(_PlatformRay.collider.transform);
-            }
-            else if(transform.parent != _OriginParent)
-            {
-                transform.SetParent(_OriginParent);
-            }
         }
 
         public void Move()
@@ -121,44 +109,6 @@ namespace Com.IsartDigital.RainbowRage.Controller
             _Visual.transform.rotation = lEndRotation;
             _IsRotating = false;
             _RotationCoroutine = null;
-        }
-
-        public void Charge()
-        {
-            // if (_IsFacingRight)
-            //     currentChargeDirection = Vector2.right;
-            // else
-            //     currentChargeDirection = Vector2.left;
-
-            // if (InputManager.IsCharging)
-            //     currentChargeAcceleration = currentChargeDirection.x * speedAccel;
-            // else
-            //     currentChargeAcceleration = -currentChargeDirection.x * speedDecay;
-
-
-            // rigidBody2D.linearVelocityX += currentChargeAcceleration * Time.fixedDeltaTime * Time.fixedDeltaTime;
-            // rigidBody2D.linearVelocity = Vector2.ClampMagnitude(rigidBody2D.linearVelocity, maxChargeSpeed);
-
-            // if (!InputManager.IsCharging && Mathf.Abs(rigidBody2D.linearVelocityX) < minChargeSpeed)
-            // {
-            //     _StateMachine.ChangeState(EState.Walk);
-            // }
-
-            // if (!playerCollision.IsGrounded)
-            // {
-            //     Vector2 lGravity = gravityDirection.normalized * gravityStrength * Time.fixedDeltaTime;
-            //     rigidBody2D.linearVelocity += lGravity;
-
-            //     float lSpeedInGravityDirection = Vector2.Dot(rigidBody2D.linearVelocity, gravityDirection.normalized);
-
-            //     if (lSpeedInGravityDirection > maxFallSpeed)
-            //         rigidBody2D.linearVelocity -= gravityDirection.normalized * (lSpeedInGravityDirection - maxFallSpeed);
-            // }
-
-            // if (!_IsFXAlreaydyPlayed)
-            //     _EventManager.onPlayerCharging?.Invoke();
-
-            // _IsFXAlreaydyPlayed = !_IsFXAlreaydyPlayed;
         }
 
         public void GroundSmash() => physics.velocity = Vector2.down * groundSmashStrength * Time.fixedDeltaTime;

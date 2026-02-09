@@ -1,23 +1,44 @@
 using UnityEngine;
-
-// Author : Axel SECLET - Isart DIGITAL
-// Date : 13/01/2026 - Afternoon
+using Com.IsartDigital.RainbowRage.Manager;
 
 namespace Com.IsartDigital.RainbowRage.Controller.State
 {
     public class ChargeState : SuperGroundState
     {
-        public ChargeState(PlayerController pPlayer, StateMachine pStateMachine, Animator pAnimator) : base(pPlayer, pStateMachine, pAnimator) { }
+        private float _ChargeTimer;
+        private float _DashTimer;
+
+        private bool _IsCharging;   
+        private bool _IsDecelerating; 
+
+        private float _CurrentSpeed;
+        private float _ChargeDirection;
+
+        private const float CHARGE_TIME = 0.75f;
+        private const float MAX_DASH_DURATION = 5.0f;
+
+        private const float STARTUP_ACCEL = 80f;
+        private const float DASH_ACCEL = 200f;
+        private const float DECELERATION_RATE = 24f;
+        private const float JUMP_POWER_FACTOR = 1.25f;
+
+        public ChargeState(PlayerController pPlayer, StateMachine pStateMachine, Animator pAnimator)
+            : base(pPlayer, pStateMachine, pAnimator) { }
 
         public override void OnEnter()
         {
             base.OnEnter();
 
-            m_Player.Charge();
-            if (Mathf.Abs(m_Player.physics.velocity.x) < m_Player.moveSpeed)
-            {
-                m_Player.physics.velocity.x = m_Player.currentChargeDirection.x * m_Player.minChargeSpeed;
-            }
+            _ChargeTimer = 0f;
+            _DashTimer = 0f;
+            _IsCharging = false;
+            _IsDecelerating = false;
+            _CurrentSpeed = 0f;
+
+            _ChargeDirection = m_Player.IsFacingRight ? 1f : -1f;
+
+            m_Animator.SetBool("IsCharging", true);
+            EventManager.GetInstance().onPlayerCharging?.Invoke();
         }
 
         public override void Update()
@@ -28,14 +49,104 @@ namespace Com.IsartDigital.RainbowRage.Controller.State
         public override void FixedUpdate()
         {
             base.FixedUpdate();
-            
-            m_Player.Charge();
-            m_Player.physics.CheckLayers(m_Player.physics.GetFrontRayOrigin(), m_Player.IsFacingRight ? Vector2.right : Vector2.left, m_Player.physics.layersToCheck);
+
+            if (InputManager.IsJumping && m_Player.physics.IsGrounded)
+            {
+                m_Player.physics.velocity.y = m_Player.jumpForce * JUMP_POWER_FACTOR;
+            }
+
+            if (_IsDecelerating)
+            {
+                _CurrentSpeed = Mathf.MoveTowards(
+                    _CurrentSpeed,
+                    0f,
+                    DECELERATION_RATE * Time.fixedDeltaTime
+                );
+
+                m_Player.physics.velocity = new Vector2(
+                    _ChargeDirection * _CurrentSpeed,
+                    m_Player.physics.velocity.y
+                );
+
+                if (_CurrentSpeed <= 0f)
+                    m_StateMachine.ChangeState(EState.Idle);
+
+                return;
+            }
+
+
+            if (!_IsCharging)
+            {
+                _ChargeTimer += Time.fixedDeltaTime;
+
+                float t = Mathf.Clamp01(_ChargeTimer / CHARGE_TIME);
+                float curveValue = Mathf.Clamp01(m_Player.chargeCurve.Evaluate(t));
+                float targetSpeed = curveValue * m_Player.maxChargeSpeed;
+
+                _CurrentSpeed = Mathf.MoveTowards(
+                    _CurrentSpeed,
+                    targetSpeed,
+                    STARTUP_ACCEL * Time.fixedDeltaTime
+                );
+
+                m_Player.physics.velocity = new Vector2(
+                    _ChargeDirection * _CurrentSpeed,
+                    m_Player.physics.velocity.y
+                );
+
+                if (_ChargeTimer >= CHARGE_TIME)
+                    StartDash();
+
+                return;
+            }
+
+
+            _DashTimer += Time.fixedDeltaTime;
+
+            _CurrentSpeed = Mathf.MoveTowards(
+                _CurrentSpeed,
+                m_Player.maxChargeSpeed,
+                DASH_ACCEL * Time.fixedDeltaTime
+            );
+
+            m_Player.physics.velocity = new Vector2(
+                _ChargeDirection * _CurrentSpeed,
+                m_Player.physics.velocity.y
+            );
+
+            m_Player.physics.CheckLayers(
+                m_Player.physics.GetFrontRayOrigin(),
+                _ChargeDirection > 0 ? Vector2.right : Vector2.left,
+                m_Player.physics.layersToCheck
+            );
+
+            if (_DashTimer >= MAX_DASH_DURATION ||
+                !InputManager.IsCharging)
+            {
+                StopDash();
+            }
         }
 
         public override void OnExit()
         {
             base.OnExit();
+            m_Animator.SetBool("IsCharging", false);
+        }
+
+        private void StartDash()
+        {
+            _IsCharging = true;
+            _DashTimer = 0f;
+            m_Animator.SetTrigger("ChargeRelease");
+        }
+
+        private void StopDash()
+        {
+            _IsCharging = false;
+            _IsDecelerating = true;
+            _DashTimer = 0f;
+
+            EventManager.GetInstance().onPlayerStopCharging?.Invoke();
         }
     }
 }

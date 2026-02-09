@@ -1,3 +1,4 @@
+using Com.IsartDigital.RainbowRage.Gameplay.MovingPlatform;
 using Com.IsartDigital.RainbowRage.Manager;
 using Com.IsartDigital.RainbowRage.Other;
 using UnityEngine;
@@ -23,7 +24,7 @@ namespace Com.IsartDigital.RainbowRage.Controller
         [SerializeField] private float _GroundCheckDistance = 0.1f;
         [SerializeField] private float _CollisionBoundsOffset = 0.05f;
         
-        private CapsuleCollider2D _CapsuleCollider;
+        private BoxCollider2D _BoxCollider;
         private PlayerController _PlayerController;
         private EventManager _EventManager => EventManager.GetInstance();
         private HitStopManager _HitStopManager => HitStopManager.Instance;
@@ -44,14 +45,18 @@ namespace Com.IsartDigital.RainbowRage.Controller
         private const float SHAKE_POWER = .3f;
         private const float FRAME_STOP_POWER = .05f;
 
+        private Transform _OriginParent;
+        private RaycastHit2D _PlatformRay;
+
         private void Awake()
         {
             currentGravity = _DefaultGravityStrength;
             _PreviousPosition = transform.position;
             _CurrentPosition = transform.position;
 
-            _CapsuleCollider = GetComponent<CapsuleCollider2D>();
+            _BoxCollider = GetComponent<BoxCollider2D>();
             _PlayerController = GetComponent<PlayerController>();
+            _OriginParent = transform.parent;
         }
 
         private void FixedUpdate()
@@ -74,7 +79,7 @@ namespace Com.IsartDigital.RainbowRage.Controller
         
         private void CheckCollisions()
         {
-            Bounds lBounds = _CapsuleCollider.bounds;
+            Bounds lBounds = _BoxCollider.bounds;
             
             GroundDetection(lBounds);
             CeilingDetection(lBounds);
@@ -86,15 +91,33 @@ namespace Com.IsartDigital.RainbowRage.Controller
             Vector2 lLeftGround = new Vector2(pBounds.min.x + _CollisionBoundsOffset, pBounds.min.y);
             Vector2 lRightGround = new Vector2(pBounds.max.x - _CollisionBoundsOffset, pBounds.min.y);
             
+            Vector2 lcheckCenter = new Vector2(pBounds.center.x, pBounds.min.y);
+            Vector2 lCheckSize = new Vector2(pBounds.size.x - _CollisionBoundsOffset * 2, 0.05f);
+            Collider2D lPenetratingCollider = Physics2D.OverlapBox(lcheckCenter, lCheckSize, 0f, _GroundLayer);
+            
+            if (lPenetratingCollider != null)
+            {
+                float lPenetrationDepth = (lPenetratingCollider.bounds.max.y - pBounds.min.y) + 0.05f;
+                
+                if (lPenetrationDepth > 0)
+                {
+                    transform.position += Vector3.up * lPenetrationDepth;
+                    velocity.y = Mathf.Max(0, velocity.y); // LAISSE PAS NEG VEL POUSSER VERS LE BAS
+                    
+                    lLeftGround = new Vector2(pBounds.min.x + _CollisionBoundsOffset, pBounds.min.y);
+                    lRightGround = new Vector2(pBounds.max.x - _CollisionBoundsOffset, pBounds.min.y);
+                }
+            }
+            
             RaycastHit2D lLeftHitInfo = Physics2D.Raycast(lLeftGround, Vector2.down, _GroundCheckDistance, _GroundLayer);
             RaycastHit2D lRightHitInfo = Physics2D.Raycast(lRightGround, Vector2.down, _GroundCheckDistance, _GroundLayer);
-
+            
             IsGrounded = lLeftHitInfo.collider != null || lRightHitInfo.collider != null;
-
+            
             if (!IsGrounded) return;
-
+            
             if ((lLeftHitInfo.collider != null && (ELayers)lLeftHitInfo.collider.gameObject.layer == ELayers.OBSTACLE) ||
-            (lRightHitInfo.collider != null && (ELayers)lRightHitInfo.collider.gameObject.layer == ELayers.OBSTACLE))
+                (lRightHitInfo.collider != null && (ELayers)lRightHitInfo.collider.gameObject.layer == ELayers.OBSTACLE))
             {
                 if (_PlayerController.stateMachine.CheckCurrentState(State.EState.GroundSmash)) return;
             }
@@ -122,26 +145,59 @@ namespace Com.IsartDigital.RainbowRage.Controller
             if (velocity.x < 0)
             {
                 HitRight = false;
-
+                
+                Vector2 lCheckCenter = new Vector2(pBounds.min.x, pBounds.center.y);
+                Vector2 lCheckSize = new Vector2(_CollisionBoundsOffset, pBounds.size.y - _CollisionBoundsOffset * 2);
+                Collider2D lLeftCollider = Physics2D.OverlapBox(lCheckCenter, lCheckSize, 0f, _GroundLayer);
+                
                 Vector2 lLeftTop = new Vector2(pBounds.min.x, pBounds.max.y - _CollisionBoundsOffset);
                 Vector2 lLeftBottom = new Vector2(pBounds.min.x, pBounds.min.y + _CollisionBoundsOffset);
                 
-                HitLeft = Physics2D.Raycast(lLeftTop, Vector2.left, _GroundCheckDistance, _GroundLayer) ||
+                HitLeft = lLeftCollider != null ||
+                        Physics2D.Raycast(lLeftTop, Vector2.left, _GroundCheckDistance, _GroundLayer) ||
                         Physics2D.Raycast(lLeftBottom, Vector2.left, _GroundCheckDistance, _GroundLayer);
                 
-                if (HitLeft) velocity.x = 0;
+                if (HitLeft)
+                {
+                    velocity.x = 0;
+
+                    if (lLeftCollider != null)
+                    {
+                        float lPenetrationDepth = (pBounds.min.x - lLeftCollider.bounds.max.x);
+                        if (lPenetrationDepth < 0) transform.position += Vector3.right * Mathf.Abs(lPenetrationDepth + 0.01f);
+                    }
+                }
+            }
+            else if (velocity.x > 0)
+            {
+                HitLeft = false;
+                
+                Vector2 lCheckCenter = new Vector2(pBounds.max.x, pBounds.center.y);
+                Vector2 lCheckSize = new Vector2(_CollisionBoundsOffset, pBounds.size.y - _CollisionBoundsOffset * 2);
+                Collider2D lRightCollider = Physics2D.OverlapBox(lCheckCenter, lCheckSize, 0f, _GroundLayer);
+                
+                Vector2 lRightTop = new Vector2(pBounds.max.x, pBounds.max.y - _CollisionBoundsOffset);
+                Vector2 lRightBottom = new Vector2(pBounds.max.x, pBounds.min.y + _CollisionBoundsOffset);
+                
+                HitRight = lRightCollider != null ||
+                        Physics2D.Raycast(lRightTop, Vector2.right, _GroundCheckDistance, _GroundLayer) ||
+                        Physics2D.Raycast(lRightBottom, Vector2.right, _GroundCheckDistance, _GroundLayer);
+                
+                if (HitRight)
+                {
+                    velocity.x = 0;
+                    
+                    if (lRightCollider != null)
+                    {
+                        float lPenetrationDepth = (lRightCollider.bounds.min.x - pBounds.max.x);
+                        if (lPenetrationDepth < 0) transform.position += Vector3.left * Mathf.Abs(lPenetrationDepth + 0.01f);
+                    }
+                }
             }
             else
             {
                 HitLeft = false;
-
-                Vector2 lRightTop = new Vector2(pBounds.max.x, pBounds.max.y - _CollisionBoundsOffset);
-                Vector2 lRightBottom = new Vector2(pBounds.max.x, pBounds.min.y + _CollisionBoundsOffset);
-                
-                HitRight = Physics2D.Raycast(lRightTop, Vector2.right, _GroundCheckDistance, _GroundLayer) ||
-                        Physics2D.Raycast(lRightBottom, Vector2.right, _GroundCheckDistance, _GroundLayer);
-                
-                if (HitRight) velocity.x = 0;
+                HitRight = false;
             }
         }
 
@@ -182,7 +238,7 @@ namespace Com.IsartDigital.RainbowRage.Controller
 
         public Vector2 GetFrontRayOrigin()
         {
-            Bounds lBounds = _CapsuleCollider.bounds;
+            Bounds lBounds = _BoxCollider.bounds;
 
             float lX = _PlayerController.IsFacingRight ? lBounds.max.x : lBounds.min.x;
             float lY = lBounds.center.y;
