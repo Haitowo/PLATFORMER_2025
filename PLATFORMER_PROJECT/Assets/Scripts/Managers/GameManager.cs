@@ -26,6 +26,8 @@ namespace Com.IsartDigital.RainbowRage.Manager
 
         public static GameManager Instance { get; private set; }
 
+        LevelManager _CurrentLevel;
+
         // ----------------~~~~~~~~~~~~~~~~~~~==========================# // READY
         private void Awake() => Instance = this;
 
@@ -38,7 +40,7 @@ namespace Com.IsartDigital.RainbowRage.Manager
         // ----------------~~~~~~~~~~~~~~~~~~~==========================# // PROCESS
         private void Update()
         {
-            if (Input.GetKeyUp(KeyCode.Escape)) _EventManager.onPause?.Invoke();
+  
         }
 
         private void TogglePause()
@@ -52,38 +54,57 @@ namespace Com.IsartDigital.RainbowRage.Manager
             _EventManager.onRestartLevelRequest += OnRestartLevelRequest;
             _EventManager.onPlayerCollideCheckpoints += SavePlayerPos;
             _EventManager.onReturnToMenuPress += OnReturnToMenuPress;
+            _EventManager.onLevelStart += OnLevelStart;
             _EventManager.onPause += OnPause;
         }
 
-        private void RestartLevel(GameObject pLevel, int pLevelNumber)
+        private void RestartLevel(int pLevelNumber)
         {
-            Destroy(pLevel);
+            if (_CurrentLevel != null)
+            {
+                Destroy(_CurrentLevel.gameObject); 
+            }
+
             Instantiate(_LevelsPrefab[pLevelNumber]);
         }
 
-        private void OnRestartLevelRequest(GameObject pLevel, int pLevelNumber)
+        private void OnRestartLevelRequest(int pLevelNumber)
         {
-            RestartLevel(pLevel, pLevelNumber);
+            RestartLevel(pLevelNumber);
         }
 
-        private void OnReturnToMenuPress(GameObject pLevel, GameObject pMenu)
+        private void OnReturnToMenuPress(GameObject pMenu)
         {
-            if (pLevel != null) Destroy(pLevel);
+            if (_CurrentLevel != null)
+            {
+                Destroy(_CurrentLevel.gameObject);
+            }
         }
 
         private void OnPause()
         {
-            TogglePause();
+            if (_CurrentLevel == null)
+            {
+                Debug.LogError("LEVEL INSTANCE INVALID! CAN'T PAUSE");
+                return;
+            }
+            else TogglePause();
+
         }
 
         private void DisconnectEvents()
         {
+
             _EventManager.onRestartLevelRequest -= OnRestartLevelRequest;
             _EventManager.onPlayerCollideCheckpoints -= SavePlayerPos;
             _EventManager.onReturnToMenuPress -= OnReturnToMenuPress;
+            _EventManager.onLevelStart -= OnLevelStart;
             _EventManager.onPause -= OnPause;
+        }
 
-            TogglePause();
+        private void OnLevelStart(LevelManager pLevel)
+        {
+            _CurrentLevel = pLevel;
         }
 
         private void OnDisable()

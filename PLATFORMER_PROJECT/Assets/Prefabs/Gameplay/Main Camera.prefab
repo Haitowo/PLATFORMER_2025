@@ -147,13 +147,16 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 20fb02d52c58c5b4eb0b45cf9e3717c1, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  target: {fileID: 0}
+  _Camera: {fileID: 0}
+  _Target: {fileID: 0}
+  _TargetZoom: 0
   offsetModule:
     _HorizontalOffset: 2.5
     _BaseY: 1
   smoothingModule:
-    speed: 4
-    smoothing: 0
+    _FollowSpeed: 5
+    _Smoothing: 0
+    _SmoothingZoom: 0
   lockModule: {fileID: 2047892842438162880}
   shakeModule:
     _Frequency: 25
