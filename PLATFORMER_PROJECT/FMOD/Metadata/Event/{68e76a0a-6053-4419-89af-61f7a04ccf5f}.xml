@@ -5,7 +5,7 @@
 			<value>MUSIC_LVL_2</value>
 		</property>
 		<property name="outputFormat">
-			<value>0</value>
+			<value>1</value>
 		</property>
 		<relationship name="folder">
 			<destination>{532e8d06-a2c1-45f0-ae89-19404689fae3}</destination>
@@ -33,6 +33,7 @@
 		</relationship>
 		<relationship name="banks">
 			<destination>{8025bbf7-856e-47fe-973b-44f51d133edb}</destination>
+			<destination>{3ad1c683-ef94-4c85-b0b3-db9b39c7b0b7}</destination>
 		</relationship>
 	</object>
 	<object class="EventMixer" id="{c1719561-c2f2-4e23-9980-f0de2d1e14d4}">
@@ -59,11 +60,17 @@
 	<object class="EventAutomatableProperties" id="{41e6a931-9a57-4f3b-9a9f-f7cbc6c8fe51}" />
 	<object class="MarkerTrack" id="{8dd131df-28fd-408b-bded-006644b4e3a5}" />
 	<object class="GroupTrack" id="{3ab1ca96-b9c7-4226-9260-feadd2799479}">
+		<relationship name="modules">
+			<destination>{291675f2-d3b3-44a3-aa55-d15797173692}</destination>
+		</relationship>
 		<relationship name="mixerGroup">
 			<destination>{c3ee2d58-649b-46f5-ba5c-9064aca7b356}</destination>
 		</relationship>
 	</object>
 	<object class="Timeline" id="{41f2cf60-5ae0-4774-9ab3-77f89787536f}">
+		<relationship name="modules">
+			<destination>{291675f2-d3b3-44a3-aa55-d15797173692}</destination>
+		</relationship>
 		<relationship name="markers">
 			<destination>{fafed8ac-898e-4005-bc83-40deb4c4d6bb}</destination>
 			<destination>{e1604a8d-4540-4c78-a264-d6df33c191b7}</destination>
@@ -86,9 +93,20 @@
 		</relationship>
 	</object>
 	<object class="MixerBusPanner" id="{43d5ebcd-1228-4f1e-91ff-ed2e112d56d9}" />
+	<object class="SingleSound" id="{291675f2-d3b3-44a3-aa55-d15797173692}">
+		<property name="length">
+			<value>81.882333333333335</value>
+		</property>
+		<property name="timelockedOffset">
+			<value>1.4117708333333334</value>
+		</property>
+		<relationship name="audioFile">
+			<destination>{1a783dd3-214e-47e2-9e54-f8db4b8dadb5}</destination>
+		</relationship>
+	</object>
 	<object class="EventMixerGroup" id="{c3ee2d58-649b-46f5-ba5c-9064aca7b356}">
 		<property name="volume">
-			<value>-2</value>
+			<value>-12</value>
 		</property>
 		<property name="name">
 			<value>Audio 1</value>
