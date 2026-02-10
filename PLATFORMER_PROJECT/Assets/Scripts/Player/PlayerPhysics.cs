@@ -245,11 +245,5 @@ namespace Com.IsartDigital.RainbowRage.Controller
 
             return new Vector2(lX, lY);
         }
-
-        private void OnTriggerEnter2D(Collider2D pCollision)
-        {
-            if (pCollision.CompareTag(Utils.CHECKPOINT_TAG))
-                _EventManager.onPlayerCollideCheckpoints?.Invoke(transform.position);
-        }
     }
 }

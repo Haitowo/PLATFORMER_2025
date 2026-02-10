@@ -5,6 +5,7 @@ using TMPro;
 using System.Runtime.CompilerServices;
 using UnityEngine.UI;
 using Com.IsartDigital.RainbowRage.Login;
+using Com.IsartDigital.RainbowRage.Manager;
 
 // Author : Florian MAJCHER - Isart DIGITAL
 // DATE : 00/00/0000 - Beginning of the class
@@ -27,7 +28,10 @@ namespace Com.IsartDigital.RainbowRage.Data
         private const int SIXTY = 60;
         private const string ZERO_TIME = "00";
 
+        private int CheckPointIndex => _GameManager.currentCheckPointIndex;
+
         private SaveManager _SaveManager => SaveManager.Instance;
+        private GameManager _GameManager => GameManager.Instance;
 
         // ----------------~~~~~~~~~~~~~~~~~~~==========================# // READY
         private void Start()
@@ -54,7 +58,7 @@ namespace Com.IsartDigital.RainbowRage.Data
             int lTimeInSeconds = Mathf.FloorToInt(_CountTime);
             int lCollectibles = 0;
 
-            return new DataSave(_Score, lTimeInSeconds, lCollectibles);
+            return new DataSave(_Score, lTimeInSeconds, lCollectibles, CheckPointIndex);
         }
     }
 }
