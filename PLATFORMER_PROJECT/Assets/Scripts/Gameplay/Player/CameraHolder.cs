@@ -9,7 +9,7 @@ namespace Com.IsartDigital.RainbowRage.Gameplay.CameraHolder
     [RequireComponent(typeof(Collider2D))]
     public class CameraHolder : MonoBehaviour
     {
-        [SerializeField] private Vector3 lockPosition;
+        public Vector3 lockPosition;
 
         private ModularCamera _Camera;
 
