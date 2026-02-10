@@ -4,13 +4,31 @@ using UnityEngine;
 using UnityEngine.EventSystems;
 
 
-// Author : Maïtson PIERRE 
+// Author : Maï¿½tson PIERRE 
 
-public class JumpButton : AButton
+public class JumpButton : AButton, IPointerUpHandler, IPointerDownHandler
 {
+    bool bClickButton = true;
+
     protected override void OnClick()
     {
-        m_EventManager.onJumpScreenButtonPress?.Invoke();
-        Debug.Log("JUMP");
+        bClickButton = true;
+    }
+
+    public void OnPointerUp(PointerEventData eventData)
+    {
+        if(bClickButton)
+        {
+            m_EventManager.onJumpScreenButtonPress?.Invoke(false);
+            bClickButton = false;
+        }
+    }
+
+    public void OnPointerDown(PointerEventData eventData)
+    {
+        if(bClickButton)
+        {
+            m_EventManager.onJumpScreenButtonPress?.Invoke(true);
+        }
     }
 }

@@ -1,3 +1,4 @@
+using Com.IsartDigital.RainbowRage.Manager;
 using Com.IsartDigital.RainbowRage.Other;
 using Newtonsoft.Json;
 using System.Collections.Generic;
@@ -22,6 +23,7 @@ namespace Com.IsartDigital.RainbowRage.Login
         private string _DataPath = Application.streamingAssetsPath + Utils.DATA_PATH;
 
         private LoginManager _LoginManager => LoginManager.Instance;
+        private EventManager _EventManager => EventManager.GetInstance();
 
         // ----------------~~~~~~~~~~~~~~~~~~~==========================# // READY
         private void Awake()
@@ -39,16 +41,7 @@ namespace Com.IsartDigital.RainbowRage.Login
             #endregion
         }
 
-        private void Start()
-        {
-            //Call HandleSave when you want to save all the ISaveable values
-            //Invoke(nameof(HandleSave), 2f);
-        }
-
-        private void Update()
-        {
-            if(Input.GetKeyDown(KeyCode.Tab)) HandleSave();
-        }
+        private void Start() => _EventManager.onSavingInfos += HandleSave;
 
         private void CheckSave()
         {

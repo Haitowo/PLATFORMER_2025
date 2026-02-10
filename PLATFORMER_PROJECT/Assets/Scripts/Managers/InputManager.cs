@@ -21,26 +21,54 @@ namespace Com.IsartDigital.RainbowRage.Manager
         [SerializeField] private InputActionReference _OnScreenStickAction;
         private Vector2 _StickMovement;
 
+        private EventManager _EventManager => EventManager.GetInstance();
+
+
         private void Start()
         {
             EnableOnScreenStick();
+
+#if UNITY_ANDROID
+            _EventManager.onChargeScreenButtonPress += ChangeChargingMobile;
+            _EventManager.onJumpScreenButtonPress += ChangeJumpMobile;
+#endif
+        }
+
+        private void ChangeJumpMobile(bool bHold)
+        {
+            IsJumping = bHold;
+        }
+
+        private void ChangeChargingMobile(bool bHold)
+        {
+            IsCharging = bHold;
         }
 
         private void Update()
         {
+            Debug.Log(IsCharging);
+#if UNITY_ANDROID
             _StickMovement = _OnScreenStickAction.action.ReadValue<Vector2>();
-
-            Movement = new Vector2(Input.GetAxisRaw(_MoveHorizontalName), Input.GetAxisRaw(_MoveVerticalName))
-                       + _StickMovement;
-
+#else
             IsJumping = Input.GetButtonDown(_JumpName);
             IsCharging = Input.GetButton(_ChargeName);
             IsDoingGroundSmash = Input.GetButton(_GroundSmashName);
+#endif
+
+            Movement = new Vector2(Input.GetAxisRaw(_MoveHorizontalName), Input.GetAxisRaw(_MoveVerticalName))
+                       + _StickMovement;
         }
 
         private void EnableOnScreenStick()
         {
             _OnScreenStickAction.action?.Enable();
+        }
+
+        void OnDestroy()
+        {
+#if UNITY_ANDROID
+            _EventManager.onChargeScreenButtonPress -= ChangeChargingMobile;
+#endif
         }
     }
 }
