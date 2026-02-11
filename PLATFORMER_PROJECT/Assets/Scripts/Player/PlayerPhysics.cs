@@ -245,5 +245,13 @@ namespace Com.IsartDigital.RainbowRage.Controller
 
             return new Vector2(lX, lY);
         }
+
+        public void ForcePosition(Vector3 pPosition)
+        {
+            transform.position = pPosition;
+            _PreviousPosition = pPosition;
+            _CurrentPosition = pPosition;
+            velocity = Vector2.zero;
+        }
     }
 }

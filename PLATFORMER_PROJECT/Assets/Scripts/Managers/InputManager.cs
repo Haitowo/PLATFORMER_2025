@@ -46,7 +46,6 @@ namespace Com.IsartDigital.RainbowRage.Manager
 
         private void Update()
         {
-            Debug.Log(IsCharging);
 #if UNITY_ANDROID
             _StickMovement = _OnScreenStickAction.action.ReadValue<Vector2>();
 #else
