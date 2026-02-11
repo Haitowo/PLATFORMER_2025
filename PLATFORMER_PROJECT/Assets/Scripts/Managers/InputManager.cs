@@ -24,7 +24,6 @@ namespace Com.IsartDigital.RainbowRage.Manager
 
         private EventManager _EventManager => EventManager.GetInstance();
 
-
         private void Start()
         {
             EnableOnScreenStick();

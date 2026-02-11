@@ -1,4 +1,5 @@
 using Com.IsartDigital.RainbowRage.Gameplay.ModularCam;
+using Com.IsartDigital.RainbowRage.Other;
 using UnityEngine;
 
 // Author : Axel SECLET Isart DIGITAL
@@ -20,13 +21,13 @@ namespace Com.IsartDigital.RainbowRage.Gameplay.CameraHolder
 
         private void OnTriggerEnter2D(Collider2D pCollision)
         {
-            if (!pCollision.CompareTag("Player")) return;
+            if (!pCollision.CompareTag(Utils.PLAYER_TAG)) return;
             _Camera.LockCamera(lockPosition);
         }
 
         private void OnTriggerExit2D(Collider2D pCollision)
         {
-            if (!pCollision.CompareTag("Player")) return;
+            if (!pCollision.CompareTag(Utils.PLAYER_TAG)) return;
             _Camera.UnlockCamera();
         }
     }

@@ -50,6 +50,8 @@ namespace Com.IsartDigital.RainbowRage.Controller.State
         {
             base.FixedUpdate();
 
+            m_Player.physics.CheckLayers(m_Player.transform.position, Vector2.down, m_Player.physics.layersToCheck);
+
             if (InputManager.IsJumping && m_Player.physics.IsGrounded)
             {
                 m_Player.physics.velocity.y = m_Player.jumpForce * JUMP_POWER_FACTOR;

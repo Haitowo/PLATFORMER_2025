@@ -38,18 +38,5 @@ namespace Com.IsartDigital.RainbowRage.Controller.State
         {
             base.OnExit();
         }
-
-        // private void Jump()
-        // {
-        //     m_Player.rigidBody2D.linearVelocity = new Vector2(m_Player.rigidBody2D.linearVelocity.x, m_Player.jumpForce);
-        //     if (InputManager.IsCharging)
-        //     {
-        //         m_StateMachine.ChangeState(EState.Charge);
-        //     }
-        //     else
-        //     {
-        //         m_StateMachine.ChangeState(EState.Fall);
-        //     }
-        // }
     }
 }

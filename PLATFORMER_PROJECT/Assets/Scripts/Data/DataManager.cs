@@ -25,7 +25,7 @@ namespace Com.IsartDigital.RainbowRage.Data
 
         public string SaveKey => GetType().Name;
 
-        private const int SIXTY = 60;
+        private const int MINUTES_SECONDS = 60;
         private const string ZERO_TIME = "00";
 
         private int CheckPointIndex => _GameManager.currentCheckPointIndex;
@@ -48,8 +48,8 @@ namespace Com.IsartDigital.RainbowRage.Data
         private void Timer()
         {
             _CountTime += Time.deltaTime;
-            int lMinutes = Mathf.FloorToInt(_CountTime / SIXTY);
-            int lSeconds = Mathf.FloorToInt(_CountTime % SIXTY);
+            int lMinutes = Mathf.FloorToInt(_CountTime / MINUTES_SECONDS);
+            int lSeconds = Mathf.FloorToInt(_CountTime % MINUTES_SECONDS);
             _TimeText.text = lMinutes.ToString(ZERO_TIME) + ":" + lSeconds.ToString(ZERO_TIME);
         }
 
