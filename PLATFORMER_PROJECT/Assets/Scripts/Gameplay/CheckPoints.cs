@@ -22,6 +22,7 @@ namespace Com.IsartDigital.RainbowRage.Gameplay.Collidable
                 return;
 
             _EventManager.onPlayerCollideCheckpoints?.Invoke(index);
+            Debug.Log("Player collide checkpoint " + index);
         }
     }
 }

@@ -24,7 +24,6 @@ namespace Com.IsartDigital.RainbowRage.UI
         private SaveManager _SaveManager => SaveManager.Instance;
 
         private const string ZERO_TIME = "00";
-        private const int MINUTES_SECONDS = 60;
 
         // ----------------~~~~~~~~~~~~~~~~~~~==========================# // READY
         private void Start()
@@ -84,8 +83,8 @@ namespace Com.IsartDigital.RainbowRage.UI
 
         private string FormatTime(float pTimeInSeconds)
         {
-            int lMinutes = Mathf.FloorToInt(pTimeInSeconds / MINUTES_SECONDS);
-            int lSeconds = Mathf.FloorToInt(pTimeInSeconds % MINUTES_SECONDS);
+            int lMinutes = Mathf.FloorToInt(pTimeInSeconds / 60f);
+            int lSeconds = Mathf.FloorToInt(pTimeInSeconds % 60f);
 
             return lMinutes.ToString(ZERO_TIME) + ":" + lSeconds.ToString(ZERO_TIME);
         }
