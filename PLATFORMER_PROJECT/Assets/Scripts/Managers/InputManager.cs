@@ -15,6 +15,7 @@ namespace Com.IsartDigital.RainbowRage.Manager
 
         public static Vector2 Movement;
         public static bool IsJumping;
+        public static bool HasJumped;
         public static bool IsCharging;
         public static bool IsDoingGroundSmash;
 
@@ -46,11 +47,11 @@ namespace Com.IsartDigital.RainbowRage.Manager
 
         private void Update()
         {
-            Debug.Log(IsCharging);
 #if UNITY_ANDROID
             _StickMovement = _OnScreenStickAction.action.ReadValue<Vector2>();
 #else
-            IsJumping = Input.GetButtonDown(_JumpName);
+            HasJumped = Input.GetButtonDown(_JumpName);
+            IsJumping = Input.GetButton(_JumpName);
             IsCharging = Input.GetButton(_ChargeName);
             IsDoingGroundSmash = Input.GetButton(_GroundSmashName);
 #endif

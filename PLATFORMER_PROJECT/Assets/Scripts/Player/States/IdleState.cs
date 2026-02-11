@@ -25,6 +25,11 @@ namespace Com.IsartDigital.RainbowRage.Controller.State
         {
             base.Update();
 
+            if (!m_Player.physics.IsGrounded)
+            {
+                m_StateMachine.ChangeState(EState.Fall);
+            }
+
             if (InputManager.Movement.x != 0) m_StateMachine.ChangeState(EState.Walk);
 
             if (InputManager.IsCharging) m_StateMachine.ChangeState(EState.Charge);  
