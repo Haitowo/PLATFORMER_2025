@@ -13460,6 +13460,10 @@ PrefabInstance:
     m_TransformParent: {fileID: 8889887217908373369}
     m_Modifications:
     - target: {fileID: 4531157161253057065, guid: bece168ae0d8c4644987bf6d72e30112, type: 3}
+      propertyPath: _PlayerPrefab
+      value: 
+      objectReference: {fileID: 8969912729309469501}
+    - target: {fileID: 4531157161253057065, guid: bece168ae0d8c4644987bf6d72e30112, type: 3}
       propertyPath: '_CheckPointsList.Array.data[0]'
       value: 
       objectReference: {fileID: 2104617900602589578}
@@ -21982,7 +21986,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 2364825786866207705, guid: 0459c4f88d3a2ca4ab530841590b490a, type: 3}
       propertyPath: m_LocalPosition.x
-      value: 99.8
+      value: 261.1
       objectReference: {fileID: 0}
     - target: {fileID: 2364825786866207705, guid: 0459c4f88d3a2ca4ab530841590b490a, type: 3}
       propertyPath: m_LocalPosition.y
@@ -22048,8 +22052,7 @@ PrefabInstance:
       propertyPath: m_Name
       value: Player
       objectReference: {fileID: 0}
-    m_RemovedComponents:
-    - {fileID: 6770917463834173679, guid: 0459c4f88d3a2ca4ab530841590b490a, type: 3}
+    m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
     m_AddedComponents: []
@@ -26764,7 +26767,7 @@ PrefabInstance:
     m_Modifications:
     - target: {fileID: 135814525567541810, guid: 660f834648c25cd41966b64b097305f1, type: 3}
       propertyPath: m_Name
-      value: Checkpoint (1)
+      value: CheckPoint - 2
       objectReference: {fileID: 0}
     - target: {fileID: 4907734213982078744, guid: 660f834648c25cd41966b64b097305f1, type: 3}
       propertyPath: m_IsTrigger
@@ -28736,10 +28739,6 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 611008492807919065}
     m_Modifications:
-    - target: {fileID: 297258454056163435, guid: 1899d19fc38e0074e9ff69279cb67039, type: 3}
-      propertyPath: m_LocalPosition.z
-      value: 0
-      objectReference: {fileID: 0}
     - target: {fileID: 1568754678289748603, guid: 1899d19fc38e0074e9ff69279cb67039, type: 3}
       propertyPath: m_LocalPosition.x
       value: 4.87
@@ -30382,7 +30381,7 @@ PrefabInstance:
     m_Modifications:
     - target: {fileID: 135814525567541810, guid: 660f834648c25cd41966b64b097305f1, type: 3}
       propertyPath: m_Name
-      value: Checkpoint (2)
+      value: CheckPoint - 3
       objectReference: {fileID: 0}
     - target: {fileID: 4907734213982078744, guid: 660f834648c25cd41966b64b097305f1, type: 3}
       propertyPath: m_IsTrigger
@@ -31831,7 +31830,7 @@ PrefabInstance:
     m_Modifications:
     - target: {fileID: 135814525567541810, guid: 660f834648c25cd41966b64b097305f1, type: 3}
       propertyPath: m_Name
-      value: Checkpoint
+      value: CheckPoint - 1
       objectReference: {fileID: 0}
     - target: {fileID: 4907734213982078744, guid: 660f834648c25cd41966b64b097305f1, type: 3}
       propertyPath: m_IsTrigger
