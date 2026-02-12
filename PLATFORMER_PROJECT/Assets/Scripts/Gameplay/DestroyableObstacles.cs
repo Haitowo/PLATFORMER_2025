@@ -17,7 +17,7 @@ namespace Com.IsartDigital.RainbowRage.Gameplay.Collidable
         // ----------------~~~~~~~~~~~~~~~~~~~==========================# // READY
         private void Start() => _EventManager.onPlayerDestroyObstacle += PlayerDestroyObstacle;
 
-        private void PlayerDestroyObstacle(Collider2D pCollider)
+        protected virtual void PlayerDestroyObstacle(Collider2D pCollider)
         {
             if (pCollider != GetComponent<Collider2D>())
                 return;

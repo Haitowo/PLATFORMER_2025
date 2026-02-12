@@ -18,7 +18,7 @@ namespace Com.IsartDigital.RainbowRage.Controller.State
             m_Animator.SetBool("IsFalling", false);
 
             m_Player.DisableVFX();
-            m_Player.physics.CheckLayers(m_Player.transform.position, Vector2.down, m_Player.physics.layersToCheck);
+            //m_Player.physics.CheckLayers(m_Player.transform.position, Vector2.down, m_Player.physics.layersToCheck);
             m_Player.physics.velocity = Vector2.zero;
         }
 
