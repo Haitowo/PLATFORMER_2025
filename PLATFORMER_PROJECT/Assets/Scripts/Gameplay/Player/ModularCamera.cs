@@ -21,11 +21,10 @@ namespace Com.IsartDigital.RainbowRage.Gameplay.ModularCam
         [Header("Depth")]
         [SerializeField] private float zPosition = -8f;
 
-        private Vector3 _Velocity;
-
         private Vector3 _TargetPos;
 
         private float _Zoom;
+        [HideInInspector] public float _BaseZoom = 6f;
 
         [Header("Effects")]
         [SerializeField] private ParticleSystem _SpeedFX;
@@ -36,6 +35,7 @@ namespace Com.IsartDigital.RainbowRage.Gameplay.ModularCam
         {
             _EventManager.onPlayerCharging += ActivateParticles;
             _EventManager.onPlayerStopCharging += DisactivateParticles;
+            _TargetZoom = _BaseZoom;
         }
 
         private void LateUpdate()
