@@ -34,6 +34,8 @@ namespace Com.IsartDigital.RainbowRage.Controller.State
         public override void OnExit()
         {
             base.OnExit();
+
+            m_Player.physics.CheckLayers(m_Player.transform.position, Vector2.down, m_Player.physics.layersToCheck, true);
         }
     }
 }

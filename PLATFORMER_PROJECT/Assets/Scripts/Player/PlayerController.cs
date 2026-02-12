@@ -15,6 +15,7 @@ namespace Com.IsartDigital.RainbowRage.Controller
         [Range(1f, 100f)] public float moveSpeed = 12.5f;
         [SerializeField] private float _TurnSpeed = 1f;
         [SerializeField] private ModularCamera _Camera;
+
         public ModularCamera Camera { get => _Camera; private set => _Camera = value; }
 
         [Header("Charge")]
@@ -22,9 +23,6 @@ namespace Com.IsartDigital.RainbowRage.Controller
         [SerializeField] private float maxChargeDuration = 1.2f;
         [SerializeField] public float maxChargeSpeed = 15f;
         [HideInInspector] public Vector2 currentChargeDirection;
-
-
-
 
         [Header("GroundSmash")]
         public float groundSmashStrength = 400f;
@@ -42,13 +40,11 @@ namespace Com.IsartDigital.RainbowRage.Controller
         [SerializeField] private GameObject _Visual;
         public StateMachine stateMachine;
         public PlayerPhysics physics;
+        private EventManager _EventManager => EventManager.GetInstance();
 
-        private bool _IsFacingRight = true, _IsRotating;
+        private bool _IsFacingRight = true;
         public bool IsFacingRight => _IsFacingRight;
         private Coroutine _RotationCoroutine;
-
-        private bool _IsFXAlreaydyPlayed;
-        private EventManager _EventManager => EventManager.GetInstance();
 
         private void Start()
         {
@@ -69,7 +65,6 @@ namespace Com.IsartDigital.RainbowRage.Controller
         private void FixedUpdate()
         {
             stateMachine?.FixedUpdate();
-
         }
 
         private void HandleTimers()
@@ -121,6 +116,7 @@ namespace Com.IsartDigital.RainbowRage.Controller
 
             return false;
         }
+
         public void Move()
         {
             _Animator.SetBool("IsMovingX", InputManager.Movement.x != 0);
@@ -133,11 +129,7 @@ namespace Com.IsartDigital.RainbowRage.Controller
 
         private void TurnPlayer(bool pTurnRight)
         {
-            if (_RotationCoroutine != null)
-            {
-                StopCoroutine(_RotationCoroutine);
-                _IsRotating = false;
-            }
+            if (_RotationCoroutine != null) StopCoroutine(_RotationCoroutine);
             
             _IsFacingRight = pTurnRight;
             _RotationCoroutine = StartCoroutine(SmoothRotate(pTurnRight));
@@ -145,8 +137,6 @@ namespace Com.IsartDigital.RainbowRage.Controller
 
         private IEnumerator SmoothRotate(bool pTurnRight)
         {
-            _IsRotating = true;
-
             Quaternion lStartRotation = _Visual.transform.rotation;
             Quaternion lEndRotation = Quaternion.Euler(0f, pTurnRight ? 90f : -90f, 0f);
 
@@ -164,7 +154,6 @@ namespace Com.IsartDigital.RainbowRage.Controller
             }
 
             _Visual.transform.rotation = lEndRotation;
-            _IsRotating = false;
             _RotationCoroutine = null;
         }
 
@@ -173,6 +162,5 @@ namespace Com.IsartDigital.RainbowRage.Controller
         public void DisableVFX() => _EventManager.onPlayerStopCharging?.Invoke();
 
         public void Respawn(Vector3 pPosition) => physics.ForcePosition(pPosition);
-
     }
 }
