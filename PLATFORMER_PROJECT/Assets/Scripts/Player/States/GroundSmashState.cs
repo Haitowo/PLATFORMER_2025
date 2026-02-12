@@ -29,7 +29,7 @@ namespace Com.IsartDigital.RainbowRage.Controller.State
         {
             base.FixedUpdate();
 
-            m_Player.physics.velocity.x = 0f;
+            m_Player.Move();
             m_Player.physics.CheckLayers(m_Player.transform.position, Vector2.down, m_Player.physics.layersToCheck);
         }
 
