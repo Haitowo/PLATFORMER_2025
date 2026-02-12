@@ -1,3 +1,4 @@
+using Com.IsartDigital.RainbowRage.Manager;
 using UnityEngine;
 
 // Author : Arnaud PARTAKELIDIS - Isart DIGITAL
@@ -20,6 +21,7 @@ namespace Com.IsartDigital.RainbowRage.Controller.State
 
         public virtual void OnEnter() {}
         public virtual void Update() {}
+
         public virtual void FixedUpdate() {}
         public virtual void OnExit() {}
     }

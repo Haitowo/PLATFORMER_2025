@@ -24,11 +24,18 @@ namespace Com.IsartDigital.RainbowRage.Controller
         [HideInInspector] public Vector2 currentChargeDirection;
 
 
+
+
         [Header("GroundSmash")]
         public float groundSmashStrength = 400f;
 
         [Header("Jump")]
         public float jumpForce = 8.5f;
+        [SerializeField] private float _CoyoteTime = 0.2f;
+        [SerializeField] private float _JumpBufferTime = 0.2f;
+        private float _CoyoteTimer = 0f;
+        private float _JumpBufferTimer = 0f;
+        private bool _JumpConsumed;
 
         [Header("References")]
         [SerializeField] private Animator _Animator;
@@ -55,7 +62,8 @@ namespace Com.IsartDigital.RainbowRage.Controller
         {
             stateMachine?.Update();
             _Camera.offsetModule.UpdateDirection(physics.velocity);
-            
+            HandleTimers();
+            HandleInput();
         }
 
         private void FixedUpdate()
@@ -64,6 +72,55 @@ namespace Com.IsartDigital.RainbowRage.Controller
 
         }
 
+        private void HandleTimers()
+        {
+            if (physics.IsGrounded)
+            {
+                _CoyoteTimer = _CoyoteTime;
+            }
+            else
+            {
+                _CoyoteTimer -= Time.deltaTime;
+            }
+
+            if (InputManager.HasJumped)
+            {
+                _JumpBufferTimer = _JumpBufferTime;
+            }
+            else
+            {
+                _JumpBufferTimer -= Time.deltaTime;
+            }
+        }
+
+        private void HandleInput()
+        {
+            if (_JumpBufferTimer > 0f && _CoyoteTimer > 0f)
+            {
+                _JumpBufferTimer = 0f;
+                _CoyoteTimer = 0f;
+
+                stateMachine.ChangeState(EState.Jump);
+            }
+        }
+
+        public bool TryConsumeJump()
+        {
+            if (_JumpConsumed)
+            {
+                return false;
+            }
+
+            if (_JumpBufferTimer > 0f && _CoyoteTimer > 0f)
+            {
+                _JumpConsumed = true;
+                _JumpBufferTimer = 0f;
+                _CoyoteTimer = 0f;
+                return true;
+            }
+
+            return false;
+        }
         public void Move()
         {
             _Animator.SetBool("IsMovingX", InputManager.Movement.x != 0);
@@ -112,9 +169,6 @@ namespace Com.IsartDigital.RainbowRage.Controller
         }
 
         public void GroundSmash() => physics.velocity = Vector2.down * groundSmashStrength * Time.fixedDeltaTime;
-
-        public void DisableVFX() => _EventManager.onPlayerStopCharging?.Invoke();
-
-        public void Respawn(Vector3 pPosition) => physics.ForcePosition(pPosition);
+        public void DisableVFX() => _EventManager.onPlayerStopCharging?.Invoke();   
     }
 }

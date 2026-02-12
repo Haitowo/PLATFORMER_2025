@@ -45,7 +45,7 @@ namespace Com.IsartDigital.RainbowRage.Login
             if (Instance != this && Instance != null)
             {
                 Destroy(this);
-                Debug.LogError(nameof(Instance) + Utils.ERR_INSTANCE);
+                Debug.LogError(nameof(Instance) + "Instance already exists. Destroying the current instance.");
                 return;
             }
 

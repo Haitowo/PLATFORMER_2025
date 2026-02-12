@@ -8,6 +8,7 @@ namespace Com.IsartDigital.RainbowRage.Controller.State
 {
     public class SuperGroundState : BaseState
     {
+
         public SuperGroundState(PlayerController pPlayer, StateMachine pStateMachine, Animator pAnimator) : base(pPlayer, pStateMachine, pAnimator) {}
 
         public override void OnEnter()
