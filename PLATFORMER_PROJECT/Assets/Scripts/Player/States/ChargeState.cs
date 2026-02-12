@@ -60,7 +60,7 @@ namespace Com.IsartDigital.RainbowRage.Controller.State
             m_Player.physics.CheckLayers(
                 m_Player.physics.GetFrontRayOrigin(),
                 _ChargeDirection > 0 ? Vector2.right : Vector2.left,
-                m_Player.physics.layersToCheck
+                m_Player.physics.layersToCheck, false
                 );
 
 
