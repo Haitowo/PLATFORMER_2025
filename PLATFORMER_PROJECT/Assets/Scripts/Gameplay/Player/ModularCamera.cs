@@ -24,7 +24,7 @@ namespace Com.IsartDigital.RainbowRage.Gameplay.ModularCam
         private Vector3 _TargetPos;
 
         private float _Zoom;
-        [HideInInspector] public float _BaseZoom = 6f;
+        public float _BaseZoom = 8f;
 
         [Header("Effects")]
         [SerializeField] private ParticleSystem _SpeedFX;

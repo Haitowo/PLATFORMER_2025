@@ -95,7 +95,7 @@ namespace Com.IsartDigital.RainbowRage.Controller
 
         private void HandleInput()
         {
-            if (_JumpBufferTimer > 0f && _CoyoteTimer > 0f)
+            if (_JumpBufferTimer > 0f && _CoyoteTimer > 0f && !InputManager.IsCharging)
             {
                 _JumpBufferTimer = 0f;
                 _CoyoteTimer = 0f;

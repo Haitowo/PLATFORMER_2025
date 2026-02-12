@@ -44,16 +44,32 @@ namespace Com.IsartDigital.RainbowRage.Controller.State
         public override void Update()
         {
             base.Update();
+
+            if (!_IsCharging)
+            {
+                _ChargeTimer += Time.deltaTime;
+            }
+                if (InputManager.IsJumping && m_Player.physics.IsGrounded)
+            {
+                m_Player.physics.velocity.y = m_Player.jumpForce * JUMP_POWER_FACTOR;
+            }
+            m_Player.physics.CheckLayers(
+                m_Player.physics.GetFrontRayOrigin(),
+                _ChargeDirection > 0 ? Vector2.right : Vector2.left,
+                m_Player.physics.layersToCheck
+                );
+
+
+            if (_DashTimer >= MAX_DASH_DURATION ||
+                !InputManager.IsCharging)
+            {
+                StopDash();
+            }
         }
 
         public override void FixedUpdate()
         {
             base.FixedUpdate();
-
-            if (InputManager.IsJumping && m_Player.physics.IsGrounded)
-            {
-                m_Player.physics.velocity.y = m_Player.jumpForce * JUMP_POWER_FACTOR;
-            }
 
             if (_IsDecelerating)
             {
@@ -77,8 +93,6 @@ namespace Com.IsartDigital.RainbowRage.Controller.State
 
             if (!_IsCharging)
             {
-                _ChargeTimer += Time.fixedDeltaTime;
-
                 float t = Mathf.Clamp01(_ChargeTimer / CHARGE_TIME);
                 float curveValue = Mathf.Clamp01(m_Player.chargeCurve.Evaluate(t));
                 float targetSpeed = curveValue * m_Player.maxChargeSpeed;
@@ -114,17 +128,6 @@ namespace Com.IsartDigital.RainbowRage.Controller.State
                 m_Player.physics.velocity.y
             );
 
-            m_Player.physics.CheckLayers(
-                m_Player.physics.GetFrontRayOrigin(),
-                _ChargeDirection > 0 ? Vector2.right : Vector2.left,
-                m_Player.physics.layersToCheck
-            );
-
-            if (_DashTimer >= MAX_DASH_DURATION ||
-                !InputManager.IsCharging)
-            {
-                StopDash();
-            }
         }
 
         public override void OnExit()
