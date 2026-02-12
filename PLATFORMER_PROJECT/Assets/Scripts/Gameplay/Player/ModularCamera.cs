@@ -42,6 +42,10 @@ namespace Com.IsartDigital.RainbowRage.Gameplay.ModularCam
         {
             shakeModule?.Update();
 
+            _Zoom = _TargetZoom;
+            float lZoom = smoothingModule != null ? smoothingModule.SmoothZoom(_Camera.orthographicSize, _Zoom) : _Zoom;
+            _Camera.orthographicSize = lZoom;
+
             if (lockModule != null && lockModule.IsLocked)
             {
                 _TargetPos = lockModule.LockedPosition
@@ -56,7 +60,6 @@ namespace Com.IsartDigital.RainbowRage.Gameplay.ModularCam
             if (_Target == null) return;
 
             _TargetPos = _Target.position;
-            _Zoom = _TargetZoom;
 
             if (offsetModule != null)
             {
@@ -65,10 +68,7 @@ namespace Com.IsartDigital.RainbowRage.Gameplay.ModularCam
 
             Vector3 finalPos = smoothingModule != null ? smoothingModule.Smooth(transform.position, _TargetPos) : _TargetPos;
 
-            float lZoom = smoothingModule != null ? smoothingModule.SmoothZoom(_Camera.orthographicSize, _Zoom) : _Zoom;
-
             transform.position = (finalPos + shakeModule.CurrentOffset).WithZ(zPosition);
-            _Camera.orthographicSize = lZoom;
         }
 
 
