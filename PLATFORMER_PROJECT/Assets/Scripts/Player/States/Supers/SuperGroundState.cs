@@ -21,6 +21,9 @@ namespace Com.IsartDigital.RainbowRage.Controller.State
         public override void Update()
         {
             base.Update();
+
+            if(!m_Player.physics.IsGrounded) m_StateMachine.ChangeState(EState.Fall);
+            else if(InputManager.IsJumping && !InputManager.IsCharging) m_StateMachine.ChangeState(EState.Jump);
         }
 
         public override void FixedUpdate()

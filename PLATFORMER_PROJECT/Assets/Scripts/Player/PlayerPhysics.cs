@@ -97,15 +97,21 @@ namespace Com.IsartDigital.RainbowRage.Controller
             
             if (lPenetratingCollider != null)
             {
-                float lPenetrationDepth = (lPenetratingCollider.bounds.max.y - pBounds.min.y) + 0.05f;
+                bool isActuallyGround = lPenetratingCollider.bounds.max.y < pBounds.center.y;
                 
-                if (lPenetrationDepth > 0)
+                if (isActuallyGround)
                 {
-                    transform.position += Vector3.up * lPenetrationDepth;
-                    velocity.y = Mathf.Max(0, velocity.y); // LAISSE PAS NEG VEL POUSSER VERS LE BAS
+                    float lPenetrationDepth = (lPenetratingCollider.bounds.max.y - pBounds.min.y) + 0.05f;
                     
-                    lLeftGround = new Vector2(pBounds.min.x + _CollisionBoundsOffset, pBounds.min.y);
-                    lRightGround = new Vector2(pBounds.max.x - _CollisionBoundsOffset, pBounds.min.y);
+                    if (lPenetrationDepth > 0)
+                    {
+                        transform.position += Vector3.up * lPenetrationDepth;
+                        velocity.y = Mathf.Max(0, velocity.y);
+                        
+                        pBounds = _BoxCollider.bounds;
+                        lLeftGround = new Vector2(pBounds.min.x + _CollisionBoundsOffset, pBounds.min.y);
+                        lRightGround = new Vector2(pBounds.max.x - _CollisionBoundsOffset, pBounds.min.y);
+                    }
                 }
             }
             
@@ -146,8 +152,11 @@ namespace Com.IsartDigital.RainbowRage.Controller
             {
                 HitRight = false;
                 
-                Vector2 lCheckCenter = new Vector2(pBounds.min.x, pBounds.center.y);
-                Vector2 lCheckSize = new Vector2(_CollisionBoundsOffset, pBounds.size.y - _CollisionBoundsOffset * 2);
+                float wallCheckHeight = pBounds.size.y * 0.5f;
+                float wallCheckCenterY = pBounds.min.y + (pBounds.size.y * 0.75f);
+                
+                Vector2 lCheckCenter = new Vector2(pBounds.min.x, wallCheckCenterY);
+                Vector2 lCheckSize = new Vector2(_CollisionBoundsOffset, wallCheckHeight);
                 Collider2D lLeftCollider = Physics2D.OverlapBox(lCheckCenter, lCheckSize, 0f, _GroundLayer);
                 
                 Vector2 lLeftTop = new Vector2(pBounds.min.x, pBounds.max.y - _CollisionBoundsOffset);
@@ -172,8 +181,11 @@ namespace Com.IsartDigital.RainbowRage.Controller
             {
                 HitLeft = false;
                 
-                Vector2 lCheckCenter = new Vector2(pBounds.max.x, pBounds.center.y);
-                Vector2 lCheckSize = new Vector2(_CollisionBoundsOffset, pBounds.size.y - _CollisionBoundsOffset * 2);
+                float wallCheckHeight = pBounds.size.y * 0.5f; 
+                float wallCheckCenterY = pBounds.min.y + (pBounds.size.y * 0.75f); 
+                
+                Vector2 lCheckCenter = new Vector2(pBounds.max.x, wallCheckCenterY);
+                Vector2 lCheckSize = new Vector2(_CollisionBoundsOffset, wallCheckHeight);
                 Collider2D lRightCollider = Physics2D.OverlapBox(lCheckCenter, lCheckSize, 0f, _GroundLayer);
                 
                 Vector2 lRightTop = new Vector2(pBounds.max.x, pBounds.max.y - _CollisionBoundsOffset);
