@@ -1,3 +1,4 @@
+using Com.IsartDigital.RainbowRage.Controller.State;
 using Com.IsartDigital.RainbowRage.Gameplay.MovingPlatform;
 using Com.IsartDigital.RainbowRage.Manager;
 using Com.IsartDigital.RainbowRage.Other;
@@ -39,14 +40,11 @@ namespace Com.IsartDigital.RainbowRage.Controller
         
         public Vector2 velocity;
         public float currentGravity;
-        public LayerMask layersToCheck = (1 << (int)ELayers.OBSTACLE) | (1 << (int)ELayers.KILLZONE);
+        public LayerMask layersToCheck = (1 << (int)ELayers.OBSTACLE) | (1 << (int)ELayers.KILLZONE) | (1 << (int)ELayers.BOUNCE);
 
         private const float OBSTACLE_DISTANCE_DESTRUCTION = .7f;
         private const float SHAKE_POWER = .3f;
         private const float FRAME_STOP_POWER = .05f;
-
-        private Transform _OriginParent;
-        private RaycastHit2D _PlatformRay;
 
         private void Awake()
         {
@@ -56,7 +54,6 @@ namespace Com.IsartDigital.RainbowRage.Controller
 
             _BoxCollider = GetComponent<BoxCollider2D>();
             _PlayerController = GetComponent<PlayerController>();
-            _OriginParent = transform.parent;
         }
 
         private void FixedUpdate()
@@ -211,6 +208,19 @@ namespace Com.IsartDigital.RainbowRage.Controller
             transform.Translate(velocity * pDeltaTime);
         }
 
+        private void Bounce()
+        {
+            if (!(_PlayerController.stateMachine.CheckCurrentState(EState.Charge) || _PlayerController.stateMachine.CheckCurrentState(EState.Charge)))
+            {
+                return;
+            }
+            else if(_PlayerController.stateMachine.CheckCurrentState(EState.Charge))
+            {
+                _PlayerController.currentChargeDirection = -_PlayerController.currentChargeDirection;
+                _PlayerController.TurnPlayer(!_PlayerController.IsFacingRight);
+            }
+
+        }
         private RaycastHit2D RaycastCheck(Vector2 pOrigin, Vector2 pDirection, LayerMask pLayer) => Physics2D.Raycast(pOrigin, pDirection, OBSTACLE_DISTANCE_DESTRUCTION, pLayer);
     
         public void CheckLayers(Vector2 pOrigin, Vector2 pDirection, LayerMask pLayer)
@@ -231,10 +241,20 @@ namespace Com.IsartDigital.RainbowRage.Controller
                 case ELayers.KILLZONE:
                     _EventManager.onPlayerDied?.Invoke();
                     break;
+                case ELayers.BOUNCE:
+                    _EventManager.onPlayerBounce?.Invoke();
+                    Bounce();
+                    if (_PlayerController.stateMachine.CheckCurrentState(EState.GroundSmash))
+                    {
+                        Destroy(lHit.collider.gameObject);
+                    }
+                        break;
                 default:
                     break;
             }
         }
+
+        
 
         public Vector2 GetFrontRayOrigin()
         {

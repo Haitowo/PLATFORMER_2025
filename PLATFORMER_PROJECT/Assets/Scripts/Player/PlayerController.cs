@@ -131,7 +131,7 @@ namespace Com.IsartDigital.RainbowRage.Controller
             physics.velocity = new Vector2(InputManager.Movement.x * moveSpeed, physics.velocity.y);
         }
 
-        private void TurnPlayer(bool pTurnRight)
+        public void TurnPlayer(bool pTurnRight)
         {
             if (_RotationCoroutine != null)
             {
