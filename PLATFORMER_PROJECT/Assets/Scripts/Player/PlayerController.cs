@@ -90,7 +90,7 @@ namespace Com.IsartDigital.RainbowRage.Controller
 
         private void HandleInput()
         {
-            if (_JumpBufferTimer > 0f && _CoyoteTimer > 0f)
+            if (_JumpBufferTimer > 0f && _CoyoteTimer > 0f && !InputManager.IsCharging)
             {
                 _JumpBufferTimer = 0f;
                 _CoyoteTimer = 0f;
@@ -127,7 +127,7 @@ namespace Com.IsartDigital.RainbowRage.Controller
             physics.velocity = new Vector2(InputManager.Movement.x * moveSpeed, physics.velocity.y);
         }
 
-        private void TurnPlayer(bool pTurnRight)
+        public void TurnPlayer(bool pTurnRight)
         {
             if (_RotationCoroutine != null) StopCoroutine(_RotationCoroutine);
             

@@ -11,6 +11,7 @@ namespace Com.IsartDigital.RainbowRage.Gameplay.CameraHolder
     public class CameraHolder : MonoBehaviour
     {
         public Vector3 lockPosition;
+        public float zoom;
 
         private ModularCamera _Camera;
 
@@ -23,12 +24,14 @@ namespace Com.IsartDigital.RainbowRage.Gameplay.CameraHolder
         {
             if (!pCollision.CompareTag(Utils.PLAYER_TAG)) return;
             _Camera.LockCamera(lockPosition);
+            _Camera.SetZoom(zoom);
         }
 
         private void OnTriggerExit2D(Collider2D pCollision)
         {
             if (!pCollision.CompareTag(Utils.PLAYER_TAG)) return;
             _Camera.UnlockCamera();
+            _Camera.SetZoom(_Camera._BaseZoom);
         }
     }
 }

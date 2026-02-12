@@ -11,6 +11,7 @@ namespace Com.IsartDigital.RainbowRage.Other
     public enum ELayers
     {
         OBSTACLE = 6,
-        KILLZONE = 7
+        KILLZONE = 7,
+        BOUNCE = 8
     }
 }

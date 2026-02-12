@@ -36,6 +36,7 @@ namespace Com.IsartDigital.RainbowRage.Controller.State
             _CurrentSpeed = 0f;
 
             _ChargeDirection = m_Player.IsFacingRight ? 1f : -1f;
+            m_Player.currentChargeDirection = Vector2.right * _ChargeDirection;
 
             m_Animator.SetBool("IsCharging", true);
             EventManager.GetInstance().onPlayerCharging?.Invoke();
@@ -44,21 +45,43 @@ namespace Com.IsartDigital.RainbowRage.Controller.State
         public override void Update()
         {
             base.Update();
+
+            _ChargeDirection = m_Player.currentChargeDirection.x;
+            if (!_IsCharging)
+            {
+                _ChargeTimer += Time.deltaTime;
+            }
+                if (InputManager.IsJumping && m_Player.physics.IsGrounded)
+            {
+                m_Player.physics.velocity.y = m_Player.jumpForce * JUMP_POWER_FACTOR;
+                m_Player.physics.currentGravity = m_Player.physics.JumpGravityStrength;
+            }
+
+            m_Player.physics.CheckLayers(
+                m_Player.physics.GetFrontRayOrigin(),
+                _ChargeDirection > 0 ? Vector2.right : Vector2.left,
+                m_Player.physics.layersToCheck
+                );
+
+
+            if (_DashTimer >= MAX_DASH_DURATION ||
+                !InputManager.IsCharging)
+            {
+                StopDash();
+            }
         }
 
         public override void FixedUpdate()
         {
             base.FixedUpdate();
 
-            m_Player.physics.CheckLayers(m_Player.transform.position, Vector2.down, m_Player.physics.layersToCheck, false);
-
-            if (InputManager.IsJumping && m_Player.physics.IsGrounded)
-            {
-                m_Player.physics.velocity.y = m_Player.jumpForce * JUMP_POWER_FACTOR;
-            }
-
             if (_IsDecelerating)
             {
+                if (m_Player.physics.velocity.magnitude <= 0f)
+                {
+                    m_StateMachine.ChangeState(EState.Idle);
+                }
+
                 _CurrentSpeed = Mathf.MoveTowards(
                     _CurrentSpeed,
                     0f,
@@ -70,17 +93,12 @@ namespace Com.IsartDigital.RainbowRage.Controller.State
                     m_Player.physics.velocity.y
                 );
 
-                if (_CurrentSpeed <= 0f)
-                    m_StateMachine.ChangeState(EState.Idle);
-
                 return;
             }
 
 
             if (!_IsCharging)
             {
-                _ChargeTimer += Time.fixedDeltaTime;
-
                 float t = Mathf.Clamp01(_ChargeTimer / CHARGE_TIME);
                 float curveValue = Mathf.Clamp01(m_Player.chargeCurve.Evaluate(t));
                 float targetSpeed = curveValue * m_Player.maxChargeSpeed;
@@ -116,18 +134,6 @@ namespace Com.IsartDigital.RainbowRage.Controller.State
                 m_Player.physics.velocity.y
             );
 
-            m_Player.physics.CheckLayers(
-                m_Player.physics.GetFrontRayOrigin(),
-                _ChargeDirection > 0 ? Vector2.right : Vector2.left,
-                m_Player.physics.layersToCheck,
-                false
-            );
-
-            if (_DashTimer >= MAX_DASH_DURATION ||
-                !InputManager.IsCharging)
-            {
-                StopDash();
-            }
         }
 
         public override void OnExit()

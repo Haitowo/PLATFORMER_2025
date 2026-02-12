@@ -1,3 +1,4 @@
+using Com.IsartDigital.RainbowRage.Gameplay.MovingPlatform;
 using Com.IsartDigital.RainbowRage.Manager;
 using Com.IsartDigital.RainbowRage.Other;
 using UnityEngine;
@@ -153,6 +154,19 @@ namespace Com.IsartDigital.RainbowRage.Controller
             transform.Translate(velocity * pDeltaTime);
         }
 
+        private void Bounce()
+        {
+            if (!(_PlayerController.stateMachine.CheckCurrentState(EState.Charge) || _PlayerController.stateMachine.CheckCurrentState(EState.Charge)))
+            {
+                return;
+            }
+            else if(_PlayerController.stateMachine.CheckCurrentState(EState.Charge))
+            {
+                _PlayerController.currentChargeDirection = -_PlayerController.currentChargeDirection;
+                _PlayerController.TurnPlayer(!_PlayerController.IsFacingRight);
+            }
+
+        }
         private RaycastHit2D RaycastCheck(Vector2 pOrigin, Vector2 pDirection, LayerMask pLayer) => Physics2D.Raycast(pOrigin, pDirection, OBSTACLE_DISTANCE_DESTRUCTION, pLayer);
     
         public void CheckLayers(Vector2 pOrigin, Vector2 pDirection, LayerMask pLayer, bool pFromFall)
@@ -174,10 +188,20 @@ namespace Com.IsartDigital.RainbowRage.Controller
                 case ELayers.KILLZONE:
                     _EventManager.onPlayerDied?.Invoke();
                     break;
+                case ELayers.BOUNCE:
+                    _EventManager.onPlayerBounce?.Invoke();
+                    Bounce();
+                    if (_PlayerController.stateMachine.CheckCurrentState(EState.GroundSmash))
+                    {
+                        Destroy(lHit.collider.gameObject);
+                    }
+                        break;
                 default:
                     break;
             }
         }
+
+        
 
         public Vector2 GetFrontRayOrigin()
         {
