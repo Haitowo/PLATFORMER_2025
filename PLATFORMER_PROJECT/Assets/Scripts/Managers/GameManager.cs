@@ -1,8 +1,7 @@
+using Com.IsartDigital.RainbowRage.Controller;
 using Com.IsartDigital.RainbowRage.Gameplay.Collidable;
-using Com.IsartDigital.RainbowRage.Login;
-using Com.IsartDigital.RainbowRage.Manager;
+using Com.IsartDigital.RainbowRage.Other;
 using System.Collections.Generic;
-using Unity.VisualScripting;
 using UnityEngine;
 
 // Author : Florian MAJCHER & Maitson PIERRE - Isart DIGITAL
@@ -15,6 +14,7 @@ namespace Com.IsartDigital.RainbowRage.Manager
         // ----------------~~~~~~~~~~~~~~~~~~~==========================# // VARIABLES
         [SerializeField] private GameObject[] _LevelsPrefab;
         [SerializeField] private List<CheckPoints> _CheckPointsList = new List<CheckPoints>();
+        [SerializeField] private PlayerController _PlayerPrefab;
 
         [HideInInspector] public int currentCheckPointIndex = 0;
 
@@ -53,6 +53,7 @@ namespace Com.IsartDigital.RainbowRage.Manager
         {
             _EventManager.onRestartLevelRequest += OnRestartLevelRequest;
             _EventManager.onPlayerCollideCheckpoints += SavePlayerPos;
+            _EventManager.onPlayerDied += RespawnPlayer;
             _EventManager.onReturnToMenuPress += OnReturnToMenuPress;
             _EventManager.onLevelStart += OnLevelStart;
             _EventManager.onPause += OnPause;
@@ -97,6 +98,7 @@ namespace Com.IsartDigital.RainbowRage.Manager
 
             _EventManager.onRestartLevelRequest -= OnRestartLevelRequest;
             _EventManager.onPlayerCollideCheckpoints -= SavePlayerPos;
+            _EventManager.onPlayerDied -= RespawnPlayer;
             _EventManager.onReturnToMenuPress -= OnReturnToMenuPress;
             _EventManager.onLevelStart -= OnLevelStart;
             _EventManager.onPause -= OnPause;
@@ -126,6 +128,19 @@ namespace Com.IsartDigital.RainbowRage.Manager
         {
             for (int i = 0; i < _CheckPointsList.Count; i++)
                 _CheckPointsList[i].index = i;
+        }
+
+        private void RespawnPlayer()
+        {
+            Debug.Log("RESPAWN");
+            if (_CheckPointsList == null || _CheckPointsList.Count == 0)
+            {
+                Debug.LogWarning(Utils.ERR_CHECKPOINTS);
+                return;
+            }
+
+            Vector3 lSpawnPos = _CheckPointsList[currentCheckPointIndex].transform.position;
+            _PlayerPrefab.Respawn(lSpawnPos);
         }
     }
 }
