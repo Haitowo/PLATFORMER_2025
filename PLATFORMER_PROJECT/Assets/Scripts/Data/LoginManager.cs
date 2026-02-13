@@ -22,7 +22,7 @@ namespace Com.IsartDigital.RainbowRage.Login
         [SerializeField] private TMP_InputField _Username, _CreateUsername;
         [SerializeField] private TMP_InputField _Password, _CreatePassword, _ConfirmPassword;
 
-        [Header("Buttons")]
+        [Header(Utils.HEADER_BUTTON)]
         [SerializeField] private Button _ConfirmLoginButton;
         [SerializeField] private Button _ConfirmCreationButton;
         [SerializeField] private Button _SkipLoginButton;
@@ -79,7 +79,6 @@ namespace Com.IsartDigital.RainbowRage.Login
                 if (!CheckUsernameWithPassword(pUsername, pPassword))
                     return;
 
-                Debug.Log($"Utilisateur connecté : {CurrentUsername.Username}");
                 _EventManager.onPlayerLoggedIn?.Invoke();
                 return;
             }
@@ -136,7 +135,6 @@ namespace Com.IsartDigital.RainbowRage.Login
             LoginDico[pUsername] = lNewUser;
             _Users.Add(lNewUser);
             CurrentUsername = lNewUser;
-            Debug.Log($"Utilisateur créé : {pUsername}");
             SaveUsers();
         }
     }

@@ -35,6 +35,7 @@ namespace Com.IsartDigital.RainbowRage.Manager
         public Action onSavingInfos;
         public Action onPlayerCharging;
         public Action onPlayerStopCharging;
+        public Action onPlayerBounce;
 
         private void Awake()
         {

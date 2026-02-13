@@ -132,7 +132,6 @@ namespace Com.IsartDigital.RainbowRage.Manager
 
         private void RespawnPlayer()
         {
-            Debug.Log("RESPAWN");
             if (_CheckPointsList == null || _CheckPointsList.Count == 0)
             {
                 Debug.LogWarning(Utils.ERR_CHECKPOINTS);
