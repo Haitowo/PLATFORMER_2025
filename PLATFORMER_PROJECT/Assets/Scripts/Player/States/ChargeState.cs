@@ -75,6 +75,8 @@ namespace Com.IsartDigital.RainbowRage.Controller.State
         {
             base.FixedUpdate();
 
+            m_Player.physics.CheckLayers(m_Player.transform.position, Vector2.down, m_Player.physics.layersToCheck, true);
+
             if (_IsDecelerating)
             {
                 if (m_Player.physics.velocity.magnitude <= 0f)
