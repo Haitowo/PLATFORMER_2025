@@ -32,7 +32,13 @@ namespace Com.IsartDigital.RainbowRage.Manager
 #if UNITY_ANDROID
             _EventManager.onChargeScreenButtonPress += ChangeChargingMobile;
             _EventManager.onJumpScreenButtonPress += ChangeJumpMobile;
+            _EventManager.onGroundSmashScreenButtonPress += ChangeGroundSmashMobile; 
 #endif
+        }
+
+        private void ChangeGroundSmashMobile()
+        {
+            IsDoingGroundSmash = true;
         }
 
         private void ChangeJumpMobile(bool bHold)
@@ -69,6 +75,8 @@ namespace Com.IsartDigital.RainbowRage.Manager
         {
 #if UNITY_ANDROID
             _EventManager.onChargeScreenButtonPress -= ChangeChargingMobile;
+            _EventManager.onJumpScreenButtonPress -= ChangeJumpMobile;
+            _EventManager.onGroundSmashScreenButtonPress -= ChangeGroundSmashMobile; 
 #endif
         }
     }

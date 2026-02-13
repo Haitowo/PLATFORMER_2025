@@ -1,3 +1,4 @@
+using Com.IsartDigital.RainbowRage.Manager;
 using UnityEngine;
 
 // Author : Florian MAJCHER - Isart DIGITAL
@@ -36,6 +37,8 @@ namespace Com.IsartDigital.RainbowRage.Controller.State
         public override void OnExit()
         {
             base.OnExit();
+
+            InputManager.IsDoingGroundSmash = false;
 
             m_Animator.SetBool("IsGroundSmash", false);
         }
