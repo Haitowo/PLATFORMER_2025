@@ -67,8 +67,6 @@ namespace Com.IsartDigital.RainbowRage.Manager
 
             GameObject lMenu = _AlreadyLoadedMenus[pMenuPrefab.name].gameObject;
             _InteractibleMenus.Push(lMenu);
-
-            //Debug.Log("DICO: " + _AlreadyLoadedMenus.Count + "STACK: " + _InteractibleMenus.Count);
         }
 
         private void ShowMenu(GameObject pMenuPrefab)
