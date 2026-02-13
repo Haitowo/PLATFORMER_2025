@@ -38,6 +38,20 @@ namespace Com.IsartDigital.RainbowRage.Other
         //KEY
         public const string DATAMANAGER_KEY = "DataManager";
 
+        //HEADER
+        public const string HEADER_BUTTON = "Buttons";
+        public const string HEADER_PHYSICS = "Physics";
+        public const string HEADER_COLLISIONS = "Collisions";
+        public const string HEADER_GLOBAL = "Global";
+        public const string HEADER_CHARGE = "Charge";
+        public const string HEADER_JUMP = "Jump";
+        public const string HEADER_GROUNDSMASH = "GroundSmash";
+        public const string HEADER_REFERENCES = "GroundSmash";
+        public const string HEADER_TARGET = "Target";
+        public const string HEADER_MODULE = "Module";
+        public const string HEADER_DEPTH = "Depth";
+        public const string HEADER_EFFECTS = "Effects";
+
 
     }
 }
