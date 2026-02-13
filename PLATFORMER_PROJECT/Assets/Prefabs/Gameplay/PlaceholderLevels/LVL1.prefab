@@ -169,6 +169,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 1868352443173875543}
+  - component: {fileID: 6505019212677214439}
   m_Layer: 0
   m_Name: LVL1
   m_TagString: Untagged
@@ -198,6 +199,19 @@ Transform:
   - {fileID: 330728475514575710}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &6505019212677214439
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1889009838114448703}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 38e040043b505864b822854b8df1365e, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  _LevelNumber: 0
 --- !u!1 &2033097508266761364
 GameObject:
   m_ObjectHideFlags: 0
@@ -10161,7 +10175,8 @@ PrefabInstance:
       propertyPath: m_Name
       value: Managers
       objectReference: {fileID: 0}
-    m_RemovedComponents: []
+    m_RemovedComponents:
+    - {fileID: 4531157161253057065, guid: bece168ae0d8c4644987bf6d72e30112, type: 3}
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
     m_AddedComponents: []
@@ -30116,6 +30131,14 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 5388221144987673359}
     m_Modifications:
+    - target: {fileID: 3241711820832218671, guid: d197fcbb3b42b254c8d273918e951e6d, type: 3}
+      propertyPath: m_LocalAABB.m_Center.y
+      value: 1.4558871
+      objectReference: {fileID: 0}
+    - target: {fileID: 3241711820832218671, guid: d197fcbb3b42b254c8d273918e951e6d, type: 3}
+      propertyPath: m_LocalAABB.m_Extent.y
+      value: 5.3297133
+      objectReference: {fileID: 0}
     - target: {fileID: 6573496877260753492, guid: d197fcbb3b42b254c8d273918e951e6d, type: 3}
       propertyPath: m_Name
       value: Platform_Waffle (1)
