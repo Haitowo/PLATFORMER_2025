@@ -12,7 +12,7 @@ namespace Com.IsartDigital.RainbowRage.Controller
     [RequireComponent(typeof(BoxCollider2D), typeof(PlayerController))]
     public class PlayerPhysics : MonoBehaviour
     {
-        [Header("Physics")]
+        [Header(Utils.HEADER_PHYSICS)]
         [SerializeField] private float _DefaultGravityStrength = -9.81f;
         [SerializeField] private float _JumpGravityStrength = -25f;
         [SerializeField] private float _FallGravityStrength = -40f;
@@ -21,7 +21,7 @@ namespace Com.IsartDigital.RainbowRage.Controller
         public float FallGravityStrength { get => _FallGravityStrength; private set => _FallGravityStrength = value; }
         public float DefaultGravityStrength { get => _DefaultGravityStrength; private set => _DefaultGravityStrength = value; }
         
-        [Header("Collision")]
+        [Header(Utils.HEADER_COLLISIONS)]
         [SerializeField] private LayerMask _GroundLayer;
         [SerializeField] private float _GroundCheckDistance = 0.1f;
         [SerializeField] private float _CollisionBoundsOffset = 0.05f;
@@ -193,16 +193,12 @@ namespace Com.IsartDigital.RainbowRage.Controller
                     _EventManager.onPlayerBounce?.Invoke();
                     Bounce();
                     if (_PlayerController.stateMachine.CheckCurrentState(EState.GroundSmash))
-                    {
-                        Destroy(lHit.collider.gameObject);
-                    }
-                        break;
+                       Destroy(lHit.collider.gameObject);
+                    break;
                 default:
                     break;
             }
         }
-
-        
 
         public Vector2 GetFrontRayOrigin()
         {
