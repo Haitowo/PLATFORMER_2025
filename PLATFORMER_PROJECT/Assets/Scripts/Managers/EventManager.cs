@@ -1,0 +1,68 @@
+using System;
+using System.Xml.Linq;
+using UnityEngine;
+
+
+// Author : Ma�tson PIERRE
+
+namespace Com.IsartDigital.RainbowRage.Manager
+{
+    public class EventManager : MonoBehaviour
+    {
+        private static EventManager _Instance;
+        private const string NAME = "EventManager";
+        private const string ERROR_MESSAGE = "Another EventManager instance has been detected and destroyed.";
+
+        public Action<GameObject> onShowMenuButtonPress;
+        public Action<int> onLoadLevelButtonPress;
+        public Action onSettingsButtonPress;
+        public Action onExitMenuButtonPress;
+        public Action<GameObject> onReturnToMenuPress;
+        public Action onLevelRestartButtonPress;
+        public Action<LevelManager> onLevelStart;
+        public Action<int> onRestartLevelRequest;
+        public Action<GameObject> onHudSpawn;
+        public Action<bool> onJumpScreenButtonPress;
+        public Action<bool> onChargeScreenButtonPress;
+        public Action onGroundSmashScreenButtonPress;
+        public Action onGround;
+        public Action onPause;
+        public Action onPlayerLoggedIn;
+        public Action onCollectibleCollected;
+        public Action onGraphicTrigger;
+        public Action<Collider2D> onPlayerDestroyObstacle;
+        public Action onPlayerDied;
+        public Action<int> onPlayerCollideCheckpoints;
+        public Action onSavingInfos;
+        public Action onPlayerCharging;
+        public Action onPlayerStopCharging;
+        public Action onPlayerBounce;
+
+        private void Awake()
+        {
+            CheckInstance();
+        }
+
+        private void CheckInstance()
+        {
+            if (_Instance != null && _Instance == this)
+            {
+                Destroy(gameObject);
+                Debug.LogError(ERROR_MESSAGE);
+            }
+            else _Instance = this;
+        }
+
+        public static EventManager GetInstance()
+
+        {
+            if (_Instance == null) _Instance = new GameObject(NAME).AddComponent<EventManager>();
+            return _Instance;
+        }
+
+        private void OnDisable()
+        {
+            _Instance = null;
+        }
+    }
+}

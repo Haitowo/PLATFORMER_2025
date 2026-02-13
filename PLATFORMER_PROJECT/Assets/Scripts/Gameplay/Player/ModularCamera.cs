@@ -1,0 +1,117 @@
+using Com.IsartDigital.RainbowRage.Manager;
+using Com.IsartDigital.RainbowRage.Other;
+using UnityEngine;
+
+namespace Com.IsartDigital.RainbowRage.Gameplay.ModularCam
+{
+    [RequireComponent(typeof(Camera))]
+    public class ModularCamera : MonoBehaviour
+    {
+        [SerializeField] private Camera _Camera;
+        [Header(Utils.HEADER_TARGET)]
+        [SerializeField] private Transform _Target;
+        [SerializeField] private float _TargetZoom;
+
+        [Header(Utils.HEADER_MODULE)]
+        [SerializeField] public CameraOffsetModule offsetModule;
+        [SerializeField] private CameraSmoothingModule smoothingModule;
+        [SerializeField] private CameraLockModule lockModule;
+        [SerializeField] private CameraShakeModule shakeModule;
+
+
+        [Header(Utils.HEADER_DEPTH)]
+        [SerializeField] private float zPosition = -8f;
+
+        private Vector3 _TargetPos;
+
+        private float _Zoom;
+        public float _BaseZoom = 8f;
+
+        [Header(Utils.HEADER_EFFECTS)]
+        [SerializeField] private ParticleSystem _SpeedFX;
+
+        private EventManager _EventManager => EventManager.GetInstance();
+
+        private void Start()
+        {
+            _EventManager.onPlayerCharging += ActivateParticles;
+            _EventManager.onPlayerStopCharging += DisactivateParticles;
+            _TargetZoom = _BaseZoom;
+        }
+
+        private void LateUpdate()
+        {
+            shakeModule?.Update();
+
+            _Zoom = _TargetZoom;
+            float lZoom = smoothingModule != null ? smoothingModule.SmoothZoom(_Camera.orthographicSize, _Zoom) : _Zoom;
+            _Camera.orthographicSize = lZoom;
+
+            if (lockModule != null && lockModule.IsLocked)
+            {
+                _TargetPos = lockModule.LockedPosition
+                    .WithZ(zPosition)
+                    + shakeModule.CurrentOffset;
+                Vector3 lPos = smoothingModule != null ? smoothingModule.Smooth(transform.position, _TargetPos) : _TargetPos;
+
+                transform.position = (lPos + shakeModule.CurrentOffset).WithZ(zPosition);
+                return;
+            }
+
+            if (_Target == null) return;
+
+            _TargetPos = _Target.position;
+
+            if (offsetModule != null)
+            {
+                _TargetPos += offsetModule.CurrentOffset;
+            }
+
+            Vector3 finalPos = smoothingModule != null ? smoothingModule.Smooth(transform.position, _TargetPos) : _TargetPos;
+
+            transform.position = (finalPos + shakeModule.CurrentOffset).WithZ(zPosition);
+        }
+
+
+        public void SetTarget(Transform pTarget)
+        {
+            _Target = pTarget;
+        }
+
+
+        public void SetZoom(float pZoom)
+        {
+            _TargetZoom = pZoom;
+        }
+
+        public void Shake(float pAmplitude)
+        {
+            shakeModule?.AddShake(pAmplitude);
+        }
+
+        public void LockCamera(Vector3 pPosition)
+        {
+            lockModule?.Lock(pPosition);
+        }
+
+        public void UnlockCamera()
+        {
+            lockModule?.Unlock();
+        }
+
+        public bool IsCameraLocked => lockModule != null && lockModule.IsLocked;
+
+        private void ActivateParticles() => _SpeedFX?.Play();
+
+        private void DisactivateParticles() => _SpeedFX?.Stop();
+    }
+
+    public static class VectorExtension
+    {
+        public static Vector3 WithZ(this Vector3 v, float z)
+        {
+            v.z = z;
+            return v;
+        }
+    }
+}
