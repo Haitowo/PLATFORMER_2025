@@ -111,10 +111,7 @@ namespace Com.IsartDigital.RainbowRage.Manager
 
         private void DestroyHud()
         {
-            GameObject lHud = GameObject.Find(Utils.PC_HUD);
-            if (lHud == null) lHud = GameObject.Find(Utils.MOBILE_HUD);
-
-            Destroy(lHud);
+            Destroy(_Hud);
         }
 
         private void GetHudInstance(GameObject pHud)
