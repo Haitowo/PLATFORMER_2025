@@ -67,8 +67,6 @@ namespace Com.IsartDigital.RainbowRage.Manager
 
             GameObject lMenu = _AlreadyLoadedMenus[pMenuPrefab.name].gameObject;
             _InteractibleMenus.Push(lMenu);
-
-            //Debug.Log("DICO: " + _AlreadyLoadedMenus.Count + "STACK: " + _InteractibleMenus.Count);
         }
 
         private void ShowMenu(GameObject pMenuPrefab)
@@ -113,16 +111,12 @@ namespace Com.IsartDigital.RainbowRage.Manager
 
         private void DestroyHud()
         {
-            GameObject lHud = GameObject.Find(Utils.PC_HUD);
-            if (lHud == null) lHud = GameObject.Find(Utils.MOBILE_HUD);
-
-            Destroy(lHud);
+            Destroy(_Hud);
         }
 
         private void GetHudInstance(GameObject pHud)
         {
             _Hud = pHud;
-            //Debug.Log("DICO: " + _AlreadyLoadedMenus.Count + "STACK: " + _InteractibleMenus.Count);
         }
 
         private void OnShowMenuButtonPress(GameObject pMenuPrefab)
@@ -137,7 +131,6 @@ namespace Com.IsartDigital.RainbowRage.Manager
 
         private void OnLoadLevelButtonPress(int pLevelNumber)
         {
-            //SceneManager.LoadScene("LVL1_PROTO"); // J'ai add ca pour test mais voila
             Instantiate(_Levels[pLevelNumber]);
             HideAllMenus();
         }
