@@ -36,12 +36,6 @@ namespace Com.IsartDigital.RainbowRage.Manager
             InitCheckpointsIndex();
             ConnectEvents();
         }
-        
-        // ----------------~~~~~~~~~~~~~~~~~~~==========================# // PROCESS
-        private void Update()
-        {
-  
-        }
 
         private void TogglePause()
         {
@@ -69,11 +63,8 @@ namespace Com.IsartDigital.RainbowRage.Manager
             Instantiate(_LevelsPrefab[pLevelNumber]);
         }
 
-        private void OnRestartLevelRequest(int pLevelNumber)
-        {
-            RestartLevel(pLevelNumber);
-        }
-
+        private void OnRestartLevelRequest(int pLevelNumber) => RestartLevel(pLevelNumber);
+        
         private void OnReturnToMenuPress(GameObject pMenu)
         {
             if (_CurrentLevel != null)
@@ -86,7 +77,7 @@ namespace Com.IsartDigital.RainbowRage.Manager
         {
             if (_CurrentLevel == null)
             {
-                Debug.LogError("LEVEL INSTANCE INVALID! CAN'T PAUSE");
+                Debug.LogError(Utils.ERR_GAMEMANAGER);
                 return;
             }
             else TogglePause();
@@ -95,7 +86,6 @@ namespace Com.IsartDigital.RainbowRage.Manager
 
         private void DisconnectEvents()
         {
-
             _EventManager.onRestartLevelRequest -= OnRestartLevelRequest;
             _EventManager.onPlayerCollideCheckpoints -= SavePlayerPos;
             _EventManager.onPlayerDied -= RespawnPlayer;
@@ -104,16 +94,10 @@ namespace Com.IsartDigital.RainbowRage.Manager
             _EventManager.onPause -= OnPause;
         }
 
-        private void OnLevelStart(LevelManager pLevel)
-        {
-            _CurrentLevel = pLevel;
-        }
-
-        private void OnDisable()
-        {
-            DisconnectEvents();
-        }
-
+        private void OnLevelStart(LevelManager pLevel) => _CurrentLevel = pLevel;
+        
+        private void OnDisable() => DisconnectEvents();
+        
         private void SavePlayerPos(int pCheckpointIndex)
         {
             if (pCheckpointIndex < 0 || pCheckpointIndex >= _CheckPointsList.Count)
@@ -121,7 +105,6 @@ namespace Com.IsartDigital.RainbowRage.Manager
 
             currentCheckPointIndex = pCheckpointIndex;
             _EventManager.onSavingInfos?.Invoke();
-            Debug.Log($"Checkpoint {currentCheckPointIndex} reached !");
         }
 
         private void InitCheckpointsIndex()
