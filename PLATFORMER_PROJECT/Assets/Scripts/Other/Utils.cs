@@ -19,6 +19,7 @@ namespace Com.IsartDigital.RainbowRage.Other
         public const string ERR_CONNEXION = "The Username or the password isn't correct.";
         public const string ERR_INSTANCE = "Instance already exists.Destroying the current instance.";
         public const string ERR_CHECKPOINTS = "Respawn called but no checkpoints available.";
+        public const string ERR_GAMEMANAGER = "LEVEL INSTANCE INVALID! CAN'T PAUSE";
 
 
         //PATH

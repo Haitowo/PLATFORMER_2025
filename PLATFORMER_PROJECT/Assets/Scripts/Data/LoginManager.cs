@@ -93,7 +93,6 @@ namespace Com.IsartDigital.RainbowRage.Login
             Write(lPath, lValueJson);
         }
 
-        //TODO : Dynamic response when player is missing a capital letter, a small letter or a specific character + Maybe don't use linq to check this.
         private bool ConditionConnection(string pPassword)
         {
             if (pPassword.Length < MIN_NUMBER_OF_LETTERS || !pPassword.Any(char.IsUpper) || !pPassword.Any(char.IsLower) ||
