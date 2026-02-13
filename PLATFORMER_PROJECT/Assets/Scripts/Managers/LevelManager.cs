@@ -8,11 +8,6 @@ public class LevelManager : MonoBehaviour
     [SerializeField] private int _LevelNumber;
     private EventManager _EventManager;
 
-    private void Awake()
-    {
-        Debug.Log("START");
-    }
-
     private void Start()
     {
         ConnectEvents();
@@ -22,7 +17,6 @@ public class LevelManager : MonoBehaviour
     {
         _EventManager = EventManager.GetInstance();
         _EventManager.onLevelRestartButtonPress += OnLevelRestartButtonPress;
-
         _EventManager.onLevelStart?.Invoke(gameObject.GetComponent<LevelManager>());
     }
 
@@ -45,8 +39,6 @@ public class LevelManager : MonoBehaviour
     private void OnDisable()
     {
         DisconnectEvents();
-
-        Debug.Log("DESTROY");
     }
 
 }
