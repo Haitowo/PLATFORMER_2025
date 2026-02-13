@@ -20,7 +20,6 @@ namespace Com.IsartDigital.RainbowRage.Controller
 
         [Header("Charge")]
         [SerializeField] public AnimationCurve chargeCurve;
-        [SerializeField] private float maxChargeDuration = 1.2f;
         [SerializeField] public float maxChargeSpeed = 15f;
         [HideInInspector] public Vector2 currentChargeDirection;
 
