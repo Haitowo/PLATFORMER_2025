@@ -184,14 +184,14 @@ MonoBehaviour:
     Data3: 1094255284
     Data4: -1870421443
   Banks:
-  - {fileID: -8571511837711790577}
-  IsStream: 0
+  - {fileID: 8079362570236855501}
+  IsStream: 1
   Is3D: 0
-  IsOneShot: 1
+  IsOneShot: 0
   Parameters: []
   MinDistance: 1
   MaxDistance: 20
-  Length: 0
+  Length: 90461
 --- !u!114 &-7035246855155827222
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -298,7 +298,7 @@ MonoBehaviour:
     Data3: 1244236687
     Data4: 595743019
   Banks:
-  - {fileID: -8571511837711790577}
+  - {fileID: -4529858758829507861}
   IsStream: 0
   Is3D: 0
   IsOneShot: 0
@@ -468,7 +468,7 @@ MonoBehaviour:
     Data3: -856088394
     Data4: -1552366533
   Banks:
-  - {fileID: -8571511837711790577}
+  - {fileID: -4529858758829507861}
   IsStream: 0
   Is3D: 0
   IsOneShot: 0
@@ -526,6 +526,26 @@ MonoBehaviour:
   Type: 0
   IsGlobal: 0
   Labels: []
+  Exists: 1
+--- !u!114 &-4529858758829507861
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: c18180ecb35941f4682ae60107b85b7c, type: 3}
+  m_Name: bank:/Master.bank
+  m_EditorClassIdentifier: 
+  Path: FMOD/Build/Desktop/Master.bank
+  Name: Master
+  StudioPath: bank:/Master
+  lastModified: 639065095405258218
+  FileSizes:
+  - Name: Desktop
+    Value: 15856
   Exists: 1
 --- !u!114 &-4252524799431023086
 MonoBehaviour:
@@ -630,7 +650,7 @@ MonoBehaviour:
     Data3: -1869216072
     Data4: 201092544
   Banks:
-  - {fileID: -8571511837711790577}
+  - {fileID: -4529858758829507861}
   IsStream: 0
   Is3D: 0
   IsOneShot: 0
@@ -989,7 +1009,8 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   EditorBanks:
   - {fileID: 6956426585076189446}
-  - {fileID: -8571511837711790577}
+  - {fileID: 8079362570236855501}
+  - {fileID: -4529858758829507861}
   EditorEvents:
   - {fileID: -5197808660906377575}
   - {fileID: 2066144295354336233}
@@ -1002,7 +1023,8 @@ MonoBehaviour:
   - {fileID: 6970691112401984453}
   - {fileID: -3831826173274313507}
   EditorParameters: []
-  MasterBanks: []
+  MasterBanks:
+  - {fileID: -4529858758829507861}
   StringsBanks:
   - {fileID: 6956426585076189446}
   cacheVersion: 131857
@@ -1208,7 +1230,7 @@ MonoBehaviour:
     Data3: 1601971596
     Data4: 358798753
   Banks:
-  - {fileID: -8571511837711790577}
+  - {fileID: 8079362570236855501}
   IsStream: 1
   Is3D: 0
   IsOneShot: 0
@@ -1263,7 +1285,7 @@ MonoBehaviour:
     Data3: -144593015
     Data4: 1607421088
   Banks:
-  - {fileID: -8571511837711790577}
+  - {fileID: 8079362570236855501}
   IsStream: 0
   Is3D: 0
   IsOneShot: 0
@@ -1626,7 +1648,7 @@ MonoBehaviour:
     Data3: 285320894
     Data4: -418274124
   Banks:
-  - {fileID: -8571511837711790577}
+  - {fileID: 8079362570236855501}
   IsStream: 0
   Is3D: 0
   IsOneShot: 1
@@ -1653,7 +1675,7 @@ MonoBehaviour:
     Data3: -1368499021
     Data4: -693149788
   Banks:
-  - {fileID: -8571511837711790577}
+  - {fileID: -4529858758829507861}
   IsStream: 0
   Is3D: 0
   IsOneShot: 0
@@ -1702,7 +1724,7 @@ MonoBehaviour:
     Data3: 920544400
     Data4: -216265122
   Banks:
-  - {fileID: -8571511837711790577}
+  - {fileID: 8079362570236855501}
   IsStream: 0
   Is3D: 0
   IsOneShot: 1
@@ -1787,6 +1809,26 @@ MonoBehaviour:
   MinDistance: 1
   MaxDistance: 20
   Length: 54339
+--- !u!114 &8079362570236855501
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: c18180ecb35941f4682ae60107b85b7c, type: 3}
+  m_Name: bank:/Music.bank
+  m_EditorClassIdentifier: 
+  Path: FMOD/Build/Desktop/Music.bank
+  Name: Music
+  StudioPath: bank:/Music
+  lastModified: 639065095413417516
+  FileSizes:
+  - Name: Desktop
+    Value: 2477952
+  Exists: 1
 --- !u!114 &8158205777731340514
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -2002,7 +2044,7 @@ MonoBehaviour:
     Data3: -26701164
     Data4: 1208754546
   Banks:
-  - {fileID: -8571511837711790577}
+  - {fileID: -4529858758829507861}
   IsStream: 0
   Is3D: 0
   IsOneShot: 0
