@@ -22,18 +22,22 @@ namespace Com.IsartDigital.RainbowRage.Manager
         public Action<LevelManager> onLevelStart;
         public Action<int> onRestartLevelRequest;
         public Action<GameObject> onHudSpawn;
-        public Action onJumpScreenButtonPress;
-        public Action onChargeScreenButtonPress;
+        public Action<bool> onJumpScreenButtonPress;
+        public Action<bool> onChargeScreenButtonPress;
         public Action onGroundSmashScreenButtonPress;
+        public Action onGround;
         public Action onPause;
         public Action onPlayerLoggedIn;
         public Action onCollectibleCollected;
         public Action onGraphicTrigger;
         public Action<Collider2D> onPlayerDestroyObstacle;
         public Action onPlayerDied;
-        public Action<Vector2> onPlayerCollideCheckpoints;
+        public Action<int> onPlayerCollideCheckpoints;
+        public Action onSavingInfos;
         public Action onPlayerCharging;
         public Action onPlayerStopCharging;
+        public Action onPlayerBounce;
+        public Action onLevelFinished;
 
         private void Awake()
         {
