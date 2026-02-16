@@ -1,3 +1,4 @@
+using Com.IsartDigital.RainbowRage.Manager;
 using UnityEngine;
 
 // Author : Florian MAJCHER - Isart DIGITAL
@@ -29,13 +30,15 @@ namespace Com.IsartDigital.RainbowRage.Controller.State
         {
             base.FixedUpdate();
 
-            m_Player.physics.velocity.x = 0f;
-            m_Player.physics.CheckLayers(m_Player.transform.position, Vector2.down, m_Player.physics.layersToCheck);
+            m_Player.Move();
+            m_Player.physics.CheckLayers(m_Player.transform.position, Vector2.down, m_Player.physics.layersToCheck, false);
         }
 
         public override void OnExit()
         {
             base.OnExit();
+
+            InputManager.IsDoingGroundSmash = false;
 
             m_Animator.SetBool("IsGroundSmash", false);
         }

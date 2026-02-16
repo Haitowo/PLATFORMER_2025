@@ -1,4 +1,5 @@
 using Com.IsartDigital.RainbowRage.Manager;
+using Com.IsartDigital.RainbowRage.Other;
 using UnityEngine;
 
 namespace Com.IsartDigital.RainbowRage.Gameplay.ModularCam
@@ -7,27 +8,26 @@ namespace Com.IsartDigital.RainbowRage.Gameplay.ModularCam
     public class ModularCamera : MonoBehaviour
     {
         [SerializeField] private Camera _Camera;
-        [Header("Target")]
+        [Header(Utils.HEADER_TARGET)]
         [SerializeField] private Transform _Target;
         [SerializeField] private float _TargetZoom;
 
-        [Header("Modules")]
+        [Header(Utils.HEADER_MODULE)]
         [SerializeField] public CameraOffsetModule offsetModule;
         [SerializeField] private CameraSmoothingModule smoothingModule;
         [SerializeField] private CameraLockModule lockModule;
         [SerializeField] private CameraShakeModule shakeModule;
 
 
-        [Header("Depth")]
+        [Header(Utils.HEADER_DEPTH)]
         [SerializeField] private float zPosition = -8f;
-
-        private Vector3 _Velocity;
 
         private Vector3 _TargetPos;
 
         private float _Zoom;
+        public float _BaseZoom = 8f;
 
-        [Header("Effects")]
+        [Header(Utils.HEADER_EFFECTS)]
         [SerializeField] private ParticleSystem _SpeedFX;
 
         private EventManager _EventManager => EventManager.GetInstance();
@@ -36,11 +36,16 @@ namespace Com.IsartDigital.RainbowRage.Gameplay.ModularCam
         {
             _EventManager.onPlayerCharging += ActivateParticles;
             _EventManager.onPlayerStopCharging += DisactivateParticles;
+            _TargetZoom = _BaseZoom;
         }
 
         private void LateUpdate()
         {
             shakeModule?.Update();
+
+            _Zoom = _TargetZoom;
+            float lZoom = smoothingModule != null ? smoothingModule.SmoothZoom(_Camera.orthographicSize, _Zoom) : _Zoom;
+            _Camera.orthographicSize = lZoom;
 
             if (lockModule != null && lockModule.IsLocked)
             {
@@ -56,7 +61,6 @@ namespace Com.IsartDigital.RainbowRage.Gameplay.ModularCam
             if (_Target == null) return;
 
             _TargetPos = _Target.position;
-            _Zoom = _TargetZoom;
 
             if (offsetModule != null)
             {
@@ -65,10 +69,7 @@ namespace Com.IsartDigital.RainbowRage.Gameplay.ModularCam
 
             Vector3 finalPos = smoothingModule != null ? smoothingModule.Smooth(transform.position, _TargetPos) : _TargetPos;
 
-            float lZoom = smoothingModule != null ? smoothingModule.SmoothZoom(_Camera.orthographicSize, _Zoom) : _Zoom;
-
             transform.position = (finalPos + shakeModule.CurrentOffset).WithZ(zPosition);
-            _Camera.orthographicSize = lZoom;
         }
 
 

@@ -11,9 +11,7 @@ GameObject:
   - component: {fileID: 5846292608397087138}
   - component: {fileID: 8863494138569820670}
   - component: {fileID: 3069533858195669591}
-  - component: {fileID: 4531157161253057065}
   - component: {fileID: 6393133876622223523}
-  - component: {fileID: 3849408797458293363}
   m_Layer: 0
   m_Name: Managers
   m_TagString: Untagged
@@ -54,7 +52,6 @@ MonoBehaviour:
   _ChargeName: Charge
   _GroundSmashName: GroundSmash
   _OnScreenStickAction: {fileID: -6293845565559638573, guid: f56a9e1d0ea25204ba0677b3b78c02d1, type: 3}
-  _OnScreenButtonAction: {fileID: 3922960658077494941, guid: e813990392d8c2044ae29ce0cdf774a4, type: 3}
 --- !u!114 &3069533858195669591
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -69,24 +66,6 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   _HUDMobilePrefab: {fileID: 2779496357809074331, guid: a6a800642d0d28645a2026b21b67a1e4, type: 3}
   _HUDWindowsPrefab: {fileID: 149019529357320102, guid: 12f362c6934e26344948e753b6693117, type: 3}
---- !u!114 &4531157161253057065
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 6414357151141242907}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 6d5eef38548dd854696653ebd72e97a1, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  _LevelsPrefab: []
-  _CheckPointsList:
-  - {fileID: 0}
-  - {fileID: 0}
-  - {fileID: 0}
-  currentCheckPointIndex: 0
 --- !u!114 &6393133876622223523
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -99,16 +78,3 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 81e8050637afe7043b2889a2b6016ccc, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
---- !u!114 &3849408797458293363
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 6414357151141242907}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 38e040043b505864b822854b8df1365e, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  _LevelNumber: 0
