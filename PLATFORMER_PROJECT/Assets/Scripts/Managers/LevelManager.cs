@@ -17,6 +17,7 @@ public class LevelManager : MonoBehaviour
     {
         _EventManager = EventManager.GetInstance();
         _EventManager.onLevelRestartButtonPress += OnLevelRestartButtonPress;
+        _EventManager.onLevelFinished += IncreaseLevelIndex;
         _EventManager.onLevelStart?.Invoke(gameObject.GetComponent<LevelManager>());
     }
 
@@ -24,7 +25,6 @@ public class LevelManager : MonoBehaviour
     {
         _EventManager.onRestartLevelRequest?.Invoke(_LevelNumber);
     }
-
 
     private void OnLevelRestartButtonPress()
     {
@@ -40,5 +40,7 @@ public class LevelManager : MonoBehaviour
     {
         DisconnectEvents();
     }
+
+    private void IncreaseLevelIndex() => _LevelNumber++;
 
 }
