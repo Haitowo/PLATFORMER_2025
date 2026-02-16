@@ -14,18 +14,20 @@ namespace Com.IsartDigital.RainbowRage.Login
         [JsonProperty] public int Score { get; private set; }
         [JsonProperty] public int Time { get; private set; }
         [JsonProperty] public int Collectibles { get; private set; }
+        [JsonProperty] public int CheckPointIndex { get; private set; }
 
-        public DataSave(int pScore, int pTime, int pCollectibles)
+        public DataSave(int pScore, int pTime, int pCollectibles, int pCheckPointIndex)
         {
             Score = pScore;
             Time = pTime;
             Collectibles = pCollectibles;
+            CheckPointIndex = pCheckPointIndex;
         }
     }
 
     public abstract class ObjectData : DataSave //If you want to save other thing that gameobject doesn't have on every object (colors, component, materials etc ...)
     {
-        public ObjectData(int pScore, int pTime, int pCollectibles) : base(pScore, pTime, pCollectibles)
+        public ObjectData(int pScore, int pTime, int pCollectibles, int pCheckPointIndex) : base(pScore, pTime, pCollectibles, pCheckPointIndex)
         {
 
         }

@@ -1,9 +1,11 @@
+using Com.IsartDigital.RainbowRage.Gameplay.Collidable;
+using Com.IsartDigital.RainbowRage.Login;
 using Com.IsartDigital.RainbowRage.Manager;
 using System.Collections.Generic;
 using Unity.VisualScripting;
 using UnityEngine;
 
-// Author : Florian MAJCHER, Maïtson PIERRE - Isart DIGITAL
+// Author : Florian MAJCHER & Maitson PIERRE - Isart DIGITAL
 // DATE : 00/00/0000 - Beginning of the class
 
 namespace Com.IsartDigital.RainbowRage.Manager
@@ -12,23 +14,29 @@ namespace Com.IsartDigital.RainbowRage.Manager
     {
         // ----------------~~~~~~~~~~~~~~~~~~~==========================# // VARIABLES
         [SerializeField] private GameObject[] _LevelsPrefab;
+        [SerializeField] private List<CheckPoints> _CheckPointsList = new List<CheckPoints>();
 
-        private Vector2 _CheckPointLastPositionSaved;
+        [HideInInspector] public int currentCheckPointIndex = 0;
+
+        private bool _Paused;
+        private const float PAUSED_TIME_VALUE = .001f;
+        private const float UNPAUSED_TIME_VALUE = 1f;
 
         private EventManager _EventManager => EventManager.GetInstance();
 
-        private bool _Paused;
-        private const float PAUSED_TIME_VALUE = 0.001f;
-        private const float UNPAUSED_TIME_VALUE = 1f;
+        public static GameManager Instance { get; private set; }
 
         LevelManager _CurrentLevel;
 
         // ----------------~~~~~~~~~~~~~~~~~~~==========================# // READY
+        private void Awake() => Instance = this;
+
         private void Start()
         {
+            InitCheckpointsIndex();
             ConnectEvents();
         }
-
+        
         // ----------------~~~~~~~~~~~~~~~~~~~==========================# // PROCESS
         private void Update()
         {
@@ -104,12 +112,20 @@ namespace Com.IsartDigital.RainbowRage.Manager
             DisconnectEvents();
         }
 
-        private void SavePlayerPos(Vector2 pCurrentPlayerPosition)
+        private void SavePlayerPos(int pCheckpointIndex)
         {
-            if(_CheckPointLastPositionSaved != null)
-                _CheckPointLastPositionSaved = pCurrentPlayerPosition;
+            if (pCheckpointIndex < 0 || pCheckpointIndex >= _CheckPointsList.Count)
+                return;
 
-            Debug.Log($"Position saved : {_CheckPointLastPositionSaved}");
+            currentCheckPointIndex = pCheckpointIndex;
+            _EventManager.onSavingInfos?.Invoke();
+            Debug.Log($"Checkpoint {currentCheckPointIndex} reached !");
+        }
+
+        private void InitCheckpointsIndex()
+        {
+            for (int i = 0; i < _CheckPointsList.Count; i++)
+                _CheckPointsList[i].index = i;
         }
     }
 }
