@@ -164,15 +164,14 @@ MonoBehaviour:
     Data3: 1094255284
     Data4: -1870421443
   Banks:
-  - {fileID: -4656105681611764951}
   - {fileID: 8079362570236855501}
-  IsStream: 0
+  IsStream: 1
   Is3D: 0
-  IsOneShot: 1
+  IsOneShot: 0
   Parameters: []
   MinDistance: 1
   MaxDistance: 20
-  Length: 0
+  Length: 90461
 --- !u!114 &-7035246855155827222
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -279,7 +278,7 @@ MonoBehaviour:
     Data3: 1244236687
     Data4: 595743019
   Banks:
-  - {fileID: -4656105681611764951}
+  - {fileID: -4529858758829507861}
   IsStream: 0
   Is3D: 0
   IsOneShot: 0
@@ -449,7 +448,7 @@ MonoBehaviour:
     Data3: -856088394
     Data4: -1552366533
   Banks:
-  - {fileID: -4656105681611764951}
+  - {fileID: -4529858758829507861}
   IsStream: 0
   Is3D: 0
   IsOneShot: 0
@@ -508,7 +507,7 @@ MonoBehaviour:
   IsGlobal: 0
   Labels: []
   Exists: 1
---- !u!114 &-4656105681611764951
+--- !u!114 &-4529858758829507861
 MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
@@ -518,15 +517,15 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: c18180ecb35941f4682ae60107b85b7c, type: 3}
-  m_Name: bank:/MASTER.bank
+  m_Name: bank:/Master.bank
   m_EditorClassIdentifier: 
-  Path: FMOD/Build/Desktop/MASTER.bank
-  Name: MASTER
-  StudioPath: bank:/MASTER
-  lastModified: 639062513573964616
+  Path: FMOD/Build/Desktop/Master.bank
+  Name: Master
+  StudioPath: bank:/Master
+  lastModified: 639065095405258218
   FileSizes:
   - Name: Desktop
-    Value: 2373696
+    Value: 15856
   Exists: 1
 --- !u!114 &-4252524799431023086
 MonoBehaviour:
@@ -631,7 +630,7 @@ MonoBehaviour:
     Data3: -1869216072
     Data4: 201092544
   Banks:
-  - {fileID: -4656105681611764951}
+  - {fileID: -4529858758829507861}
   IsStream: 0
   Is3D: 0
   IsOneShot: 0
@@ -990,8 +989,8 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   EditorBanks:
   - {fileID: 6956426585076189446}
-  - {fileID: -4656105681611764951}
   - {fileID: 8079362570236855501}
+  - {fileID: -4529858758829507861}
   EditorEvents:
   - {fileID: -5197808660906377575}
   - {fileID: 2066144295354336233}
@@ -1004,11 +1003,12 @@ MonoBehaviour:
   - {fileID: 6970691112401984453}
   - {fileID: -3831826173274313507}
   EditorParameters: []
-  MasterBanks: []
+  MasterBanks:
+  - {fileID: -4529858758829507861}
   StringsBanks:
   - {fileID: 6956426585076189446}
   cacheVersion: 131857
-  cacheTime: 639062513573998337
+  cacheTime: 639065095413417516
   SerializableEventsDict:
   - key: snapshot:/Slow-Motion
     index: 0
@@ -1210,7 +1210,6 @@ MonoBehaviour:
     Data3: 1601971596
     Data4: 358798753
   Banks:
-  - {fileID: -4656105681611764951}
   - {fileID: 8079362570236855501}
   IsStream: 1
   Is3D: 0
@@ -1266,15 +1265,14 @@ MonoBehaviour:
     Data3: -144593015
     Data4: 1607421088
   Banks:
-  - {fileID: -4656105681611764951}
   - {fileID: 8079362570236855501}
-  IsStream: 1
+  IsStream: 0
   Is3D: 0
   IsOneShot: 0
   Parameters: []
   MinDistance: 1
   MaxDistance: 20
-  Length: 81882
+  Length: 79058
 --- !u!114 &2606547488418722656
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -1630,7 +1628,6 @@ MonoBehaviour:
     Data3: 285320894
     Data4: -418274124
   Banks:
-  - {fileID: -4656105681611764951}
   - {fileID: 8079362570236855501}
   IsStream: 0
   Is3D: 0
@@ -1658,7 +1655,7 @@ MonoBehaviour:
     Data3: -1368499021
     Data4: -693149788
   Banks:
-  - {fileID: -4656105681611764951}
+  - {fileID: -4529858758829507861}
   IsStream: 0
   Is3D: 0
   IsOneShot: 0
@@ -1681,7 +1678,7 @@ MonoBehaviour:
   Path: FMOD/Build/Desktop/Master.strings.bank
   Name: Master.strings
   StudioPath: bank:/Master.strings
-  lastModified: 639062513573967681
+  lastModified: 639065095405269635
   FileSizes:
   - Name: Desktop
     Value: 1796
@@ -1705,7 +1702,6 @@ MonoBehaviour:
     Data3: 920544400
     Data4: -216265122
   Banks:
-  - {fileID: -4656105681611764951}
   - {fileID: 8079362570236855501}
   IsStream: 0
   Is3D: 0
@@ -1806,10 +1802,10 @@ MonoBehaviour:
   Path: FMOD/Build/Desktop/Music.bank
   Name: Music
   StudioPath: bank:/Music
-  lastModified: 639062513573998337
+  lastModified: 639065095413417516
   FileSizes:
   - Name: Desktop
-    Value: 2358400
+    Value: 2477952
   Exists: 1
 --- !u!114 &8158205777731340514
 MonoBehaviour:
@@ -2026,7 +2022,7 @@ MonoBehaviour:
     Data3: -26701164
     Data4: 1208754546
   Banks:
-  - {fileID: -4656105681611764951}
+  - {fileID: -4529858758829507861}
   IsStream: 0
   Is3D: 0
   IsOneShot: 0
