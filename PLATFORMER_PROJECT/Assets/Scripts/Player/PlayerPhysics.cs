@@ -39,7 +39,7 @@ namespace Com.IsartDigital.RainbowRage.Controller
         
         [HideInInspector] public Vector2 velocity;
         [HideInInspector] public float currentGravity;
-        [HideInInspector] public LayerMask layersToCheck = (1 << (int)ELayers.OBSTACLE) | (1 << (int)ELayers.KILLZONE);
+        [HideInInspector] public LayerMask layersToCheck;
 
         private const float OBSTACLE_DISTANCE_DESTRUCTION = .7f;
         private const float SHAKE_POWER = .3f;
@@ -50,7 +50,7 @@ namespace Com.IsartDigital.RainbowRage.Controller
             currentGravity = _DefaultGravityStrength;
             _PreviousPosition = transform.position;
             _CurrentPosition = transform.position;
-
+            layersToCheck = LayerMask.GetMask("OBSTACLE", "KILLZONE", "BOUNCE");
             _BoxCollider2D = GetComponent<BoxCollider2D>();
             _PlayerController = GetComponent<PlayerController>();
         }
@@ -158,7 +158,8 @@ namespace Com.IsartDigital.RainbowRage.Controller
 
         private void Bounce()
         {
-            if (!(_PlayerController.stateMachine.CheckCurrentState(EState.Charge) || _PlayerController.stateMachine.CheckCurrentState(EState.Charge)))
+            Debug.Log("test");
+            if (!_PlayerController.stateMachine.CheckCurrentState(EState.Charge))
             {
                 return;
             }
@@ -166,6 +167,7 @@ namespace Com.IsartDigital.RainbowRage.Controller
             {
                 _PlayerController.currentChargeDirection = -_PlayerController.currentChargeDirection;
                 _PlayerController.TurnPlayer(!_PlayerController.IsFacingRight);
+                _PlayerController.maxChargeSpeed *= _PlayerController.bounceChargeFactor;
             }
 
         }
@@ -173,12 +175,14 @@ namespace Com.IsartDigital.RainbowRage.Controller
     
         public void CheckLayers(Vector2 pOrigin, Vector2 pDirection, LayerMask pLayer, bool pFromFall)
         {
+            Debug.Log("LayerMask value: " + pLayer.value);
+            Debug.Log("Bounce real layer index: " + LayerMask.NameToLayer("BOUNCE"));
+
             RaycastHit2D lHit = RaycastCheck(pOrigin, pDirection, pLayer);
 
             if (!lHit) return;
 
             int lHitLayer = lHit.collider.gameObject.layer;
-
             switch ((ELayers)lHitLayer)
             {
                 case ELayers.OBSTACLE:
@@ -194,7 +198,9 @@ namespace Com.IsartDigital.RainbowRage.Controller
                     _EventManager.onPlayerBounce?.Invoke();
                     Bounce();
                     if (_PlayerController.stateMachine.CheckCurrentState(EState.GroundSmash))
-                       Destroy(lHit.collider.gameObject);
+                    {
+                        Destroy(lHit.collider.gameObject);
+                    }
                     break;
                 default:
                     break;

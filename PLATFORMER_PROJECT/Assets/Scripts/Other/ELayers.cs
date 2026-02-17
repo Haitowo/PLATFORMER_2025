@@ -7,7 +7,6 @@ using UnityEngine;
 
 namespace Com.IsartDigital.RainbowRage.Other
 {
-    
     public enum ELayers
     {
         OBSTACLE = 6,

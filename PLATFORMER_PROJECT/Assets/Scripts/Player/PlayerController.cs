@@ -30,6 +30,8 @@ namespace Com.IsartDigital.RainbowRage.Controller
         [Header(Utils.HEADER_CHARGE)]
         [SerializeField] public AnimationCurve chargeCurve;
         [SerializeField] public float maxChargeSpeed = 15f;
+        [SerializeField] public float bounceChargeFactor = 1.25f;
+        public float baseChargeSpeed;
         [HideInInspector] public Vector2 currentChargeDirection;
 
         [Header(Utils.HEADER_GROUNDSMASH)]
@@ -63,7 +65,7 @@ namespace Com.IsartDigital.RainbowRage.Controller
         private void Start()
         {
             physics = GetComponent<PlayerPhysics>();
-            
+            baseChargeSpeed = maxChargeSpeed;
             stateMachine = new StateMachine(this, _Animator);
             stateMachine.InitState(EState.Idle);
         }

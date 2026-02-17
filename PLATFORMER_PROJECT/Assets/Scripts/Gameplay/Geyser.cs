@@ -37,7 +37,12 @@ namespace Com.IsartDigital.RainbowRage.Gameplay
         }
 
         protected override void PlayerDestroyObstacle(Collider2D pCollider) 
-        { 
+        {
+            if (pCollider != GetComponent<Collider2D>())
+            {
+                return;
+            }
+
             _IsActive = true;
             gameObject.layer = LayerMask.NameToLayer("Default");
             
