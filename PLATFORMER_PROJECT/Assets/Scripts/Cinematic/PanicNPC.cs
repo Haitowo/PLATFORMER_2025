@@ -5,36 +5,29 @@ public class PanicNPC : MonoBehaviour
 {
     private bool isPanicking = false;
 
-    // Normal
     private float normalMinSpeed;
     private float normalMaxSpeed;
     private float normalDirectionInterval;
 
-    // Panic
     private float panicMinSpeed;
     private float panicMaxSpeed;
     private float panicDirectionInterval;
 
-    // Boundaries
     private float leftBoundary;
     private float rightBoundary;
 
-    // Personal space
     private float personalSpaceRadius = 1.2f;
 
-    // Current state
     private float moveSpeed;
     private float changeDirectionTimer;
     private float changeDirectionInterval;
     private int moveDirection;
 
-    // Tilt
     private float normalTiltAmount = 5f;
     private float panicTiltAmount = 15f;
     private float tiltSpeed = 5f;
     private float currentTilt = 0f;
 
-    // Knockback
     private bool isKnockedBack = false;
     private Rigidbody2D rb;
 
@@ -43,8 +36,8 @@ public class PanicNPC : MonoBehaviour
     [Header("Knockback Settings")]
     [SerializeField] private float knockbackForceX = 100f;
     [SerializeField] private float knockbackForceY = 20f;
-    [SerializeField] private float despawnDistance = 15f; // Distance off screen before despawn
-    [SerializeField] private float spinSpeed = 720f;      // Degrees per second when knocked back
+    [SerializeField] private float despawnDistance = 15f; 
+    [SerializeField] private float spinSpeed = 720f;
 
     public void Initialize(
         float minNormalSpeed, float maxNormalSpeed, float normalInterval,
@@ -94,10 +87,6 @@ public class PanicNPC : MonoBehaviour
         changeDirectionTimer = Random.Range(0, panicDirectionInterval);
     }
 
-    // ─────────────────────────────────────────
-    //  KNOCKBACK
-    // ─────────────────────────────────────────
-
     /// <summary>
     /// Call this from the player script when charging into an NPC.
     /// hitDirection should be the normalized direction from player to NPC.
@@ -110,10 +99,9 @@ public class PanicNPC : MonoBehaviour
 
         isKnockedBack = true;
 
-        // Stop all normal behavior
-        enabled = false; // Disables Update (movement + tilt logic)
 
-        // Add or get Rigidbody2D
+        enabled = false; 
+
         rb = GetComponent<Rigidbody2D>();
         if (rb == null)
             rb = gameObject.AddComponent<Rigidbody2D>();
@@ -121,32 +109,26 @@ public class PanicNPC : MonoBehaviour
         rb.gravityScale = 2f;
         rb.collisionDetectionMode = CollisionDetectionMode2D.Continuous;
 
-        // Apply force based on hit direction
         Vector2 force = new Vector2(
             hitDirection.x * knockbackForceX,
-            knockbackForceY  // Always send them upward
+            knockbackForceY  
         );
 
         rb.AddForce(force, ForceMode2D.Impulse);
 
-        // Start spin + despawn check
         StartCoroutine(KnockbackRoutine());
     }
 
     private System.Collections.IEnumerator KnockbackRoutine()
     {
         Vector3 startPos = transform.position;
-        // GetComponent<BoxCollider2D>().enabled = false;
         GetComponent<SpriteRenderer>().sortingOrder = 20;
 
         while (true)
         {
-            // Spin the NPC
             transform.Rotate(0, 0, spinSpeed * Time.deltaTime);
 
             
-
-            // Check if far enough from spawn point to despawn
             if (Vector3.Distance(transform.position, startPos) > despawnDistance)
             {
                 Destroy(gameObject);
@@ -159,10 +141,6 @@ public class PanicNPC : MonoBehaviour
         
     }
 
-    // ─────────────────────────────────────────
-    //  NORMAL MOVEMENT
-    // ─────────────────────────────────────────
-
     void Update()
     {
         Movement();
@@ -171,7 +149,6 @@ public class PanicNPC : MonoBehaviour
 
     void Movement()
     {
-        // Personal space
         Collider2D[] nearby = Physics2D.OverlapCircleAll(transform.position, personalSpaceRadius);
         foreach (Collider2D col in nearby)
         {
@@ -182,10 +159,8 @@ public class PanicNPC : MonoBehaviour
             }
         }
 
-        // Move horizontally
         transform.Translate(Vector2.right * moveDirection * moveSpeed * Time.deltaTime);
 
-        // Boundary check
         if (transform.position.x <= leftBoundary)
         {
             moveDirection = 1;
@@ -197,7 +172,6 @@ public class PanicNPC : MonoBehaviour
             FlipSprite();
         }
 
-        // Change direction randomly
         changeDirectionTimer -= Time.deltaTime;
         if (changeDirectionTimer <= 0)
         {

@@ -50,8 +50,8 @@ namespace Com.IsartDigital.RainbowRage.Cinematic
             }
             
             _CanvasGroup.alpha = pEndAlpha;
-            _Camera.UnlockCamera();
-            _Camera.LockCamera(_CameraHolder.transform.position + new Vector3(10f, 3, 0));
+            
+            _Camera.LockCamera(_CameraHolder.transform.position + new Vector3(10f, 3, 0f), 10f, _CameraHolder);
             _Camera.SetZoom(10f);
             _CameraHolder.lockPosition = _CameraHolder.transform.position + new Vector3(10f, 3, 0);
             _CameraHolder.zoom = 10f;

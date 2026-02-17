@@ -10,9 +10,9 @@ public class NPCPanicSpawner : MonoBehaviour
     [SerializeField] private float spawnHeight = 0f;
 
     [Header("Boundaries")]
-    [SerializeField] private float boundaryStart = -10f; // Left boundary
-    [SerializeField] private float boundaryEnd = 10f;    // Right boundary
-    [SerializeField] private float minSpacingBetweenNPCs = 1.5f; // Minimum distance between NPCs at spawn
+    [SerializeField] private float boundaryStart = -10f; 
+    [SerializeField] private float boundaryEnd = 10f;  
+    [SerializeField] private float minSpacingBetweenNPCs = 1.5f;
 
     [Header("Normal Behavior")]
     [SerializeField] private float minNormalSpeed = 0.5f;
@@ -70,13 +70,11 @@ public class NPCPanicSpawner : MonoBehaviour
     {
         allNPCs = new PanicNPC[npcCount];
 
-        // Distribute NPCs evenly across the range with some randomness
         float totalRange = boundaryEnd - boundaryStart;
         float slotSize = totalRange / npcCount;
 
         for (int i = 0; i < npcCount; i++)
         {
-            // Each NPC gets a slot, spawns randomly within that slot
             float slotStart = boundaryStart + (i * slotSize);
             float spawnX = Random.Range(
                 slotStart + minSpacingBetweenNPCs,
@@ -108,21 +106,17 @@ public class NPCPanicSpawner : MonoBehaviour
     public void TriggerPanic() => isPanicking = true;
     public void CalmDown() => isPanicking = false;
 
-    // Draw boundaries in the editor for easy visualization
     void OnDrawGizmos()
     {
-        // Draw boundary lines
         Gizmos.color = Color.green;
         Vector3 startPos = new Vector3(transform.position.x + boundaryStart, transform.position.y + spawnHeight, 0);
         Vector3 endPos = new Vector3(transform.position.x + boundaryEnd, transform.position.y + spawnHeight, 0);
 
         Gizmos.DrawLine(startPos, endPos);
 
-        // Draw boundary markers
         Gizmos.DrawWireCube(startPos, new Vector3(0.3f, 1f, 0));
         Gizmos.DrawWireCube(endPos, new Vector3(0.3f, 1f, 0));
 
-        // Draw NPC slots
         Gizmos.color = new Color(0, 1, 0, 0.2f);
         float slotSize = (boundaryEnd - boundaryStart) / npcCount;
         for (int i = 0; i < npcCount; i++)
