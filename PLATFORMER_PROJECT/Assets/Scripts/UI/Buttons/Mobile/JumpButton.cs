@@ -8,6 +8,8 @@ using UnityEngine.EventSystems;
 
 public class JumpButton : AButton, IPointerUpHandler, IPointerDownHandler
 {
+    [SerializeField] GroundSmashButton _GroundSmashButton;
+
     bool bClickButton = true;
 
     bool bCanGroundSmash = false;
@@ -19,19 +21,16 @@ public class JumpButton : AButton, IPointerUpHandler, IPointerDownHandler
 
     protected override void OnClick()
     {
-        if(bCanGroundSmash)
-        {
-            m_EventManager.onGroundSmashScreenButtonPress?.Invoke();
-            bCanGroundSmash = false;
-        }
 
         bClickButton = true;
-        bCanGroundSmash = true;
+        Debug.Log(bCanGroundSmash);
+        
     }
 
     private void OnGround()
     {
         bCanGroundSmash = false;
+        //_GroundSmashButton.gameObject.SetActive(false);
     }
    
 
@@ -41,6 +40,7 @@ public class JumpButton : AButton, IPointerUpHandler, IPointerDownHandler
         {
             m_EventManager.onJumpScreenButtonPress?.Invoke(false);
             bClickButton = false;
+
         }
     }
 
@@ -49,6 +49,9 @@ public class JumpButton : AButton, IPointerUpHandler, IPointerDownHandler
         if(bClickButton)
         {
             m_EventManager.onJumpScreenButtonPress?.Invoke(true);
+            _GroundSmashButton.gameObject.SetActive(true);
+            bCanGroundSmash = true;
         }
+   
     }
 }
