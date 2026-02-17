@@ -1,5 +1,4 @@
 using Com.IsartDigital.RainbowRage.Controller.State;
-using Com.IsartDigital.RainbowRage.Gameplay.MovingPlatform;
 using Com.IsartDigital.RainbowRage.Manager;
 using Com.IsartDigital.RainbowRage.Other;
 using UnityEngine;
@@ -16,27 +15,32 @@ namespace Com.IsartDigital.RainbowRage.Controller
         [SerializeField] private float _DefaultGravityStrength = -9.81f;
         [SerializeField] private float _JumpGravityStrength = -25f;
         [SerializeField] private float _FallGravityStrength = -40f;
+        [SerializeField] private float _MaxSlopeAngle = 45f;
 
-        public float JumpGravityStrength { get => _JumpGravityStrength; private set => _JumpGravityStrength = value; }
-        public float FallGravityStrength { get => _FallGravityStrength; private set => _FallGravityStrength = value; }
+        public float JumpGravityStrength  { get => _JumpGravityStrength;  private set => _JumpGravityStrength  = value; }
+        public float FallGravityStrength  { get => _FallGravityStrength;  private set => _FallGravityStrength  = value; }
         public float DefaultGravityStrength { get => _DefaultGravityStrength; private set => _DefaultGravityStrength = value; }
-        
+
         [Header(Utils.HEADER_COLLISIONS)]
         [SerializeField] private LayerMask _GroundLayer;
         [SerializeField] private float _GroundCheckDistance = 0.1f;
         [SerializeField] private float _CollisionBoundsOffset = 0.05f;
-        
+
         private BoxCollider2D _BoxCollider2D;
         private PlayerController _PlayerController;
         private EventManager _EventManager => EventManager.GetInstance();
         private HitStopManager _HitStopManager => HitStopManager.Instance;
 
         private Vector3 _PreviousPosition, _CurrentPosition;
-        public bool IsGrounded { get; private set; }
-        public bool HitLeft { get; private set; }
-        public bool HitRight { get; private set; }
-        public bool HitCeiling { get; private set; }
-        
+
+        public bool IsGrounded    { get; private set; }
+        public bool HitLeft       { get; private set; }
+        public bool HitRight      { get; private set; }
+        public bool HitCeiling    { get; private set; }
+        public bool IsOnSlope     { get; private set; }
+
+        public Vector2 SlopeNormal { get; private set; } = Vector2.up;
+
         [HideInInspector] public Vector2 velocity;
         [HideInInspector] public float currentGravity;
         [HideInInspector] public LayerMask layersToCheck = (1 << (int)ELayers.OBSTACLE) | (1 << (int)ELayers.KILLZONE);
@@ -47,11 +51,11 @@ namespace Com.IsartDigital.RainbowRage.Controller
 
         private void Awake()
         {
-            currentGravity = _DefaultGravityStrength;
+            currentGravity    = _DefaultGravityStrength;
             _PreviousPosition = transform.position;
-            _CurrentPosition = transform.position;
+            _CurrentPosition  = transform.position;
 
-            _BoxCollider2D = GetComponent<BoxCollider2D>();
+            _BoxCollider2D    = GetComponent<BoxCollider2D>();
             _PlayerController = GetComponent<PlayerController>();
         }
 
@@ -70,77 +74,103 @@ namespace Com.IsartDigital.RainbowRage.Controller
         {
             transform.position = Vector3.Lerp(_PreviousPosition, _CurrentPosition, (Time.time - Time.fixedTime) / Time.fixedDeltaTime);
         }
-        
+
         private void CheckCollisions()
         {
             Bounds lBounds = _BoxCollider2D.bounds;
-            
+
             DetectGround(lBounds);
             DetectCeiling(lBounds);
-            
-            HitLeft = DetectWall(lBounds, Vector2.left);
+
+            HitLeft  = DetectWall(lBounds, Vector2.left);
             HitRight = DetectWall(lBounds, Vector2.right);
-            
+
             if (HitLeft || HitRight) velocity.x = 0;
         }
 
         private void DetectGround(Bounds pBounds)
         {
-            Vector2 lCheckCenter = new Vector2(pBounds.center.x, pBounds.min.y);
-            Vector2 lCheckSize = new Vector2(pBounds.size.x - _CollisionBoundsOffset * 2, 0.05f);
-            Collider2D lOverlapCollider = Physics2D.OverlapBox(lCheckCenter, lCheckSize, 0f, _GroundLayer);
-            
-            if (lOverlapCollider != null && lOverlapCollider.bounds.max.y < pBounds.center.y)
-            {
-                float lPenetrationDepth = (lOverlapCollider.bounds.max.y - pBounds.min.y) + 0.05f;
+            Vector2 lLeftOrigin  = new Vector2(pBounds.min.x + _CollisionBoundsOffset, pBounds.min.y);
+            Vector2 lRightOrigin = new Vector2(pBounds.max.x - _CollisionBoundsOffset, pBounds.min.y);
 
-                if (lPenetrationDepth > 0)
+            float lCastLength = _GroundCheckDistance + 0.1f;
+            RaycastHit2D lLeftHit  = Physics2D.Raycast(lLeftOrigin,  Vector2.down, lCastLength, _GroundLayer);
+            RaycastHit2D lRightHit = Physics2D.Raycast(lRightOrigin, Vector2.down, lCastLength, _GroundLayer);
+
+            IsGrounded = lLeftHit.collider != null || lRightHit.collider != null;
+            _EventManager.onGround?.Invoke(IsGrounded);
+
+            UpdateSlopeInfo(lLeftHit, lRightHit);
+
+            RaycastHit2D lBestHit = (lLeftHit.collider != null && lRightHit.collider != null)
+                ? (lLeftHit.distance < lRightHit.distance ? lLeftHit : lRightHit)
+                : (lLeftHit.collider != null ? lLeftHit : lRightHit);
+
+            if (lBestHit.collider != null && velocity.y <= 0f)
+            {
+                float lPenetration = _GroundCheckDistance - lBestHit.distance;
+                if (lPenetration > 0f)
                 {
-                    transform.position += Vector3.up * lPenetrationDepth;
-                    velocity.y = Mathf.Max(0, velocity.y);
+                    transform.position += (Vector3)(SlopeNormal * lPenetration);
+                    velocity.y = Mathf.Max(0f, velocity.y);
                 }
             }
 
-            Vector2 lLeftGround = new Vector2(pBounds.min.x + _CollisionBoundsOffset, pBounds.min.y);
-            Vector2 lRightGround = new Vector2(pBounds.max.x - _CollisionBoundsOffset, pBounds.min.y);
-            
-            RaycastHit2D lLeftHitInfo = Physics2D.Raycast(lLeftGround, Vector2.down, _GroundCheckDistance, _GroundLayer);
-            RaycastHit2D lRightHitInfo = Physics2D.Raycast(lRightGround, Vector2.down, _GroundCheckDistance, _GroundLayer);
-            
-            IsGrounded = lLeftHitInfo.collider != null || lRightHitInfo.collider != null;
-            _EventManager.onGround?.Invoke(IsGrounded);
             if (!IsGrounded) return;
-            
-            if ((lLeftHitInfo.collider != null && (ELayers)lLeftHitInfo.collider.gameObject.layer == ELayers.OBSTACLE) ||
-                (lRightHitInfo.collider != null && (ELayers)lRightHitInfo.collider.gameObject.layer == ELayers.OBSTACLE))
+
+            if ((lLeftHit.collider  != null && (ELayers)lLeftHit.collider.gameObject.layer  == ELayers.OBSTACLE) ||
+                (lRightHit.collider != null && (ELayers)lRightHit.collider.gameObject.layer == ELayers.OBSTACLE))
             {
                 if (_PlayerController.stateMachine.CheckCurrentState(State.EState.GroundSmash)) return;
             }
+        }
+
+        private void UpdateSlopeInfo(RaycastHit2D pLeftHit, RaycastHit2D pRightHit)
+        {
+            if (!IsGrounded)
+            {
+                IsOnSlope  = false;
+                SlopeNormal = Vector2.up;
+                return;
+            }
+
+            Vector2 lNormal;
+            if      (pLeftHit.collider  != null && pRightHit.collider != null)
+                lNormal = (pLeftHit.normal + pRightHit.normal).normalized;
+            else if (pLeftHit.collider  != null)
+                lNormal = pLeftHit.normal;
+            else
+                lNormal = pRightHit.normal;
+
+            SlopeNormal = lNormal;
+
+            float lAngle = Vector2.Angle(lNormal, Vector2.up);
+            IsOnSlope    = lAngle > 0.1f && lAngle <= _MaxSlopeAngle;
         }
 
         private void DetectCeiling(Bounds pBounds)
         {
             if (velocity.y <= 0) { HitCeiling = false; return; }
 
-            Vector2 lLeftCeiling = new Vector2(pBounds.min.x + _CollisionBoundsOffset, pBounds.max.y);
+            Vector2 lLeftCeiling  = new Vector2(pBounds.min.x + _CollisionBoundsOffset, pBounds.max.y);
             Vector2 lRightCeiling = new Vector2(pBounds.max.x - _CollisionBoundsOffset, pBounds.max.y);
-            
-            HitCeiling = Physics2D.Raycast(lLeftCeiling, Vector2.up, _GroundCheckDistance, _GroundLayer) ||
-                        Physics2D.Raycast(lRightCeiling, Vector2.up, _GroundCheckDistance, _GroundLayer);
-            
-            if (HitCeiling) velocity.y = 0; 
+
+            HitCeiling = Physics2D.Raycast(lLeftCeiling,  Vector2.up, _GroundCheckDistance, _GroundLayer) ||
+                         Physics2D.Raycast(lRightCeiling, Vector2.up, _GroundCheckDistance, _GroundLayer);
+
+            if (HitCeiling) velocity.y = 0;
         }
 
         private bool DetectWall(Bounds pBounds, Vector2 pDirection)
         {
-            if (!((pDirection == Vector2.left && velocity.x < 0) 
-                || (pDirection == Vector2.right && velocity.x > 0))) return false;
+            if (!((pDirection == Vector2.left  && velocity.x < 0)
+               || (pDirection == Vector2.right && velocity.x > 0))) return false;
 
             float lHeight = pBounds.size.y;
             float lCenter = (lHeight / 2) + pBounds.min.y;
-            float lEdge = (pDirection == Vector2.left) ? pBounds.min.x : pBounds.max.x;
+            float lEdge   = (pDirection == Vector2.left) ? pBounds.min.x : pBounds.max.x;
 
-            Vector2 lCheckSize = new Vector2(0.1f, lHeight);
+            Vector2 lCheckSize   = new Vector2(0.1f, lHeight);
             Vector2 lCheckCenter = new Vector2(lEdge, lCenter);
 
             return Physics2D.OverlapBox(lCheckCenter, lCheckSize, 0f, _GroundLayer) != null;
@@ -148,33 +178,51 @@ namespace Com.IsartDigital.RainbowRage.Controller
 
         private void ApplyGravity(float pDeltaTime)
         {
-            if (!IsGrounded) velocity.y += currentGravity * pDeltaTime;
+            if (IsGrounded && IsOnSlope && velocity.y <= 0f)
+            {
+                velocity.y = 0f;
+                return;
+            }
+
+            if (!IsGrounded)
+                velocity.y += currentGravity * pDeltaTime;
         }
-        
+
         private void Move(float pDeltaTime)
         {
-            transform.Translate(velocity * pDeltaTime);
+            if (IsGrounded && IsOnSlope && velocity.x != 0f && velocity.y <= 0f)
+            {
+                Vector2 lSlopeTangent = new Vector2(SlopeNormal.y, -SlopeNormal.x);
+
+                if (velocity.x < 0f) lSlopeTangent = -lSlopeTangent;
+
+                Vector2 lSlopeVelocity = lSlopeTangent * Mathf.Abs(velocity.x);
+                transform.Translate(lSlopeVelocity * pDeltaTime);
+            }
+            else
+            {
+                transform.Translate(velocity * pDeltaTime);
+            }
         }
 
         private void Bounce()
         {
-            if (!(_PlayerController.stateMachine.CheckCurrentState(EState.Charge) || _PlayerController.stateMachine.CheckCurrentState(EState.Charge)))
-            {
+            if (!(_PlayerController.stateMachine.CheckCurrentState(EState.Charge)
+               || _PlayerController.stateMachine.CheckCurrentState(EState.Charge)))
                 return;
-            }
-            else if(_PlayerController.stateMachine.CheckCurrentState(EState.Charge))
+            else if (_PlayerController.stateMachine.CheckCurrentState(EState.Charge))
             {
                 _PlayerController.currentChargeDirection = -_PlayerController.currentChargeDirection;
                 _PlayerController.TurnPlayer(!_PlayerController.IsFacingRight);
             }
-
         }
-        private RaycastHit2D RaycastCheck(Vector2 pOrigin, Vector2 pDirection, LayerMask pLayer) => Physics2D.Raycast(pOrigin, pDirection, OBSTACLE_DISTANCE_DESTRUCTION, pLayer);
-    
+
+        private RaycastHit2D RaycastCheck(Vector2 pOrigin, Vector2 pDirection, LayerMask pLayer)
+            => Physics2D.Raycast(pOrigin, pDirection, OBSTACLE_DISTANCE_DESTRUCTION, pLayer);
+
         public void CheckLayers(Vector2 pOrigin, Vector2 pDirection, LayerMask pLayer, bool pFromFall)
         {
             RaycastHit2D lHit = RaycastCheck(pOrigin, pDirection, pLayer);
-
             if (!lHit) return;
 
             int lHitLayer = lHit.collider.gameObject.layer;
@@ -182,7 +230,7 @@ namespace Com.IsartDigital.RainbowRage.Controller
             switch ((ELayers)lHitLayer)
             {
                 case ELayers.OBSTACLE:
-                    if(pFromFall) return;
+                    if (pFromFall) return;
                     _EventManager.onPlayerDestroyObstacle?.Invoke(lHit.collider);
                     _PlayerController.Camera.Shake(SHAKE_POWER);
                     _HitStopManager.HitStop(FRAME_STOP_POWER);
@@ -194,7 +242,7 @@ namespace Com.IsartDigital.RainbowRage.Controller
                     _EventManager.onPlayerBounce?.Invoke();
                     Bounce();
                     if (_PlayerController.stateMachine.CheckCurrentState(EState.GroundSmash))
-                       Destroy(lHit.collider.gameObject);
+                        Destroy(lHit.collider.gameObject);
                     break;
                 default:
                     break;
@@ -204,19 +252,17 @@ namespace Com.IsartDigital.RainbowRage.Controller
         public Vector2 GetFrontRayOrigin()
         {
             Bounds lBounds = _BoxCollider2D.bounds;
-
             float lX = _PlayerController.IsFacingRight ? lBounds.max.x : lBounds.min.x;
             float lY = lBounds.center.y;
-
             return new Vector2(lX, lY);
         }
 
         public void ForcePosition(Vector3 pPosition)
         {
             transform.position = pPosition;
-            _PreviousPosition = pPosition;
-            _CurrentPosition = pPosition;
-            velocity = Vector2.zero;
+            _PreviousPosition  = pPosition;
+            _CurrentPosition   = pPosition;
+            velocity           = Vector2.zero;
         }
     }
 }
