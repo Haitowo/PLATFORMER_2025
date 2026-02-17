@@ -1,4 +1,5 @@
 using Com.IsartDigital.RainbowRage.Manager;
+using FMODUnity;
 using UnityEngine;
 
 
@@ -13,6 +14,7 @@ namespace Com.IsartDigital.RainbowRage.UI.Buttons
         protected override void OnClick()
         {
             m_EventManager.onLoadLevelButtonPress?.Invoke(_LevelNumber);
+            RuntimeManager.PlayOneShot(m_ClickSound, transform.position);
         }
 
     }

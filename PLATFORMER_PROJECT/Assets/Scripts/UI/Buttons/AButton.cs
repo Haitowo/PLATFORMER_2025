@@ -1,4 +1,5 @@
 using Com.IsartDigital.RainbowRage.Manager;
+using FMODUnity;
 using UnityEngine;
 using UnityEngine.UI;
 
@@ -10,7 +11,8 @@ namespace Com.IsartDigital.RainbowRage.UI.Buttons
     public abstract class AButton : MonoBehaviour
     {
         private Button _Button;
-        protected EventManager m_EventManager => EventManager.GetInstance();
+        protected Manager.EventManager m_EventManager => Manager.EventManager.GetInstance();
+        [SerializeField] protected EventReference m_ClickSound;
         private void Awake()
         {
             _Button = GetComponent<Button>();
