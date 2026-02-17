@@ -117,6 +117,34 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: dd1f601f18da1df48bed3fdfc3d93e18, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  jumpSFX:
+    Guid:
+      Data1: 1648681633
+      Data2: 1081122220
+      Data3: 183810450
+      Data4: -641303073
+    Path: event:/SFX/PLAYER_JUMP
+  chargeSFX:
+    Guid:
+      Data1: 2118519259
+      Data2: 1295400126
+      Data3: -1499431780
+      Data4: 915316731
+    Path: event:/SFX/GROUND_SF_SOUND
+  idleSFX:
+    Guid:
+      Data1: 1064767895
+      Data2: 1210263381
+      Data3: 1796471437
+      Data4: 1242108312
+    Path: event:/SFX/PLAYER_DROP_ON_FLOOR
+  _FootstepEvent:
+    Guid:
+      Data1: 338064998
+      Data2: 1263288895
+      Data3: 1122601398
+      Data4: -1595557760
+    Path: event:/SFX/PLAYER_WALKING
   moveSpeed: 11
   _TurnSpeed: 0.35
   _Camera: {fileID: 0}
@@ -162,6 +190,7 @@ MonoBehaviour:
   _Animator: {fileID: 1225845589310916970}
   _Visual: {fileID: 1927641007794443652}
   physics: {fileID: 7430323086062146178}
+  isWalking: 0
 --- !u!114 &7430323086062146178
 MonoBehaviour:
   m_ObjectHideFlags: 0

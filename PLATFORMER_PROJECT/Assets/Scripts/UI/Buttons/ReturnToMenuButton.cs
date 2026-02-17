@@ -1,6 +1,7 @@
 using Com.IsartDigital.RainbowRage.Manager;
 using Com.IsartDigital.RainbowRage.Other;
 using Com.IsartDigital.RainbowRage.UI.Buttons;
+using FMODUnity;
 using UnityEngine;
 using UnityEngine.Rendering;
 
@@ -11,6 +12,7 @@ public class ReturnToMenuButton : ShowMenuButton
     protected override void OnClick()
     {
         m_EventManager.onReturnToMenuPress?.Invoke(_MenuPrefab);
+        RuntimeManager.PlayOneShot(m_ClickSound, transform.position);
     }
 
 }
