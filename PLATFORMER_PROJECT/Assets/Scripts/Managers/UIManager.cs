@@ -15,6 +15,7 @@ namespace Com.IsartDigital.RainbowRage.Manager
     {
         [SerializeField] private GameObject _LoginMenu;
         [SerializeField] private GameObject _CreateAccountMenu;
+        [SerializeField] private GameObject _FMODMusicMenu;
 
         [SerializeField] private GameObject _Titlecard;
 
@@ -131,6 +132,7 @@ namespace Com.IsartDigital.RainbowRage.Manager
 
         private void OnLoadLevelButtonPress(int pLevelNumber)
         {
+            _FMODMusicMenu.SetActive(false);
             Instantiate(_Levels[pLevelNumber]);
             HideAllMenus();
         }
