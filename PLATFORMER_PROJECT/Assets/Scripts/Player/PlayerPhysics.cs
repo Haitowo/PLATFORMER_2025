@@ -108,7 +108,7 @@ namespace Com.IsartDigital.RainbowRage.Controller
             RaycastHit2D lRightHitInfo = Physics2D.Raycast(lRightGround, Vector2.down, _GroundCheckDistance, _GroundLayer);
             
             IsGrounded = lLeftHitInfo.collider != null || lRightHitInfo.collider != null;
-            _EventManager.onGround?.Invoke();
+            _EventManager.onGround?.Invoke(IsGrounded);
             if (!IsGrounded) return;
             
             if ((lLeftHitInfo.collider != null && (ELayers)lLeftHitInfo.collider.gameObject.layer == ELayers.OBSTACLE) ||

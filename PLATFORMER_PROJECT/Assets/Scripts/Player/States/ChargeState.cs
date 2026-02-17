@@ -43,7 +43,7 @@ namespace Com.IsartDigital.RainbowRage.Controller.State
             Manager.EventManager.GetInstance().onPlayerCharging?.Invoke();
 
             RuntimeManager.PlayOneShot(m_Player.chargeSFX, m_Player.transform.position);
-
+            m_Player.trailRenderer.emitting = true;
         }
 
         public override void Update()
@@ -147,6 +147,7 @@ namespace Com.IsartDigital.RainbowRage.Controller.State
         {
             base.OnExit();
             m_Animator.SetBool("IsCharging", false);
+            m_Player.trailRenderer.emitting = false;
         }
 
         private void StartDash()

@@ -20,7 +20,6 @@ namespace Com.IsartDigital.RainbowRage.Controller
         [SerializeField] private EventReference _FootstepEvent;
         private float _StepInterval = .4f;
 
-
         [Header(Utils.HEADER_GLOBAL)]
         [Range(1f, 100f)] public float moveSpeed = 12.5f;
         [SerializeField] private float _TurnSpeed = 1f;
@@ -47,6 +46,10 @@ namespace Com.IsartDigital.RainbowRage.Controller
         [Header(Utils.HEADER_REFERENCES)]
         [SerializeField] private Animator _Animator;
         [SerializeField] private GameObject _Visual;
+
+        [Header (Utils.HEADER_JUICINESS)]
+        [SerializeField] public TrailRenderer trailRenderer;
+
         public StateMachine stateMachine;
         public PlayerPhysics physics;
         private Manager.EventManager _EventManager => Manager.EventManager.GetInstance();
