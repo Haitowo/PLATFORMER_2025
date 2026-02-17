@@ -1,5 +1,6 @@
-using UnityEngine;
 using Com.IsartDigital.RainbowRage.Manager;
+using FMODUnity;
+using UnityEngine;
 
 namespace Com.IsartDigital.RainbowRage.Controller.State
 {
@@ -39,7 +40,10 @@ namespace Com.IsartDigital.RainbowRage.Controller.State
             m_Player.currentChargeDirection = Vector2.right * _ChargeDirection;
 
             m_Animator.SetBool("IsCharging", true);
-            EventManager.GetInstance().onPlayerCharging?.Invoke();
+            Manager.EventManager.GetInstance().onPlayerCharging?.Invoke();
+
+            RuntimeManager.PlayOneShot(m_Player.chargeSFX, m_Player.transform.position);
+
         }
 
         public override void Update()
@@ -53,6 +57,7 @@ namespace Com.IsartDigital.RainbowRage.Controller.State
             }
                 if (InputManager.IsJumping && m_Player.physics.IsGrounded)
             {
+                RuntimeManager.PlayOneShot(m_Player.jumpSFX, m_Player.transform.position);
                 m_Player.physics.velocity.y = m_Player.jumpForce * JUMP_POWER_FACTOR;
                 m_Player.physics.currentGravity = m_Player.physics.JumpGravityStrength;
             }
@@ -157,7 +162,7 @@ namespace Com.IsartDigital.RainbowRage.Controller.State
             _IsDecelerating = true;
             _DashTimer = 0f;
 
-            EventManager.GetInstance().onPlayerStopCharging?.Invoke();
+            Manager.EventManager.GetInstance().onPlayerStopCharging?.Invoke();
         }
     }
 }
