@@ -27,9 +27,9 @@ public class JumpButton : AButton, IPointerUpHandler, IPointerDownHandler
         
     }
 
-    private void OnGround()
+    private void OnGround(bool pIsGrounded)
     {
-        bCanGroundSmash = false;
+        bCanGroundSmash = pIsGrounded;
     }
    
 
