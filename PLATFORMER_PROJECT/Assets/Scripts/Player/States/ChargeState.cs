@@ -1,3 +1,4 @@
+using Com.IsartDigital.RainbowRage.Gameplay.ModularCam;
 using Com.IsartDigital.RainbowRage.Manager;
 using FMODUnity;
 using UnityEngine;
@@ -22,11 +23,20 @@ namespace Com.IsartDigital.RainbowRage.Controller.State
         private const float DASH_ACCEL = 200f;
         private const float DECELERATION_RATE = 24f;
 
+        private const float ZOOM_FACTOR = 1.15f;
+
+        private ModularCamera _Camera;
+
         public ChargeState(PlayerController pPlayer, StateMachine pStateMachine, Animator pAnimator)
             : base(pPlayer, pStateMachine, pAnimator) { }
 
         public override void OnEnter()
         {
+            _Camera = Camera.main.GetComponent<ModularCamera>();
+            if (!_Camera.IsCameraLocked)
+            {
+                _Camera.SetZoom(_Camera._BaseZoom * ZOOM_FACTOR);
+            }
             base.OnEnter();
             m_Player.maxChargeSpeed = m_Player.baseChargeSpeed;
             m_Player.physics.currentGravity = m_Player.physics.FallGravityStrength;
@@ -140,6 +150,10 @@ namespace Com.IsartDigital.RainbowRage.Controller.State
             base.OnExit();
             m_Animator.SetBool("IsCharging", false);
             m_Player.trailRenderer.emitting = false;
+            if (!_Camera.IsCameraLocked)
+            {
+                _Camera.SetZoom(_Camera._BaseZoom);
+            }
         }
 
         private void StartDash()
