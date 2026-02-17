@@ -17,7 +17,7 @@ namespace Com.IsartDigital.RainbowRage.Gameplay.Collidable
         // ----------------~~~~~~~~~~~~~~~~~~~==========================# // READY
         private void Start() => _EventManager.onPlayerDestroyObstacle += PlayerDestroyObstacle;
 
-        private void PlayerDestroyObstacle(Collider2D pCollider)
+        protected virtual void PlayerDestroyObstacle(Collider2D pCollider)
         {
             if (pCollider != GetComponent<Collider2D>())
                 return;
@@ -25,7 +25,7 @@ namespace Com.IsartDigital.RainbowRage.Gameplay.Collidable
             _DestroyParticles.transform.parent = null;
             _DestroyParticles.Play();
 
-            Destroy(_DestroyParticles.gameObject, _DestroyParticles.main.duration + _DestroyParticles.main.startLifetime.constantMax);
+            Destroy(_DestroyParticles.gameObject, _DestroyParticles.main.duration);
             Destroy(gameObject);
         }
 

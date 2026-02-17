@@ -13,6 +13,7 @@ GameObject:
   - component: {fileID: 6226562235415536276}
   - component: {fileID: 1003939568984226285}
   - component: {fileID: 3608534372648985893}
+  - component: {fileID: 5385352081125014706}
   m_Layer: 5
   m_Name: RestartLevel
   m_TagString: Untagged
@@ -132,6 +133,25 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 03a5a228917f46b44b93613004a0f779, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  m_ClickSound:
+    Guid:
+      Data1: 0
+      Data2: 0
+      Data3: 0
+      Data4: 0
+    Path: 
+--- !u!114 &5385352081125014706
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 558825481056799744}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 777df33715843e846a3b2fe5d2ccc1b0, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
 --- !u!1 &1333177916914147193
@@ -303,9 +323,9 @@ GameObject:
   - component: {fileID: 5282696648230282457}
   - component: {fileID: 6023967754022887865}
   - component: {fileID: 3624327547360876367}
-  - component: {fileID: 5995822021037986381}
   - component: {fileID: 3633291829515720886}
   - component: {fileID: 7788813223402155902}
+  - component: {fileID: 1148799499895242617}
   m_Layer: 5
   m_Name: QuitCurrentMenuButton
   m_TagString: Untagged
@@ -371,20 +391,6 @@ MonoBehaviour:
   m_FillOrigin: 0
   m_UseSpriteMesh: 0
   m_PixelsPerUnitMultiplier: 1
---- !u!114 &5995822021037986381
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1657956347673080561}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 3810a2dc702570e4a93d1d6dea943204, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  _MenuPrefab: {fileID: 0}
-  _IsSpawningPauseMenu: 0
 --- !u!114 &3633291829515720886
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -397,6 +403,13 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 454b7b36ee888254fa359992ddf44e31, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  m_ClickSound:
+    Guid:
+      Data1: 0
+      Data2: 0
+      Data3: 0
+      Data4: 0
+    Path: 
 --- !u!114 &7788813223402155902
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -441,6 +454,18 @@ MonoBehaviour:
   m_OnClick:
     m_PersistentCalls:
       m_Calls: []
+--- !u!114 &1148799499895242617
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1657956347673080561}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 777df33715843e846a3b2fe5d2ccc1b0, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
 --- !u!1 &1826861340898722071
 GameObject:
   m_ObjectHideFlags: 0
@@ -533,6 +558,7 @@ GameObject:
   - component: {fileID: 969082174970679165}
   - component: {fileID: 4251620684158113879}
   - component: {fileID: 4231091948945784591}
+  - component: {fileID: 4550253955844198693}
   m_Layer: 5
   m_Name: ReturnToMenu
   m_TagString: Untagged
@@ -654,7 +680,26 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 3246a428c05311f4d9c09f73b7dc966d, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  m_ClickSound:
+    Guid:
+      Data1: 0
+      Data2: 0
+      Data3: 0
+      Data4: 0
+    Path: 
   _MenuPrefab: {fileID: 8280089627781247442, guid: 83b5a38db3688244daf44d26b319218a, type: 3}
+--- !u!114 &4550253955844198693
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2625492313646174655}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 777df33715843e846a3b2fe5d2ccc1b0, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
 --- !u!1 &2804762033801282374
 GameObject:
   m_ObjectHideFlags: 0
@@ -898,6 +943,7 @@ GameObject:
   - component: {fileID: 1288813187044214741}
   - component: {fileID: 6125103371122497910}
   - component: {fileID: 7881187750178747235}
+  - component: {fileID: 4589351164838718130}
   m_Layer: 5
   m_Name: PauseMenu
   m_TagString: Untagged
@@ -989,6 +1035,18 @@ MonoBehaviour:
   m_BlockingMask:
     serializedVersion: 2
     m_Bits: 4294967295
+--- !u!114 &4589351164838718130
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 5897436636855501073}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: a1f2aa9a30188d14bb4318419a928772, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
 --- !u!1 &7882165336559945962
 GameObject:
   m_ObjectHideFlags: 0

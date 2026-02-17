@@ -8,6 +8,7 @@ namespace Com.IsartDigital.RainbowRage.Controller.State
 {
     public class SuperGroundState : BaseState
     {
+
         public SuperGroundState(PlayerController pPlayer, StateMachine pStateMachine, Animator pAnimator) : base(pPlayer, pStateMachine, pAnimator) {}
 
         public override void OnEnter()
@@ -21,8 +22,8 @@ namespace Com.IsartDigital.RainbowRage.Controller.State
         {
             base.Update();
 
-            if(!m_Player.physics.IsGrounded) m_StateMachine.ChangeState(EState.Fall);
-            else if(InputManager.IsJumping) m_StateMachine.ChangeState(EState.Jump);
+            if(!m_Player.physics.IsGrounded && !InputManager.IsCharging) m_StateMachine.ChangeState(EState.Fall);
+            else if(InputManager.IsJumping && !InputManager.IsCharging) m_StateMachine.ChangeState(EState.Jump);
         }
 
         public override void FixedUpdate()

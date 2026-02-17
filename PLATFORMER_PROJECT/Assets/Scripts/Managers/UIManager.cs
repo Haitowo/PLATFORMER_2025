@@ -1,4 +1,5 @@
 using Com.IsartDigital.RainbowRage.Other;
+using FMODUnity;
 using System;
 using System.Collections.Generic;
 using System.Linq;
@@ -15,10 +16,13 @@ namespace Com.IsartDigital.RainbowRage.Manager
     {
         [SerializeField] private GameObject _LoginMenu;
         [SerializeField] private GameObject _CreateAccountMenu;
+        [SerializeField] private GameObject _FMODMusicMenu;
 
         [SerializeField] private GameObject _Titlecard;
 
         [SerializeField] private GameObject[] _Levels;
+
+        [SerializeField] private EventReference _SFXClick;
 
         private GameObject _Hud;
 
@@ -42,7 +46,7 @@ namespace Com.IsartDigital.RainbowRage.Manager
             _EventManager.onExitMenuButtonPress += OnExitMenuButtonPress;
             _EventManager.onLoadLevelButtonPress += OnLoadLevelButtonPress;
             _EventManager.onPlayerLoggedIn += OnPlayerLoggedIn;
-            _EventManager.onRestartLevelRequest += OnRestartLevelRequest;
+            _EventManager.onLevelRestartButtonPress += OnRestartLevelPress;
             _EventManager.onReturnToMenuPress += OnReturnToMenuPress;
             _EventManager.onHudSpawn += OnHudSpawn;
         }
@@ -67,8 +71,6 @@ namespace Com.IsartDigital.RainbowRage.Manager
 
             GameObject lMenu = _AlreadyLoadedMenus[pMenuPrefab.name].gameObject;
             _InteractibleMenus.Push(lMenu);
-
-            //Debug.Log("DICO: " + _AlreadyLoadedMenus.Count + "STACK: " + _InteractibleMenus.Count);
         }
 
         private void ShowMenu(GameObject pMenuPrefab)
@@ -113,16 +115,12 @@ namespace Com.IsartDigital.RainbowRage.Manager
 
         private void DestroyHud()
         {
-            GameObject lHud = GameObject.Find(Utils.PC_HUD);
-            if (lHud == null) lHud = GameObject.Find(Utils.MOBILE_HUD);
-
-            Destroy(lHud);
+            Destroy(_Hud);
         }
 
         private void GetHudInstance(GameObject pHud)
         {
             _Hud = pHud;
-            //Debug.Log("DICO: " + _AlreadyLoadedMenus.Count + "STACK: " + _InteractibleMenus.Count);
         }
 
         private void OnShowMenuButtonPress(GameObject pMenuPrefab)
@@ -137,22 +135,23 @@ namespace Com.IsartDigital.RainbowRage.Manager
 
         private void OnLoadLevelButtonPress(int pLevelNumber)
         {
-            //SceneManager.LoadScene("LVL1_PROTO"); // J'ai add ca pour test mais voila
+            _FMODMusicMenu.SetActive(false);
             Instantiate(_Levels[pLevelNumber]);
             HideAllMenus();
         }
 
         private void OnPlayerLoggedIn()
         {
+            RuntimeManager.PlayOneShot(_SFXClick);
             ShowMenu(_Titlecard);
         }
 
-        private void OnRestartLevelRequest(GameObject pLevel, int pLevelNumber)
+        private void OnRestartLevelPress()
         {
             DestroyHud();
         }
 
-        private void OnReturnToMenuPress(GameObject pLevel, GameObject pMenu)
+        private void OnReturnToMenuPress(GameObject pMenu)
         {
             HideAllMenus();
             DestroyHud();
@@ -170,7 +169,7 @@ namespace Com.IsartDigital.RainbowRage.Manager
             _EventManager.onExitMenuButtonPress -= OnExitMenuButtonPress;
             _EventManager.onLoadLevelButtonPress -= OnLoadLevelButtonPress;
             _EventManager.onPlayerLoggedIn -= OnPlayerLoggedIn;
-            _EventManager.onRestartLevelRequest -= OnRestartLevelRequest;
+            _EventManager.onLevelRestartButtonPress -= OnRestartLevelPress;
             _EventManager.onReturnToMenuPress -= OnReturnToMenuPress;
             _EventManager.onHudSpawn -= OnHudSpawn;
         }

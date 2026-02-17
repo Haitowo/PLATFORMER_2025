@@ -1,4 +1,5 @@
 using Com.IsartDigital.RainbowRage.Manager;
+using FMODUnity;
 using UnityEngine;
 
 // Author : Arnaud PARTAKELIDIS - Isart DIGITAL
@@ -19,11 +20,17 @@ namespace Com.IsartDigital.RainbowRage.Controller.State
 
             m_Player.DisableVFX();
             m_Player.physics.velocity = Vector2.zero;
+            RuntimeManager.PlayOneShot(m_Player.idleSFX, m_Player.transform.position);
         }
 
         public override void Update()
         {
             base.Update();
+
+            if (!m_Player.physics.IsGrounded)
+            {
+                m_StateMachine.ChangeState(EState.Fall);
+            }
 
             if (InputManager.Movement.x != 0) m_StateMachine.ChangeState(EState.Walk);
 

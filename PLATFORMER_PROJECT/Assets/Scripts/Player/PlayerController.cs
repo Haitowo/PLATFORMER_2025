@@ -1,6 +1,8 @@
 using Com.IsartDigital.RainbowRage.Controller.State;
 using Com.IsartDigital.RainbowRage.Gameplay.ModularCam;
 using Com.IsartDigital.RainbowRage.Manager;
+using Com.IsartDigital.RainbowRage.Other;
+using FMODUnity;
 using System.Collections;
 using UnityEngine;
 
@@ -11,44 +13,55 @@ namespace Com.IsartDigital.RainbowRage.Controller
 {
     public class PlayerController : MonoBehaviour
     {
-        [Header("Global")]
+        [Header(Utils.HEADER_SFX)]
+        [SerializeField] public EventReference jumpSFX;
+        [SerializeField] public EventReference chargeSFX;
+        [SerializeField] public EventReference idleSFX;
+        [SerializeField] private EventReference _FootstepEvent;
+        private float _StepInterval = .4f;
+
+        [Header(Utils.HEADER_GLOBAL)]
         [Range(1f, 100f)] public float moveSpeed = 12.5f;
         [SerializeField] private float _TurnSpeed = 1f;
         [SerializeField] private ModularCamera _Camera;
+
         public ModularCamera Camera { get => _Camera; private set => _Camera = value; }
 
-        [Header("Charge")]
-        [Range(0.25f, 50f)] public float maxChargeSpeed = 25f;
-        [Range(0.25f, 500f)] public float speedDecay = 5f;
-        [Range(0.25f, 500f)] public float speedAccel = 5f;
-        [Range(0.25f, 50f)] public float minChargeSpeed = 3f;
+        [Header(Utils.HEADER_CHARGE)]
+        [SerializeField] public AnimationCurve chargeCurve;
+        [SerializeField] public float maxChargeSpeed = 15f;
         [HideInInspector] public Vector2 currentChargeDirection;
-        private float currentChargeAcceleration;
 
-        [Header("GroundSmash")]
+        [Header(Utils.HEADER_GROUNDSMASH)]
         public float groundSmashStrength = 400f;
 
-        [Header("Jump")]
+        [Header(Utils.HEADER_JUMP)]
         public float jumpForce = 8.5f;
+        [SerializeField] private float _CoyoteTime = 0.2f;
+        [SerializeField] private float _JumpBufferTime = 0.2f;
+        private float _CoyoteTimer = 0f;
+        private float _JumpBufferTimer = 0f;
+        private bool _JumpConsumed;
 
-        [Header("References")]
+        [Header(Utils.HEADER_REFERENCES)]
         [SerializeField] private Animator _Animator;
         [SerializeField] private GameObject _Visual;
+
+        [Header (Utils.HEADER_JUICINESS)]
+        [SerializeField] public TrailRenderer trailRenderer;
+
         public StateMachine stateMachine;
         public PlayerPhysics physics;
+        private Manager.EventManager _EventManager => Manager.EventManager.GetInstance();
 
-        private bool _IsFacingRight = true, _IsRotating;
+        private bool _IsFacingRight = true;
         public bool IsFacingRight => _IsFacingRight;
+        public bool isWalking;
         private Coroutine _RotationCoroutine;
-
-        private bool _IsFXAlreaydyPlayed;
-        private RaycastHit2D _PlatformRay;
-        private Transform _OriginParent;
-        private EventManager _EventManager => EventManager.GetInstance();
+        private const float TURN_PLAYER = 90f;
 
         private void Start()
         {
-            _OriginParent = transform.parent;
             physics = GetComponent<PlayerPhysics>();
             
             stateMachine = new StateMachine(this, _Animator);
@@ -59,21 +72,63 @@ namespace Com.IsartDigital.RainbowRage.Controller
         {
             stateMachine?.Update();
             _Camera.offsetModule.UpdateDirection(physics.velocity);
+            HandleTimers();
+            HandleInput();
         }
 
         private void FixedUpdate()
         {
             stateMachine?.FixedUpdate();
+        }
 
-            _PlatformRay = Physics2D.Raycast(transform.position - new Vector3(0, transform.localScale.y / 2.01f), Vector2.down, 0.1f, LayerMask.GetMask("Ground"));
-            if (_PlatformRay && _PlatformRay.collider.gameObject.CompareTag("MovingPlatform"))
+        private void HandleTimers()
+        {
+            if (physics.IsGrounded)
             {
-                transform.SetParent(_PlatformRay.collider.transform);
+                _CoyoteTimer = _CoyoteTime;
             }
-            else if(transform.parent != _OriginParent)
+            else
             {
-                transform.SetParent(_OriginParent);
+                _CoyoteTimer -= Time.deltaTime;
             }
+
+            if (InputManager.HasJumped)
+            {
+                _JumpBufferTimer = _JumpBufferTime;
+            }
+            else
+            {
+                _JumpBufferTimer -= Time.deltaTime;
+            }
+        }
+
+        private void HandleInput()
+        {
+            if (_JumpBufferTimer > 0f && _CoyoteTimer > 0f && !InputManager.IsCharging)
+            {
+                _JumpBufferTimer = 0f;
+                _CoyoteTimer = 0f;
+
+                stateMachine.ChangeState(EState.Jump);
+            }
+        }
+
+        public bool TryConsumeJump()
+        {
+            if (_JumpConsumed)
+            {
+                return false;
+            }
+
+            if (_JumpBufferTimer > 0f && _CoyoteTimer > 0f)
+            {
+                _JumpConsumed = true;
+                _JumpBufferTimer = 0f;
+                _CoyoteTimer = 0f;
+                return true;
+            }
+
+            return false;
         }
 
         public void Move()
@@ -86,13 +141,9 @@ namespace Com.IsartDigital.RainbowRage.Controller
             physics.velocity = new Vector2(InputManager.Movement.x * moveSpeed, physics.velocity.y);
         }
 
-        private void TurnPlayer(bool pTurnRight)
+        public void TurnPlayer(bool pTurnRight)
         {
-            if (_RotationCoroutine != null)
-            {
-                StopCoroutine(_RotationCoroutine);
-                _IsRotating = false;
-            }
+            if (_RotationCoroutine != null) StopCoroutine(_RotationCoroutine);
             
             _IsFacingRight = pTurnRight;
             _RotationCoroutine = StartCoroutine(SmoothRotate(pTurnRight));
@@ -100,10 +151,8 @@ namespace Com.IsartDigital.RainbowRage.Controller
 
         private IEnumerator SmoothRotate(bool pTurnRight)
         {
-            _IsRotating = true;
-
             Quaternion lStartRotation = _Visual.transform.rotation;
-            Quaternion lEndRotation = Quaternion.Euler(0f, pTurnRight ? 90f : -90f, 0f);
+            Quaternion lEndRotation = Quaternion.Euler(0f, pTurnRight ? TURN_PLAYER : -TURN_PLAYER, 0f);
 
             float lElapsedTime = 0f;
             while (lElapsedTime < _TurnSpeed)
@@ -119,49 +168,22 @@ namespace Com.IsartDigital.RainbowRage.Controller
             }
 
             _Visual.transform.rotation = lEndRotation;
-            _IsRotating = false;
             _RotationCoroutine = null;
         }
 
-        public void Charge()
+        public IEnumerator FootstepRoutine()
         {
-            // if (_IsFacingRight)
-            //     currentChargeDirection = Vector2.right;
-            // else
-            //     currentChargeDirection = Vector2.left;
-
-            // if (InputManager.IsCharging)
-            //     currentChargeAcceleration = currentChargeDirection.x * speedAccel;
-            // else
-            //     currentChargeAcceleration = -currentChargeDirection.x * speedDecay;
-
-
-            // rigidBody2D.linearVelocityX += currentChargeAcceleration * Time.fixedDeltaTime * Time.fixedDeltaTime;
-            // rigidBody2D.linearVelocity = Vector2.ClampMagnitude(rigidBody2D.linearVelocity, maxChargeSpeed);
-
-            // if (!InputManager.IsCharging && Mathf.Abs(rigidBody2D.linearVelocityX) < minChargeSpeed)
-            // {
-            //     _StateMachine.ChangeState(EState.Walk);
-            // }
-
-            // if (!playerCollision.IsGrounded)
-            // {
-            //     Vector2 lGravity = gravityDirection.normalized * gravityStrength * Time.fixedDeltaTime;
-            //     rigidBody2D.linearVelocity += lGravity;
-
-            //     float lSpeedInGravityDirection = Vector2.Dot(rigidBody2D.linearVelocity, gravityDirection.normalized);
-
-            //     if (lSpeedInGravityDirection > maxFallSpeed)
-            //         rigidBody2D.linearVelocity -= gravityDirection.normalized * (lSpeedInGravityDirection - maxFallSpeed);
-            // }
-
-            // if (!_IsFXAlreaydyPlayed)
-            //     _EventManager.onPlayerCharging?.Invoke();
-
-            // _IsFXAlreaydyPlayed = !_IsFXAlreaydyPlayed;
+            while (isWalking)
+            {
+                RuntimeManager.PlayOneShot(_FootstepEvent);
+                yield return new WaitForSeconds(_StepInterval);
+            }
         }
 
         public void GroundSmash() => physics.velocity = Vector2.down * groundSmashStrength * Time.fixedDeltaTime;
-        public void DisableVFX() => _EventManager.onPlayerStopCharging?.Invoke();   
+
+        public void DisableVFX() => _EventManager.onPlayerStopCharging?.Invoke();
+
+        public void Respawn(Vector3 pPosition) => physics.ForcePosition(pPosition);
     }
 }

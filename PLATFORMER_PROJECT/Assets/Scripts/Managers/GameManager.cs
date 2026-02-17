@@ -1,9 +1,10 @@
-using Com.IsartDigital.RainbowRage.Manager;
+using Com.IsartDigital.RainbowRage.Controller;
+using Com.IsartDigital.RainbowRage.Gameplay.Collidable;
+using Com.IsartDigital.RainbowRage.Other;
 using System.Collections.Generic;
-using Unity.VisualScripting;
 using UnityEngine;
 
-// Author : Florian MAJCHER - Isart DIGITAL
+// Author : Florian MAJCHER & Maïtson PIERRE - Isart DIGITAL
 // DATE : 00/00/0000 - Beginning of the class
 
 namespace Com.IsartDigital.RainbowRage.Manager
@@ -13,24 +14,22 @@ namespace Com.IsartDigital.RainbowRage.Manager
         // ----------------~~~~~~~~~~~~~~~~~~~==========================# // VARIABLES
         [SerializeField] private GameObject[] _LevelsPrefab;
 
-        private Vector2 _CheckPointLastPositionSaved;
+        private bool _Paused;
+        private const float PAUSED_TIME_VALUE = .001f;
+        private const float UNPAUSED_TIME_VALUE = 1f;
 
         private EventManager _EventManager => EventManager.GetInstance();
 
-        private bool _Paused;
-        private const float PAUSED_TIME_VALUE = 0.001f;
-        private const float UNPAUSED_TIME_VALUE = 1f;
+        public static GameManager Instance { get; private set; }
+
+        LevelManager _CurrentLevel;
 
         // ----------------~~~~~~~~~~~~~~~~~~~==========================# // READY
+        private void Awake() => Instance = this;
+
         private void Start()
         {
             ConnectEvents();
-        }
-
-        // ----------------~~~~~~~~~~~~~~~~~~~==========================# // PROCESS
-        private void Update()
-        {
-            if (Input.GetKeyUp(KeyCode.Escape)) _EventManager.onPause?.Invoke();
         }
 
         private void TogglePause()
@@ -42,53 +41,52 @@ namespace Com.IsartDigital.RainbowRage.Manager
         private void ConnectEvents()
         {
             _EventManager.onRestartLevelRequest += OnRestartLevelRequest;
-            _EventManager.onPlayerCollideCheckpoints += SavePlayerPos;
             _EventManager.onReturnToMenuPress += OnReturnToMenuPress;
+            _EventManager.onLevelStart += OnLevelStart;
             _EventManager.onPause += OnPause;
         }
 
-        private void RestartLevel(GameObject pLevel, int pLevelNumber)
+        private void RestartLevel(int pLevelNumber)
         {
-            Destroy(pLevel);
+            if (_CurrentLevel != null)
+            {
+                Destroy(_CurrentLevel.gameObject); 
+            }
+
             Instantiate(_LevelsPrefab[pLevelNumber]);
         }
 
-        private void OnRestartLevelRequest(GameObject pLevel, int pLevelNumber)
+        private void OnRestartLevelRequest(int pLevelNumber) => RestartLevel(pLevelNumber);
+        
+        private void OnReturnToMenuPress(GameObject pMenu)
         {
-            RestartLevel(pLevel, pLevelNumber);
-        }
-
-        private void OnReturnToMenuPress(GameObject pLevel, GameObject pMenu)
-        {
-            if (pLevel != null) Destroy(pLevel);
+            if (_CurrentLevel != null)
+            {
+                Destroy(_CurrentLevel.gameObject);
+            }
         }
 
         private void OnPause()
         {
-            TogglePause();
+            if (_CurrentLevel == null)
+            {
+                Debug.LogError(Utils.ERR_GAMEMANAGER);
+                return;
+            }
+            else TogglePause();
+
         }
 
         private void DisconnectEvents()
         {
             _EventManager.onRestartLevelRequest -= OnRestartLevelRequest;
-            _EventManager.onPlayerCollideCheckpoints -= SavePlayerPos;
             _EventManager.onReturnToMenuPress -= OnReturnToMenuPress;
+            _EventManager.onLevelStart -= OnLevelStart;
             _EventManager.onPause -= OnPause;
-
-            TogglePause();
         }
 
-        private void OnDisable()
-        {
-            DisconnectEvents();
-        }
-
-        private void SavePlayerPos(Vector2 pCurrentPlayerPosition)
-        {
-            if(_CheckPointLastPositionSaved != null)
-                _CheckPointLastPositionSaved = pCurrentPlayerPosition;
-
-            Debug.Log($"Position saved : {_CheckPointLastPositionSaved}");
-        }
+        private void OnLevelStart(LevelManager pLevel) => _CurrentLevel = pLevel;
+        
+        private void OnDisable() => DisconnectEvents();
     }
 }

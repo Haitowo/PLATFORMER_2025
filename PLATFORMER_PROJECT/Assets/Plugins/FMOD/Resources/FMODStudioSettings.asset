@@ -682,8 +682,8 @@ MonoBehaviour:
   switchSettingsMigration: 1
   HasSourceProject: 1
   HasPlatforms: 1
-  sourceProjectPath: FMOD/FMOD_PLATFORMER/FMOD_PLATFORMER.fspro
-  sourceBankPath: FMOD/FMOD_PLATFORMER/Build
+  sourceProjectPath: FMOD/FMOD.fspro
+  sourceBankPath: FMOD/Build
   sourceBankPathUnformatted: 
   BankRefreshCooldown: 5
   ShowBankRefreshWindow: 1
@@ -706,7 +706,10 @@ MonoBehaviour:
   RealChannelSettings: []
   Plugins: []
   MasterBanks: []
-  Banks: []
+  Banks:
+  - MASTER
+  - Music
+  - SFX
   BanksToLoad: []
   LiveUpdatePort: 9264
   EnableMemoryTracking: 0

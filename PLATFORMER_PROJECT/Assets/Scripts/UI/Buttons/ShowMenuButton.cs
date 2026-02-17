@@ -1,4 +1,5 @@
 using Com.IsartDigital.RainbowRage.Manager;
+using FMODUnity;
 using UnityEngine;
 
 // Author : Maïtson PIERRE
@@ -12,8 +13,8 @@ namespace Com.IsartDigital.RainbowRage.UI.Buttons
 
         protected override void OnClick()
         {
-            EventManager lEventManager = EventManager.GetInstance();
-            lEventManager.onShowMenuButtonPress?.Invoke(_MenuPrefab);
+            m_EventManager.onShowMenuButtonPress?.Invoke(_MenuPrefab);
+            RuntimeManager.PlayOneShot(m_ClickSound, transform.position);
         }
     }
 }

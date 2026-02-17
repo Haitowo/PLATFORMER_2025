@@ -17,6 +17,10 @@ namespace Com.IsartDigital.RainbowRage.Other
         public const string ERR_PASSWORD_INCOMPLETE = "The password isn't complete. Try to add a capital letter, a lower letter, or a special character.";
         public const string ERR_PASSWORD_CONFIRM = "The password doesn't match with the Confirm Password section.";
         public const string ERR_CONNEXION = "The Username or the password isn't correct.";
+        public const string ERR_INSTANCE = "Instance already exists.Destroying the current instance.";
+        public const string ERR_CHECKPOINTS = "Respawn called but no checkpoints available.";
+        public const string ERR_GAMEMANAGER = "LEVEL INSTANCE INVALID! CAN'T PAUSE";
+
 
         //PATH
         public const string DATA_PATH = "/Data/Data.json";
@@ -31,6 +35,25 @@ namespace Com.IsartDigital.RainbowRage.Other
         public const string MOBILE_HUD = "MobileHUD(Clone)";
         public const string LEVEL_ONE_NAME = "LVL1_PROTO(Clone)";
         public const string LEVEL_TWO_NAME = "LVL2_PROTO(Clone)";
+
+        //KEY
+        public const string DATAMANAGER_KEY = "DataManager";
+
+        //HEADER
+        public const string HEADER_BUTTON = "Buttons";
+        public const string HEADER_PHYSICS = "Physics";
+        public const string HEADER_COLLISIONS = "Collisions";
+        public const string HEADER_GLOBAL = "Global";
+        public const string HEADER_CHARGE = "Charge";
+        public const string HEADER_JUMP = "Jump";
+        public const string HEADER_GROUNDSMASH = "GroundSmash";
+        public const string HEADER_REFERENCES = "GroundSmash";
+        public const string HEADER_TARGET = "Target";
+        public const string HEADER_MODULE = "Module";
+        public const string HEADER_DEPTH = "Depth";
+        public const string HEADER_EFFECTS = "Effects";
+        public const string HEADER_SFX = "SFX";
+        public const string HEADER_JUICINESS = "Juiciness";
 
 
     }

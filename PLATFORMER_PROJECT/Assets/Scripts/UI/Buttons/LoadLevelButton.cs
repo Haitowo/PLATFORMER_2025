@@ -1,4 +1,5 @@
 using Com.IsartDigital.RainbowRage.Manager;
+using FMODUnity;
 using UnityEngine;
 
 
@@ -12,8 +13,8 @@ namespace Com.IsartDigital.RainbowRage.UI.Buttons
         [SerializeField] private int _LevelNumber;
         protected override void OnClick()
         {
-            EventManager lEventManager = EventManager.GetInstance();
-            lEventManager.onLoadLevelButtonPress?.Invoke(_LevelNumber);
+            m_EventManager.onLoadLevelButtonPress?.Invoke(_LevelNumber);
+            RuntimeManager.PlayOneShot(m_ClickSound, transform.position);
         }
 
     }

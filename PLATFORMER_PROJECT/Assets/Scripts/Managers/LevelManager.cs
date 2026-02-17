@@ -2,15 +2,11 @@ using Com.IsartDigital.RainbowRage.Manager;
 using UnityEngine;
 using UnityEngine.Rendering;
 
+// Author : Maïtson PIERRE
 public class LevelManager : MonoBehaviour
 {
     [SerializeField] private int _LevelNumber;
     private EventManager _EventManager;
-
-    private void Awake()
-    {
-
-    }
 
     private void Start()
     {
@@ -21,17 +17,18 @@ public class LevelManager : MonoBehaviour
     {
         _EventManager = EventManager.GetInstance();
         _EventManager.onLevelRestartButtonPress += OnLevelRestartButtonPress;
+        _EventManager.onLevelFinished += IncreaseLevelIndex;
+        _EventManager.onLevelStart?.Invoke(gameObject.GetComponent<LevelManager>());
     }
 
-    private void RequestLevelRestart()
+    private void SendLevelIndex()
     {
-        _EventManager.onRestartLevelRequest?.Invoke(gameObject, _LevelNumber);
+        _EventManager.onRestartLevelRequest?.Invoke(_LevelNumber);
     }
-
 
     private void OnLevelRestartButtonPress()
     {
-        RequestLevelRestart();
+        SendLevelIndex();
     }
 
     private void DisconnectEvents()
@@ -43,5 +40,7 @@ public class LevelManager : MonoBehaviour
     {
         DisconnectEvents();
     }
+
+    private void IncreaseLevelIndex() => _LevelNumber++;
 
 }
