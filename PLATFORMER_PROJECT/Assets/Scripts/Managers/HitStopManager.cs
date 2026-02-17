@@ -10,6 +10,7 @@ namespace Com.IsartDigital.RainbowRage.Manager
     
     public class HitStopManager : MonoBehaviour
     {
+        private Coroutine _Coroutine;
         // ----------------~~~~~~~~~~~~~~~~~~~==========================# // VARIABLES
         public static HitStopManager Instance { get; private set; }
 
@@ -19,7 +20,11 @@ namespace Com.IsartDigital.RainbowRage.Manager
             Instance = this;
         }
 
-        public void HitStop(float pDuration, float pTimeScale = 0f) => StartCoroutine(HitStopCoroutine(pDuration, pTimeScale));
+        public void HitStop(float pDuration, float pTimeScale = 0f) 
+        {
+            if (_Coroutine != null) StopCoroutine(_Coroutine);
+            _Coroutine = StartCoroutine(HitStopCoroutine(pDuration, pTimeScale));
+        }
         
         private IEnumerator HitStopCoroutine(float pDuration, float pTimeScale)
         {
@@ -29,6 +34,7 @@ namespace Com.IsartDigital.RainbowRage.Manager
             yield return new WaitForSecondsRealtime(pDuration);
 
             Time.timeScale = lPreviousTimeScale;
+            _Coroutine = null;
         }
     }
 }

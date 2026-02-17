@@ -119,6 +119,69 @@ NavMeshSettings:
     debug:
       m_Flags: 0
   m_NavMeshData: {fileID: 0}
+--- !u!1 &34113830
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 34113831}
+  - component: {fileID: 34113832}
+  m_Layer: 0
+  m_Name: FMOD
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &34113831
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 34113830}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &34113832
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 34113830}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 9a6610d2e704f1648819acc8d7460285, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  CollisionTag: 
+  EventReference:
+    Guid:
+      Data1: 320095500
+      Data2: 1245582273
+      Data3: 1601971596
+      Data4: 358798753
+    Path: event:/MUSIC/MUSIC_MENU
+  Event: 
+  EventPlayTrigger: 11
+  EventStopTrigger: 12
+  AllowFadeout: 1
+  TriggerOnce: 0
+  Preload: 0
+  NonRigidbodyVelocity: 0
+  Params: []
+  OverrideAttenuation: 0
+  OverrideMinDistance: 1
+  OverrideMaxDistance: 20
 --- !u!1 &110407721
 GameObject:
   m_ObjectHideFlags: 0
@@ -205,10 +268,18 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   _LoginMenu: {fileID: 2070481651}
   _CreateAccountMenu: {fileID: 931783277}
+  _FMODMusicMenu: {fileID: 34113830}
   _Titlecard: {fileID: 8280089627781247442, guid: 83b5a38db3688244daf44d26b319218a, type: 3}
   _Levels:
   - {fileID: 1889009838114448703, guid: a31778f1ee1bc2441bc20a92bc6b3d38, type: 3}
   - {fileID: 6396912123606696856, guid: 787919e72c9c8cc42b4ffe3c6cbb9e38, type: 3}
+  _SFXClick:
+    Guid:
+      Data1: 298238842
+      Data2: 1092535096
+      Data3: -2041684561
+      Data4: 647351951
+    Path: event:/SFX/UI_CLICK_SOUND
 --- !u!4 &267601902
 Transform:
   m_ObjectHideFlags: 0
@@ -465,8 +536,6 @@ MonoBehaviour:
   _LevelsPrefab:
   - {fileID: 1889009838114448703, guid: a31778f1ee1bc2441bc20a92bc6b3d38, type: 3}
   - {fileID: 6396912123606696856, guid: 787919e72c9c8cc42b4ffe3c6cbb9e38, type: 3}
-  _CheckPointsList: []
-  currentCheckPointIndex: 0
 --- !u!4 &1496035639
 Transform:
   m_ObjectHideFlags: 0
@@ -505,6 +574,7 @@ GameObject:
   - component: {fileID: 1787672850}
   - component: {fileID: 1787672849}
   - component: {fileID: 1787672848}
+  - component: {fileID: 1787672852}
   m_Layer: 0
   m_Name: Main Camera
   m_TagString: MainCamera
@@ -630,6 +700,20 @@ Transform:
   m_Children: []
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &1787672852
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1787672847}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 86c6556701af9e04380698b89f691b6e, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  nonRigidbodyVelocity: 0
+  attenuationObject: {fileID: 0}
 --- !u!1 &1792539188
 GameObject:
   m_ObjectHideFlags: 0
@@ -852,3 +936,4 @@ SceneRoots:
   - {fileID: 110407723}
   - {fileID: 267601902}
   - {fileID: 909186312}
+  - {fileID: 34113831}

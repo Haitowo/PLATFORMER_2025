@@ -52,6 +52,7 @@ namespace Com.IsartDigital.RainbowRage.Other
         public const string HEADER_MODULE = "Module";
         public const string HEADER_DEPTH = "Depth";
         public const string HEADER_EFFECTS = "Effects";
+        public const string HEADER_SFX = "SFX";
 
 
     }

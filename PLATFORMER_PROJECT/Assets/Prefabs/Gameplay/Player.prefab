@@ -117,15 +117,43 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: dd1f601f18da1df48bed3fdfc3d93e18, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  moveSpeed: 6.5
+  jumpSFX:
+    Guid:
+      Data1: 1648681633
+      Data2: 1081122220
+      Data3: 183810450
+      Data4: -641303073
+    Path: event:/SFX/PLAYER_JUMP
+  chargeSFX:
+    Guid:
+      Data1: 2118519259
+      Data2: 1295400126
+      Data3: -1499431780
+      Data4: 915316731
+    Path: event:/SFX/GROUND_SF_SOUND
+  idleSFX:
+    Guid:
+      Data1: 1064767895
+      Data2: 1210263381
+      Data3: 1796471437
+      Data4: 1242108312
+    Path: event:/SFX/PLAYER_DROP_ON_FLOOR
+  _FootstepEvent:
+    Guid:
+      Data1: 338064998
+      Data2: 1263288895
+      Data3: 1122601398
+      Data4: -1595557760
+    Path: event:/SFX/PLAYER_WALKING
+  moveSpeed: 11
   _TurnSpeed: 0.35
   _Camera: {fileID: 0}
   chargeCurve:
     serializedVersion: 2
     m_Curve:
     - serializedVersion: 3
-      time: 0.010112762
-      value: 0.23828125
+      time: -0.0064315796
+      value: 0.50335693
       inSlope: 0
       outSlope: 0
       tangentMode: 0
@@ -133,8 +161,8 @@ MonoBehaviour:
       inWeight: 0
       outWeight: 0
     - serializedVersion: 3
-      time: 0.74035466
-      value: 0.38080674
+      time: 0.940138
+      value: 0.9399803
       inSlope: 0.7274449
       outSlope: 0.7274449
       tangentMode: 0
@@ -153,16 +181,16 @@ MonoBehaviour:
     m_PreInfinity: 2
     m_PostInfinity: 2
     m_RotationOrder: 4
-  maxChargeDuration: 1.2
   maxChargeSpeed: 25
   currentChargeDirection: {x: 0, y: 0}
   groundSmashStrength: 700
-  jumpForce: 13.5
+  jumpForce: 20
   _CoyoteTime: 0.2
   _JumpBufferTime: 0.2
   _Animator: {fileID: 1225845589310916970}
   _Visual: {fileID: 1927641007794443652}
   physics: {fileID: 7430323086062146178}
+  isWalking: 0
 --- !u!114 &7430323086062146178
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -176,11 +204,11 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   _DefaultGravityStrength: -9.81
-  _JumpGravityStrength: -25
-  _FallGravityStrength: -35
+  _JumpGravityStrength: -45
+  _FallGravityStrength: -65
   _GroundLayer:
     serializedVersion: 2
-    m_Bits: 200
+    m_Bits: 456
   _GroundCheckDistance: 0.15
   _CollisionBoundsOffset: 0.1
   velocity: {x: 0, y: 0}
@@ -211,7 +239,7 @@ Rigidbody2D:
   m_ExcludeLayers:
     serializedVersion: 2
     m_Bits: 0
-  m_Interpolate: 0
+  m_Interpolate: 1
   m_SleepingMode: 1
   m_CollisionDetection: 0
   m_Constraints: 0
