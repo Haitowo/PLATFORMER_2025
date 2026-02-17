@@ -43,7 +43,7 @@ namespace Com.IsartDigital.RainbowRage.Controller
 
         [HideInInspector] public Vector2 velocity;
         [HideInInspector] public float currentGravity;
-        [HideInInspector] public LayerMask layersToCheck = (1 << (int)ELayers.OBSTACLE) | (1 << (int)ELayers.KILLZONE);
+        [SerializeField] public LayerMask layersToCheck = (1 << (int)ELayers.OBSTACLE) | (1 << (int)ELayers.KILLZONE) | (1 << (int)ELayers.NPC);
 
         private const float OBSTACLE_DISTANCE_DESTRUCTION = .7f;
         private const float SHAKE_POWER = .3f;
@@ -243,6 +243,11 @@ namespace Com.IsartDigital.RainbowRage.Controller
                     Bounce();
                     if (_PlayerController.stateMachine.CheckCurrentState(EState.GroundSmash))
                         Destroy(lHit.collider.gameObject);
+                    break;
+                case ELayers.NPC:
+                    lHit.collider.gameObject.GetComponent<PanicNPC>()?.TriggerKnockback(transform.forward);
+                    _PlayerController.Camera.Shake(.2f);
+                    _HitStopManager.HitStop(.03f);
                     break;
                 default:
                     break;

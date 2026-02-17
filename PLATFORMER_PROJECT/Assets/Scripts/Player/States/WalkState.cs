@@ -1,4 +1,5 @@
 using Com.IsartDigital.RainbowRage.Manager;
+using Com.IsartDigital.RainbowRage.Other;
 using UnityEngine;
 
 // Author : Arnaud PARTAKELIDIS - Isart DIGITAL

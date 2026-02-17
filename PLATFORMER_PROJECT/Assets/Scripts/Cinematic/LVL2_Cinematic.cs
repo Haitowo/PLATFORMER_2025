@@ -60,7 +60,11 @@ namespace Com.IsartDigital.RainbowRage.Cinematic
 
             yield return new WaitForSeconds(0.1f);
             OpenDoor();
-            FindAnyObjectByType<NPCPanicSpawner>().TriggerPanic();
+            foreach (NPCPanicSpawner spawner in FindObjectsByType<NPCPanicSpawner>(0))
+            {
+                spawner.TriggerPanic();
+                if(spawner.name != "PanicSpawner2-DONOTRENAME") spawner.DisableCollider();
+            }
         }
 
 
