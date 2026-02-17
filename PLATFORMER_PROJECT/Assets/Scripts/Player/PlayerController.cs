@@ -41,8 +41,8 @@ namespace Com.IsartDigital.RainbowRage.Controller
         public float jumpForce = 8.5f;
         [SerializeField] private float _CoyoteTime = 0.2f;
         [SerializeField] private float _JumpBufferTime = 0.2f;
-        private float _CoyoteTimer = 0f;
-        private float _JumpBufferTimer = 0f;
+        public float _CoyoteTimer = 0f;
+        public float _JumpBufferTimer = 0f;
         private bool _JumpConsumed;
 
         [Header(Utils.HEADER_REFERENCES)]
@@ -113,24 +113,6 @@ namespace Com.IsartDigital.RainbowRage.Controller
 
                 stateMachine.ChangeState(EState.Jump);
             }
-        }
-
-        public bool TryConsumeJump()
-        {
-            if (_JumpConsumed)
-            {
-                return false;
-            }
-
-            if (_JumpBufferTimer > 0f && _CoyoteTimer > 0f)
-            {
-                _JumpConsumed = true;
-                _JumpBufferTimer = 0f;
-                _CoyoteTimer = 0f;
-                return true;
-            }
-
-            return false;
         }
 
         public void Move()

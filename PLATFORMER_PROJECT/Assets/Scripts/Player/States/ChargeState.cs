@@ -66,12 +66,16 @@ namespace Com.IsartDigital.RainbowRage.Controller.State
             {
                 _ChargeTimer += Time.deltaTime;
             }
-                if (InputManager.IsJumping && m_Player.physics.IsGrounded)
+
+            if (m_Player._JumpBufferTimer > 0f && m_Player._CoyoteTimer > 0f)
             {
+                m_Player._JumpBufferTimer = 0f;
+                m_Player._CoyoteTimer = 0f;
                 RuntimeManager.PlayOneShot(m_Player.jumpSFX, m_Player.transform.position);
                 m_Player.physics.velocity.y = m_Player.jumpForce;
                 m_Player.physics.currentGravity = m_Player.physics.JumpGravityStrength;
             }
+
 
             if (_CurrentSpeed == m_Player.maxChargeSpeed)
             {
