@@ -92,6 +92,8 @@ GameObject:
   - component: {fileID: 4525200093805453361}
   - component: {fileID: 5484704436893889300}
   - component: {fileID: 1177994568008420413}
+  - component: {fileID: 8772502417105034774}
+  - component: {fileID: 1694955775157889185}
   m_Layer: 5
   m_Name: PlayButton
   m_TagString: Untagged
@@ -169,6 +171,13 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 78fdd9692a1ba7d4dbbdca70ef2c9205, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  m_ClickSound:
+    Guid:
+      Data1: 298238842
+      Data2: 1092535096
+      Data3: -2041684561
+      Data4: 647351951
+    Path: event:/SFX/UI_CLICK_SOUND
   _MenuPrefab: {fileID: 8280089627781247442, guid: d20c7aafbc7bf77409f47c0d086b389a, type: 3}
 --- !u!114 &1177994568008420413
 MonoBehaviour:
@@ -214,6 +223,49 @@ MonoBehaviour:
   m_OnClick:
     m_PersistentCalls:
       m_Calls: []
+--- !u!114 &8772502417105034774
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4074027659975239860}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 9a6610d2e704f1648819acc8d7460285, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  CollisionTag: 
+  EventReference:
+    Guid:
+      Data1: 0
+      Data2: 0
+      Data3: 0
+      Data4: 0
+    Path: 
+  Event: 
+  EventPlayTrigger: 0
+  EventStopTrigger: 0
+  AllowFadeout: 1
+  TriggerOnce: 0
+  Preload: 0
+  NonRigidbodyVelocity: 0
+  Params: []
+  OverrideAttenuation: 0
+  OverrideMinDistance: -1
+  OverrideMaxDistance: -1
+--- !u!114 &1694955775157889185
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4074027659975239860}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 777df33715843e846a3b2fe5d2ccc1b0, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
 --- !u!1 &4922887194333427917
 GameObject:
   m_ObjectHideFlags: 0
@@ -226,6 +278,7 @@ GameObject:
   - component: {fileID: 289162165326403944}
   - component: {fileID: 7738498952422199782}
   - component: {fileID: 2250971123757681881}
+  - component: {fileID: 8715025243213512173}
   m_Layer: 5
   m_Name: SettingsButton
   m_TagString: Untagged
@@ -335,6 +388,18 @@ MonoBehaviour:
   m_OnClick:
     m_PersistentCalls:
       m_Calls: []
+--- !u!114 &8715025243213512173
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4922887194333427917}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 777df33715843e846a3b2fe5d2ccc1b0, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
 --- !u!1 &6348805656521447648
 GameObject:
   m_ObjectHideFlags: 0

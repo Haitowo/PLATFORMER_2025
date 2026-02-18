@@ -1,4 +1,5 @@
 using Com.IsartDigital.RainbowRage.Other;
+using FMODUnity;
 using System;
 using System.Collections.Generic;
 using System.Linq;
@@ -15,10 +16,13 @@ namespace Com.IsartDigital.RainbowRage.Manager
     {
         [SerializeField] private GameObject _LoginMenu;
         [SerializeField] private GameObject _CreateAccountMenu;
+        [SerializeField] private GameObject _FMODMusicMenu;
 
         [SerializeField] private GameObject _Titlecard;
 
         [SerializeField] private GameObject[] _Levels;
+
+        [SerializeField] private EventReference _SFXClick;
 
         private GameObject _Hud;
 
@@ -131,12 +135,14 @@ namespace Com.IsartDigital.RainbowRage.Manager
 
         private void OnLoadLevelButtonPress(int pLevelNumber)
         {
+            _FMODMusicMenu.SetActive(false);
             Instantiate(_Levels[pLevelNumber]);
             HideAllMenus();
         }
 
         private void OnPlayerLoggedIn()
         {
+            RuntimeManager.PlayOneShot(_SFXClick);
             ShowMenu(_Titlecard);
         }
 

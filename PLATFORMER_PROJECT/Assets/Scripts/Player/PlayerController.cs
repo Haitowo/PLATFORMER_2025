@@ -2,6 +2,7 @@ using Com.IsartDigital.RainbowRage.Controller.State;
 using Com.IsartDigital.RainbowRage.Gameplay.ModularCam;
 using Com.IsartDigital.RainbowRage.Manager;
 using Com.IsartDigital.RainbowRage.Other;
+using FMODUnity;
 using System.Collections;
 using UnityEngine;
 
@@ -12,6 +13,13 @@ namespace Com.IsartDigital.RainbowRage.Controller
 {
     public class PlayerController : MonoBehaviour
     {
+        [Header(Utils.HEADER_SFX)]
+        [SerializeField] public EventReference jumpSFX;
+        [SerializeField] public EventReference chargeSFX;
+        [SerializeField] public EventReference idleSFX;
+        [SerializeField] private EventReference _FootstepEvent;
+        private float _StepInterval = .4f;
+
         [Header(Utils.HEADER_GLOBAL)]
         [Range(1f, 100f)] public float moveSpeed = 12.5f;
         [SerializeField] private float _TurnSpeed = 1f;
@@ -38,12 +46,17 @@ namespace Com.IsartDigital.RainbowRage.Controller
         [Header(Utils.HEADER_REFERENCES)]
         [SerializeField] private Animator _Animator;
         [SerializeField] private GameObject _Visual;
+
+        [Header (Utils.HEADER_JUICINESS)]
+        [SerializeField] public TrailRenderer trailRenderer;
+
         public StateMachine stateMachine;
         public PlayerPhysics physics;
-        private EventManager _EventManager => EventManager.GetInstance();
+        private Manager.EventManager _EventManager => Manager.EventManager.GetInstance();
 
         private bool _IsFacingRight = true;
         public bool IsFacingRight => _IsFacingRight;
+        public bool isWalking;
         private Coroutine _RotationCoroutine;
         private const float TURN_PLAYER = 90f;
 
@@ -156,6 +169,15 @@ namespace Com.IsartDigital.RainbowRage.Controller
 
             _Visual.transform.rotation = lEndRotation;
             _RotationCoroutine = null;
+        }
+
+        public IEnumerator FootstepRoutine()
+        {
+            while (isWalking)
+            {
+                RuntimeManager.PlayOneShot(_FootstepEvent);
+                yield return new WaitForSeconds(_StepInterval);
+            }
         }
 
         public void GroundSmash() => physics.velocity = Vector2.down * groundSmashStrength * Time.fixedDeltaTime;

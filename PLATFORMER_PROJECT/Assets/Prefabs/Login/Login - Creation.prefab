@@ -926,6 +926,7 @@ GameObject:
   - component: {fileID: 2857830636773594162}
   - component: {fileID: 8924025220145627912}
   - component: {fileID: 1351087494548975428}
+  - component: {fileID: 5996413752869260585}
   m_Layer: 5
   m_Name: Create Account  - Creation
   m_TagString: Untagged
@@ -1035,6 +1036,18 @@ MonoBehaviour:
   m_OnClick:
     m_PersistentCalls:
       m_Calls: []
+--- !u!114 &5996413752869260585
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2272165460932786245}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 777df33715843e846a3b2fe5d2ccc1b0, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
 --- !u!1 &2616271188691749952
 GameObject:
   m_ObjectHideFlags: 0
@@ -1320,6 +1333,7 @@ GameObject:
   - component: {fileID: 980894904390883564}
   - component: {fileID: 996054473714021031}
   - component: {fileID: 744417748500022988}
+  - component: {fileID: 7752201303201144136}
   m_Layer: 5
   m_Name: Quit - Creation
   m_TagString: Untagged
@@ -1439,6 +1453,25 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 454b7b36ee888254fa359992ddf44e31, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  m_ClickSound:
+    Guid:
+      Data1: 298238842
+      Data2: 1092535096
+      Data3: -2041684561
+      Data4: 647351951
+    Path: event:/SFX/UI_CLICK_SOUND
+--- !u!114 &7752201303201144136
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4608547845772213405}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 777df33715843e846a3b2fe5d2ccc1b0, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
 --- !u!1 &4653013286883402921

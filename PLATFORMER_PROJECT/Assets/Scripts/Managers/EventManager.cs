@@ -25,7 +25,7 @@ namespace Com.IsartDigital.RainbowRage.Manager
         public Action<bool> onJumpScreenButtonPress;
         public Action<bool> onChargeScreenButtonPress;
         public Action onGroundSmashScreenButtonPress;
-        public Action onGround;
+        public Action<bool> onGround;
         public Action onPause;
         public Action onPlayerLoggedIn;
         public Action onCollectibleCollected;
@@ -37,6 +37,7 @@ namespace Com.IsartDigital.RainbowRage.Manager
         public Action onPlayerCharging;
         public Action onPlayerStopCharging;
         public Action onPlayerBounce;
+        public Action onLevelFinished;
 
         private void Awake()
         {
