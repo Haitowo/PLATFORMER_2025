@@ -193,6 +193,7 @@ namespace Com.IsartDigital.RainbowRage.Controller
                     break;
                 case ELayers.KILLZONE:
                     _EventManager.onPlayerDied?.Invoke();
+                    Debug.Log("ttt");
                     break;
                 case ELayers.BOUNCE:
                     _EventManager.onPlayerBounce?.Invoke();
