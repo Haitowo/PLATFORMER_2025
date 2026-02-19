@@ -5,8 +5,8 @@ namespace Com.IsartDigital.RainbowRage.Gameplay.ModularCam
     [System.Serializable]
     public class CameraOffsetModule
     {
-        [SerializeField] private float _HorizontalOffset = 2f;
-        [SerializeField] private float _BaseY = 1f;
+        [SerializeField] public float _HorizontalOffset = 2f;
+        [SerializeField] public float _BaseY = 1f;
 
         public Vector3 CurrentOffset { get; private set; }
 

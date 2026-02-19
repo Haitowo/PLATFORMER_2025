@@ -10,7 +10,6 @@ GameObject:
   m_Component:
   - component: {fileID: 2489049860167081918}
   - component: {fileID: 7426725903690376173}
-  - component: {fileID: 1178255733790797698}
   - component: {fileID: 894593294900254455}
   m_Layer: 8
   m_Name: BounceObstacle
@@ -90,19 +89,6 @@ SpriteRenderer:
   m_WasSpriteAssigned: 1
   m_MaskInteraction: 0
   m_SpriteSortPoint: 0
---- !u!114 &1178255733790797698
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 9129860336770712528}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: a88d3069f19e1c641b444c0456f839ac, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  _DestroyParticles: {fileID: 1885533283546205849}
 --- !u!61 &894593294900254455
 BoxCollider2D:
   m_ObjectHideFlags: 0
@@ -214,11 +200,6 @@ PrefabInstance:
     m_AddedGameObjects: []
     m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: 78cc1a1f1602ac44289d3e333d046859, type: 3}
---- !u!198 &1885533283546205849 stripped
-ParticleSystem:
-  m_CorrespondingSourceObject: {fileID: 7157380279168796489, guid: 78cc1a1f1602ac44289d3e333d046859, type: 3}
-  m_PrefabInstance: {fileID: 8754678788510222800}
-  m_PrefabAsset: {fileID: 0}
 --- !u!4 &8382556666922950850 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: 948587273548130578, guid: 78cc1a1f1602ac44289d3e333d046859, type: 3}

@@ -89,14 +89,15 @@ namespace Com.IsartDigital.RainbowRage.Gameplay.ModularCam
             shakeModule?.AddShake(pAmplitude);
         }
 
-        public void LockCamera(Vector3 pPosition)
+        public void LockCamera(Vector3 pPosition, float pZoom, object pRequester)
         {
-            lockModule?.Lock(pPosition);
+            lockModule?.Lock(pPosition, pZoom, pRequester);
         }
 
-        public void UnlockCamera()
+        public void UnlockCamera(object pRequester)
         {
-            lockModule?.Unlock();
+            lockModule?.Unlock(pRequester);
+            SetZoom(IsCameraLocked ? lockModule.LockedZoom : _BaseZoom);
         }
 
         public bool IsCameraLocked => lockModule != null && lockModule.IsLocked;

@@ -41,6 +41,8 @@ namespace Com.IsartDigital.RainbowRage.Controller.State
         public override void FixedUpdate()
         {
             base.FixedUpdate();
+
+            m_Player.physics.CheckLayers(m_Player.transform.position, Vector2.down, m_Player.physics.layerKillzone, false);
         }
 
         public override void OnExit()

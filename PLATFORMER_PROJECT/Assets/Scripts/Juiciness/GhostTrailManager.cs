@@ -56,12 +56,7 @@ public class GhostTrailManager : MonoBehaviour
                 _Timer = 0;
 
                 GhostTrail lImage = SpawnImage();
-                //GhostTrail lImage = new GameObject().AddComponent<GhostTrail>();
-                //_Images.Enqueue(lImage);
-
                 lImage = PlaceImageOnPlayerPosition(lImage);
-                //lImage.transform.SetPositionAndRotation(_Player.transform.position, _Player.transform.rotation);
-
                 lImage = GenerateBlankImageMesh(
                                                 lImage, 
                                                 out MeshRenderer lImageMeshRenderer,
@@ -69,26 +64,12 @@ public class GhostTrailManager : MonoBehaviour
                                                 out Mesh lImageMesh
                                                 );
 
-                //MeshRenderer lImageMeshRenderer = lImage.AddComponent<MeshRenderer>();
-                //MeshFilter lImageMeshFilter = lImage.AddComponent<MeshFilter>();
-                //Mesh lImageMesh = new Mesh();
-                //_PlayerRenderer.BakeMesh(lImageMesh);
-
                 ApplyPlayerMeshIntoImageMesh(lImageMeshRenderer, lImageMeshFilter, lImageMesh);
-                //lImageMeshFilter.mesh = lImageMesh;
-                //lImageMeshRenderer.material = _PlayerMaterial;
 
                 float lS = 1f;
                 float lV = 1f;
                 LerpColorToRainbow(out float lH);
-                //float lCurrentImageAmount = _Images.Count - 1;
-                //float lRatio = lCurrentImageAmount / (float)_MaximumAmountOfImages;
-
-                //float lH = 0;
-                //lH = Mathf.Lerp(0, 1, lRatio);
-
                 ApplyColorToImageMesh(lImageMeshRenderer, lH, lS, lV);
-                //lImageMeshRenderer.material.color = Color.HSVToRGB(lH, lS, lV);
             }
         }
 
