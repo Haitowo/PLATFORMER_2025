@@ -123,7 +123,21 @@ namespace Com.IsartDigital.RainbowRage.Gameplay.ModularCam
             }
         }
 
+        public float GetCurrentTargetZoom()
+        {
+            // Priority: locked zoom > zoom-only > base zoom
+            if (lockModule != null)
+            {
+                if (IsCameraLocked)
+                    return lockModule.LockedZoom;
+                else if (lockModule.HasZoomOnly)
+                    return lockModule.CurrentZoomOnly;
+            }
+            return _BaseZoom;
+        }
+
         public bool IsCameraLocked => lockModule != null && lockModule.IsLocked;
+        public bool IsZoomLocked => lockModule != null && lockModule.HasZoomOnly;
 
         private void ActivateParticles() => _SpeedFX?.Play();
 
