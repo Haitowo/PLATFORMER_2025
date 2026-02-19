@@ -19,8 +19,6 @@ namespace Com.IsartDigital.RainbowRage.UI
         [SerializeField] private List<TMP_InputField> _TextFieldsList;
         private int _CurrentIndex;
 
-        private LoginManager _LoginManager => LoginManager.Instance;
-
         // ----------------~~~~~~~~~~~~~~~~~~~==========================# // READY
         private void Awake()
         {
