@@ -1,138 +1,110 @@
 using Com.IsartDigital.RainbowRage.Controller;
 using UnityEngine;
 
-// Author : Arnaud PARTAKELIDIS
-// Treadmill : Pushes the player backward at a configurable speed
-// while they stand on its surface.
-
 namespace Com.IsartDigital.RainbowRage.Environment
 {
-    /// <summary>
-    /// Place this component on a platform GameObject that has a Collider2D (trigger or solid).
-    /// The treadmill continuously offsets PlayerPhysics.velocity.x each FixedUpdate
-    /// the player is in contact, creating a "moving belt" feel.
-    /// </summary>
     [RequireComponent(typeof(Collider2D))]
     public class Treadmill : MonoBehaviour
     {
         [Header("Treadmill Settings")]
         [SerializeField] private float _BeltSpeed = -5f;
-
         [SerializeField] private float _BlendSharpness = 10f;
-
-
         [SerializeField] private LayerMask _PlayerLayer;
+        [SerializeField] private float _SpeedReduction = 0.4f;
+
+        [Header("Ejection Settings")]
+        [SerializeField] private float _EjectionPower = 1.2f;
+        [SerializeField] private float _EjectionDecay = 5f;
 
         [Header("Surface Detection")]
-        [SerializeField] private float _DetectionWidth  = 0.9f;
-        [SerializeField] private float _DetectionHeight = 0.15f;  
+        [SerializeField] private float _DetectionWidth = 0.9f;
+        [SerializeField] private float _DetectionHeight = 0.15f;
 
-        private Collider2D  _Collider;
-        private PlayerPhysics _PlayerPhysics;  
-        private float       _CurrentBlend;     
+        private Collider2D _Collider;
+        private PlayerPhysics _PlayerPhysics;
+        
+        private bool _WasOnBeltLastFrame;
+        private float _CurrentEjectionVelocity;
+        private bool _IsEjecting;
 
-        [Header("Visual (optional)")]
-        [SerializeField] private Renderer _BeltRenderer;
-        private MaterialPropertyBlock _Mpb;
-
-        private void Awake()
-        {
-            _Collider = GetComponent<Collider2D>();
-
-            if (_BeltRenderer != null)
-                _Mpb = new MaterialPropertyBlock();
-        }
+        private void Awake() => _Collider = GetComponent<Collider2D>();
 
         private void FixedUpdate()
         {
-            
             DetectPlayer();
-            if(_PlayerPhysics == null) return;
-            ApplyBeltForce();
-            ScrollVisual();
+            HandlePhysics();
         }
-
 
         private void DetectPlayer()
         {
             Bounds lBounds = _Collider.bounds;
-            Vector2 lCenter = new Vector2(lBounds.center.x,
-                                          lBounds.max.y + _DetectionHeight * 0.5f);
-            Vector2 lSize   = new Vector2(lBounds.size.x * _DetectionWidth,
-                                          _DetectionHeight);
+            Vector2 lCenter = new Vector2(lBounds.center.x, lBounds.max.y + _DetectionHeight * 0.5f);
+            Vector2 lSize = new Vector2(lBounds.size.x * _DetectionWidth, _DetectionHeight);
 
             Collider2D lHit = Physics2D.OverlapBox(lCenter, lSize, 0f, _PlayerLayer);
 
-            if (lHit != null)
+            if (lHit != null && _PlayerPhysics == null)
+                _PlayerPhysics = lHit.GetComponent<PlayerPhysics>();
+        }
+
+        private void HandlePhysics()
+        {
+            if (_PlayerPhysics == null) return;
+
+            bool lInZone = _IsPlayerTouchingZone();
+            bool lIsCurrentlyOnBelt = lInZone && _PlayerPhysics.IsGrounded;
+
+            if (_WasOnBeltLastFrame && !lIsCurrentlyOnBelt)
             {
-                Debug.Log(_PlayerPhysics);
-
-                if (_PlayerPhysics == null)
-                    _PlayerPhysics = lHit.GetComponent<PlayerPhysics>();
+                if (_PlayerPhysics.IsGrounded) 
+                {
+                    _IsEjecting = true;
+                    _CurrentEjectionVelocity = _BeltSpeed * _EjectionPower;
+                }
+                else 
+                {
+                    _IsEjecting = false;
+                    _CurrentEjectionVelocity = 0;
+                }
             }
-            else
+
+            if (lIsCurrentlyOnBelt)
             {
-                _PlayerPhysics = null;
+                ApplyBeltLogic();
+                _IsEjecting = false; 
+                _CurrentEjectionVelocity = 0;
             }
+            else if (_IsEjecting)
+            {
+                ApplyEjectionLogic();
+            }
+
+            _WasOnBeltLastFrame = lIsCurrentlyOnBelt;
         }
 
-
-        private void ApplyBeltForce()
+        private void ApplyBeltLogic()
         {
-            bool lPlayerOnBelt = _PlayerPhysics != null && _PlayerPhysics.IsGrounded;
+            bool lMovingAgainst = (_BeltSpeed < 0 && _PlayerPhysics.velocity.x > 0) || (_BeltSpeed > 0 && _PlayerPhysics.velocity.x < 0);
+            if (lMovingAgainst) _PlayerPhysics.velocity.x *= _SpeedReduction;
 
-            float lTarget = lPlayerOnBelt ? 1f : 0f;
-            _CurrentBlend = Mathf.MoveTowards(_CurrentBlend,
-                                            lTarget,
-                                            _BlendSharpness * Time.fixedDeltaTime);
-
-            if (_CurrentBlend <= 0f) return;
-
-            float lBeltContribution = _BeltSpeed * _CurrentBlend;
-
-            if (_BeltSpeed < 0f)
-                _PlayerPhysics.velocity.x = Mathf.Min(_PlayerPhysics.velocity.x, lBeltContribution);
-            else
-                _PlayerPhysics.velocity.x = Mathf.Max(_PlayerPhysics.velocity.x, lBeltContribution);
+            _PlayerPhysics.velocity.x = Mathf.Lerp(_PlayerPhysics.velocity.x, _BeltSpeed, Time.fixedDeltaTime * _BlendSharpness);
         }
 
-
-        private void ScrollVisual()
+        private void ApplyEjectionLogic()
         {
-            if (_BeltRenderer == null) return;
+            _CurrentEjectionVelocity = Mathf.MoveTowards(_CurrentEjectionVelocity, 0, Time.fixedDeltaTime * _EjectionDecay);
+            
+            _PlayerPhysics.velocity.x += _CurrentEjectionVelocity;
 
-            _BeltRenderer.GetPropertyBlock(_Mpb);
-
-            Vector2 lOffset = _Mpb.GetVector("_MainTex_ST");  
-            lOffset.x += _BeltSpeed * Time.fixedDeltaTime * 0.1f;
-
-            _Mpb.SetVector("_MainTex_ST", lOffset);
-            _BeltRenderer.SetPropertyBlock(_Mpb);
+            if (Mathf.Abs(_CurrentEjectionVelocity) < 0.1f) _IsEjecting = false;
         }
 
-
-#if UNITY_EDITOR
-        private void OnDrawGizmosSelected()
+        private bool _IsPlayerTouchingZone()
         {
-            Collider2D lCol = GetComponent<Collider2D>();
-            if (lCol == null) return;
-
-            Bounds lBounds = lCol.bounds;
-
-            Gizmos.color = new Color(0f, 1f, 0.5f, 0.4f);
-            Vector3 lCenter = new Vector3(lBounds.center.x,
-                                           lBounds.max.y + _DetectionHeight * 0.5f,
-                                           0f);
-            Vector3 lSize   = new Vector3(lBounds.size.x * _DetectionWidth,
-                                           _DetectionHeight, 0.1f);
-            Gizmos.DrawCube(lCenter, lSize);
-
-            Gizmos.color = Color.yellow;
-            Vector3 lArrowStart = new Vector3(lBounds.center.x, lBounds.max.y + 0.3f, 0f);
-            Vector3 lArrowEnd   = lArrowStart + new Vector3(Mathf.Sign(_BeltSpeed) * 0.6f, 0f, 0f);
-            Gizmos.DrawLine(lArrowStart, lArrowEnd);
-            Gizmos.DrawSphere(lArrowEnd, 0.07f);
+            Bounds lBounds = _Collider.bounds;
+            Vector2 lCenter = new Vector2(lBounds.center.x, lBounds.max.y + _DetectionHeight * 0.5f);
+            Vector2 lSize = new Vector2(lBounds.size.x * _DetectionWidth, _DetectionHeight);
+            return Physics2D.OverlapBox(lCenter, lSize, 0f, _PlayerLayer) != null;
         }
-#endif
     }
 }

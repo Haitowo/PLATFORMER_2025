@@ -198,6 +198,7 @@ namespace Com.IsartDigital.RainbowRage.Controller
 
                 Vector2 lSlopeVelocity = lSlopeTangent * Mathf.Abs(velocity.x);
                 transform.Translate(lSlopeVelocity * pDeltaTime);
+
             }
             else
             {
