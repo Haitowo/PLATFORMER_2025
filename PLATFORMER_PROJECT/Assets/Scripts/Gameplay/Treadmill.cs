@@ -47,6 +47,7 @@ namespace Com.IsartDigital.RainbowRage.Environment
                 _PlayerPhysics = lHit.GetComponent<PlayerPhysics>();
         }
 
+        // 1. Add this to your HandlePhysics logic to stop the "Repeat Ejection" bug
         private void HandlePhysics()
         {
             if (_PlayerPhysics == null) return;
@@ -54,18 +55,11 @@ namespace Com.IsartDigital.RainbowRage.Environment
             bool lInZone = _IsPlayerTouchingZone();
             bool lIsCurrentlyOnBelt = lInZone && _PlayerPhysics.IsGrounded;
 
-            if (_WasOnBeltLastFrame && !lIsCurrentlyOnBelt)
+            // Only start ejection if we were on the belt, just left it, AND aren't already ejecting
+            if (_WasOnBeltLastFrame && !lIsCurrentlyOnBelt && !_IsEjecting)
             {
-                if (_PlayerPhysics.IsGrounded) 
-                {
-                    _IsEjecting = true;
-                    _CurrentEjectionVelocity = _BeltSpeed * _EjectionPower;
-                }
-                else 
-                {
-                    _IsEjecting = false;
-                    _CurrentEjectionVelocity = 0;
-                }
+                _IsEjecting = true;
+                _CurrentEjectionVelocity = _BeltSpeed * _EjectionPower;
             }
 
             if (lIsCurrentlyOnBelt)
@@ -82,21 +76,50 @@ namespace Com.IsartDigital.RainbowRage.Environment
             _WasOnBeltLastFrame = lIsCurrentlyOnBelt;
         }
 
-        private void ApplyBeltLogic()
+        // 2. ADD THIS NEW METHOD to kill velocity when hitting the ground
+        private void OnCollisionExit2D(Collision2D collision)
         {
-            bool lMovingAgainst = (_BeltSpeed < 0 && _PlayerPhysics.velocity.x > 0) || (_BeltSpeed > 0 && _PlayerPhysics.velocity.x < 0);
-            if (lMovingAgainst) _PlayerPhysics.velocity.x *= _SpeedReduction;
+            // If we are currently ejecting the player and they hit something else
+            if (_IsEjecting)
+            {
+                // Check if the thing we hit is NOT this treadmill (e.g., the Floor)
+                if (collision.gameObject != gameObject)
+                {
+                    StopEjection();
+                }
+            }
+        }
 
-            _PlayerPhysics.velocity.x = Mathf.Lerp(_PlayerPhysics.velocity.x, _BeltSpeed, Time.fixedDeltaTime * _BlendSharpness);
+        // 3. A helper to clean up the states
+        private void StopEjection()
+        {
+            _IsEjecting = false;
+            _CurrentEjectionVelocity = 0;
+            _PlayerPhysics = null; // Important: Stop tracking the player entirely
         }
 
         private void ApplyEjectionLogic()
         {
             _CurrentEjectionVelocity = Mathf.MoveTowards(_CurrentEjectionVelocity, 0, Time.fixedDeltaTime * _EjectionDecay);
             
+            // Use += so we don't override the player's own movement entirely, 
+            // just "push" them during the decay.
             _PlayerPhysics.velocity.x += _CurrentEjectionVelocity;
 
-            if (Mathf.Abs(_CurrentEjectionVelocity) < 0.1f) _IsEjecting = false;
+            if (Mathf.Abs(_CurrentEjectionVelocity) < 0.1f) 
+            {
+                _IsEjecting = false;
+                _CurrentEjectionVelocity = 0;
+                _PlayerPhysics = null; // Final cleanup after ejection ends
+            }
+        }
+
+        private void ApplyBeltLogic()
+        {
+            bool lMovingAgainst = (_BeltSpeed < 0 && _PlayerPhysics.velocity.x > 0) || (_BeltSpeed > 0 && _PlayerPhysics.velocity.x < 0);
+            if (lMovingAgainst) _PlayerPhysics.velocity.x *= _SpeedReduction;
+
+            _PlayerPhysics.velocity.x = Mathf.Lerp(_PlayerPhysics.velocity.x, _BeltSpeed, Time.fixedDeltaTime * _BlendSharpness);
         }
 
         private bool _IsPlayerTouchingZone()

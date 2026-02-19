@@ -44,6 +44,8 @@ namespace Com.IsartDigital.RainbowRage.Controller
         [HideInInspector] public Vector2 velocity;
         [HideInInspector] public float currentGravity;
         [HideInInspector] public LayerMask layersToCheck;
+        [HideInInspector] public LayerMask layerNPCKillzone;
+        [HideInInspector] public LayerMask layerKillzone;
 
         private const float OBSTACLE_DISTANCE_DESTRUCTION = .7f;
         private const float SHAKE_POWER = .3f;
@@ -55,6 +57,8 @@ namespace Com.IsartDigital.RainbowRage.Controller
             _PreviousPosition = transform.position;
             _CurrentPosition = transform.position;
             layersToCheck = LayerMask.GetMask("OBSTACLE", "KILLZONE", "BOUNCE", "NPC");
+            layerNPCKillzone = LayerMask.GetMask("NPC", "KILLZONE");
+            layerKillzone = LayerMask.GetMask("KILLZONE");
             _BoxCollider2D = GetComponent<BoxCollider2D>();
             _PlayerController = GetComponent<PlayerController>();
         }
