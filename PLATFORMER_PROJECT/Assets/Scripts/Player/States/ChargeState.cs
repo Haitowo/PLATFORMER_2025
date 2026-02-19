@@ -77,10 +77,8 @@ namespace Com.IsartDigital.RainbowRage.Controller.State
             }
 
 
-            if (_CurrentSpeed == m_Player.maxChargeSpeed)
-            {
-                m_Player.physics.CheckLayers(m_Player.physics.GetFrontRayOrigin(), _ChargeDirection > 0 ? Vector2.right : Vector2.left, m_Player.physics.layersToCheck, false);
-            }
+   
+            m_Player.physics.CheckLayers(m_Player.physics.GetFrontRayOrigin(), _ChargeDirection > 0 ? Vector2.right : Vector2.left, m_Player.physics.layersToCheck, false);
 
 
             if (_DashTimer >= MAX_DASH_DURATION ||

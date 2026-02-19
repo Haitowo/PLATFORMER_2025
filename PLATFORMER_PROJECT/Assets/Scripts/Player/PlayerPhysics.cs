@@ -54,7 +54,7 @@ namespace Com.IsartDigital.RainbowRage.Controller
             currentGravity    = _DefaultGravityStrength;
             _PreviousPosition = transform.position;
             _CurrentPosition = transform.position;
-            layersToCheck = LayerMask.GetMask("OBSTACLE", "KILLZONE", "BOUNCE");
+            layersToCheck = LayerMask.GetMask("OBSTACLE", "KILLZONE", "BOUNCE", "NPC");
             _BoxCollider2D = GetComponent<BoxCollider2D>();
             _PlayerController = GetComponent<PlayerController>();
         }
@@ -212,6 +212,7 @@ namespace Com.IsartDigital.RainbowRage.Controller
             if (!_PlayerController.stateMachine.CheckCurrentState(EState.Charge))
             {
                 return;
+            }
             else if (_PlayerController.stateMachine.CheckCurrentState(EState.Charge))
             {
                 _PlayerController.currentChargeDirection = -_PlayerController.currentChargeDirection;
