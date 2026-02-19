@@ -20,7 +20,6 @@ namespace Com.IsartDigital.RainbowRage.Controller
         [SerializeField] private EventReference _FootstepEvent;
         private float _StepInterval = .4f;
 
-
         [Header(Utils.HEADER_GLOBAL)]
         [Range(1f, 100f)] public float moveSpeed = 12.5f;
         [SerializeField] private float _TurnSpeed = 1f;
@@ -31,6 +30,8 @@ namespace Com.IsartDigital.RainbowRage.Controller
         [Header(Utils.HEADER_CHARGE)]
         [SerializeField] public AnimationCurve chargeCurve;
         [SerializeField] public float maxChargeSpeed = 15f;
+        [SerializeField] public float bounceChargeFactor = 1.25f;
+        public float baseChargeSpeed;
         [HideInInspector] public Vector2 currentChargeDirection;
 
         [Header(Utils.HEADER_GROUNDSMASH)]
@@ -40,13 +41,17 @@ namespace Com.IsartDigital.RainbowRage.Controller
         public float jumpForce = 8.5f;
         [SerializeField] private float _CoyoteTime = 0.2f;
         [SerializeField] private float _JumpBufferTime = 0.2f;
-        private float _CoyoteTimer = 0f;
-        private float _JumpBufferTimer = 0f;
+        public float _CoyoteTimer = 0f;
+        public float _JumpBufferTimer = 0f;
         private bool _JumpConsumed;
 
         [Header(Utils.HEADER_REFERENCES)]
         [SerializeField] private Animator _Animator;
         [SerializeField] private GameObject _Visual;
+
+        [Header (Utils.HEADER_JUICINESS)]
+        [SerializeField] public TrailRenderer trailRenderer;
+
         public StateMachine stateMachine;
         public PlayerPhysics physics;
         private Manager.EventManager _EventManager => Manager.EventManager.GetInstance();
@@ -60,7 +65,7 @@ namespace Com.IsartDigital.RainbowRage.Controller
         private void Start()
         {
             physics = GetComponent<PlayerPhysics>();
-            
+            baseChargeSpeed = maxChargeSpeed;
             stateMachine = new StateMachine(this, _Animator);
             stateMachine.InitState(EState.Idle);
         }
@@ -108,24 +113,6 @@ namespace Com.IsartDigital.RainbowRage.Controller
 
                 stateMachine.ChangeState(EState.Jump);
             }
-        }
-
-        public bool TryConsumeJump()
-        {
-            if (_JumpConsumed)
-            {
-                return false;
-            }
-
-            if (_JumpBufferTimer > 0f && _CoyoteTimer > 0f)
-            {
-                _JumpConsumed = true;
-                _JumpBufferTimer = 0f;
-                _CoyoteTimer = 0f;
-                return true;
-            }
-
-            return false;
         }
 
         public void Move()

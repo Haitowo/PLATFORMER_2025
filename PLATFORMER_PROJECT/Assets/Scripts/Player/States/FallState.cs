@@ -22,6 +22,7 @@ namespace Com.IsartDigital.RainbowRage.Controller.State
         public override void Update()
         {
             base.Update();
+            if (InputManager.IsCharging) m_StateMachine.ChangeState(EState.Charge);
         }
 
         public override void FixedUpdate()
