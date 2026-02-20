@@ -6,6 +6,4 @@ namespace Com.IsartDigital.RainbowRage.Gameplay.MovingPlatform
     {
 
     }
-
 }
-

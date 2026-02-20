@@ -7,11 +7,11 @@ using UnityEngine;
 
 namespace Com.IsartDigital.RainbowRage.Other
 {
-    
     public enum ELayers
     {
         OBSTACLE = 6,
         KILLZONE = 7,
-        BOUNCE = 8
+        BOUNCE = 8,
+        NPC = 9
     }
 }

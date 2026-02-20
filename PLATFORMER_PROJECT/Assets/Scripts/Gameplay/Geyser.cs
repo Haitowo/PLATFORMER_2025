@@ -36,36 +36,46 @@ namespace Com.IsartDigital.RainbowRage.Gameplay
             }
         }
 
-        protected override void PlayerDestroyObstacle(Collider2D pCollider) 
-        { 
+        protected override void PlayerDestroyObstacle(Collider2D pCollider)
+        {
+            if (pCollider != GetComponent<Collider2D>())
+            {
+                return;
+            }
+
             _IsActive = true;
             gameObject.layer = LayerMask.NameToLayer("Default");
-            
+
+            OpenGeyser();
+        }
+
+        public void OpenGeyser()
+        {
             if (_GeyserVisual != null)
             {
                 _GeyserVisual.localScale = new Vector3(
-                    _OriginalScale.x, 
-                    _ActiveHeight * 6f, 
+                    _OriginalScale.x,
+                    _ActiveHeight * 6f,
                     _OriginalScale.z
                 );
-                
+
                 _GeyserVisual.localPosition = new Vector3(
                     _OriginalPosition.x,
                     _OriginalPosition.y + (_ActiveHeight - _OriginalScale.y) / 2f,
                     _OriginalPosition.z
                 );
             }
-            
+
             if (_GeyserCollider2D != null)
             {
                 _GeyserCollider2D.size = new Vector2(_OriginalColliderSize.x, _ActiveHeight);
                 _GeyserCollider2D.offset = new Vector2(
-                    _OriginalColliderOffset.x, 
+                    _OriginalColliderOffset.x,
                     _OriginalColliderOffset.y + (_ActiveHeight - _OriginalColliderSize.y) / 2f
                 );
             }
         }
-        
+
         private void OnTriggerStay2D(Collider2D pCollider)
         {
             if (!_IsActive) return;

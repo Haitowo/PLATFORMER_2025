@@ -34,7 +34,6 @@ public class JumpButton : AButton, IPointerUpHandler, IPointerDownHandler
         }
         else if (!bCanGroundSmash) gameObject.SetActive(false);
 
-        Debug.Log(pIsGrounded);
     }
    
 
@@ -58,5 +57,10 @@ public class JumpButton : AButton, IPointerUpHandler, IPointerDownHandler
     private void OnDisable()
     {
         m_EventManager.onJumpScreenButtonPress?.Invoke(false);
+    }
+
+    private void OnDestroy()
+    {
+        m_EventManager.onGround -= OnGround;
     }
 }

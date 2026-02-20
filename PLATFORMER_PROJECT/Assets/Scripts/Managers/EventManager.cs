@@ -38,6 +38,8 @@ namespace Com.IsartDigital.RainbowRage.Manager
         public Action onPlayerStopCharging;
         public Action onPlayerBounce;
         public Action onLevelFinished;
+        public Action<float, float, float, Action> onTransitionCalled;
+        public Action onTransitionFinished;
 
         private void Awake()
         {
