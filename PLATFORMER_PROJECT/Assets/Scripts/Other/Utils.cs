@@ -39,6 +39,9 @@ namespace Com.IsartDigital.RainbowRage.Other
         //KEY
         public const string DATAMANAGER_KEY = "DataManager";
 
+        //MATERIAL - PROPERTIES
+        public const string CUTOFF_PROPERTY = "_CutOff";
+
         //HEADER
         public const string HEADER_BUTTON = "Buttons";
         public const string HEADER_PHYSICS = "Physics";

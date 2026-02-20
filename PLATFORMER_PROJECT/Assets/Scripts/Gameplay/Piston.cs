@@ -10,7 +10,7 @@ namespace Com.IsartDigital.RainbowRage.Environment
     public class Piston : MonoBehaviour
     {
         [Header("Movement Settings")]
-        [SerializeField] private float _TravelDistance = 3f;
+        [SerializeField] private Vector3 _TravelDistance;
 
         [SerializeField] private float _InitialDelayTime = 2f;
 
@@ -23,6 +23,7 @@ namespace Com.IsartDigital.RainbowRage.Environment
         [SerializeField] private ModularCamera _CameraToShake;
 
         [SerializeField] private bool _ShakeCameraOnSlam = true;
+        [SerializeField] private bool _KillPlayerOnSlam = true;
         [SerializeField] private float _CameraShakeAmplitude = 0.5f;
         [SerializeField] private float _CameraShakeDuration = 0.3f;
 
@@ -59,7 +60,7 @@ namespace Com.IsartDigital.RainbowRage.Environment
             }
 
             _TopPosition    = transform.position;
-            _BottomPosition = _TopPosition - new Vector3(0f, _TravelDistance, 0f);
+            _BottomPosition = _TopPosition - _TravelDistance;
             _TargetPosition = _TopPosition;
         }
 
@@ -101,10 +102,12 @@ namespace Com.IsartDigital.RainbowRage.Environment
 
                 case EPistonState.WaitingBottom:
                     _TargetPosition = _BottomPosition;
+                    if(_KillPlayerOnSlam) gameObject.layer = LayerMask.NameToLayer("KILLZONE");
                     _CameraToShake?.Shake(_CameraShakeAmplitude);
                     break;
 
                 case EPistonState.RisingUp:
+                    if(_KillPlayerOnSlam) gameObject.layer = LayerMask.NameToLayer("Ground");
                     _TargetPosition = _TopPosition;
                     break;
             }
@@ -194,7 +197,7 @@ namespace Com.IsartDigital.RainbowRage.Environment
         private void OnDrawGizmosSelected()
         {
             Vector3 lTop    = Application.isPlaying ? _TopPosition : transform.position;
-            Vector3 lBottom = lTop - new Vector3(0f, _TravelDistance, 0f);
+            Vector3 lBottom = lTop - _TravelDistance;
 
             Gizmos.color = Color.cyan;
             Gizmos.DrawLine(lTop, lBottom);

@@ -31,6 +31,9 @@ namespace Com.IsartDigital.RainbowRage.Manager
 
         private EventManager _EventManager;
 
+        private float _DurationTransition = 1f;
+        private const float CUTOFF_VALUE_MIN = -1;
+        private const float CUTOFF_VALUE_MAX = 2;
 
         private void Awake()
         {
@@ -135,6 +138,12 @@ namespace Com.IsartDigital.RainbowRage.Manager
 
         private void OnLoadLevelButtonPress(int pLevelNumber)
         {
+            _EventManager.onTransitionCalled?.Invoke(CUTOFF_VALUE_MAX, CUTOFF_VALUE_MIN, _DurationTransition, () => LoadLevel(pLevelNumber));
+        }
+
+        private void LoadLevel(int pLevelNumber)
+        {
+            _EventManager.onTransitionCalled?.Invoke(CUTOFF_VALUE_MIN, CUTOFF_VALUE_MAX, _DurationTransition, null);
             _FMODMusicMenu.SetActive(false);
             Instantiate(_Levels[pLevelNumber]);
             HideAllMenus();

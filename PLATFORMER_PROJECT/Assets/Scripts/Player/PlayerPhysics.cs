@@ -230,8 +230,8 @@ namespace Com.IsartDigital.RainbowRage.Controller
 
         public void CheckLayers(Vector2 pOrigin, Vector2 pDirection, LayerMask pLayer, bool pFromFall)
         {
-            Debug.Log("LayerMask value: " + pLayer.value);
-            Debug.Log("Bounce real layer index: " + LayerMask.NameToLayer("BOUNCE"));
+            // Debug.Log("LayerMask value: " + pLayer.value);
+            // Debug.Log("Bounce real layer index: " + LayerMask.NameToLayer("BOUNCE"));
 
             RaycastHit2D lHit = RaycastCheck(pOrigin, pDirection, pLayer);
             if (!lHit) return;

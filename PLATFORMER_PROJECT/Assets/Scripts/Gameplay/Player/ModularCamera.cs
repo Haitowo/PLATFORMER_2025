@@ -92,15 +92,52 @@ namespace Com.IsartDigital.RainbowRage.Gameplay.ModularCam
         public void LockCamera(Vector3 pPosition, float pZoom, object pRequester)
         {
             lockModule?.Lock(pPosition, pZoom, pRequester);
+
+            SetZoom(lockModule.LockedZoom);
         }
 
         public void UnlockCamera(object pRequester)
         {
             lockModule?.Unlock(pRequester);
-            SetZoom(IsCameraLocked ? lockModule.LockedZoom : _BaseZoom);
+            // SetZoom(IsCameraLocked ? lockModule.LockedZoom : _BaseZoom);
+        }
+
+        public void SetZoomOnly(float pZoom, object pRequester)
+        {
+            lockModule?.SetZoomOnly(pZoom, pRequester);
+            SetZoom(pZoom);
+        }
+
+        public void ClearZoomOnly(object pRequester)
+        {
+            lockModule?.ClearZoomOnly(pRequester);
+            // Restore zoom based on what's active
+            if (lockModule != null)
+            {
+                if (IsCameraLocked)
+                    SetZoom(lockModule.LockedZoom);
+                else if (lockModule.HasZoomOnly)
+                    SetZoom(lockModule.CurrentZoomOnly);
+                else
+                    SetZoom(_BaseZoom);
+            }
+        }
+
+        public float GetCurrentTargetZoom()
+        {
+            // Priority: locked zoom > zoom-only > base zoom
+            if (lockModule != null)
+            {
+                if (IsCameraLocked)
+                    return lockModule.LockedZoom;
+                else if (lockModule.HasZoomOnly)
+                    return lockModule.CurrentZoomOnly;
+            }
+            return _BaseZoom;
         }
 
         public bool IsCameraLocked => lockModule != null && lockModule.IsLocked;
+        public bool IsZoomLocked => lockModule != null && lockModule.HasZoomOnly;
 
         private void ActivateParticles() => _SpeedFX?.Play();
 

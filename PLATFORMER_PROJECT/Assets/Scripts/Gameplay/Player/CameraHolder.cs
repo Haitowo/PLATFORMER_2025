@@ -28,18 +28,22 @@ namespace Com.IsartDigital.RainbowRage.Gameplay.CameraHolder
         {
             if (!pCollision.CompareTag(Utils.PLAYER_TAG)) return;
 
-            if (lockCameraPosition) _Camera.LockCamera(lockPosition, zoom, this);
+            if (lockCameraPosition)
+                _Camera.LockCamera(lockPosition, zoom, this);
+            else
+                _Camera.SetZoomOnly(zoom, this); 
 
             _Camera.offsetModule._BaseY = cameraYOffset;
             _Camera.offsetModule._HorizontalOffset = cameraHorizontalOffset;
-            _Camera.SetZoom(zoom);
         }
 
         private void OnTriggerExit2D(Collider2D pCollision)
         {
             if (!pCollision.CompareTag(Utils.PLAYER_TAG)) return;
-            if (lockCameraPosition) _Camera.UnlockCamera(this);
-            else _Camera.SetZoom(_Camera._BaseZoom);
+            if (lockCameraPosition)
+                _Camera.UnlockCamera(this);
+            else
+                _Camera.ClearZoomOnly(this);
         }
     }
 }
