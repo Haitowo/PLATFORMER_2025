@@ -628,6 +628,10 @@ PrefabInstance:
     m_TransformParent: {fileID: 2364825786866207705}
     m_Modifications:
     - target: {fileID: 190102269702640940, guid: 0a309ab4e3868c540aa1265162a7fdb8, type: 3}
+      propertyPath: prewarm
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 190102269702640940, guid: 0a309ab4e3868c540aa1265162a7fdb8, type: 3}
       propertyPath: lengthInSec
       value: 1
       objectReference: {fileID: 0}
@@ -640,8 +644,12 @@ PrefabInstance:
       value: 5
       objectReference: {fileID: 0}
     - target: {fileID: 190102269702640940, guid: 0a309ab4e3868c540aa1265162a7fdb8, type: 3}
+      propertyPath: InitialModule.startSize.minScalar
+      value: 0.1
+      objectReference: {fileID: 0}
+    - target: {fileID: 190102269702640940, guid: 0a309ab4e3868c540aa1265162a7fdb8, type: 3}
       propertyPath: EmissionModule.rateOverTime.scalar
-      value: 50
+      value: 35
       objectReference: {fileID: 0}
     - target: {fileID: 349823085856269593, guid: 0a309ab4e3868c540aa1265162a7fdb8, type: 3}
       propertyPath: m_LocalPosition.x
