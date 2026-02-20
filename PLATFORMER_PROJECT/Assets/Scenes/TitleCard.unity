@@ -247,6 +247,7 @@ GameObject:
   m_Component:
   - component: {fileID: 267601902}
   - component: {fileID: 267601901}
+  - component: {fileID: 267601903}
   m_Layer: 0
   m_Name: UIManager
   m_TagString: Untagged
@@ -295,6 +296,20 @@ Transform:
   m_Children: []
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &267601903
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 267601900}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 110611d059ce23247b0a9293761b16d0, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  _TransitionMaterial: {fileID: 2100000, guid: 97073014757136845a02079f41cff372, type: 2}
+  _DurationTransition: 1
 --- !u!114 &543369385 stripped
 MonoBehaviour:
   m_CorrespondingSourceObject: {fileID: 1847178526344303337, guid: 54f553f3da1f5884abe1ed8691f6f6bf, type: 3}
@@ -555,7 +570,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   m_Material: {fileID: 2100000, guid: 97073014757136845a02079f41cff372, type: 2}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
-  m_RaycastTarget: 1
+  m_RaycastTarget: 0
   m_RaycastPadding: {x: 0, y: 0, z: 0, w: 0}
   m_Maskable: 1
   m_OnCullStateChanged:
