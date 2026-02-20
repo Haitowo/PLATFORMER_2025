@@ -607,6 +607,11 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: dd1f601f18da1df48bed3fdfc3d93e18, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+--- !u!198 &5298140001454265439 stripped
+ParticleSystem:
+  m_CorrespondingSourceObject: {fileID: 5532606812844619639, guid: 0459c4f88d3a2ca4ab530841590b490a, type: 3}
+  m_PrefabInstance: {fileID: 378586969967059752}
+  m_PrefabAsset: {fileID: 0}
 --- !u!1 &7071461493903463744 stripped
 GameObject:
   m_CorrespondingSourceObject: {fileID: 7450046787743807080, guid: 0459c4f88d3a2ca4ab530841590b490a, type: 3}
@@ -877,6 +882,18 @@ PrefabInstance:
     - target: {fileID: 316029570696574936, guid: 3c7ff0aa34883d246b216595e310284e, type: 3}
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 2504320947115635266, guid: 3c7ff0aa34883d246b216595e310284e, type: 3}
+      propertyPath: m_SortingLayer
+      value: -3
+      objectReference: {fileID: 0}
+    - target: {fileID: 2504320947115635266, guid: 3c7ff0aa34883d246b216595e310284e, type: 3}
+      propertyPath: m_SortingOrder
+      value: -1
+      objectReference: {fileID: 0}
+    - target: {fileID: 2504320947115635266, guid: 3c7ff0aa34883d246b216595e310284e, type: 3}
+      propertyPath: m_SortingLayerID
+      value: -895333283
       objectReference: {fileID: 0}
     - target: {fileID: 7091403436236622715, guid: 3c7ff0aa34883d246b216595e310284e, type: 3}
       propertyPath: m_Name
@@ -2429,11 +2446,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 8108267938883426356, guid: 0cf5b93d27e73134789dd6546d16171e, type: 3}
       propertyPath: m_Duration
-      value: 3.4
-      objectReference: {fileID: 0}
-    - target: {fileID: 8108267938883426356, guid: 0cf5b93d27e73134789dd6546d16171e, type: 3}
-      propertyPath: m_MaxSpeed
-      value: 10
+      value: 6.8
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
@@ -2853,11 +2866,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 8108267938883426356, guid: 0cf5b93d27e73134789dd6546d16171e, type: 3}
       propertyPath: m_Duration
-      value: 3.5796156
-      objectReference: {fileID: 0}
-    - target: {fileID: 8108267938883426356, guid: 0cf5b93d27e73134789dd6546d16171e, type: 3}
-      propertyPath: m_MaxSpeed
-      value: 12
+      value: 8.591078
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
@@ -3115,6 +3124,18 @@ PrefabInstance:
       propertyPath: _Target
       value: 
       objectReference: {fileID: 2706819858630338801}
+    - target: {fileID: 5630569193655514628, guid: 1899d19fc38e0074e9ff69279cb67039, type: 3}
+      propertyPath: _AllVFXToActivate.Array.size
+      value: 2
+      objectReference: {fileID: 0}
+    - target: {fileID: 5630569193655514628, guid: 1899d19fc38e0074e9ff69279cb67039, type: 3}
+      propertyPath: '_AllVFXToActivate.Array.data[0]'
+      value: 
+      objectReference: {fileID: 8116592400796948580}
+    - target: {fileID: 5630569193655514628, guid: 1899d19fc38e0074e9ff69279cb67039, type: 3}
+      propertyPath: '_AllVFXToActivate.Array.data[1]'
+      value: 
+      objectReference: {fileID: 5298140001454265439}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -3134,5 +3155,10 @@ MonoBehaviour:
 --- !u!4 &8045239094469036350 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: 1568754678289748603, guid: 1899d19fc38e0074e9ff69279cb67039, type: 3}
+  m_PrefabInstance: {fileID: 8818954367779003205}
+  m_PrefabAsset: {fileID: 0}
+--- !u!198 &8116592400796948580 stripped
+ParticleSystem:
+  m_CorrespondingSourceObject: {fileID: 774853938447631137, guid: 1899d19fc38e0074e9ff69279cb67039, type: 3}
   m_PrefabInstance: {fileID: 8818954367779003205}
   m_PrefabAsset: {fileID: 0}

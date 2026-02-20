@@ -166,7 +166,7 @@ namespace Com.IsartDigital.RainbowRage.Controller
 
         public void GroundSmash() => physics.velocity = Vector2.down * groundSmashStrength * Time.fixedDeltaTime;
 
-        public void DisableVFX() => _EventManager.onPlayerStopCharging?.Invoke();
+        public void DisableVFX() => _EventManager.onDisableParticles?.Invoke();
 
         public void Respawn(Vector3 pPosition) => physics.ForcePosition(pPosition);
     }
