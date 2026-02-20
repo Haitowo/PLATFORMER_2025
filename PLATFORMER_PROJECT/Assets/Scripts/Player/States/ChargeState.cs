@@ -35,7 +35,7 @@ namespace Com.IsartDigital.RainbowRage.Controller.State
             _Camera = Camera.main.GetComponent<ModularCamera>();
             if (!_Camera.IsCameraLocked)
             {
-                _Camera.SetZoom(_Camera._BaseZoom * ZOOM_FACTOR);
+                _Camera.SetZoom(_Camera.GetCurrentTargetZoom() * ZOOM_FACTOR);
             }
             base.OnEnter();
             m_Player.maxChargeSpeed = m_Player.baseChargeSpeed;
@@ -154,7 +154,7 @@ namespace Com.IsartDigital.RainbowRage.Controller.State
             m_Player.trailRenderer.emitting = false;
             if (!_Camera.IsCameraLocked)
             {
-                _Camera.SetZoom(_Camera._BaseZoom);
+                _Camera.SetZoom(_Camera.GetCurrentTargetZoom());
             }
         }
 
