@@ -28,14 +28,14 @@ namespace Com.IsartDigital.RainbowRage.Gameplay.ModularCam
         public float _BaseZoom = 8f;
 
         [Header(Utils.HEADER_EFFECTS)]
-        [SerializeField] private ParticleSystem _SpeedFX;
+        [SerializeField] private ParticleSystem[] _AllVFXToActivate;
 
         private EventManager _EventManager => EventManager.GetInstance();
 
         private void Start()
         {
-            _EventManager.onPlayerCharging += ActivateParticles;
-            _EventManager.onPlayerStopCharging += DisactivateParticles;
+            _EventManager.onActivateParticles += ActivateParticles;
+            _EventManager.onDisableParticles += DisactivateParticles;
             _TargetZoom = _BaseZoom;
         }
 
@@ -139,9 +139,17 @@ namespace Com.IsartDigital.RainbowRage.Gameplay.ModularCam
         public bool IsCameraLocked => lockModule != null && lockModule.IsLocked;
         public bool IsZoomLocked => lockModule != null && lockModule.HasZoomOnly;
 
-        private void ActivateParticles() => _SpeedFX?.Play();
+        private void ActivateParticles()
+        {
+            foreach (ParticleSystem lParticles in _AllVFXToActivate)
+                lParticles.Play();
+        }
 
-        private void DisactivateParticles() => _SpeedFX?.Stop();
+        private void DisactivateParticles()
+        {
+            foreach (ParticleSystem lParticles in _AllVFXToActivate)
+                lParticles.Stop();
+        }
     }
 
     public static class VectorExtension

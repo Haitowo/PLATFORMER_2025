@@ -51,7 +51,7 @@ namespace Com.IsartDigital.RainbowRage.Controller.State
 
             m_Animator.SetBool("IsFalling", false);
             m_Animator.SetBool("IsCharging", true);
-            Manager.EventManager.GetInstance().onPlayerCharging?.Invoke();
+            Manager.EventManager.GetInstance().onActivateParticles?.Invoke();
 
             RuntimeManager.PlayOneShot(m_Player.chargeSFX, m_Player.transform.position);
             m_Player.trailRenderer.emitting = true;
@@ -171,7 +171,7 @@ namespace Com.IsartDigital.RainbowRage.Controller.State
             _IsDecelerating = true;
             _DashTimer = 0f;
 
-            Manager.EventManager.GetInstance().onPlayerStopCharging?.Invoke();
+            Manager.EventManager.GetInstance().onDisableParticles?.Invoke();
         }
     }
 }
