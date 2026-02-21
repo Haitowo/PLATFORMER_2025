@@ -259,17 +259,15 @@ namespace Com.IsartDigital.RainbowRage.Controller
 
         private void Bounce()
         {
-            Debug.Log("test");
             if (!_PlayerController.stateMachine.CheckCurrentState(EState.Charge))
-            {
                 return;
-            }
-            else if (_PlayerController.stateMachine.CheckCurrentState(EState.Charge))
-            {
-                _PlayerController.currentChargeDirection = -_PlayerController.currentChargeDirection;
-                _PlayerController.TurnPlayer(!_PlayerController.IsFacingRight);
-                _PlayerController.maxChargeSpeed *= _PlayerController.bounceChargeFactor;
-            }
+
+            _PlayerController.currentChargeDirection = -_PlayerController.currentChargeDirection;
+            _PlayerController.TurnPlayer(!_PlayerController.IsFacingRight);
+            _PlayerController.maxChargeSpeed = Mathf.Min(
+                _PlayerController.maxChargeSpeed * _PlayerController.bounceChargeFactor,
+                35f // max speed cap, tune this value
+            );
         }
 
         private RaycastHit2D RaycastCheck(Vector2 pOrigin, Vector2 pDirection, LayerMask pLayer)
