@@ -1,4 +1,5 @@
 using Com.IsartDigital.RainbowRage.Controller.State;
+using Com.IsartDigital.RainbowRage.Gameplay.MovingPlatform;
 using Com.IsartDigital.RainbowRage.Manager;
 using Com.IsartDigital.RainbowRage.Other;
 using UnityEngine;
@@ -30,6 +31,8 @@ namespace Com.IsartDigital.RainbowRage.Controller
         private PlayerController _PlayerController;
         private EventManager _EventManager => EventManager.GetInstance();
         private HitStopManager _HitStopManager => HitStopManager.Instance;
+
+        private MovingPlatform _CurrentPlatform;
 
         private Vector3 _PreviousPosition, _CurrentPosition;
 
@@ -65,18 +68,24 @@ namespace Com.IsartDigital.RainbowRage.Controller
 
         private void FixedUpdate()
         {
-            _PreviousPosition = transform.position;
+            _PreviousPosition = _CurrentPosition;
+
+            // Inherit platform movement first
+            if (_CurrentPlatform != null)
+                transform.position += _CurrentPlatform.DeltaPosition;
 
             CheckCollisions();
             ApplyGravity(Time.fixedDeltaTime);
             Move(Time.fixedDeltaTime);
 
             _CurrentPosition = transform.position;
+            transform.position = _CurrentPosition;
         }
 
         private void Update()
         {
-            transform.position = Vector3.Lerp(_PreviousPosition, _CurrentPosition, (Time.time - Time.fixedTime) / Time.fixedDeltaTime);
+            float t = Mathf.Clamp01((Time.time - Time.fixedTime) / Time.fixedDeltaTime);
+            transform.position = Vector3.Lerp(_PreviousPosition, _CurrentPosition, t);
         }
 
         private void CheckCollisions()
@@ -94,14 +103,29 @@ namespace Com.IsartDigital.RainbowRage.Controller
 
         private void DetectGround(Bounds pBounds)
         {
-            Vector2 lLeftOrigin  = new Vector2(pBounds.min.x + _CollisionBoundsOffset, pBounds.min.y);
-            Vector2 lRightOrigin = new Vector2(pBounds.max.x - _CollisionBoundsOffset, pBounds.min.y);
+            Vector2 lLeftOrigin  = new Vector2(pBounds.min.x + 0.3f, pBounds.min.y);
+            Vector2 lRightOrigin = new Vector2(pBounds.max.x - 0.3f, pBounds.min.y);
 
             float lCastLength = _GroundCheckDistance + 0.1f;
+
+            Debug.DrawRay(lLeftOrigin,  Vector2.down * lCastLength, Color.red);
+            Debug.DrawRay(lRightOrigin, Vector2.down * lCastLength, Color.blue);
+
+            if (velocity.y > 0f)
+            {
+                IsGrounded = false;
+                IsOnSlope  = false;
+                SlopeNormal = Vector2.up;
+                _EventManager.onGround?.Invoke(false);
+                return;
+            }
+
             RaycastHit2D lLeftHit  = Physics2D.Raycast(lLeftOrigin,  Vector2.down, lCastLength, _GroundLayer);
             RaycastHit2D lRightHit = Physics2D.Raycast(lRightOrigin, Vector2.down, lCastLength, _GroundLayer);
 
             IsGrounded = lLeftHit.collider != null || lRightHit.collider != null;
+
+            
             _EventManager.onGround?.Invoke(IsGrounded);
 
             UpdateSlopeInfo(lLeftHit, lRightHit);
@@ -112,12 +136,28 @@ namespace Com.IsartDigital.RainbowRage.Controller
 
             if (lBestHit.collider != null && velocity.y <= 0f)
             {
+                Debug.Log($"BestHit normal={lBestHit.normal} distance={lBestHit.distance} collider={lBestHit.collider.name}");
+
+
+                // Ignore hits whose normal isn't pointing upward (i.e. wall side hits)
+                if (lBestHit.normal.y < 0.7f) return;  // <-- ADD THIS
+
                 float lPenetration = _GroundCheckDistance - lBestHit.distance;
                 if (lPenetration > 0f)
                 {
                     transform.position += (Vector3)(SlopeNormal * lPenetration);
                     velocity.y = Mathf.Max(0f, velocity.y);
                 }
+            }
+
+            if (IsGrounded)
+            {
+                RaycastHit2D lPlatformHit = lLeftHit.collider != null ? lLeftHit : lRightHit;
+                _CurrentPlatform = lPlatformHit.collider?.GetComponent<MovingPlatform>();
+            }
+            else
+            {
+                _CurrentPlatform = null;
             }
 
             if (!IsGrounded) return;
@@ -168,7 +208,7 @@ namespace Com.IsartDigital.RainbowRage.Controller
         private bool DetectWall(Bounds pBounds, Vector2 pDirection)
         {
             if (!((pDirection == Vector2.left  && velocity.x < 0)
-               || (pDirection == Vector2.right && velocity.x > 0))) return false;
+            || (pDirection == Vector2.right && velocity.x > 0))) return false;
 
             float lHeight = pBounds.size.y;
             float lCenter = (lHeight / 2) + pBounds.min.y;
@@ -177,7 +217,11 @@ namespace Com.IsartDigital.RainbowRage.Controller
             Vector2 lCheckSize   = new Vector2(0.1f, lHeight);
             Vector2 lCheckCenter = new Vector2(lEdge, lCenter);
 
-            return Physics2D.OverlapBox(lCheckCenter, lCheckSize, 0f, _GroundLayer) != null;
+            bool hit = Physics2D.OverlapBox(lCheckCenter, lCheckSize, 0f, _GroundLayer) != null;
+            
+            // Debug.Log($"DetectWall {pDirection} | center={lCheckCenter} size={lCheckSize} | hit={hit} | velocity.x={velocity.x}");
+            
+            return hit;
         }
 
         private void ApplyGravity(float pDeltaTime)
@@ -194,6 +238,9 @@ namespace Com.IsartDigital.RainbowRage.Controller
 
         private void Move(float pDeltaTime)
         {
+            // Debug.Log($"Moving with velocity={velocity}");
+
+
             if (IsGrounded && IsOnSlope && velocity.x != 0f && velocity.y <= 0f)
             {
                 Vector2 lSlopeTangent = new Vector2(SlopeNormal.y, -SlopeNormal.x);
