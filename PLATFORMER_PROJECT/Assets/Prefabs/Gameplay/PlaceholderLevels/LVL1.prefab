@@ -1864,6 +1864,11 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: dd1f601f18da1df48bed3fdfc3d93e18, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+--- !u!198 &5298140001454265439 stripped
+ParticleSystem:
+  m_CorrespondingSourceObject: {fileID: 5532606812844619639, guid: 0459c4f88d3a2ca4ab530841590b490a, type: 3}
+  m_PrefabInstance: {fileID: 378586969967059752}
+  m_PrefabAsset: {fileID: 0}
 --- !u!1 &7071461493903463744 stripped
 GameObject:
   m_CorrespondingSourceObject: {fileID: 7450046787743807080, guid: 0459c4f88d3a2ca4ab530841590b490a, type: 3}
@@ -2286,6 +2291,10 @@ PrefabInstance:
     - target: {fileID: 316029570696574936, guid: fd23c2c57ce1f494db6f9dd5fba5d1da, type: 3}
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 2555413264734782255, guid: fd23c2c57ce1f494db6f9dd5fba5d1da, type: 3}
+      propertyPath: m_SortingLayer
+      value: -5
       objectReference: {fileID: 0}
     - target: {fileID: 7091403436236622715, guid: fd23c2c57ce1f494db6f9dd5fba5d1da, type: 3}
       propertyPath: m_Name
@@ -4470,6 +4479,10 @@ PrefabInstance:
       propertyPath: _Target
       value: 
       objectReference: {fileID: 2706819858630338801}
+    - target: {fileID: 5630569193655514628, guid: 1899d19fc38e0074e9ff69279cb67039, type: 3}
+      propertyPath: '_AllVFXToActivate.Array.data[1]'
+      value: 
+      objectReference: {fileID: 5298140001454265439}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
