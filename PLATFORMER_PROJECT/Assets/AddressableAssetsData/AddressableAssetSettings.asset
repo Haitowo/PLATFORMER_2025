@@ -15,7 +15,7 @@ MonoBehaviour:
   m_DefaultGroup: 14d892106b569a5489afda1cba1997d4
   m_currentHash:
     serializedVersion: 2
-    Hash: 00000000000000000000000000000000
+    Hash: 634239a38dd6d8c9f926b1e9fd912ab7
   m_OptimizeCatalogSize: 0
   m_BuildRemoteCatalog: 0
   m_CatalogRequestsTimeout: 0
@@ -24,11 +24,11 @@ MonoBehaviour:
   m_InternalBundleIdMode: 1
   m_AssetLoadMode: 0
   m_BundledAssetProviderType:
-    m_AssemblyName: 
-    m_ClassName: 
+    m_AssemblyName: Unity.ResourceManager, Version=0.0.0.0, Culture=neutral, PublicKeyToken=null
+    m_ClassName: UnityEngine.ResourceManagement.ResourceProviders.BundledAssetProvider
   m_AssetBundleProviderType:
-    m_AssemblyName: 
-    m_ClassName: 
+    m_AssemblyName: Unity.ResourceManager, Version=0.0.0.0, Culture=neutral, PublicKeyToken=null
+    m_ClassName: UnityEngine.ResourceManagement.ResourceProviders.AssetBundleProvider
   m_IgnoreUnsupportedFilesInBuild: 0
   m_UniqueBundleIds: 0
   m_EnableJsonCatalog: 0
@@ -62,6 +62,7 @@ MonoBehaviour:
   m_GroupAssets:
   - {fileID: 11400000, guid: a443585ff0dd20240897b93b7097629b, type: 2}
   - {fileID: 11400000, guid: 348de6f655050634a8ae4f24f08e9d2e, type: 2}
+  - {fileID: 11400000, guid: 5e5e1bd09aab84d488a094823ff94028, type: 2}
   - {fileID: 11400000, guid: e8d8891060b39e54eacdc3fe2d193f61, type: 2}
   - {fileID: 11400000, guid: fe66655f196535241815ca91625ffdf0, type: 2}
   m_BuildSettings:
@@ -105,6 +106,8 @@ MonoBehaviour:
     - default
     - Locale
     - Locale-en
+    - Locale-fr
+    - Preload
   m_SchemaTemplates: []
   m_GroupTemplateObjects:
   - {fileID: 11400000, guid: 3701c95a76c037448805caafda9a4dac, type: 2}
