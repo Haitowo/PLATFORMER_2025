@@ -15,10 +15,10 @@ MonoBehaviour:
   Path: FMOD/Build/Desktop/MASTER.bank
   Name: MASTER
   StudioPath: bank:/MASTER
-  lastModified: 639073263668755747
+  lastModified: 639073658520276828
   FileSizes:
   - Name: Desktop
-    Value: 15856
+    Value: 3196
   Exists: 1
 --- !u!114 &-9125000201811796549
 MonoBehaviour:
@@ -47,7 +47,7 @@ MonoBehaviour:
   MinDistance: 1
   MaxDistance: 20
   Length: 0
---- !u!114 &-8652671963598199980
+--- !u!114 &-8476502889963961969
 MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
@@ -56,24 +56,45 @@ MonoBehaviour:
   m_GameObject: {fileID: 0}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: ceb653cd98e289a4e8697a1af55201f2, type: 3}
-  m_Name: snapshot:/Pause
+  m_Script: {fileID: 11500000, guid: fecb8ef7f94ca804a8ab72049b86782e, type: 3}
+  m_Name: parameter:/HIGH CUT
   m_EditorClassIdentifier: 
-  Path: snapshot:/Pause
-  Guid:
-    Data1: -486169448
-    Data2: 1176316696
-    Data3: -1368499021
-    Data4: -693149788
-  Banks:
-  - {fileID: -9133821182397855547}
-  IsStream: 0
-  Is3D: 0
-  IsOneShot: 0
-  Parameters: []
-  MinDistance: 0
-  MaxDistance: 0
-  Length: 0
+  Name: HIGH CUT
+  StudioPath: parameter:/Music/HIGH CUT
+  Min: 0
+  Max: 1
+  Default: 0
+  ID:
+    data1: 3029345308
+    data2: 1893695972
+  Type: 1
+  IsGlobal: 1
+  Labels: []
+  Exists: 1
+--- !u!114 &-7075591051226399735
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: fecb8ef7f94ca804a8ab72049b86782e, type: 3}
+  m_Name: parameter:/MUSIC_LVL_2/NEXT LVL
+  m_EditorClassIdentifier: 
+  Name: NEXT LVL
+  StudioPath: 
+  Min: 0
+  Max: 2
+  Default: 0
+  ID:
+    data1: 367577525
+    data2: 3979445639
+  Type: 1
+  IsGlobal: 0
+  Labels: []
+  Exists: 1
 --- !u!114 &-7040901953692307821
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -101,6 +122,54 @@ MonoBehaviour:
   MinDistance: 1
   MaxDistance: 20
   Length: 0
+--- !u!114 &-5323844979953394839
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: fecb8ef7f94ca804a8ab72049b86782e, type: 3}
+  m_Name: parameter:/MUSIC_LVL_1/IDLE
+  m_EditorClassIdentifier: 
+  Name: IDLE
+  StudioPath: 
+  Min: 0
+  Max: 1
+  Default: 0
+  ID:
+    data1: 777014191
+    data2: 3063787210
+  Type: 0
+  IsGlobal: 0
+  Labels: []
+  Exists: 1
+--- !u!114 &-5029085907125766880
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: fecb8ef7f94ca804a8ab72049b86782e, type: 3}
+  m_Name: parameter:/MUSIC_MENU/NEXT LVL
+  m_EditorClassIdentifier: 
+  Name: NEXT LVL
+  StudioPath: 
+  Min: 0
+  Max: 2
+  Default: 0
+  ID:
+    data1: 367577525
+    data2: 3979445639
+  Type: 1
+  IsGlobal: 0
+  Labels: []
+  Exists: 1
 --- !u!114 &-3745369541607147983
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -124,10 +193,39 @@ MonoBehaviour:
   IsStream: 1
   Is3D: 0
   IsOneShot: 0
-  Parameters: []
+  Parameters:
+  - {fileID: 2316341702723047137}
+  - {fileID: -5323844979953394839}
   MinDistance: 1
   MaxDistance: 20
-  Length: 90461
+  Length: 96000
+--- !u!114 &-3321488157458844445
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ceb653cd98e289a4e8697a1af55201f2, type: 3}
+  m_Name: snapshot:/HIGH CUT
+  m_EditorClassIdentifier: 
+  Path: snapshot:/HIGH CUT
+  Guid:
+    Data1: -1980025364
+    Data2: 1298231192
+    Data3: -961172810
+    Data4: -2099839938
+  Banks:
+  - {fileID: -9133821182397855547}
+  IsStream: 0
+  Is3D: 0
+  IsOneShot: 0
+  Parameters: []
+  MinDistance: 0
+  MaxDistance: 0
+  Length: 0
 --- !u!114 &-3221244918850210666
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -151,37 +249,11 @@ MonoBehaviour:
   IsStream: 1
   Is3D: 0
   IsOneShot: 0
-  Parameters: []
+  Parameters:
+  - {fileID: -5029085907125766880}
   MinDistance: 1
   MaxDistance: 20
-  Length: 88888
---- !u!114 &-2658323170806163968
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 0}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: ceb653cd98e289a4e8697a1af55201f2, type: 3}
-  m_Name: snapshot:/Reverb/Cave Reverb
-  m_EditorClassIdentifier: 
-  Path: snapshot:/Reverb/Cave Reverb
-  Guid:
-    Data1: -1231688000
-    Data2: 1196818040
-    Data3: -1869216072
-    Data4: 201092544
-  Banks:
-  - {fileID: -9133821182397855547}
-  IsStream: 0
-  Is3D: 0
-  IsOneShot: 0
-  Parameters: []
-  MinDistance: 0
-  MaxDistance: 0
-  Length: 0
+  Length: 97777
 --- !u!114 &-2233956543646142806
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -256,13 +328,15 @@ MonoBehaviour:
     Data4: 1607421088
   Banks:
   - {fileID: 3187207218429121709}
-  IsStream: 0
+  IsStream: 1
   Is3D: 0
   IsOneShot: 0
-  Parameters: []
+  Parameters:
+  - {fileID: -283225777356874043}
+  - {fileID: -7075591051226399735}
   MinDistance: 1
   MaxDistance: 20
-  Length: 79058
+  Length: 85333
 --- !u!114 &-636729706919587766
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -278,10 +352,34 @@ MonoBehaviour:
   Path: FMOD/Build/Desktop/Master.strings.bank
   Name: Master.strings
   StudioPath: bank:/Master.strings
-  lastModified: 639073263668765856
+  lastModified: 639073658520286839
   FileSizes:
   - Name: Desktop
-    Value: 2326
+    Value: 1672
+  Exists: 1
+--- !u!114 &-283225777356874043
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: fecb8ef7f94ca804a8ab72049b86782e, type: 3}
+  m_Name: parameter:/MUSIC_LVL_2/IDLE
+  m_EditorClassIdentifier: 
+  Name: IDLE
+  StudioPath: 
+  Min: 0
+  Max: 1
+  Default: 0
+  ID:
+    data1: 777014191
+    data2: 3063787210
+  Type: 0
+  IsGlobal: 0
+  Labels: []
   Exists: 1
 --- !u!114 &11400000
 MonoBehaviour:
@@ -301,16 +399,9 @@ MonoBehaviour:
   - {fileID: 3187207218429121709}
   - {fileID: 4600627846083348435}
   EditorEvents:
-  - {fileID: 4999373130405001096}
-  - {fileID: 7602337530122082880}
-  - {fileID: 7235814616624625081}
-  - {fileID: -8652671963598199980}
-  - {fileID: -2658323170806163968}
   - {fileID: -805970059695567365}
   - {fileID: -3221244918850210666}
-  - {fileID: 7262293627348564681}
   - {fileID: -3745369541607147983}
-  - {fileID: 2397639707328534545}
   - {fileID: 7668598284608232407}
   - {fileID: 2975733181796748970}
   - {fileID: 2521001968780985618}
@@ -320,52 +411,42 @@ MonoBehaviour:
   - {fileID: -7040901953692307821}
   - {fileID: -9125000201811796549}
   - {fileID: 6849727670851944513}
-  EditorParameters: []
+  - {fileID: -3321488157458844445}
+  EditorParameters:
+  - {fileID: -8476502889963961969}
   MasterBanks: []
   StringsBanks:
   - {fileID: -636729706919587766}
   cacheVersion: 131857
-  cacheTime: 639073263668905916
+  cacheTime: 639073658520549562
   SerializableEventsDict:
-  - key: snapshot:/Slow-Motion
-    index: 0
-  - key: snapshot:/Health Low
-    index: 1
-  - key: snapshot:/Reverb/Sewer Reverb
-    index: 2
-  - key: snapshot:/Pause
-    index: 3
-  - key: snapshot:/Reverb/Cave Reverb
-    index: 4
   - key: event:/MUSIC/MUSIC_LVL_2
-    index: 5
+    index: 0
   - key: event:/MUSIC/MUSIC_MENU
-    index: 6
-  - key: event:/MUSIC/MUSIC_LVL_1_VAR
-    index: 7
+    index: 1
   - key: event:/MUSIC/MUSIC_LVL_1
-    index: 8
-  - key: event:/MUSIC/MUSIC_LVL_2_VAR
-    index: 9
+    index: 2
   - key: event:/SFX/CHARGING_SF_SOUND
-    index: 10
+    index: 3
   - key: event:/SFX/COLLECTIBLE_SOUND
-    index: 11
+    index: 4
   - key: event:/SFX/PLAYER_WALKING
-    index: 12
+    index: 5
   - key: event:/SFX/UI_CLICK_SOUND
-    index: 13
+    index: 6
   - key: event:/SFX/PLAYER_DROP_ON_FLOOR
-    index: 14
+    index: 7
   - key: event:/SFX/PLAYER_JUMP
-    index: 15
+    index: 8
   - key: event:/SFX/UI_START_LEVEL_CLICK
-    index: 16
+    index: 9
   - key: event:/SFX/UI_CHANGING_SOUND_VOLUME
-    index: 17
+    index: 10
   - key: event:/SFX/GROUND_SF_SOUND
-    index: 18
---- !u!114 &2397639707328534545
+    index: 11
+  - key: snapshot:/HIGH CUT
+    index: 12
+--- !u!114 &2316341702723047137
 MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
@@ -374,24 +455,21 @@ MonoBehaviour:
   m_GameObject: {fileID: 0}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: ceb653cd98e289a4e8697a1af55201f2, type: 3}
-  m_Name: event:/MUSIC/MUSIC_LVL_2_VAR
+  m_Script: {fileID: 11500000, guid: fecb8ef7f94ca804a8ab72049b86782e, type: 3}
+  m_Name: parameter:/MUSIC_LVL_1/NEXT LVL
   m_EditorClassIdentifier: 
-  Path: event:/MUSIC/MUSIC_LVL_2_VAR
-  Guid:
-    Data1: -1396647235
-    Data2: 1088537490
-    Data3: 920544400
-    Data4: -216265122
-  Banks:
-  - {fileID: 3187207218429121709}
-  IsStream: 0
-  Is3D: 0
-  IsOneShot: 1
-  Parameters: []
-  MinDistance: 1
-  MaxDistance: 20
-  Length: 0
+  Name: NEXT LVL
+  StudioPath: 
+  Min: 0
+  Max: 2
+  Default: 0
+  ID:
+    data1: 367577525
+    data2: 3979445639
+  Type: 1
+  IsGlobal: 0
+  Labels: []
+  Exists: 1
 --- !u!114 &2521001968780985618
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -488,10 +566,10 @@ MonoBehaviour:
   Path: FMOD/Build/Desktop/Music.bank
   Name: Music
   StudioPath: bank:/Music
-  lastModified: 639073263668885827
+  lastModified: 639073658520519562
   FileSizes:
   - Name: Desktop
-    Value: 2490368
+    Value: 5889024
   Exists: 1
 --- !u!114 &4600627846083348435
 MonoBehaviour:
@@ -508,38 +586,11 @@ MonoBehaviour:
   Path: FMOD/Build/Desktop/SFX.bank
   Name: SFX
   StudioPath: bank:/SFX
-  lastModified: 639073263668905916
+  lastModified: 639073658520549562
   FileSizes:
   - Name: Desktop
-    Value: 186272
+    Value: 186304
   Exists: 1
---- !u!114 &4999373130405001096
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 0}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: ceb653cd98e289a4e8697a1af55201f2, type: 3}
-  m_Name: snapshot:/Slow-Motion
-  m_EditorClassIdentifier: 
-  Path: snapshot:/Slow-Motion
-  Guid:
-    Data1: 1854770441
-    Data2: 1221530336
-    Data3: -856088394
-    Data4: -1552366533
-  Banks:
-  - {fileID: -9133821182397855547}
-  IsStream: 0
-  Is3D: 0
-  IsOneShot: 0
-  Parameters: []
-  MinDistance: 0
-  MaxDistance: 0
-  Length: 0
 --- !u!114 &6849727670851944513
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -566,87 +617,6 @@ MonoBehaviour:
   Parameters: []
   MinDistance: 1
   MaxDistance: 20
-  Length: 0
---- !u!114 &7235814616624625081
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 0}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: ceb653cd98e289a4e8697a1af55201f2, type: 3}
-  m_Name: snapshot:/Reverb/Sewer Reverb
-  m_EditorClassIdentifier: 
-  Path: snapshot:/Reverb/Sewer Reverb
-  Guid:
-    Data1: -1056447858
-    Data2: 1286244155
-    Data3: -26701164
-    Data4: 1208754546
-  Banks:
-  - {fileID: -9133821182397855547}
-  IsStream: 0
-  Is3D: 0
-  IsOneShot: 0
-  Parameters: []
-  MinDistance: 0
-  MaxDistance: 0
-  Length: 0
---- !u!114 &7262293627348564681
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 0}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: ceb653cd98e289a4e8697a1af55201f2, type: 3}
-  m_Name: event:/MUSIC/MUSIC_LVL_1_VAR
-  m_EditorClassIdentifier: 
-  Path: event:/MUSIC/MUSIC_LVL_1_VAR
-  Guid:
-    Data1: 273878310
-    Data2: 1234231351
-    Data3: 285320894
-    Data4: -418274124
-  Banks:
-  - {fileID: 3187207218429121709}
-  IsStream: 0
-  Is3D: 0
-  IsOneShot: 1
-  Parameters: []
-  MinDistance: 1
-  MaxDistance: 20
-  Length: 0
---- !u!114 &7602337530122082880
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 0}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: ceb653cd98e289a4e8697a1af55201f2, type: 3}
-  m_Name: snapshot:/Health Low
-  m_EditorClassIdentifier: 
-  Path: snapshot:/Health Low
-  Guid:
-    Data1: -2014691020
-    Data2: 1318977521
-    Data3: 1244236687
-    Data4: 595743019
-  Banks:
-  - {fileID: -9133821182397855547}
-  IsStream: 0
-  Is3D: 0
-  IsOneShot: 0
-  Parameters: []
-  MinDistance: 0
-  MaxDistance: 0
   Length: 0
 --- !u!114 &7668598284608232407
 MonoBehaviour:
