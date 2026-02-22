@@ -15,6 +15,7 @@ namespace Com.IsartDigital.RainbowRage.Manager
     {
         // ----------------~~~~~~~~~~~~~~~~~~~==========================# // VARIABLES
         [SerializeField] private EventReference[] _LevelMusics;
+        [SerializeField] private EventReference[] _Snapshots;
 
         private const float MAX_SOUND_VALUE = 1f;
         private const float MIN_SOUND_VALUE = 0f;
@@ -24,7 +25,8 @@ namespace Com.IsartDigital.RainbowRage.Manager
 
         private EventInstance _MusicInstance;
 
-        private Dictionary<int, EventReference> _MusicByLevel;
+        private Dictionary<int, EventReference> _MusicByLevel = new();
+        private Dictionary<string, EventInstance> _ActiveSnapshots = new();
 
         public static SoundManager Instance { get; private set; }
 
@@ -50,8 +52,6 @@ namespace Com.IsartDigital.RainbowRage.Manager
 
         private void SetupMusicLevels()
         {
-            _MusicByLevel = new Dictionary<int, EventReference>();
-
             for (int i = 0; i < _LevelMusics.Length; i++)
                 _MusicByLevel.Add(i, _LevelMusics[i]);
         }
@@ -68,6 +68,27 @@ namespace Com.IsartDigital.RainbowRage.Manager
         {
             if (_MusicByLevel.TryGetValue(pLevelIndex, out var lMusic))
                 PlayMusic(lMusic);
+        }
+
+        public void PlaySnapshot(EventReference pSnapshot)
+        {
+            if (_ActiveSnapshots.ContainsKey(pSnapshot.Path))
+                return;
+
+            EventInstance lInstance = RuntimeManager.CreateInstance(pSnapshot);
+            lInstance.start();
+
+            _ActiveSnapshots.Add(pSnapshot.Path, lInstance);
+        }
+
+        public void StopSnapshot(EventReference pSnapshot)
+        {
+            if (_ActiveSnapshots.TryGetValue(pSnapshot.Path, out EventInstance lInstance))
+            {
+                lInstance.stop(STOP_MODE.ALLOWFADEOUT);
+                lInstance.release();
+                _ActiveSnapshots.Remove(pSnapshot.Path);
+            }
         }
 
         public void StopMusic()

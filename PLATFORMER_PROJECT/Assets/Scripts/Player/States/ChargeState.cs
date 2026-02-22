@@ -53,7 +53,7 @@ namespace Com.IsartDigital.RainbowRage.Controller.State
             m_Animator.SetBool("IsCharging", true);
             Manager.EventManager.GetInstance().onActivateParticles?.Invoke();
 
-            RuntimeManager.PlayOneShot(m_Player.chargeSFX, m_Player.transform.position);
+            SoundManager.Instance.PlaySound(m_Player.chargeSFX, m_Player.transform.position);
             m_Player.trailRenderer.emitting = true;
         }
 
@@ -71,7 +71,7 @@ namespace Com.IsartDigital.RainbowRage.Controller.State
             {
                 m_Player._JumpBufferTimer = 0f;
                 m_Player._CoyoteTimer = 0f;
-                RuntimeManager.PlayOneShot(m_Player.jumpSFX, m_Player.transform.position);
+                SoundManager.Instance.PlaySound(m_Player.jumpSFX, m_Player.transform.position);
                 m_Player.physics.velocity.y = m_Player.jumpForce;
                 m_Player.physics.currentGravity = m_Player.physics.JumpGravityStrength;
             }
