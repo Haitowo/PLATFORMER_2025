@@ -189,15 +189,28 @@ TextureImporter:
     ignorePlatformSupport: 0
     androidETC2FallbackOverride: 0
     forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Android
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
   spriteSheet:
     serializedVersion: 2
     sprites:
     - serializedVersion: 2
-      name: SPR_Platforms_0
+      name: SPR_Platforms_Top_Left_2
       rect:
         serializedVersion: 2
         x: 127
-        y: 2510
+        y: 2513
         width: 726
         height: 739
       alignment: 0
@@ -215,11 +228,11 @@ TextureImporter:
       edges: []
       weights: []
     - serializedVersion: 2
-      name: SPR_Platforms_3
+      name: SPR_Platforms_Top_Right_2
       rect:
         serializedVersion: 2
         x: 1690
-        y: 2510
+        y: 2513
         width: 736
         height: 737
       alignment: 0
@@ -237,11 +250,11 @@ TextureImporter:
       edges: []
       weights: []
     - serializedVersion: 2
-      name: SPR_Platforms_4
+      name: SPR_Platforms_Top_Middle_2
       rect:
         serializedVersion: 2
         x: 887
-        y: 2509
+        y: 2512
         width: 764
         height: 726
       alignment: 0
@@ -259,7 +272,7 @@ TextureImporter:
       edges: []
       weights: []
     - serializedVersion: 2
-      name: SPR_Platforms_5
+      name: SPR_Platforms_Fly_2
       rect:
         serializedVersion: 2
         x: 2439
@@ -281,13 +294,13 @@ TextureImporter:
       edges: []
       weights: []
     - serializedVersion: 2
-      name: SPR_Platforms_6
+      name: SPR_Platforms_Bounce
       rect:
         serializedVersion: 2
-        x: 3811
-        y: 2762
+        x: 3807
+        y: 2930
         width: 1116
-        height: 235
+        height: 219
       alignment: 0
       pivot: {x: 0.5, y: 0.5}
       border: {x: 313, y: 0, z: 369, w: 0}
@@ -303,11 +316,11 @@ TextureImporter:
       edges: []
       weights: []
     - serializedVersion: 2
-      name: SPR_Platforms_7
+      name: SPR_Platforms_Fly_1
       rect:
         serializedVersion: 2
         x: 2441
-        y: 2660
+        y: 2663
         width: 1290
         height: 197
       alignment: 0
@@ -325,11 +338,11 @@ TextureImporter:
       edges: []
       weights: []
     - serializedVersion: 2
-      name: SPR_Platforms_10
+      name: SPR_Platforms_Top_Right_1
       rect:
         serializedVersion: 2
         x: 1691
-        y: 1676
+        y: 1682
         width: 739
         height: 737
       alignment: 0
@@ -347,11 +360,11 @@ TextureImporter:
       edges: []
       weights: []
     - serializedVersion: 2
-      name: SPR_Platforms_11
+      name: SPR_Platforms_Top_Left_1
       rect:
         serializedVersion: 2
         x: 128
-        y: 1675
+        y: 1678
         width: 726
         height: 735
       alignment: 0
@@ -369,7 +382,7 @@ TextureImporter:
       edges: []
       weights: []
     - serializedVersion: 2
-      name: SPR_Platforms_12
+      name: SPR_Platforms_Top_Middle_1
       rect:
         serializedVersion: 2
         x: 888
@@ -391,7 +404,7 @@ TextureImporter:
       edges: []
       weights: []
     - serializedVersion: 2
-      name: SPR_Platforms_14
+      name: SPR_Platforms_InnerCorner_Left_2
       rect:
         serializedVersion: 2
         x: 2579
@@ -413,7 +426,7 @@ TextureImporter:
       edges: []
       weights: []
     - serializedVersion: 2
-      name: SPR_Platforms_15
+      name: SPR_Platforms_InnerCorner_Right_2
       rect:
         serializedVersion: 2
         x: 3410
@@ -435,7 +448,7 @@ TextureImporter:
       edges: []
       weights: []
     - serializedVersion: 2
-      name: SPR_Platforms_16
+      name: SPR_Platforms_OutCorner_Right
       rect:
         serializedVersion: 2
         x: 4227
@@ -457,7 +470,7 @@ TextureImporter:
       edges: []
       weights: []
     - serializedVersion: 2
-      name: SPR_Platforms_18
+      name: SPR_Platforms_Left
       rect:
         serializedVersion: 2
         x: 89
@@ -479,7 +492,7 @@ TextureImporter:
       edges: []
       weights: []
     - serializedVersion: 2
-      name: SPR_Platforms_19
+      name: SPR_Platforms_Tile
       rect:
         serializedVersion: 2
         x: 887
@@ -501,7 +514,7 @@ TextureImporter:
       edges: []
       weights: []
     - serializedVersion: 2
-      name: SPR_Platforms_20
+      name: SPR_Platforms_Right
       rect:
         serializedVersion: 2
         x: 1693
@@ -523,7 +536,7 @@ TextureImporter:
       edges: []
       weights: []
     - serializedVersion: 2
-      name: SPR_Platforms_21
+      name: SPR_Platforms_InnerCorner_Left_1
       rect:
         serializedVersion: 2
         x: 2581
@@ -545,7 +558,7 @@ TextureImporter:
       edges: []
       weights: []
     - serializedVersion: 2
-      name: SPR_Platforms_22
+      name: SPR_Platforms_InnerCorner_Right_1
       rect:
         serializedVersion: 2
         x: 3409
@@ -567,7 +580,7 @@ TextureImporter:
       edges: []
       weights: []
     - serializedVersion: 2
-      name: SPR_Platforms_23
+      name: SPR_Platforms_OutCorner_Left
       rect:
         serializedVersion: 2
         x: 4225
@@ -589,7 +602,7 @@ TextureImporter:
       edges: []
       weights: []
     - serializedVersion: 2
-      name: SPR_Platforms_24
+      name: SPR_Platforms_Bot_Left
       rect:
         serializedVersion: 2
         x: 157
@@ -611,7 +624,7 @@ TextureImporter:
       edges: []
       weights: []
     - serializedVersion: 2
-      name: SPR_Platforms_25
+      name: SPR_Platforms_Bot_Middle
       rect:
         serializedVersion: 2
         x: 888
@@ -633,11 +646,11 @@ TextureImporter:
       edges: []
       weights: []
     - serializedVersion: 2
-      name: SPR_Platforms_26
+      name: SPR_Platforms_Bot_Right
       rect:
         serializedVersion: 2
         x: 1692
-        y: 74
+        y: 77
         width: 702
         height: 699
       alignment: 0
@@ -655,7 +668,7 @@ TextureImporter:
       edges: []
       weights: []
     - serializedVersion: 2
-      name: SPR_Platforms_28
+      name: SPR_Platforms_MilleFeuille_Left
       rect:
         serializedVersion: 2
         x: 2579
@@ -677,7 +690,7 @@ TextureImporter:
       edges: []
       weights: []
     - serializedVersion: 2
-      name: SPR_Platforms_29
+      name: SPR_Platforms_MilleFeuille_Middle
       rect:
         serializedVersion: 2
         x: 3379
@@ -699,7 +712,7 @@ TextureImporter:
       edges: []
       weights: []
     - serializedVersion: 2
-      name: SPR_Platforms_30
+      name: SPR_Platforms_MilleFeuille_Right
       rect:
         serializedVersion: 2
         x: 4182
@@ -720,6 +733,50 @@ TextureImporter:
       indices: 
       edges: []
       weights: []
+    - serializedVersion: 2
+      name: SPR_Platforms_Movable_1
+      rect:
+        serializedVersion: 2
+        x: 3804
+        y: 2747
+        width: 1141
+        height: 149
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 138, y: 0, z: 138, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 1c43da0bac1035942a464ea0f42b5748
+      internalID: -4926513279534652676
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SPR_Platforms_Movable_2
+      rect:
+        serializedVersion: 2
+        x: 3804
+        y: 2559
+        width: 1141
+        height: 149
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 138, y: 0, z: 138, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: cbdb60fe74c2b2a46ba78113f3cb8faf
+      internalID: 558576270197322285
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
     outline: []
     customData: 
     physicsShape: []
@@ -734,38 +791,38 @@ TextureImporter:
     spriteCustomMetadata:
       entries: []
     nameFileIdTable:
-      SPR_Platforms_0: 1393677582194032107
-      SPR_Platforms_1: -4926513279534652676
-      SPR_Platforms_10: -7935028463796185185
-      SPR_Platforms_11: 3033099107908243476
-      SPR_Platforms_12: 7648683691096453086
       SPR_Platforms_13: -3619760048297579244
-      SPR_Platforms_14: 4649795044153096949
-      SPR_Platforms_15: -9060524506568149012
-      SPR_Platforms_16: 8136696793316617911
       SPR_Platforms_17: 4047190369225248691
-      SPR_Platforms_18: 8296547806780267674
-      SPR_Platforms_19: -2207208433219457681
-      SPR_Platforms_2: 558576270197322285
-      SPR_Platforms_20: 334811295496457279
-      SPR_Platforms_21: -2830375695787591884
-      SPR_Platforms_22: -4638028234359049834
-      SPR_Platforms_23: -5157082821636504740
-      SPR_Platforms_24: 6230035577981400099
-      SPR_Platforms_25: -7810765300548415006
-      SPR_Platforms_26: -1598147775507552068
       SPR_Platforms_27: 4560340101797936045
-      SPR_Platforms_28: -972411451984764827
-      SPR_Platforms_29: 6336970259767338954
-      SPR_Platforms_3: 3012296191395318463
-      SPR_Platforms_30: 1082277959963595704
       SPR_Platforms_31: 7124208539594570837
-      SPR_Platforms_4: 6975878679922067620
-      SPR_Platforms_5: 48252275070504550
-      SPR_Platforms_6: 6545772203441146663
-      SPR_Platforms_7: 6373894352072334379
       SPR_Platforms_8: 8353079000051497826
       SPR_Platforms_9: -6088058105605202238
+      SPR_Platforms_Bot_Left: 6230035577981400099
+      SPR_Platforms_Bot_Middle: -7810765300548415006
+      SPR_Platforms_Bot_Right: -1598147775507552068
+      SPR_Platforms_Bounce: 6545772203441146663
+      SPR_Platforms_Fly_1: 6373894352072334379
+      SPR_Platforms_Fly_2: 48252275070504550
+      SPR_Platforms_InnerCorner_Left_1: -2830375695787591884
+      SPR_Platforms_InnerCorner_Left_2: 4649795044153096949
+      SPR_Platforms_InnerCorner_Right_1: -4638028234359049834
+      SPR_Platforms_InnerCorner_Right_2: -9060524506568149012
+      SPR_Platforms_Left: 8296547806780267674
+      SPR_Platforms_MilleFeuille_Left: -972411451984764827
+      SPR_Platforms_MilleFeuille_Middle: 6336970259767338954
+      SPR_Platforms_MilleFeuille_Right: 1082277959963595704
+      SPR_Platforms_Movable_1: -4926513279534652676
+      SPR_Platforms_Movable_2: 558576270197322285
+      SPR_Platforms_OutCorner_Left: -5157082821636504740
+      SPR_Platforms_OutCorner_Right: 8136696793316617911
+      SPR_Platforms_Right: 334811295496457279
+      SPR_Platforms_Tile: -2207208433219457681
+      SPR_Platforms_Top_Left_1: 3033099107908243476
+      SPR_Platforms_Top_Left_2: 1393677582194032107
+      SPR_Platforms_Top_Middle_1: 7648683691096453086
+      SPR_Platforms_Top_Middle_2: 6975878679922067620
+      SPR_Platforms_Top_Right_1: -7935028463796185185
+      SPR_Platforms_Top_Right_2: 3012296191395318463
   mipmapLimitGroupName: 
   pSDRemoveMatte: 0
   userData: 
