@@ -31,13 +31,16 @@ namespace Com.IsartDigital.RainbowRage.Manager
         public Action onCollectibleCollected;
         public Action onGraphicTrigger;
         public Action<Collider2D> onPlayerDestroyObstacle;
+        public Action onActivateCombo;
         public Action onPlayerDied;
         public Action<int> onPlayerCollideCheckpoints;
         public Action onSavingInfos;
-        public Action onPlayerCharging;
-        public Action onPlayerStopCharging;
+        public Action onActivateParticles;
+        public Action onDisableParticles;
         public Action onPlayerBounce;
         public Action onLevelFinished;
+        public Action<float, float, float, Action> onTransitionCalled;
+        public Action onTransitionFinished;
 
         private void Awake()
         {

@@ -1,5 +1,5 @@
 fileFormatVersion: 2
-guid: 36a052815c9dbf141aa4306cd25584b3
+guid: 885583320a3f2cf4eb4ca5097f8d3fd4
 TextureImporter:
   internalIDToNameTable:
   - first:
@@ -11,6 +11,12 @@ TextureImporter:
   - first:
       213: 3956678833572213541
     second: Porte_Ouvert_Front_2
+  - first:
+      213: 2682550752151948598
+    second: Porte_Ouvert_Front_3
+  - first:
+      213: 4763666416947857767
+    second: Porte_Ouvert_Front_4
   externalObjects: {}
   serializedVersion: 13
   mipmaps:
@@ -52,7 +58,7 @@ TextureImporter:
   nPOTScale: 0
   lightmap: 0
   compressionQuality: 50
-  spriteMode: 1
+  spriteMode: 2
   spriteExtrude: 1
   spriteMeshType: 1
   alignment: 0
@@ -102,19 +108,6 @@ TextureImporter:
     ignorePlatformSupport: 0
     androidETC2FallbackOverride: 0
     forceMaximumCompressionQuality_BC6H_BC7: 0
-  - serializedVersion: 4
-    buildTarget: Android
-    maxTextureSize: 2048
-    resizeAlgorithm: 0
-    textureFormat: -1
-    textureCompression: 1
-    compressionQuality: 50
-    crunchedCompression: 0
-    allowsAlphaSplitting: 0
-    overridden: 0
-    ignorePlatformSupport: 0
-    androidETC2FallbackOverride: 0
-    forceMaximumCompressionQuality_BC6H_BC7: 0
   spriteSheet:
     serializedVersion: 2
     sprites:
@@ -124,7 +117,7 @@ TextureImporter:
         serializedVersion: 2
         x: 0
         y: 0
-        width: 630
+        width: 606
         height: 1000
       alignment: 0
       pivot: {x: 0, y: 0}
@@ -144,10 +137,10 @@ TextureImporter:
       name: Porte_Ouvert_Front_1
       rect:
         serializedVersion: 2
-        x: 710
-        y: 960
+        x: 754
+        y: 8
         width: 8
-        height: 40
+        height: 19
       alignment: 0
       pivot: {x: 0, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -166,10 +159,10 @@ TextureImporter:
       name: Porte_Ouvert_Front_2
       rect:
         serializedVersion: 2
-        x: 868
-        y: 0
-        width: 78
-        height: 42
+        x: 757
+        y: 25
+        width: 7
+        height: 15
       alignment: 0
       pivot: {x: 0, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -184,11 +177,55 @@ TextureImporter:
       indices: 
       edges: []
       weights: []
+    - serializedVersion: 2
+      name: Porte_Ouvert_Front_3
+      rect:
+        serializedVersion: 2
+        x: 842
+        y: 0
+        width: 104
+        height: 42
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 63d49f142b55a3520800000000000000
+      internalID: 2682550752151948598
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Porte_Ouvert_Front_4
+      rect:
+        serializedVersion: 2
+        x: 752
+        y: 0
+        width: 12
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 76982a20e51fb1240800000000000000
+      internalID: 4763666416947857767
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
     outline: []
     customData: 
     physicsShape: []
     bones: []
-    spriteID: 5e97eb03825dee720800000000000000
+    spriteID: 
     internalID: 0
     vertices: []
     indices: 
@@ -201,6 +238,8 @@ TextureImporter:
       Porte_Ouvert_Front_0: -8578550719017605836
       Porte_Ouvert_Front_1: -3659189289756665047
       Porte_Ouvert_Front_2: 3956678833572213541
+      Porte_Ouvert_Front_3: 2682550752151948598
+      Porte_Ouvert_Front_4: 4763666416947857767
   mipmapLimitGroupName: 
   pSDRemoveMatte: 0
   userData: 

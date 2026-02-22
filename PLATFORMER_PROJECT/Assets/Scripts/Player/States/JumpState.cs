@@ -34,6 +34,7 @@ namespace Com.IsartDigital.RainbowRage.Controller.State
             base.FixedUpdate();
 
             if (!InputManager.IsCharging) m_Player.Move();
+            m_Player.physics.CheckLayers(m_Player.transform.position, Vector2.down, m_Player.physics.layerKillzone, false);
         }
 
         public override void OnExit()
