@@ -1,6 +1,5 @@
 using Com.IsartDigital.RainbowRage.Manager;
 using UnityEngine;
-using static UnityEngine.ParticleSystem;
 
 // Author : Florian MAJCHER - Isart DIGITAL
 // DATE : 00/00/0000 - Beginning of the class
