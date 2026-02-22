@@ -156,7 +156,7 @@ namespace Com.IsartDigital.RainbowRage.Manager
 
         private void OnPlayerLoggedIn()
         {
-            RuntimeManager.PlayOneShot(_SFXClick);
+            _SoundManager.PlaySound(_SFXClick, transform.position);
             ShowMenu(_Titlecard);
         }
 
