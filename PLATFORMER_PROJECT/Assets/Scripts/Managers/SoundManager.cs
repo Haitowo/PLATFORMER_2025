@@ -95,8 +95,9 @@ namespace Com.IsartDigital.RainbowRage.Manager
         {
             if (_MusicInstance.isValid())
             {
-                _MusicInstance.stop(STOP_MODE.ALLOWFADEOUT);
+                _MusicInstance.stop(STOP_MODE.IMMEDIATE);
                 _MusicInstance.release();
+                _MusicInstance.clearHandle();
             }
         }
 

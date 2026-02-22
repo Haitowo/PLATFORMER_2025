@@ -37,7 +37,7 @@ namespace Com.IsartDigital.RainbowRage.Manager
 
         private SoundManager _SoundManager => SoundManager.Instance;
 
-        private void Awake()
+        private void Start()
         {
             ConnectEvents();
             GetLoginMenus();
@@ -151,6 +151,7 @@ namespace Com.IsartDigital.RainbowRage.Manager
             _EventManager.onTransitionCalled?.Invoke(CUTOFF_VALUE_MIN, CUTOFF_VALUE_MAX, _DurationTransition, null);
             Instantiate(_Levels[pLevelNumber]);
             HideAllMenus();
+            _SoundManager.PlayLevelMusic(pLevelNumber);
 
         }
 
