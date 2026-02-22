@@ -689,6 +689,26 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: fbf361b113e3e36408901d5af7a6842e, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  _LevelMusics:
+  - Guid:
+      Data1: -1627876241
+      Data2: 1107951927
+      Data3: 1094255284
+      Data4: -1870421443
+    Path: event:/MUSIC/MUSIC_LVL_1
+  - Guid:
+      Data1: 1759996426
+      Data2: 1142513747
+      Data3: -144593015
+      Data4: 1607421088
+    Path: event:/MUSIC/MUSIC_LVL_2
+  _Snapshots:
+  - Guid:
+      Data1: -1980025364
+      Data2: 1298231192
+      Data3: -961172810
+      Data4: -2099839938
+    Path: snapshot:/HIGH CUT
 --- !u!4 &1440001478
 Transform:
   m_ObjectHideFlags: 0
@@ -772,7 +792,6 @@ GameObject:
   m_Component:
   - component: {fileID: 1787672851}
   - component: {fileID: 1787672850}
-  - component: {fileID: 1787672849}
   - component: {fileID: 1787672848}
   - component: {fileID: 1787672852}
   m_Layer: 0
@@ -826,14 +845,6 @@ MonoBehaviour:
     m_MipBias: 0
     m_VarianceClampScale: 0.9
     m_ContrastAdaptiveSharpening: 0
---- !u!81 &1787672849
-AudioListener:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1787672847}
-  m_Enabled: 1
 --- !u!20 &1787672850
 Camera:
   m_ObjectHideFlags: 0
