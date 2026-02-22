@@ -73,6 +73,11 @@ namespace Com.IsartDigital.RainbowRage.Environment
             Activate = bShouldActivate;
         }
 
+        public void SetSlamSpeed(float newSpeed)
+        {
+            _SlamSpeed = newSpeed;
+        }
+
         private void FixedUpdate()
         {
             if (ShouldReverseState)
