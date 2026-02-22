@@ -31,6 +31,7 @@ namespace Com.IsartDigital.RainbowRage.Manager
         public Action onCollectibleCollected;
         public Action onGraphicTrigger;
         public Action<Collider2D> onPlayerDestroyObstacle;
+        public Action onActivateCombo;
         public Action onPlayerDied;
         public Action<int> onPlayerCollideCheckpoints;
         public Action onSavingInfos;

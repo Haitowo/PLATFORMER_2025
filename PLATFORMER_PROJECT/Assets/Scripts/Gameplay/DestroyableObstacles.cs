@@ -25,6 +25,7 @@ namespace Com.IsartDigital.RainbowRage.Gameplay.Collidable
             _DestroyParticles.transform.parent = null;
             _DestroyParticles.Play();
 
+            _EventManager.onActivateCombo?.Invoke();
             Destroy(_DestroyParticles.gameObject, _DestroyParticles.main.duration);
             Destroy(gameObject);
         }

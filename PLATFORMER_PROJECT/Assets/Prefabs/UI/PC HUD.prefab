@@ -13,6 +13,7 @@ GameObject:
   - component: {fileID: 7702410939059096769}
   - component: {fileID: 4415839928426187615}
   - component: {fileID: 3517157881093557051}
+  - component: {fileID: 3114328425806465032}
   m_Layer: 5
   m_Name: PC HUD
   m_TagString: Untagged
@@ -35,6 +36,7 @@ RectTransform:
   - {fileID: 2125423592223878845}
   - {fileID: 4734863531606259857}
   - {fileID: 909673038878960125}
+  - {fileID: 6381982898253582232}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0, y: 0}
@@ -60,7 +62,7 @@ Canvas:
   m_OverridePixelPerfect: 0
   m_SortingBucketNormalizedSize: 0
   m_VertexColorAlwaysGammaSpace: 0
-  m_AdditionalShaderChannelsFlag: 0
+  m_AdditionalShaderChannelsFlag: 25
   m_UpdateRectTransformForStandalone: 0
   m_SortingLayerID: 0
   m_SortingOrder: 0
@@ -119,6 +121,22 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   _TimeText: {fileID: 1884119761213210824}
   _ScoreText: {fileID: 5171984420381357418}
+--- !u!114 &3114328425806465032
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 149019529357320102}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 84b0a30755d3012419b12486c00d3efb, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  _ComboText: {fileID: 7396348990759859835}
+  _ComboDurationMax: 2
+  _ComboSpawnDuration: 0.25
+  _DespawnDuration: 0.25
 --- !u!1 &528870041798147567
 GameObject:
   m_ObjectHideFlags: 0
@@ -334,6 +352,85 @@ MonoBehaviour:
     Path: 
   _MenuPrefab: {fileID: 5897436636855501073, guid: 6571c21b99b5d984cbc0a56a0e807322, type: 3}
   _IsSpawningPauseMenu: 1
+--- !u!1 &2015275752677288890
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 6381982898253582232}
+  - component: {fileID: 6611550217566885213}
+  - component: {fileID: 7396348990759859835}
+  m_Layer: 5
+  m_Name: Combo Text
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!224 &6381982898253582232
+RectTransform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2015275752677288890}
+  m_LocalRotation: {x: -0, y: -0, z: -0.23650287, w: 0.9716308}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 0, y: 0, z: 0}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 1139115886130993492}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: -27.36}
+  m_AnchorMin: {x: 0.5, y: 0.5}
+  m_AnchorMax: {x: 0.5, y: 0.5}
+  m_AnchoredPosition: {x: 180.4, y: 53.5}
+  m_SizeDelta: {x: 160, y: 30}
+  m_Pivot: {x: 0.5, y: 0.5}
+--- !u!222 &6611550217566885213
+CanvasRenderer:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2015275752677288890}
+  m_CullTransparentMesh: 1
+--- !u!114 &7396348990759859835
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2015275752677288890}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 5f7201a12d95ffc409449d95f23cf332, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  m_Material: {fileID: 0}
+  m_Color: {r: 1, g: 1, b: 1, a: 1}
+  m_RaycastTarget: 1
+  m_RaycastPadding: {x: 0, y: 0, z: 0, w: 0}
+  m_Maskable: 1
+  m_OnCullStateChanged:
+    m_PersistentCalls:
+      m_Calls: []
+  m_FontData:
+    m_Font: {fileID: 12800000, guid: bd7370e1f4940c14485a192710715ff7, type: 3}
+    m_FontSize: 20
+    m_FontStyle: 0
+    m_BestFit: 0
+    m_MinSize: 0
+    m_MaxSize: 40
+    m_Alignment: 1
+    m_AlignByGeometry: 0
+    m_RichText: 1
+    m_HorizontalOverflow: 0
+    m_VerticalOverflow: 0
+    m_LineSpacing: 1
+  m_Text: x0 Combo !
 --- !u!1 &2323155689021830097
 GameObject:
   m_ObjectHideFlags: 0
