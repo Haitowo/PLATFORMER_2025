@@ -26,7 +26,7 @@ namespace Com.IsartDigital.RainbowRage.Manager
         private EventInstance _MusicInstance;
 
         private Dictionary<int, EventReference> _MusicByLevel = new();
-        private Dictionary<string, EventInstance> _ActiveSnapshots = new();
+        private Dictionary<EventReference, EventInstance> _ActiveSnapshots = new();
 
         public static SoundManager Instance { get; private set; }
 
@@ -72,22 +72,22 @@ namespace Com.IsartDigital.RainbowRage.Manager
 
         public void PlaySnapshot(EventReference pSnapshot)
         {
-            if (_ActiveSnapshots.ContainsKey(pSnapshot.Path))
+            if (_ActiveSnapshots.ContainsKey(pSnapshot))
                 return;
 
             EventInstance lInstance = RuntimeManager.CreateInstance(pSnapshot);
             lInstance.start();
 
-            _ActiveSnapshots.Add(pSnapshot.Path, lInstance);
+            _ActiveSnapshots.Add(pSnapshot, lInstance);
         }
 
         public void StopSnapshot(EventReference pSnapshot)
         {
-            if (_ActiveSnapshots.TryGetValue(pSnapshot.Path, out EventInstance lInstance))
+            if (_ActiveSnapshots.TryGetValue(pSnapshot, out EventInstance lInstance))
             {
                 lInstance.stop(STOP_MODE.ALLOWFADEOUT);
                 lInstance.release();
-                _ActiveSnapshots.Remove(pSnapshot.Path);
+                _ActiveSnapshots.Remove(pSnapshot);
             }
         }
 
