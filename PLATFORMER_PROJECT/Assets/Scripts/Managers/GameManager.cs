@@ -1,6 +1,7 @@
 using Com.IsartDigital.RainbowRage.Controller;
 using Com.IsartDigital.RainbowRage.Gameplay.Collidable;
 using Com.IsartDigital.RainbowRage.Other;
+using FMODUnity;
 using System.Collections.Generic;
 using UnityEngine;
 
