@@ -1,6 +1,7 @@
 using DG.Tweening;
 using System.Collections;
 using System.Collections.Generic;
+using TMPro;
 using UnityEngine;
 using UnityEngine.UI;
 
@@ -13,7 +14,7 @@ namespace Com.IsartDigital.RainbowRage.Manager
     public class ComboManager : MonoBehaviour
     {
         // ----------------~~~~~~~~~~~~~~~~~~~==========================# // VARIABLES
-        [SerializeField] private Text _ComboText;
+        [SerializeField] private TMP_Text _ComboText;
         [SerializeField] private float _ComboDurationMax = 2f;
         [SerializeField] private float _ComboSpawnDuration = .25f;
         [SerializeField] private float _DespawnDuration = .25f;
