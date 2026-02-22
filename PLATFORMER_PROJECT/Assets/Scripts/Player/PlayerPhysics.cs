@@ -136,9 +136,6 @@ namespace Com.IsartDigital.RainbowRage.Controller
 
             if (lBestHit.collider != null && velocity.y <= 0f)
             {
-                Debug.Log($"BestHit normal={lBestHit.normal} distance={lBestHit.distance} collider={lBestHit.collider.name}");
-
-
                 // Ignore hits whose normal isn't pointing upward (i.e. wall side hits)
                 if (lBestHit.normal.y < 0.7f) return;  // <-- ADD THIS
 

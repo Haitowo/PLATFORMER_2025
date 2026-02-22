@@ -1,3 +1,4 @@
+using Com.IsartDigital.RainbowRage.Login;
 using Com.IsartDigital.RainbowRage.Manager;
 using FMODUnity;
 using UnityEngine;
@@ -12,10 +13,12 @@ public class LevelManager : MonoBehaviour
     private CustomSignals _EventManager;
 
     private SoundManager _SoundManager => SoundManager.Instance;
+    private SaveManager _SaveManager => SaveManager.Instance;
 
     private void Start()
     {
         ConnectEvents();
+        SetCurrentLevelForSave();
         SetLevelMusic(_LevelNumber);
     }
 
@@ -47,8 +50,19 @@ public class LevelManager : MonoBehaviour
         DisconnectEvents();
     }
 
-    private void IncreaseLevelIndex() => _LevelNumber++;
+    private void IncreaseLevelIndex()
+    {
+        _LevelNumber++;
+        SetCurrentLevelForSave();
+    }
 
-    private void SetLevelMusic(int pLevelIndex) => _SoundManager.PlayLevelMusic(pLevelIndex);   
+    private void SetLevelMusic(int pLevelIndex) => _SoundManager.PlayLevelMusic(pLevelIndex);
+
+    private void SetCurrentLevelForSave()
+    {
+        if (_SaveManager == null) return;
+
+        _SaveManager.CurrentLevel = $"LEVEL {_LevelNumber.ToString() + 1}";
+    }
 
 }
