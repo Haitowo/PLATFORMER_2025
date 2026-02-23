@@ -211,6 +211,9 @@ namespace Com.IsartDigital.RainbowRage.Manager
             // Récupère tous les enfants directs (UI) pour les animer
             foreach (Transform lChild in pMenu.transform)
             {
+                if (lChild.name == "Background")
+                    continue;
+
                 lChild.localScale = Vector3.zero;
 
                 Sequence lSequence = DOTween.Sequence();
@@ -223,6 +226,9 @@ namespace Com.IsartDigital.RainbowRage.Manager
         {
             foreach (Transform lChild in pMenu.transform)
             {
+                if (lChild.name == "Background")
+                    continue;
+
                 Sequence lSequence = DOTween.Sequence();
                 lSequence.Append(lChild.DOScale(0f, 0.2f).SetEase(Ease.InBack));
                 lSequence.OnComplete(() =>
