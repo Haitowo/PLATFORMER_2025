@@ -12,7 +12,7 @@ public class RestartLevelButton : ExitMenuButton
         base.OnClick();
 
         m_EventManager.onLevelRestartButtonPress?.Invoke();
-        RuntimeManager.PlayOneShot(m_ClickSound, transform.position);
+        SoundManager.Instance.PlaySound(m_ClickSound, transform.position);
     }
 
 }

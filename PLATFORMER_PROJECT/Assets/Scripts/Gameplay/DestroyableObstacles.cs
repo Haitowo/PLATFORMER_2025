@@ -1,6 +1,5 @@
 using Com.IsartDigital.RainbowRage.Manager;
 using UnityEngine;
-using static UnityEngine.ParticleSystem;
 
 // Author : Florian MAJCHER - Isart DIGITAL
 // DATE : 00/00/0000 - Beginning of the class
@@ -25,6 +24,7 @@ namespace Com.IsartDigital.RainbowRage.Gameplay.Collidable
             _DestroyParticles.transform.parent = null;
             _DestroyParticles.Play();
 
+            _EventManager.onActivateCombo?.Invoke();
             Destroy(_DestroyParticles.gameObject, _DestroyParticles.main.duration);
             Destroy(gameObject);
         }

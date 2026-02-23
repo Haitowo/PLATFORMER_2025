@@ -20,7 +20,7 @@ namespace Com.IsartDigital.RainbowRage.Controller.State
 
             m_Player.DisableVFX();
             // m_Player.physics.velocity = Vector2.zero;
-            RuntimeManager.PlayOneShot(m_Player.idleSFX, m_Player.transform.position);
+            SoundManager.Instance.PlaySound(m_Player.idleSFX, m_Player.transform.position);
         }
 
         public override void Update()

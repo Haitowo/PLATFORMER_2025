@@ -55,6 +55,7 @@ namespace Com.IsartDigital.RainbowRage.Controller
         public StateMachine stateMachine;
         public PlayerPhysics physics;
         private Manager.EventManager _EventManager => Manager.EventManager.GetInstance();
+        private SoundManager _SoundManager => SoundManager.Instance;
 
         private bool _IsFacingRight = true;
         public bool IsFacingRight => _IsFacingRight;
@@ -159,14 +160,14 @@ namespace Com.IsartDigital.RainbowRage.Controller
         {
             while (isWalking)
             {
-                RuntimeManager.PlayOneShot(_FootstepEvent);
+                _SoundManager.PlaySound(_FootstepEvent, transform.position);
                 yield return new WaitForSeconds(_StepInterval);
             }
         }
 
         public void GroundSmash() => physics.velocity = Vector2.down * groundSmashStrength * Time.fixedDeltaTime;
 
-        public void DisableVFX() => _EventManager.onPlayerStopCharging?.Invoke();
+        public void DisableVFX() => _EventManager.onDisableParticles?.Invoke();
 
         public void Respawn(Vector3 pPosition) => physics.ForcePosition(pPosition);
     }

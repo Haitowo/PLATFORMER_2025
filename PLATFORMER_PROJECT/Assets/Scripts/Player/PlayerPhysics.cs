@@ -136,9 +136,6 @@ namespace Com.IsartDigital.RainbowRage.Controller
 
             if (lBestHit.collider != null && velocity.y <= 0f)
             {
-                Debug.Log($"BestHit normal={lBestHit.normal} distance={lBestHit.distance} collider={lBestHit.collider.name}");
-
-
                 // Ignore hits whose normal isn't pointing upward (i.e. wall side hits)
                 if (lBestHit.normal.y < 0.7f) return;  // <-- ADD THIS
 
@@ -259,17 +256,15 @@ namespace Com.IsartDigital.RainbowRage.Controller
 
         private void Bounce()
         {
-            Debug.Log("test");
             if (!_PlayerController.stateMachine.CheckCurrentState(EState.Charge))
-            {
                 return;
-            }
-            else if (_PlayerController.stateMachine.CheckCurrentState(EState.Charge))
-            {
-                _PlayerController.currentChargeDirection = -_PlayerController.currentChargeDirection;
-                _PlayerController.TurnPlayer(!_PlayerController.IsFacingRight);
-                _PlayerController.maxChargeSpeed *= _PlayerController.bounceChargeFactor;
-            }
+
+            _PlayerController.currentChargeDirection = -_PlayerController.currentChargeDirection;
+            _PlayerController.TurnPlayer(!_PlayerController.IsFacingRight);
+            _PlayerController.maxChargeSpeed = Mathf.Min(
+                _PlayerController.maxChargeSpeed * _PlayerController.bounceChargeFactor,
+                35f // max speed cap, tune this value
+            );
         }
 
         private RaycastHit2D RaycastCheck(Vector2 pOrigin, Vector2 pDirection, LayerMask pLayer)
@@ -277,11 +272,10 @@ namespace Com.IsartDigital.RainbowRage.Controller
 
         public void CheckLayers(Vector2 pOrigin, Vector2 pDirection, LayerMask pLayer, bool pFromFall)
         {
-            // Debug.Log("LayerMask value: " + pLayer.value);
-            // Debug.Log("Bounce real layer index: " + LayerMask.NameToLayer("BOUNCE"));
-
             RaycastHit2D lHit = RaycastCheck(pOrigin, pDirection, pLayer);
-            if (!lHit) return;
+
+            if (!lHit) 
+                return;
 
             int lHitLayer = lHit.collider.gameObject.layer;
             switch ((ELayers)lHitLayer)
@@ -294,7 +288,6 @@ namespace Com.IsartDigital.RainbowRage.Controller
                     break;
                 case ELayers.KILLZONE:
                     _EventManager.onPlayerDied?.Invoke();
-                    Debug.Log("ttt");
                     break;
                 case ELayers.BOUNCE:
                     _EventManager.onPlayerBounce?.Invoke();

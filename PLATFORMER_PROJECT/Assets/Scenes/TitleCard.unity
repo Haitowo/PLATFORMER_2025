@@ -119,69 +119,6 @@ NavMeshSettings:
     debug:
       m_Flags: 0
   m_NavMeshData: {fileID: 0}
---- !u!1 &34113830
-GameObject:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  serializedVersion: 6
-  m_Component:
-  - component: {fileID: 34113831}
-  - component: {fileID: 34113832}
-  m_Layer: 0
-  m_Name: FMOD
-  m_TagString: Untagged
-  m_Icon: {fileID: 0}
-  m_NavMeshLayer: 0
-  m_StaticEditorFlags: 0
-  m_IsActive: 1
---- !u!4 &34113831
-Transform:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 34113830}
-  serializedVersion: 2
-  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 0, y: 0, z: 0}
-  m_LocalScale: {x: 1, y: 1, z: 1}
-  m_ConstrainProportionsScale: 0
-  m_Children: []
-  m_Father: {fileID: 0}
-  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!114 &34113832
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 34113830}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 9a6610d2e704f1648819acc8d7460285, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  CollisionTag: 
-  EventReference:
-    Guid:
-      Data1: 320095500
-      Data2: 1245582273
-      Data3: 1601971596
-      Data4: 358798753
-    Path: event:/MUSIC/MUSIC_MENU
-  Event: 
-  EventPlayTrigger: 11
-  EventStopTrigger: 12
-  AllowFadeout: 1
-  TriggerOnce: 0
-  Preload: 0
-  NonRigidbodyVelocity: 0
-  Params: []
-  OverrideAttenuation: 0
-  OverrideMinDistance: 1
-  OverrideMaxDistance: 20
 --- !u!1 &110407721
 GameObject:
   m_ObjectHideFlags: 0
@@ -269,7 +206,6 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   _LoginMenu: {fileID: 2070481651}
   _CreateAccountMenu: {fileID: 931783277}
-  _FMODMusicMenu: {fileID: 34113830}
   _Titlecard: {fileID: 8280089627781247442, guid: 83b5a38db3688244daf44d26b319218a, type: 3}
   _Levels:
   - {fileID: 8807308107003489155, guid: c06b4eb9cd722664ba7f81afc8e5c2d5, type: 3}
@@ -281,6 +217,13 @@ MonoBehaviour:
       Data3: -2041684561
       Data4: 647351951
     Path: event:/SFX/UI_CLICK_SOUND
+  _MenuMusic:
+    Guid:
+      Data1: 320095500
+      Data2: 1245582273
+      Data3: 1601971596
+      Data4: 358798753
+    Path: event:/MUSIC/MUSIC_MENU
 --- !u!4 &267601902
 Transform:
   m_ObjectHideFlags: 0
@@ -309,7 +252,6 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   _TransitionMaterial: {fileID: 2100000, guid: 97073014757136845a02079f41cff372, type: 2}
-  _DurationTransition: 1
 --- !u!114 &543369385 stripped
 MonoBehaviour:
   m_CorrespondingSourceObject: {fileID: 1847178526344303337, guid: 54f553f3da1f5884abe1ed8691f6f6bf, type: 3}
@@ -501,12 +443,24 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 1116953925002515990, guid: 54f553f3da1f5884abe1ed8691f6f6bf, type: 3}
+      propertyPath: m_hasFontAssetChanged
+      value: 0
+      objectReference: {fileID: 0}
     - target: {fileID: 2113781662977366538, guid: 54f553f3da1f5884abe1ed8691f6f6bf, type: 3}
       propertyPath: m_Name
       value: Login - Creation
       objectReference: {fileID: 0}
-    - target: {fileID: 2113781662977366538, guid: 54f553f3da1f5884abe1ed8691f6f6bf, type: 3}
-      propertyPath: m_IsActive
+    - target: {fileID: 2622233622782461814, guid: 54f553f3da1f5884abe1ed8691f6f6bf, type: 3}
+      propertyPath: m_hasFontAssetChanged
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 3967099155715885537, guid: 54f553f3da1f5884abe1ed8691f6f6bf, type: 3}
+      propertyPath: m_hasFontAssetChanged
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 7829858966034399349, guid: 54f553f3da1f5884abe1ed8691f6f6bf, type: 3}
+      propertyPath: m_hasFontAssetChanged
       value: 0
       objectReference: {fileID: 0}
     m_RemovedComponents: []
@@ -594,6 +548,70 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1008098753}
   m_CullTransparentMesh: 1
+--- !u!1 &1440001476
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1440001478}
+  - component: {fileID: 1440001477}
+  m_Layer: 0
+  m_Name: SoundManager
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!114 &1440001477
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1440001476}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: fbf361b113e3e36408901d5af7a6842e, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  _LevelMusics:
+  - Guid:
+      Data1: -1627876241
+      Data2: 1107951927
+      Data3: 1094255284
+      Data4: -1870421443
+    Path: event:/MUSIC/MUSIC_LVL_1
+  - Guid:
+      Data1: 1759996426
+      Data2: 1142513747
+      Data3: -144593015
+      Data4: 1607421088
+    Path: event:/MUSIC/MUSIC_LVL_2
+  _Snapshots:
+  - Guid:
+      Data1: -1980025364
+      Data2: 1298231192
+      Data3: -961172810
+      Data4: -2099839938
+    Path: snapshot:/HIGH CUT
+--- !u!4 &1440001478
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1440001476}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 397.09595, y: 216.85872, z: 1.1980909}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &1496035637
 GameObject:
   m_ObjectHideFlags: 0
@@ -662,7 +680,6 @@ GameObject:
   m_Component:
   - component: {fileID: 1787672851}
   - component: {fileID: 1787672850}
-  - component: {fileID: 1787672849}
   - component: {fileID: 1787672848}
   - component: {fileID: 1787672852}
   m_Layer: 0
@@ -716,14 +733,6 @@ MonoBehaviour:
     m_MipBias: 0
     m_VarianceClampScale: 0.9
     m_ContrastAdaptiveSharpening: 0
---- !u!81 &1787672849
-AudioListener:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1787672847}
-  m_Enabled: 1
 --- !u!20 &1787672850
 Camera:
   m_ObjectHideFlags: 0
@@ -864,6 +873,14 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 0}
     m_Modifications:
+    - target: {fileID: 529313061044177726, guid: 53abb299fe4e06d43a4c29fd2f7a8f10, type: 3}
+      propertyPath: m_fontSize
+      value: 11.7
+      objectReference: {fileID: 0}
+    - target: {fileID: 529313061044177726, guid: 53abb299fe4e06d43a4c29fd2f7a8f10, type: 3}
+      propertyPath: m_fontSizeBase
+      value: 11.7
+      objectReference: {fileID: 0}
     - target: {fileID: 904840864786614053, guid: 53abb299fe4e06d43a4c29fd2f7a8f10, type: 3}
       propertyPath: m_Pivot.x
       value: 0
@@ -948,7 +965,32 @@ PrefabInstance:
       propertyPath: m_Name
       value: Login - Main
       objectReference: {fileID: 0}
-    m_RemovedComponents: []
+    - target: {fileID: 2113781662977366538, guid: 53abb299fe4e06d43a4c29fd2f7a8f10, type: 3}
+      propertyPath: m_IsActive
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 2470849327598904829, guid: 53abb299fe4e06d43a4c29fd2f7a8f10, type: 3}
+      propertyPath: m_SizeDelta.y
+      value: 28.6428
+      objectReference: {fileID: 0}
+    - target: {fileID: 2553932313556540276, guid: 53abb299fe4e06d43a4c29fd2f7a8f10, type: 3}
+      propertyPath: _MenuPrefab
+      value: 
+      objectReference: {fileID: 931783277}
+    - target: {fileID: 3476547915911026072, guid: 53abb299fe4e06d43a4c29fd2f7a8f10, type: 3}
+      propertyPath: m_fontSize
+      value: 13.3
+      objectReference: {fileID: 0}
+    - target: {fileID: 3476547915911026072, guid: 53abb299fe4e06d43a4c29fd2f7a8f10, type: 3}
+      propertyPath: m_fontSizeBase
+      value: 13.3
+      objectReference: {fileID: 0}
+    - target: {fileID: 7240803424543241574, guid: 53abb299fe4e06d43a4c29fd2f7a8f10, type: 3}
+      propertyPath: m_margin.x
+      value: 11.096607
+      objectReference: {fileID: 0}
+    m_RemovedComponents:
+    - {fileID: 1379908572734796340, guid: 53abb299fe4e06d43a4c29fd2f7a8f10, type: 3}
     m_RemovedGameObjects:
     - {fileID: 2576990078686047201, guid: 53abb299fe4e06d43a4c29fd2f7a8f10, type: 3}
     m_AddedGameObjects: []
@@ -1128,5 +1170,5 @@ SceneRoots:
   - {fileID: 110407723}
   - {fileID: 267601902}
   - {fileID: 909186312}
-  - {fileID: 34113831}
   - {fileID: 2095812596}
+  - {fileID: 1440001478}

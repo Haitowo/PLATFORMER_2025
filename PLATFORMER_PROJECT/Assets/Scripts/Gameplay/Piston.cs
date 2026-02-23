@@ -1,7 +1,6 @@
 using UnityEngine;
 using System.Collections;
 using Com.IsartDigital.RainbowRage.Gameplay.ModularCam;
-using UnityEditor.Search;
 
 // Author : Arnaud PARTAKELIDIS
 

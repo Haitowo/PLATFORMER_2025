@@ -27,6 +27,8 @@ namespace Com.IsartDigital.RainbowRage.Controller.State
 
         private ModularCamera _Camera;
 
+        private SoundManager _SoundManager => SoundManager.Instance;
+
         public ChargeState(PlayerController pPlayer, StateMachine pStateMachine, Animator pAnimator)
             : base(pPlayer, pStateMachine, pAnimator) { }
 
@@ -51,9 +53,9 @@ namespace Com.IsartDigital.RainbowRage.Controller.State
 
             m_Animator.SetBool("IsFalling", false);
             m_Animator.SetBool("IsCharging", true);
-            Manager.EventManager.GetInstance().onPlayerCharging?.Invoke();
+            Manager.EventManager.GetInstance().onActivateParticles?.Invoke();
 
-            RuntimeManager.PlayOneShot(m_Player.chargeSFX, m_Player.transform.position);
+            _SoundManager.PlaySound(m_Player.chargeSFX, m_Player.transform.position);
             m_Player.trailRenderer.emitting = true;
         }
 
@@ -71,15 +73,12 @@ namespace Com.IsartDigital.RainbowRage.Controller.State
             {
                 m_Player._JumpBufferTimer = 0f;
                 m_Player._CoyoteTimer = 0f;
-                RuntimeManager.PlayOneShot(m_Player.jumpSFX, m_Player.transform.position);
+                _SoundManager.PlaySound(m_Player.jumpSFX, m_Player.transform.position);
                 m_Player.physics.velocity.y = m_Player.jumpForce;
                 m_Player.physics.currentGravity = m_Player.physics.JumpGravityStrength;
             }
 
-
-   
             m_Player.physics.CheckLayers(m_Player.physics.GetFrontRayOrigin(), _ChargeDirection > 0 ? Vector2.right : Vector2.left, m_Player.physics.layersToCheck, false);
-
 
             if (_DashTimer >= MAX_DASH_DURATION ||
                 !InputManager.IsCharging)
@@ -145,6 +144,8 @@ namespace Com.IsartDigital.RainbowRage.Controller.State
                 _ChargeDirection * _CurrentSpeed,
                 m_Player.physics.velocity.y
             );
+
+            m_Player.physics.CheckLayers(m_Player.transform.position, Vector2.down, m_Player.physics.layerKillzone, false);
         }
 
         public override void OnExit()
@@ -171,7 +172,7 @@ namespace Com.IsartDigital.RainbowRage.Controller.State
             _IsDecelerating = true;
             _DashTimer = 0f;
 
-            Manager.EventManager.GetInstance().onPlayerStopCharging?.Invoke();
+            Manager.EventManager.GetInstance().onDisableParticles?.Invoke();
         }
     }
 }
