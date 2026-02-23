@@ -14,7 +14,7 @@ namespace Com.IsartDigital.RainbowRage.Manager
     public class SoundManager : MonoBehaviour
     {
         // ----------------~~~~~~~~~~~~~~~~~~~==========================# // VARIABLES
-        [SerializeField] private EventReference[] _LevelMusics;
+        [SerializeField] public EventReference[] _LevelMusics;
         [SerializeField] private EventReference[] _Snapshots;
 
         private const float MAX_SOUND_VALUE = 1f;
@@ -23,7 +23,7 @@ namespace Com.IsartDigital.RainbowRage.Manager
         private VCA _MusicVCA;
         private VCA _SFXVCA;
 
-        private EventInstance _MusicInstance;
+        public EventInstance _MusicInstance;
 
         private Dictionary<int, EventReference> _MusicByLevel = new();
         private Dictionary<EventReference, EventInstance> _ActiveSnapshots = new();
