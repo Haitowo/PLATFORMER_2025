@@ -8,7 +8,6 @@ using UnityEngine;
 
 namespace Com.IsartDigital.RainbowRage.Login
 {
-
     public class DataSave
     {
         [JsonProperty] public int Score { get; private set; }
@@ -16,6 +15,7 @@ namespace Com.IsartDigital.RainbowRage.Login
         [JsonProperty] public int Collectibles { get; private set; }
         [JsonProperty] public int CheckPointIndex { get; private set; }
 
+        [JsonConstructor]
         public DataSave(int pScore, int pTime, int pCollectibles, int pCheckPointIndex)
         {
             Score = pScore;

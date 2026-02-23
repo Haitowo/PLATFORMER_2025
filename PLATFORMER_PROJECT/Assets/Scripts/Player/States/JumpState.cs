@@ -19,7 +19,7 @@ namespace Com.IsartDigital.RainbowRage.Controller.State
 
             m_Player.physics.currentGravity = m_Player.physics.JumpGravityStrength;
             m_Player.physics.velocity.y = m_Player.jumpForce;
-            RuntimeManager.PlayOneShot(m_Player.jumpSFX, m_Player.transform.position);
+            SoundManager.Instance.PlaySound(m_Player.jumpSFX, m_Player.transform.position);
         }
 
         public override void Update()

@@ -17,9 +17,11 @@ namespace Com.IsartDigital.RainbowRage.UI
     {
         // ----------------~~~~~~~~~~~~~~~~~~~==========================# // VARIABLES
         [SerializeField] private List<TMP_Text> _AllNames;
+        [SerializeField] private string _LeaderboardLevel = "LEVEL 1";
+
         private List<UserScore> _Ranking = new();
 
-        private Dictionary<string, Dictionary<string, DataSave>> _AllUsers;
+        Dictionary<string, Dictionary<string, Dictionary<string, DataSave>>> _AllUsers;
 
         private SaveManager _SaveManager => SaveManager.Instance;
 
@@ -29,6 +31,7 @@ namespace Com.IsartDigital.RainbowRage.UI
         // ----------------~~~~~~~~~~~~~~~~~~~==========================# // READY
         private void Start()
         {
+            _LeaderboardLevel = SaveManager.Instance.CurrentLevel;
             SortLeaderboard();
             SetOnScoreboard();
         }
@@ -37,26 +40,29 @@ namespace Com.IsartDigital.RainbowRage.UI
         {
             _Ranking.Clear();
             _SaveManager.CheckCurrentUser();
-            _AllUsers = _SaveManager.SetupDicoJson;
 
-            if (_AllUsers == null || _AllUsers.Count == 0)
+            Dictionary<string, Dictionary<string, Dictionary<string, DataSave>>> lAllUsers = _SaveManager.SetupDicoJson;
+
+            if (lAllUsers == null || lAllUsers.Count == 0)
                 return;
 
-            string lUsername;
-            Dictionary<string, DataSave> lData;
-
-            foreach (KeyValuePair<string, Dictionary<string, DataSave>> lUsers in _AllUsers)
+            foreach (KeyValuePair<string, Dictionary<string, Dictionary<string, DataSave>>> lUserEntry in lAllUsers)
             {
-                lUsername = lUsers.Key;
-                lData = lUsers.Value;
+                string lUsernames = lUserEntry.Key;
+                var lUserLevels = lUserEntry.Value;
 
-                if (lUsers.Value.TryGetValue(Utils.DATAMANAGER_KEY, out DataSave lValue))
+                if (lUserLevels.TryGetValue(_LeaderboardLevel, out Dictionary<string, DataSave> lLevelData))
                 {
-                    UserScore lEntry = new UserScore();
-                    lEntry.Score = lValue.Score;
-                    lEntry.Username = lUsername;
-                    lEntry.Time = lValue.Time;
-                    _Ranking.Add(lEntry);
+                    if (lLevelData.TryGetValue(Utils.DATAMANAGER_KEY, out DataSave dataSave))
+                    {
+                        UserScore lEntry = new UserScore
+                        {
+                            Username = lUsernames,
+                            Score = dataSave.Score,
+                            Time = dataSave.Time
+                        };
+                        _Ranking.Add(lEntry);
+                    }
                 }
             }
 
