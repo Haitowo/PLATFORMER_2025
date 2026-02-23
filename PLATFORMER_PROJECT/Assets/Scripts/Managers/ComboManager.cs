@@ -29,7 +29,7 @@ namespace Com.IsartDigital.RainbowRage.Manager
         private void Awake()
         {
 #if UNITY_ANDROID
-            transform.localScale = Vector3.One * 3f;
+            transform.localScale = Vector3.one * 3f;
 #else
             transform.localScale = Vector3.one;
 #endif
