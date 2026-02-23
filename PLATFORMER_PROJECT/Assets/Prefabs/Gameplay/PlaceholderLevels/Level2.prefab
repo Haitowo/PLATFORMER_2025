@@ -13944,6 +13944,26 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 4736842017124132386}
     m_Modifications:
+    - target: {fileID: 1384790872751370435, guid: bece168ae0d8c4644987bf6d72e30112, type: 3}
+      propertyPath: _Player
+      value: 
+      objectReference: {fileID: 4142117085689115875}
+    - target: {fileID: 1384790872751370435, guid: bece168ae0d8c4644987bf6d72e30112, type: 3}
+      propertyPath: _ShaderTrail
+      value: 
+      objectReference: {fileID: 2100000, guid: 66f4caa797094314882bd09772176925, type: 2}
+    - target: {fileID: 1384790872751370435, guid: bece168ae0d8c4644987bf6d72e30112, type: 3}
+      propertyPath: _PlayerMaterial
+      value: 
+      objectReference: {fileID: 2100000, guid: 66f4caa797094314882bd09772176925, type: 2}
+    - target: {fileID: 1384790872751370435, guid: bece168ae0d8c4644987bf6d72e30112, type: 3}
+      propertyPath: _PlayerRenderer
+      value: 
+      objectReference: {fileID: 1199809753961254214}
+    - target: {fileID: 1384790872751370435, guid: bece168ae0d8c4644987bf6d72e30112, type: 3}
+      propertyPath: _MaximumAmountOfImages
+      value: 15
+      objectReference: {fileID: 0}
     - target: {fileID: 4391540270219461938, guid: bece168ae0d8c4644987bf6d72e30112, type: 3}
       propertyPath: _PlayerPrefab
       value: 
@@ -25455,6 +25475,11 @@ GameObject:
   m_CorrespondingSourceObject: {fileID: 8218728683940043337, guid: 0459c4f88d3a2ca4ab530841590b490a, type: 3}
   m_PrefabInstance: {fileID: 8784996944793372814}
   m_PrefabAsset: {fileID: 0}
+--- !u!137 &1199809753961254214 stripped
+SkinnedMeshRenderer:
+  m_CorrespondingSourceObject: {fileID: 7587440229764941256, guid: 0459c4f88d3a2ca4ab530841590b490a, type: 3}
+  m_PrefabInstance: {fileID: 8784996944793372814}
+  m_PrefabAsset: {fileID: 0}
 --- !u!1 &2200419884172541670 stripped
 GameObject:
   m_CorrespondingSourceObject: {fileID: 7450046787743807080, guid: 0459c4f88d3a2ca4ab530841590b490a, type: 3}
@@ -25463,6 +25488,11 @@ GameObject:
 --- !u!198 &3831807611159674873 stripped
 ParticleSystem:
   m_CorrespondingSourceObject: {fileID: 5532606812844619639, guid: 0459c4f88d3a2ca4ab530841590b490a, type: 3}
+  m_PrefabInstance: {fileID: 8784996944793372814}
+  m_PrefabAsset: {fileID: 0}
+--- !u!1 &4142117085689115875 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 4652594061534723181, guid: 0459c4f88d3a2ca4ab530841590b490a, type: 3}
   m_PrefabInstance: {fileID: 8784996944793372814}
   m_PrefabAsset: {fileID: 0}
 --- !u!114 &4731250171811993671 stripped

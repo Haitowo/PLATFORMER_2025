@@ -50,7 +50,7 @@ namespace Com.IsartDigital.RainbowRage.Controller
         [SerializeField] private GameObject _Visual;
 
         [Header (Utils.HEADER_JUICINESS)]
-        [SerializeField] public TrailRenderer trailRenderer;
+        // [SerializeField] public TrailRenderer trailRenderer;
 
         public StateMachine stateMachine;
         public PlayerPhysics physics;

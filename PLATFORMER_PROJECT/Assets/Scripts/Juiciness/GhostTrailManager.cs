@@ -41,12 +41,18 @@ public class GhostTrailManager : MonoBehaviour
             _FadeOutTimer = 0f;
             GenerateTrail();
         }
+        else if (InputManager.IsDoingGroundSmash)
+        {
+            _IsFadingOut = false;
+            _FadeOutTimer = 0f;
+            GenerateTrail();
+        }
         else if (_Images.Count > 0)
         {
             _IsFadingOut = true;
             _FadeOutTimer += Time.deltaTime;
 
-            float lGlobalAlpha = 1f - (_FadeOutTimer / _FadeOutDuration);
+            float lGlobalAlpha = 0.25f - (_FadeOutTimer / _FadeOutDuration);
 
             if (lGlobalAlpha <= 0f)
             {
@@ -96,7 +102,7 @@ public class GhostTrailManager : MonoBehaviour
                 float lS = 1f;
                 float lV = 1f;
                 LerpColorToRainbow(out float lH);
-                ApplyColorToImageMesh(lImageMeshRenderer, lH, lS, lV, 1f);
+                ApplyColorToImageMesh(lImageMeshRenderer, lH, lS, lV, 0.25f);
             }
 
             RefreshAllAlphas();
