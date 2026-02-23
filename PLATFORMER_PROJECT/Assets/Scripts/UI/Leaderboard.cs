@@ -17,7 +17,7 @@ namespace Com.IsartDigital.RainbowRage.UI
     {
         // ----------------~~~~~~~~~~~~~~~~~~~==========================# // VARIABLES
         [SerializeField] private List<TMP_Text> _AllNames;
-        [SerializeField] private string _LeaderboardLevel = "LEVEL 1";
+        [SerializeField] private string _LeaderboardLevel = "LEVEL 01";
 
         private List<UserScore> _Ranking = new();
 
@@ -31,7 +31,11 @@ namespace Com.IsartDigital.RainbowRage.UI
         // ----------------~~~~~~~~~~~~~~~~~~~==========================# // READY
         private void Start()
         {
-            _LeaderboardLevel = SaveManager.Instance.CurrentLevel;
+            if (string.IsNullOrEmpty(SaveManager.Instance.CurrentLevel))
+                _LeaderboardLevel = "LEVEL 01";
+            else
+                _LeaderboardLevel = SaveManager.Instance.CurrentLevel;
+
             SortLeaderboard();
             SetOnScoreboard();
         }
@@ -51,15 +55,17 @@ namespace Com.IsartDigital.RainbowRage.UI
                 string lUsernames = lUserEntry.Key;
                 var lUserLevels = lUserEntry.Value;
 
+                Debug.Log("Leaderboard level = " + _LeaderboardLevel);
+
                 if (lUserLevels.TryGetValue(_LeaderboardLevel, out Dictionary<string, DataSave> lLevelData))
                 {
-                    if (lLevelData.TryGetValue(Utils.DATAMANAGER_KEY, out DataSave dataSave))
+                    if (lLevelData.TryGetValue(Utils.DATAMANAGER_KEY, out DataSave lDataSave))
                     {
                         UserScore lEntry = new UserScore
                         {
                             Username = lUsernames,
-                            Score = dataSave.Score,
-                            Time = dataSave.Time
+                            Score = lDataSave.Score,
+                            Time = lDataSave.Time
                         };
                         _Ranking.Add(lEntry);
                     }
@@ -94,6 +100,11 @@ namespace Com.IsartDigital.RainbowRage.UI
             int lSeconds = Mathf.FloorToInt(pTimeInSeconds % MINUTES_SECONDS);
 
             return lMinutes.ToString(ZERO_TIME) + ":" + lSeconds.ToString(ZERO_TIME);
+        }
+
+        public static string GetLevelKey(int pLevelIndex)
+        {
+            return $"LEVEL {pLevelIndex:00}";
         }
     }
 }

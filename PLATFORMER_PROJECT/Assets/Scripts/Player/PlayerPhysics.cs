@@ -68,24 +68,26 @@ namespace Com.IsartDigital.RainbowRage.Controller
 
         private void FixedUpdate()
         {
-            _PreviousPosition = _CurrentPosition;
+            
+        }
+
+        private void Update()
+        {
+            // _PreviousPosition = _CurrentPosition;
 
             // Inherit platform movement first
             if (_CurrentPlatform != null)
                 transform.position += _CurrentPlatform.DeltaPosition;
 
             CheckCollisions();
-            ApplyGravity(Time.fixedDeltaTime);
-            Move(Time.fixedDeltaTime);
+            ApplyGravity(Time.deltaTime);
+            Move(Time.deltaTime);
 
-            _CurrentPosition = transform.position;
-            transform.position = _CurrentPosition;
-        }
+            // _CurrentPosition = transform.position;
+            // transform.position = _CurrentPosition;
 
-        private void Update()
-        {
-            float t = Mathf.Clamp01((Time.time - Time.fixedTime) / Time.fixedDeltaTime);
-            transform.position = Vector3.Lerp(_PreviousPosition, _CurrentPosition, t);
+            // float t = Mathf.Clamp01((Time.time - Time.fixedTime) / Time.fixedDeltaTime);
+            // transform.position = Vector3.Lerp(_PreviousPosition, _CurrentPosition, t);
         }
 
         private void CheckCollisions()
@@ -133,6 +135,8 @@ namespace Com.IsartDigital.RainbowRage.Controller
             RaycastHit2D lBestHit = (lLeftHit.collider != null && lRightHit.collider != null)
                 ? (lLeftHit.distance < lRightHit.distance ? lLeftHit : lRightHit)
                 : (lLeftHit.collider != null ? lLeftHit : lRightHit);
+
+            Debug.Log(lBestHit.normal);
 
             if (lBestHit.collider != null && velocity.y <= 0f)
             {
@@ -263,7 +267,7 @@ namespace Com.IsartDigital.RainbowRage.Controller
             _PlayerController.TurnPlayer(!_PlayerController.IsFacingRight);
             _PlayerController.maxChargeSpeed = Mathf.Min(
                 _PlayerController.maxChargeSpeed * _PlayerController.bounceChargeFactor,
-                35f // max speed cap, tune this value
+                35f
             );
         }
 
