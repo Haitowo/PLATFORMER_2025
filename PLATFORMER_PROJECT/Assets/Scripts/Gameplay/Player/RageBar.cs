@@ -28,7 +28,7 @@ public class RageBar : MonoBehaviour
     private void Update()
     {
         _GaugeDecreaseValue = _BaseDecreaseValue * _DecreaseMultiplier;
-
+        SoundManager.Instance._MusicInstance.setParameterByName("RAGE", Mathf.Clamp(_Image.fillAmount - 0.2f, 0, 1));
         _Image.fillAmount -= _GaugeDecreaseValue;
         _Image.fillAmount = Mathf.Clamp01(_Image.fillAmount);
 
