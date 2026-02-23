@@ -18,6 +18,7 @@ namespace Com.IsartDigital.RainbowRage.Manager
         [SerializeField] private EventReference[] _Snapshots;
 
         private Bus _MasterBus;
+        private Bus _SFXBus;
         private VCA _MusicVCA;
         private VCA _SFXVCA;
 
@@ -42,9 +43,11 @@ namespace Com.IsartDigital.RainbowRage.Manager
             DontDestroyOnLoad(gameObject);
             #endregion
 
-            //_MasterBus = RuntimeManager.GetBus(Utils.BUS_MATER_PATH);
+            _MasterBus = RuntimeManager.GetBus(Utils.BUS_MATER_PATH);
+            _SFXBus = RuntimeManager.GetBus(Utils.BUS_SFX_PATH);
             _MusicVCA = RuntimeManager.GetVCA(Utils.VCA_MUSIC_PATH);
             _SFXVCA = RuntimeManager.GetVCA(Utils.VCA_SFX_PATH);
+
 
             SetupMusicLevels();
         }
@@ -99,6 +102,8 @@ namespace Com.IsartDigital.RainbowRage.Manager
                 _MusicInstance.clearHandle();
             }
         }
+
+        public void StopAllSFX() =>_SFXBus.stopAllEvents(STOP_MODE.IMMEDIATE);
 
         public void PlaySound(EventReference pSound, Vector3 pPosition) => RuntimeManager.PlayOneShot(pSound, pPosition);
 
