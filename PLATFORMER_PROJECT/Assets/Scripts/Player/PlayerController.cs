@@ -167,6 +167,24 @@ namespace Com.IsartDigital.RainbowRage.Controller
             }
         }
 
+        public void StartJumpWithDelay()
+        {
+            physics.currentGravity = physics.JumpGravityStrength;
+            physics.velocity.y = InputManager.IsCharging ? jumpForce * 0.9f : jumpForce;
+            SoundManager.Instance?.PlaySound(jumpSFX, transform.position);
+            // StartCoroutine(JumpWithDelay(5));
+        }
+
+        private IEnumerator JumpWithDelay(int pFrames)
+        {
+            for (int i = 0; i < pFrames; i++)
+                yield return null; 
+
+            physics.currentGravity = physics.JumpGravityStrength;
+            physics.velocity.y = jumpForce;
+            SoundManager.Instance.PlaySound(jumpSFX, transform.position);
+        }
+
         public void GroundSmash() => physics.velocity = Vector2.down * groundSmashStrength * Time.fixedDeltaTime;
 
         public void DisableVFX() => _EventManager.onDisableParticles?.Invoke();
