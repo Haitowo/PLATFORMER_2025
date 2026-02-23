@@ -86,10 +86,12 @@ public class RageOrb : MonoBehaviour
 
 #if UNITY_ANDROID
         RageBar.Instance.transform.parent.localScale = Vector3.one*3;
+        RageBar.Instance.transform.parent.DOPunchScale(Vector3.one * 1.1f, 0.2f, 10, 1);
 #else
         RageBar.Instance.transform.parent.localScale = Vector3.one;
+        RageBar.Instance.transform.parent.DOPunchScale(Vector3.one * 1.03333f, 0.2f, 10, 1);
 #endif
-        RageBar.Instance.transform.parent.DOPunchScale(Vector3.one * 1.1f, 0.2f, 10, 1);
+
 
         Destroy(gameObject);
     }
