@@ -1,3 +1,4 @@
+using System.Collections;
 using Com.IsartDigital.RainbowRage.Manager;
 using FMODUnity;
 using UnityEngine;
@@ -17,13 +18,13 @@ namespace Com.IsartDigital.RainbowRage.Controller.State
 
             m_Animator.SetBool("IsFalling", true);
 
-            m_Player.physics.currentGravity = m_Player.physics.JumpGravityStrength;
-            m_Player.physics.velocity.y = m_Player.jumpForce;
-            SoundManager.Instance.PlaySound(m_Player.jumpSFX, m_Player.transform.position);
+
+            m_Player.StartJumpWithDelay();
         }
 
         public override void Update()
         {
+            
             if (InputManager.IsDoingGroundSmash) m_StateMachine.ChangeState(EState.GroundSmash);
 
             if (m_Player.physics.velocity.y <= 0.5f && !InputManager.IsCharging) m_StateMachine.ChangeState(EState.Fall);
