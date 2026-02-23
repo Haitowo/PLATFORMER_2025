@@ -228,7 +228,6 @@ namespace Com.IsartDigital.RainbowRage.Manager
                 lSequence.OnComplete(() =>
                 {
                     pMenu.SetActive(false);
-                    // reset scale
                     foreach (Transform c in pMenu.transform)
                         c.localScale = Vector3.one;
                 });
