@@ -188,8 +188,10 @@ namespace Com.IsartDigital.RainbowRage.Manager
 
         private void SwitchLevel()
         {
+
             DestroyHud();
             Destroy(_CurrentLevel.gameObject);
+            _SoundManager.StopAllSFX();
             Destroy(_CurrentCameraLevel.gameObject);
         }
 
