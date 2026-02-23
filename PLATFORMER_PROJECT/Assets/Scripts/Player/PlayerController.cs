@@ -69,6 +69,7 @@ namespace Com.IsartDigital.RainbowRage.Controller
             baseChargeSpeed = maxChargeSpeed;
             stateMachine = new StateMachine(this, _Animator);
             stateMachine.InitState(EState.Idle);
+            _EventManager.onPlayerSpawned?.Invoke(transform);
         }
 
         private void Update()

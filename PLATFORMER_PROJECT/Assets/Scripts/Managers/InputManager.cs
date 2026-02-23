@@ -43,7 +43,7 @@ namespace Com.IsartDigital.RainbowRage.Manager
 
         private void ChangeJumpMobile(bool bHold)
         {
-            IsJumping = bHold;
+            HasJumped = bHold;
         }
 
         private void ChangeChargingMobile(bool bHold)
