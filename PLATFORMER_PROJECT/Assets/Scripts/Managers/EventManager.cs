@@ -39,8 +39,10 @@ namespace Com.IsartDigital.RainbowRage.Manager
         public Action onDisableParticles;
         public Action onPlayerBounce;
         public Action onLevelFinished;
+        public Action<int> onSwitchLevel;
         public Action<float, float, float, Action> onTransitionCalled;
         public Action onTransitionFinished;
+        public Action<Transform> onPlayerSpawned;
 
         private void Awake()
         {
