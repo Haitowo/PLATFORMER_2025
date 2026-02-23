@@ -1,4 +1,5 @@
 using Com.IsartDigital.RainbowRage.Manager;
+using FMODUnity;
 using UnityEngine;
 
 // Author : Arnaud PARTAKELIDIS - Isart DIGITAL
@@ -6,50 +7,39 @@ using UnityEngine;
 
 namespace Com.IsartDigital.RainbowRage.Controller.State
 {
-    public class JumpState : BaseState
+    public class JumpState : SuperInAirState
     {
         public JumpState(PlayerController pPlayer, StateMachine pStateMachine, Animator pAnimator) : base(pPlayer, pStateMachine, pAnimator) {}
 
         public override void OnEnter()
         {
             base.OnEnter();
-            
-            Debug.Log("JUMP");
+
+            m_Animator.SetBool("IsFalling", true);
+
+            m_Player.physics.currentGravity = m_Player.physics.JumpGravityStrength;
+            m_Player.physics.velocity.y = m_Player.jumpForce;
+            SoundManager.Instance.PlaySound(m_Player.jumpSFX, m_Player.transform.position);
         }
 
         public override void Update()
         {
-            base.Update();
+            if (InputManager.IsDoingGroundSmash) m_StateMachine.ChangeState(EState.GroundSmash);
+
+            if (m_Player.physics.velocity.y <= 0.5f && !InputManager.IsCharging) m_StateMachine.ChangeState(EState.Fall);
         }
 
         public override void FixedUpdate()
         {
             base.FixedUpdate();
 
-            Jump();
-
-            if (!InputManager.IsCharging)
-            {
-                m_Player.Move();
-            }
+            if (!InputManager.IsCharging) m_Player.Move();
+            m_Player.physics.CheckLayers(m_Player.transform.position, Vector2.down, m_Player.physics.layerKillzone, false);
         }
 
         public override void OnExit()
         {
             base.OnExit();
-        }
-
-        private void Jump()
-        {
-            m_Player.rigidBody2D.linearVelocity = new Vector2(m_Player.rigidBody2D.linearVelocity.x, m_Player.jumpForce);
-            if (InputManager.IsCharging)
-            {
-                m_StateMachine.ChangeState(EState.Charge);
-            }
-            else
-            {
-                m_StateMachine.ChangeState(EState.Fall);
-            }
         }
     }
 }

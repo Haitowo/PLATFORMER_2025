@@ -1,4 +1,5 @@
 using UnityEngine;
+using UnityEngine.InputSystem;
 
 // Author : Arnaud PARTAKELIDIS - Isart DIGITAL
 // DATE : 13/01/2026 - Beginning of the class
@@ -14,15 +15,69 @@ namespace Com.IsartDigital.RainbowRage.Manager
 
         public static Vector2 Movement;
         public static bool IsJumping;
+        public static bool HasJumped;
         public static bool IsCharging;
         public static bool IsDoingGroundSmash;
 
+        [SerializeField] private InputActionReference _OnScreenStickAction;
+        private Vector2 _StickMovement;
+
+        private EventManager _EventManager => EventManager.GetInstance();
+
+
+        private void Start()
+        {
+            EnableOnScreenStick();
+
+#if UNITY_ANDROID
+            _EventManager.onChargeScreenButtonPress += ChangeChargingMobile;
+            _EventManager.onJumpScreenButtonPress += ChangeJumpMobile;
+            _EventManager.onGroundSmashScreenButtonPress += ChangeGroundSmashMobile; 
+#endif
+        }
+
+        private void ChangeGroundSmashMobile()
+        {
+            IsDoingGroundSmash = true;
+        }
+
+        private void ChangeJumpMobile(bool bHold)
+        {
+            IsJumping = bHold;
+        }
+
+        private void ChangeChargingMobile(bool bHold)
+        {
+            IsCharging = bHold;
+        }
+
         private void Update()
         {
-            Movement = new Vector2(Input.GetAxisRaw(_MoveHorizontalName), Input.GetAxisRaw(_MoveVerticalName));
-            IsJumping = Input.GetButtonDown(_JumpName);
+#if UNITY_ANDROID
+            _StickMovement = _OnScreenStickAction.action.ReadValue<Vector2>();
+#else
+            HasJumped = Input.GetButtonDown(_JumpName);
+            IsJumping = Input.GetButton(_JumpName);
             IsCharging = Input.GetButton(_ChargeName);
-            IsDoingGroundSmash = Input.GetButtonDown(_GroundSmashName);
+            IsDoingGroundSmash = Input.GetButton(_GroundSmashName);
+#endif
+
+            Movement = new Vector2(Input.GetAxisRaw(_MoveHorizontalName), Input.GetAxisRaw(_MoveVerticalName))
+                       + _StickMovement;
+        }
+
+        private void EnableOnScreenStick()
+        {
+            _OnScreenStickAction.action?.Enable();
+        }
+
+        void OnDestroy()
+        {
+#if UNITY_ANDROID
+            _EventManager.onChargeScreenButtonPress -= ChangeChargingMobile;
+            _EventManager.onJumpScreenButtonPress -= ChangeJumpMobile;
+            _EventManager.onGroundSmashScreenButtonPress -= ChangeGroundSmashMobile; 
+#endif
         }
     }
 }

@@ -1,4 +1,5 @@
 using Com.IsartDigital.RainbowRage.Manager;
+using FMODUnity;
 using UnityEngine;
 
 // Author : Arnaud PARTAKELIDIS - Isart DIGITAL
@@ -6,7 +7,7 @@ using UnityEngine;
 
 namespace Com.IsartDigital.RainbowRage.Controller.State
 {
-    public class IdleState : BaseState
+    public class IdleState : SuperGroundState
     {
         public IdleState(PlayerController pPlayer, StateMachine pStateMachine, Animator pAnimator) : base(pPlayer, pStateMachine, pAnimator) {}
 
@@ -14,32 +15,34 @@ namespace Com.IsartDigital.RainbowRage.Controller.State
         {
             base.OnEnter();
 
-            Debug.Log("IDLE");
             m_Animator.SetBool("IsMoving", false);
             m_Animator.SetBool("IsFalling", false);
+
+            m_Player.DisableVFX();
+            // m_Player.physics.velocity = Vector2.zero;
+            SoundManager.Instance.PlaySound(m_Player.idleSFX, m_Player.transform.position);
         }
 
         public override void Update()
         {
             base.Update();
 
-            if (InputManager.IsCharging)
+            if (!m_Player.physics.IsGrounded)
             {
-                m_StateMachine.ChangeState(EState.Charge);
-                return;
+                m_StateMachine.ChangeState(EState.Fall);
             }
 
             if (InputManager.Movement.x != 0) m_StateMachine.ChangeState(EState.Walk);
-            else if(!m_Player.isGrounded) m_StateMachine.ChangeState(EState.Fall);
-            else if(InputManager.IsJumping) m_StateMachine.ChangeState(EState.Jump);
-            
-            if(!m_Player.isGrounded && InputManager.IsDoingGroundSmash) m_StateMachine.ChangeState(EState.GroundSmash);
-            
+
+            if (InputManager.IsCharging) m_StateMachine.ChangeState(EState.Charge);  
+            if(!m_Player.physics.IsGrounded && InputManager.IsDoingGroundSmash) m_StateMachine.ChangeState(EState.GroundSmash);
         }
 
         public override void FixedUpdate()
         {
             base.FixedUpdate();
+
+            m_Player.physics.CheckLayers(m_Player.transform.position, Vector2.down, m_Player.physics.layerKillzone, false);
         }
 
         public override void OnExit()

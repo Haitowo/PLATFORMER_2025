@@ -1,15 +1,18 @@
 using Com.IsartDigital.RainbowRage.Manager;
 using Com.IsartDigital.RainbowRage.UI.Buttons;
-using UnityEditor.Timeline;
-using UnityEngine;
+using FMODUnity;
 
-public class RestartLevelButton : AButton
+// Author : Maïtson PIERRE 
+
+public class RestartLevelButton : ExitMenuButton
 {
 
     protected override void OnClick()
     {
-        EventManager lEventManager = EventManager.GetInstance();
-        lEventManager.onLevelRestartButtonPress?.Invoke();
+        base.OnClick();
+
+        m_EventManager.onLevelRestartButtonPress?.Invoke();
+        SoundManager.Instance.PlaySound(m_ClickSound, transform.position);
     }
 
 }

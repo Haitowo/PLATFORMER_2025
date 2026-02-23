@@ -1,8 +1,10 @@
+using Com.IsartDigital.RainbowRage.Manager;
 using Com.IsartDigital.RainbowRage.Other;
 using Newtonsoft.Json;
 using System.Collections.Generic;
 using System.IO;
 using UnityEngine;
+using UnityEngine.SceneManagement;
 
 // Author : Florian MAJCHER - Isart DIGITAL
 // DATE : 00/00/0000 - Beginning of the class
@@ -16,15 +18,15 @@ namespace Com.IsartDigital.RainbowRage.Login
         public static SaveManager Instance { get; private set; }
 
         public List<ISaveable> ValuesToSave { get; private set; } = new List<ISaveable>();
-        public Dictionary<string, DataSave> UserSave { get; private set; } = new Dictionary<string, DataSave>();
-        public Dictionary<string, Dictionary<string, DataSave>> SetupDicoJson { get; private set; } = new Dictionary<string, Dictionary<string, DataSave>>();
-
-        private const string KEY_PLAYER = "Player";
-        private const string PRINT_MESSAGE = "Player Position : ";
+        public Dictionary<string, DataSave> UserSave { get; private set; } = new();
+        public Dictionary<string, Dictionary<string, Dictionary<string, DataSave>>> SetupDicoJson = new();
 
         private string _DataPath = Application.streamingAssetsPath + Utils.DATA_PATH;
 
         private LoginManager _LoginManager => LoginManager.Instance;
+        private EventManager _EventManager => EventManager.GetInstance();
+
+        public string CurrentLevel { get; set; }
 
         // ----------------~~~~~~~~~~~~~~~~~~~==========================# // READY
         private void Awake()
@@ -42,53 +44,72 @@ namespace Com.IsartDigital.RainbowRage.Login
             #endregion
         }
 
-        private void Start()
-        {
-            //Call HandleSave when you want to save all the ISaveable values
-            //Invoke(nameof(HandleSave), 2f);
-        }
+        private void Start() => _EventManager.onSavingInfos += HandleSave;
 
         private void CheckSave()
         {
-            string lJson;
-
-            if (File.Exists(_DataPath))
+            if (!File.Exists(_DataPath))
             {
-                lJson = File.ReadAllText(_DataPath);
-                UserSave = JsonConvert.DeserializeObject<Dictionary<string, DataSave>>(lJson);
-                if (UserSave.TryGetValue(KEY_PLAYER, out DataSave lData)) Debug.Log(PRINT_MESSAGE + lData.Position);
+                string directory = Path.GetDirectoryName(_DataPath);
+
+                if (!Directory.Exists(directory))
+                    Directory.CreateDirectory(directory);
+
+                File.WriteAllText(_DataPath, "{}");
             }
-            else File.Create(_DataPath);
+
+            string lJson = File.ReadAllText(_DataPath);
+
+            if (string.IsNullOrWhiteSpace(lJson))
+            {
+                SetupDicoJson = new();
+                return;
+            }
+
+            SetupDicoJson =
+                JsonConvert.DeserializeObject<Dictionary<string, Dictionary<string, Dictionary<string, DataSave>>>>(lJson)
+                ?? new();
         }
 
-        private void CheckCurrentUser()
+        public void CheckCurrentUser()
         {
             if (!File.Exists(_DataPath)) return;
             string lExistingJson = File.ReadAllText(_DataPath);
-            SetupDicoJson = JsonConvert.DeserializeObject<Dictionary<string, Dictionary<string, DataSave>>>(lExistingJson) ?? new Dictionary<string, Dictionary<string, DataSave>>();
+            SetupDicoJson = JsonConvert.DeserializeObject<Dictionary<string, Dictionary<string, Dictionary<string, DataSave>>>>(lExistingJson) ?? new();
         }
 
         private void Write(string pPath, string pValue) => File.WriteAllText(pPath, pValue);
 
         private void HandleSave()
         {
-            string lKeyToWrite;
-            string lUserSave = _LoginManager.CurrentUsername.Username;
-            DataSave lDataToSave;
+            CheckSave();
+
+            if (string.IsNullOrEmpty(CurrentLevel))
+            {
+                Debug.LogError("CurrentLevel is not set before saving.");
+                return;
+            }
+
+            string lUsername = _LoginManager.CurrentUsername.Username;
+            string lLevelName = CurrentLevel;
 
             CheckCurrentUser();
-            if (!SetupDicoJson.ContainsKey(lUserSave)) SetupDicoJson[lUserSave] = new Dictionary<string, DataSave>();
-            UserSave = SetupDicoJson[lUserSave];
 
-            foreach (ISaveable pValueItem in ValuesToSave)
+            if (!SetupDicoJson.ContainsKey(lUsername))
+                SetupDicoJson[lUsername] = new();
+
+            if (!SetupDicoJson[lUsername].ContainsKey(lLevelName))
+                SetupDicoJson[lUsername][lLevelName] = new();
+
+            Dictionary<string, DataSave> lLevelData = SetupDicoJson[lUsername][lLevelName];
+
+            foreach (ISaveable item in ValuesToSave)
             {
-                lKeyToWrite = pValueItem.SaveKey ?? pValueItem.GetType().Name;
-                lDataToSave = pValueItem.GetSaveData();
-                UserSave[lKeyToWrite] = lDataToSave;
+                string key = item.SaveKey ?? item.GetType().Name;
+                lLevelData[key] = item.GetSaveData();
             }
 
             Write(_DataPath, JsonConvert.SerializeObject(SetupDicoJson, Formatting.Indented));
-            CheckSave();
         }
     }
 }

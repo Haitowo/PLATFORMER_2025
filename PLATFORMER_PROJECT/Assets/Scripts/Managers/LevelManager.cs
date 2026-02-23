@@ -1,37 +1,43 @@
+using Com.IsartDigital.RainbowRage.Login;
 using Com.IsartDigital.RainbowRage.Manager;
+using FMODUnity;
 using UnityEngine;
 using UnityEngine.Rendering;
+using CustomSignals = Com.IsartDigital.RainbowRage.Manager.EventManager;
 
+// Author : Maïtson PIERRE
 public class LevelManager : MonoBehaviour
 {
     [SerializeField] private int _LevelNumber;
-    private EventManager _EventManager;
 
-    private void Awake()
-    {
+    private CustomSignals _EventManager;
 
-    }
+    private SoundManager _SoundManager => SoundManager.Instance;
+    private SaveManager _SaveManager => SaveManager.Instance;
 
     private void Start()
     {
         ConnectEvents();
-    }
-
-
-    private void Update()
-    {
-        //if (Input.GetKeyUp(KeyCode.Escape)) EventManager.GetInstance().onLevelRestartButtonPress?.Invoke(gameObject, _LevelNumber);
+        SetCurrentLevelForSave();
+        SetLevelMusic(_LevelNumber);
     }
 
     private void ConnectEvents()
     {
-        _EventManager = EventManager.GetInstance();
+        _EventManager = CustomSignals.GetInstance();
         _EventManager.onLevelRestartButtonPress += OnLevelRestartButtonPress;
+        _EventManager.onLevelFinished += IncreaseLevelIndex;
+        _EventManager.onLevelStart?.Invoke(gameObject.GetComponent<LevelManager>());
+    }
+
+    private void SendLevelIndex()
+    {
+        _EventManager.onRestartLevelRequest?.Invoke(_LevelNumber);
     }
 
     private void OnLevelRestartButtonPress()
     {
-        _EventManager.onRestartLevelRequest?.Invoke(gameObject, _LevelNumber);
+        SendLevelIndex();
     }
 
     private void DisconnectEvents()
@@ -42,6 +48,21 @@ public class LevelManager : MonoBehaviour
     private void OnDisable()
     {
         DisconnectEvents();
+    }
+
+    private void IncreaseLevelIndex()
+    {
+        _LevelNumber++;
+        SetCurrentLevelForSave();
+    }
+
+    private void SetLevelMusic(int pLevelIndex) => _SoundManager.PlayLevelMusic(pLevelIndex);
+
+    private void SetCurrentLevelForSave()
+    {
+        if (_SaveManager == null) return;
+
+        _SaveManager.CurrentLevel = $"LEVEL {_LevelNumber.ToString() + 1}";
     }
 
 }

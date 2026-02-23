@@ -1,6 +1,8 @@
 using Com.IsartDigital.RainbowRage.Other;
+using FMODUnity;
 using System;
 using System.Collections.Generic;
+using System.Linq;
 using UnityEditor;
 using UnityEngine;
 using UnityEngine.SceneManagement;
@@ -19,16 +21,28 @@ namespace Com.IsartDigital.RainbowRage.Manager
 
         [SerializeField] private GameObject[] _Levels;
 
+        [SerializeField] private EventReference _SFXClick;
+        [SerializeField] private EventReference _MenuMusic;
+
+        private GameObject _Hud;
+
         private Dictionary<string, GameObject> _AlreadyLoadedMenus = new Dictionary<string, GameObject>();
         private Stack<GameObject> _InteractibleMenus = new Stack<GameObject>();
 
         private EventManager _EventManager;
 
+        private float _DurationTransition = 1f;
+        private const float CUTOFF_VALUE_MIN = -1;
+        private const float CUTOFF_VALUE_MAX = 2;
 
-        private void Awake()
+        private SoundManager _SoundManager => SoundManager.Instance;
+
+        private void Start()
         {
             ConnectEvents();
             GetLoginMenus();
+
+            _SoundManager.PlayMusic(_MenuMusic);
         }
 
         private void ConnectEvents()
@@ -39,7 +53,9 @@ namespace Com.IsartDigital.RainbowRage.Manager
             _EventManager.onExitMenuButtonPress += OnExitMenuButtonPress;
             _EventManager.onLoadLevelButtonPress += OnLoadLevelButtonPress;
             _EventManager.onPlayerLoggedIn += OnPlayerLoggedIn;
-            _EventManager.onRestartLevelRequest += OnRestartLevelRequest;
+            _EventManager.onLevelRestartButtonPress += OnRestartLevelPress;
+            _EventManager.onReturnToMenuPress += OnReturnToMenuPress;
+            _EventManager.onHudSpawn += OnHudSpawn;
         }
 
         private void GetLoginMenus()
@@ -48,9 +64,18 @@ namespace Com.IsartDigital.RainbowRage.Manager
             GetAndLogExistingMenu(_LoginMenu);
         }
 
+        private bool IsMenuAlreadyLoaded(GameObject pMenuPrefab)
+        {
+            return _AlreadyLoadedMenus.ContainsKey(pMenuPrefab.name);
+        }
+
         private void GetAndLogExistingMenu(GameObject pMenuPrefab)
         {
-            _AlreadyLoadedMenus.Add(pMenuPrefab.name, pMenuPrefab);
+            if (!IsMenuAlreadyLoaded(pMenuPrefab))
+            {
+                _AlreadyLoadedMenus.Add(pMenuPrefab.name, pMenuPrefab);
+            }
+
             GameObject lMenu = _AlreadyLoadedMenus[pMenuPrefab.name].gameObject;
             _InteractibleMenus.Push(lMenu);
         }
@@ -58,9 +83,8 @@ namespace Com.IsartDigital.RainbowRage.Manager
         private void ShowMenu(GameObject pMenuPrefab)
         {
             GameObject lMenu;
-            bool lHasMenuAlreadyBeenLoaded = _AlreadyLoadedMenus.ContainsKey(pMenuPrefab.name);
 
-            if (lHasMenuAlreadyBeenLoaded)
+            if (IsMenuAlreadyLoaded(pMenuPrefab))
             {
                 lMenu = _AlreadyLoadedMenus[pMenuPrefab.name].gameObject;
                 lMenu.SetActive(true);
@@ -76,6 +100,8 @@ namespace Com.IsartDigital.RainbowRage.Manager
 
         private void ExitCurrentMenu()
         {
+            if (_AlreadyLoadedMenus.Count == 0) return;
+
             GameObject lMenu = _InteractibleMenus.Peek();
             lMenu.SetActive(false);
 
@@ -84,11 +110,24 @@ namespace Com.IsartDigital.RainbowRage.Manager
 
         private void HideAllMenus()
         {
-            int lLength = _AlreadyLoadedMenus.Count - 1; 
-            for (int i = 0; i < _AlreadyLoadedMenus.Count; i++)
+            bool lIsStackAndDictionnaryEmpty = _InteractibleMenus.Count == 0 && _AlreadyLoadedMenus.Count == 0;
+            if (lIsStackAndDictionnaryEmpty) return;
+
+            int lLength = _InteractibleMenus.Count - 1; 
+            for (int i = 0; i < lLength; i++)
             {
                 ExitCurrentMenu();
             }
+        }
+
+        private void DestroyHud()
+        {
+            Destroy(_Hud);
+        }
+
+        private void GetHudInstance(GameObject pHud)
+        {
+            _Hud = pHud;
         }
 
         private void OnShowMenuButtonPress(GameObject pMenuPrefab)
@@ -103,22 +142,40 @@ namespace Com.IsartDigital.RainbowRage.Manager
 
         private void OnLoadLevelButtonPress(int pLevelNumber)
         {
-            //SceneManager.LoadScene("LVL1_PROTO"); // J'ai add ca pour test mais voila
+            _EventManager.onTransitionCalled?.Invoke(CUTOFF_VALUE_MAX, CUTOFF_VALUE_MIN, _DurationTransition, () => LoadLevel(pLevelNumber));
+        }
+
+        private void LoadLevel(int pLevelNumber)
+        {
+            _SoundManager.StopMusic();
+            _EventManager.onTransitionCalled?.Invoke(CUTOFF_VALUE_MIN, CUTOFF_VALUE_MAX, _DurationTransition, null);
             Instantiate(_Levels[pLevelNumber]);
             HideAllMenus();
+            _SoundManager.PlayLevelMusic(pLevelNumber);
+
         }
 
         private void OnPlayerLoggedIn()
         {
+            _SoundManager.PlaySound(_SFXClick, transform.position);
             ShowMenu(_Titlecard);
         }
 
-        private void OnRestartLevelRequest(GameObject pLevel, int pLevelNumber)
+        private void OnRestartLevelPress()
         {
-            GameObject lHud = GameObject.Find(Utils.PC_HUD);
-            if (lHud == null) lHud = GameObject.Find(Utils.MOBILE_HUD);
+            DestroyHud();
+        }
 
-            Destroy(lHud);
+        private void OnReturnToMenuPress(GameObject pMenu)
+        {
+            HideAllMenus();
+            DestroyHud();
+            ShowMenu(pMenu);
+        }
+
+        private void OnHudSpawn(GameObject pHud)
+        {
+            GetHudInstance(pHud);
         }
 
         private void DisconnectEvents()
@@ -127,7 +184,9 @@ namespace Com.IsartDigital.RainbowRage.Manager
             _EventManager.onExitMenuButtonPress -= OnExitMenuButtonPress;
             _EventManager.onLoadLevelButtonPress -= OnLoadLevelButtonPress;
             _EventManager.onPlayerLoggedIn -= OnPlayerLoggedIn;
-            _EventManager.onRestartLevelRequest -= OnRestartLevelRequest;
+            _EventManager.onLevelRestartButtonPress -= OnRestartLevelPress;
+            _EventManager.onReturnToMenuPress -= OnReturnToMenuPress;
+            _EventManager.onHudSpawn -= OnHudSpawn;
         }
 
         private void OnDisable()

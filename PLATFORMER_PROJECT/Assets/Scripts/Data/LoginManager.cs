@@ -22,7 +22,7 @@ namespace Com.IsartDigital.RainbowRage.Login
         [SerializeField] private TMP_InputField _Username, _CreateUsername;
         [SerializeField] private TMP_InputField _Password, _CreatePassword, _ConfirmPassword;
 
-        [Header("Buttons")]
+        [Header(Utils.HEADER_BUTTON)]
         [SerializeField] private Button _ConfirmLoginButton;
         [SerializeField] private Button _ConfirmCreationButton;
         [SerializeField] private Button _SkipLoginButton;
@@ -45,7 +45,7 @@ namespace Com.IsartDigital.RainbowRage.Login
             if (Instance != this && Instance != null)
             {
                 Destroy(this);
-                Debug.LogError(nameof(Instance) + "Instance already exists. Destroying the current instance.");
+                Debug.LogError(nameof(Instance) + Utils.ERR_INSTANCE);
                 return;
             }
 
@@ -79,7 +79,6 @@ namespace Com.IsartDigital.RainbowRage.Login
                 if (!CheckUsernameWithPassword(pUsername, pPassword))
                     return;
 
-                Debug.Log($"Utilisateur connecté : {CurrentUsername.Username}");
                 _EventManager.onPlayerLoggedIn?.Invoke();
                 return;
             }
@@ -94,7 +93,6 @@ namespace Com.IsartDigital.RainbowRage.Login
             Write(lPath, lValueJson);
         }
 
-        //TODO : Dynamic response when player is missing a capital letter, a small letter or a specific character + Maybe don't use linq to check this.
         private bool ConditionConnection(string pPassword)
         {
             if (pPassword.Length < MIN_NUMBER_OF_LETTERS || !pPassword.Any(char.IsUpper) || !pPassword.Any(char.IsLower) ||
@@ -136,7 +134,6 @@ namespace Com.IsartDigital.RainbowRage.Login
             LoginDico[pUsername] = lNewUser;
             _Users.Add(lNewUser);
             CurrentUsername = lNewUser;
-            Debug.Log($"Utilisateur créé : {pUsername}");
             SaveUsers();
         }
     }

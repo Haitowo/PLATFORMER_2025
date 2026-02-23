@@ -13,6 +13,7 @@ GameObject:
   - component: {fileID: 8539836185867369128}
   - component: {fileID: 1850348049985002456}
   - component: {fileID: 8803168560961219154}
+  - component: {fileID: 1797345571003841808}
   m_Layer: 5
   m_Name: LevelOneButton
   m_TagString: Untagged
@@ -134,7 +135,26 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 92126843169c6d64e8e41701cb12ed13, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  m_ClickSound:
+    Guid:
+      Data1: 1811418025
+      Data2: 1082790138
+      Data3: -1300618843
+      Data4: 930871317
+    Path: event:/SFX/UI_START_LEVEL_CLICK
   _LevelNumber: 0
+--- !u!114 &1797345571003841808
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 921531644608350256}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 777df33715843e846a3b2fe5d2ccc1b0, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
 --- !u!1 &3979546908221550002
 GameObject:
   m_ObjectHideFlags: 0
@@ -202,7 +222,7 @@ MonoBehaviour:
       m_Calls: []
   m_FontData:
     m_Font: {fileID: 12800000, guid: bd7370e1f4940c14485a192710715ff7, type: 3}
-    m_FontSize: 85
+    m_FontSize: 70
     m_FontStyle: 0
     m_BestFit: 0
     m_MinSize: 0
@@ -281,7 +301,7 @@ MonoBehaviour:
       m_Calls: []
   m_FontData:
     m_Font: {fileID: 12800000, guid: bd7370e1f4940c14485a192710715ff7, type: 3}
-    m_FontSize: 85
+    m_FontSize: 70
     m_FontStyle: 0
     m_BestFit: 0
     m_MinSize: 0
@@ -327,8 +347,8 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.29375002, y: 0.5}
   m_AnchorMax: {x: 0.71250004, y: 0.85119945}
-  m_AnchoredPosition: {x: -2.5014954, y: 14.707}
-  m_SizeDelta: {x: 465, y: 6.2321}
+  m_AnchoredPosition: {x: -2.5, y: 22.196}
+  m_SizeDelta: {x: 465, y: -44.3914}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!222 &8362277591739299283
 CanvasRenderer:
@@ -360,7 +380,7 @@ MonoBehaviour:
       m_Calls: []
   m_FontData:
     m_Font: {fileID: 12800000, guid: bd7370e1f4940c14485a192710715ff7, type: 3}
-    m_FontSize: 122
+    m_FontSize: 74
     m_FontStyle: 0
     m_BestFit: 0
     m_MinSize: 54
@@ -385,6 +405,7 @@ GameObject:
   - component: {fileID: 7946855889035261628}
   - component: {fileID: 3187491982087302886}
   - component: {fileID: 7093655692556229940}
+  - component: {fileID: 7645256519465731408}
   m_Layer: 5
   m_Name: QuitCurrentMenuButton
   m_TagString: Untagged
@@ -462,6 +483,13 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 454b7b36ee888254fa359992ddf44e31, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  m_ClickSound:
+    Guid:
+      Data1: 298238842
+      Data2: 1092535096
+      Data3: -2041684561
+      Data4: 647351951
+    Path: event:/SFX/UI_CLICK_SOUND
 --- !u!114 &7093655692556229940
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -506,6 +534,18 @@ MonoBehaviour:
   m_OnClick:
     m_PersistentCalls:
       m_Calls: []
+--- !u!114 &7645256519465731408
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 6614035099075966786}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 777df33715843e846a3b2fe5d2ccc1b0, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
 --- !u!1 &6989248162696893046
 GameObject:
   m_ObjectHideFlags: 0
@@ -670,6 +710,7 @@ GameObject:
   - component: {fileID: 394689035989380694}
   - component: {fileID: 8371169958649397886}
   - component: {fileID: 8903917374352998693}
+  - component: {fileID: 843416803266210622}
   m_Layer: 5
   m_Name: 'LevelTwoButton '
   m_TagString: Untagged
@@ -791,7 +832,26 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 92126843169c6d64e8e41701cb12ed13, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  m_ClickSound:
+    Guid:
+      Data1: 1811418025
+      Data2: 1082790138
+      Data3: -1300618843
+      Data4: 930871317
+    Path: event:/SFX/UI_START_LEVEL_CLICK
   _LevelNumber: 1
+--- !u!114 &843416803266210622
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 8277459056707724394}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 777df33715843e846a3b2fe5d2ccc1b0, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
 --- !u!1 &8280089627781247442
 GameObject:
   m_ObjectHideFlags: 0

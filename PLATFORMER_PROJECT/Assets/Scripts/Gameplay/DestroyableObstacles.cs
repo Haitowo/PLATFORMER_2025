@@ -10,21 +10,29 @@ namespace Com.IsartDigital.RainbowRage.Gameplay.Collidable
     public class DestroyableObstacles : MonoBehaviour
     {
         // ----------------~~~~~~~~~~~~~~~~~~~==========================# // VARIABLES
+        [SerializeField] private ParticleSystem _DestroyParticles;
         private EventManager _EventManager => EventManager.GetInstance();
 
         // ----------------~~~~~~~~~~~~~~~~~~~==========================# // READY
         private void Start() => _EventManager.onPlayerDestroyObstacle += PlayerDestroyObstacle;
-        
-        private void PlayerDestroyObstacle()
+
+        protected virtual void PlayerDestroyObstacle(Collider2D pCollider)
         {
-            //TODO : Add particles + ScreenShake here
+            if (pCollider != GetComponent<Collider2D>())
+                return;
+
+            _DestroyParticles.transform.parent = null;
+            _DestroyParticles.Play();
+
+            _EventManager.onActivateCombo?.Invoke();
+            Destroy(_DestroyParticles.gameObject, _DestroyParticles.main.duration);
             Destroy(gameObject);
         }
+
 
         private void OnDestroy()
         {
             _EventManager.onPlayerDestroyObstacle -= PlayerDestroyObstacle;
-            _EventManager.onPlayerDestroyObstacle = null;
         }
     }
 }

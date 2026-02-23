@@ -17,12 +17,30 @@ namespace Com.IsartDigital.RainbowRage.Manager
         public Action<int> onLoadLevelButtonPress;
         public Action onSettingsButtonPress;
         public Action onExitMenuButtonPress;
+        public Action<GameObject> onReturnToMenuPress;
         public Action onLevelRestartButtonPress;
-        public Action<GameObject, int> onRestartLevelRequest;
+        public Action<LevelManager> onLevelStart;
+        public Action<int> onRestartLevelRequest;
+        public Action<GameObject> onHudSpawn;
+        public Action<bool> onJumpScreenButtonPress;
+        public Action<bool> onChargeScreenButtonPress;
+        public Action onGroundSmashScreenButtonPress;
+        public Action<bool> onGround;
         public Action onPause;
         public Action onPlayerLoggedIn;
         public Action onCollectibleCollected;
-        public Action onPlayerDestroyObstacle;
+        public Action onGraphicTrigger;
+        public Action<Collider2D> onPlayerDestroyObstacle;
+        public Action onActivateCombo;
+        public Action onPlayerDied;
+        public Action<int> onPlayerCollideCheckpoints;
+        public Action onSavingInfos;
+        public Action onActivateParticles;
+        public Action onDisableParticles;
+        public Action onPlayerBounce;
+        public Action onLevelFinished;
+        public Action<float, float, float, Action> onTransitionCalled;
+        public Action onTransitionFinished;
 
         private void Awake()
         {
@@ -40,6 +58,7 @@ namespace Com.IsartDigital.RainbowRage.Manager
         }
 
         public static EventManager GetInstance()
+
         {
             if (_Instance == null) _Instance = new GameObject(NAME).AddComponent<EventManager>();
             return _Instance;
