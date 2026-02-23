@@ -144,11 +144,24 @@ TextureImporter:
     ignorePlatformSupport: 0
     androidETC2FallbackOverride: 0
     forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Android
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
   spriteSheet:
     serializedVersion: 2
     sprites:
     - serializedVersion: 2
-      name: SPR_UI_leaderboard_0
+      name: SPR_UI_BTN_Idle_1
       rect:
         serializedVersion: 2
         x: 261
@@ -156,7 +169,7 @@ TextureImporter:
         width: 1307
         height: 349
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -170,15 +183,15 @@ TextureImporter:
       edges: []
       weights: []
     - serializedVersion: 2
-      name: SPR_UI_leaderboard_1
+      name: SPR_UI_BTN_Press_1
       rect:
         serializedVersion: 2
-        x: 1637
-        y: 1664
-        width: 570
-        height: 352
+        x: 1635
+        y: 1669
+        width: 1344
+        height: 403
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -192,15 +205,15 @@ TextureImporter:
       edges: []
       weights: []
     - serializedVersion: 2
-      name: SPR_UI_leaderboard_2
+      name: SPR_UI_BTN_Press_2
       rect:
         serializedVersion: 2
-        x: 1854
-        y: 2005
-        width: 66
-        height: 52
+        x: 1650
+        y: 1264
+        width: 1352
+        height: 403
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -214,15 +227,15 @@ TextureImporter:
       edges: []
       weights: []
     - serializedVersion: 2
-      name: SPR_UI_leaderboard_3
+      name: SPR_UI_BTN_Press_3
       rect:
         serializedVersion: 2
-        x: 1936
-        y: 1683
-        width: 618
-        height: 347
+        x: 1649
+        y: 828
+        width: 1366
+        height: 424
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -236,29 +249,7 @@ TextureImporter:
       edges: []
       weights: []
     - serializedVersion: 2
-      name: SPR_UI_leaderboard_4
-      rect:
-        serializedVersion: 2
-        x: 2446
-        y: 1892
-        width: 263
-        height: 180
-      alignment: 0
-      pivot: {x: 0, y: 0}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: -1
-      bones: []
-      spriteID: b5d0650d1db44d150800000000000000
-      internalID: 5896421176650370395
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: SPR_UI_leaderboard_5
+      name: SPR_UI_BTN_Idle_2
       rect:
         serializedVersion: 2
         x: 270
@@ -266,7 +257,7 @@ TextureImporter:
         width: 1308
         height: 349
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -280,117 +271,7 @@ TextureImporter:
       edges: []
       weights: []
     - serializedVersion: 2
-      name: SPR_UI_leaderboard_6
-      rect:
-        serializedVersion: 2
-        x: 2378
-        y: 1671
-        width: 599
-        height: 326
-      alignment: 0
-      pivot: {x: 0, y: 0}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: -1
-      bones: []
-      spriteID: 09c6211fcd760ec20800000000000000
-      internalID: 3233698731086998672
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: SPR_UI_leaderboard_7
-      rect:
-        serializedVersion: 2
-        x: 1653
-        y: 1289
-        width: 495
-        height: 356
-      alignment: 0
-      pivot: {x: 0, y: 0}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: -1
-      bones: []
-      spriteID: fd46fdddbbeef82d0800000000000000
-      internalID: -3274135913426361121
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: SPR_UI_leaderboard_8
-      rect:
-        serializedVersion: 2
-        x: 2090
-        y: 1307
-        width: 559
-        height: 347
-      alignment: 0
-      pivot: {x: 0, y: 0}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: -1
-      bones: []
-      spriteID: 7957ab34552b71040800000000000000
-      internalID: 4618356022169990551
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: SPR_UI_leaderboard_9
-      rect:
-        serializedVersion: 2
-        x: 2347
-        y: 1276
-        width: 56
-        height: 42
-      alignment: 0
-      pivot: {x: 0, y: 0}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: -1
-      bones: []
-      spriteID: cac96e5ed8711deb0800000000000000
-      internalID: -4696947038155793236
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: SPR_UI_leaderboard_10
-      rect:
-        serializedVersion: 2
-        x: 2394
-        y: 1275
-        width: 607
-        height: 370
-      alignment: 0
-      pivot: {x: 0, y: 0}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: -1
-      bones: []
-      spriteID: f7c4a937590647530800000000000000
-      internalID: 3851809776314502271
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: SPR_UI_leaderboard_11
+      name: SPR_UI_BTN_Idle_3
       rect:
         serializedVersion: 2
         x: 281
@@ -398,7 +279,7 @@ TextureImporter:
         width: 1308
         height: 349
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -412,73 +293,7 @@ TextureImporter:
       edges: []
       weights: []
     - serializedVersion: 2
-      name: SPR_UI_leaderboard_12
-      rect:
-        serializedVersion: 2
-        x: 1650
-        y: 868
-        width: 657
-        height: 358
-      alignment: 0
-      pivot: {x: 0, y: 0}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: -1
-      bones: []
-      spriteID: 317f04565ca830f20800000000000000
-      internalID: 3387703925124691731
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: SPR_UI_leaderboard_13
-      rect:
-        serializedVersion: 2
-        x: 2112
-        y: 898
-        width: 882
-        height: 351
-      alignment: 0
-      pivot: {x: 0, y: 0}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: -1
-      bones: []
-      spriteID: 8173c82abe77f75c0800000000000000
-      internalID: -4215518872267376872
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: SPR_UI_leaderboard_14
-      rect:
-        serializedVersion: 2
-        x: 2688
-        y: 828
-        width: 103
-        height: 165
-      alignment: 0
-      pivot: {x: 0, y: 0}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: -1
-      bones: []
-      spriteID: 575c595529ac0f2d0800000000000000
-      internalID: -3246872601484212875
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: SPR_UI_leaderboard_15
+      name: SPR_UI_Leaderboard_1
       rect:
         serializedVersion: 2
         x: 699
@@ -486,7 +301,7 @@ TextureImporter:
         width: 226
         height: 226
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -500,7 +315,7 @@ TextureImporter:
       edges: []
       weights: []
     - serializedVersion: 2
-      name: SPR_UI_leaderboard_16
+      name: SPR_UI_Leaderboard_2
       rect:
         serializedVersion: 2
         x: 955
@@ -508,7 +323,7 @@ TextureImporter:
         width: 226
         height: 226
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -525,7 +340,7 @@ TextureImporter:
     customData: 
     physicsShape: []
     bones: []
-    spriteID: 
+    spriteID: 65325bc433c77724ab36dcf7b126b32f
     internalID: 0
     vertices: []
     indices: 
@@ -535,19 +350,19 @@ TextureImporter:
     spriteCustomMetadata:
       entries: []
     nameFileIdTable:
-      SPR_UI_leaderboard_0: 6557262044818679521
-      SPR_UI_leaderboard_1: -2164201070964846582
+      SPR_UI_BTN_Idle_1: 6557262044818679521
+      SPR_UI_BTN_Idle_2: -8286183526275346804
+      SPR_UI_BTN_Idle_3: 1763245185926215833
+      SPR_UI_BTN_Press_1: -2164201070964846582
+      SPR_UI_BTN_Press_2: 5406273273729951910
+      SPR_UI_BTN_Press_3: -5988823642196197879
+      SPR_UI_Leaderboard_1: 3629820223814984807
+      SPR_UI_Leaderboard_2: 2266712705436088791
       SPR_UI_leaderboard_10: 3851809776314502271
-      SPR_UI_leaderboard_11: 1763245185926215833
       SPR_UI_leaderboard_12: 3387703925124691731
       SPR_UI_leaderboard_13: -4215518872267376872
       SPR_UI_leaderboard_14: -3246872601484212875
-      SPR_UI_leaderboard_15: 3629820223814984807
-      SPR_UI_leaderboard_16: 2266712705436088791
-      SPR_UI_leaderboard_2: 5406273273729951910
-      SPR_UI_leaderboard_3: -5988823642196197879
       SPR_UI_leaderboard_4: 5896421176650370395
-      SPR_UI_leaderboard_5: -8286183526275346804
       SPR_UI_leaderboard_6: 3233698731086998672
       SPR_UI_leaderboard_7: -3274135913426361121
       SPR_UI_leaderboard_8: 4618356022169990551

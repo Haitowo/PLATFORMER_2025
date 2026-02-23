@@ -42,8 +42,8 @@ namespace Com.IsartDigital.RainbowRage.Other
         public const string CUTOFF_PROPERTY = "_CutOff";
 
         //FMOD - PATH
-        public const string BUS_MUSIC_PATH = "bus:/Music";
-        public const string BUS_SFX_PATH = "bus:/SFX";
+        public const string VCA_MUSIC_PATH = "vca:/Music";
+        public const string VCA_SFX_PATH = "vca:/SFX";
 
         //HEADER
         public const string HEADER_BUTTON = "Buttons";
