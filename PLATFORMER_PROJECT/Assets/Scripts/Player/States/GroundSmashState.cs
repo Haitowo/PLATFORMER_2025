@@ -23,9 +23,28 @@ namespace Com.IsartDigital.RainbowRage.Controller.State
             // m_Player.trailRenderer.emitting = true;
         }
 
+        private float m_GroundedTimer = 0f;
+        private const float GROUNDED_DELAY = 0.008f;
+
         public override void Update()
         {
-            base.Update();
+            if (m_Player.physics.IsGrounded)
+            {
+                m_GroundedTimer += Time.deltaTime;
+
+                if (m_GroundedTimer >= GROUNDED_DELAY)
+                {
+                    if (InputManager.Movement.x == 0)
+                        m_StateMachine.ChangeState(EState.Idle);
+                    else
+                        m_StateMachine.ChangeState(EState.Walk);
+                }
+            }
+            else
+            {
+                // Not grounded, reset the timer
+                m_GroundedTimer = 0f;
+            }
         }
 
         public override void FixedUpdate()
