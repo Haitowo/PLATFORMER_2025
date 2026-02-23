@@ -6,7 +6,6 @@ using System.Runtime.CompilerServices;
 using UnityEngine.UI;
 using Com.IsartDigital.RainbowRage.Login;
 using Com.IsartDigital.RainbowRage.Manager;
-using Com.IsartDigital.ProjectName;
 
 // Author : Florian MAJCHER - Isart DIGITAL
 // DATE : 00/00/0000 - Beginning of the class

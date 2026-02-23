@@ -17,9 +17,7 @@ namespace Com.IsartDigital.RainbowRage.Manager
         [SerializeField] public EventReference[] _LevelMusics;
         [SerializeField] private EventReference[] _Snapshots;
 
-        private const float MAX_SOUND_VALUE = 1f;
-        private const float MIN_SOUND_VALUE = 0f;
-
+        private Bus _MasterBus;
         private VCA _MusicVCA;
         private VCA _SFXVCA;
 
@@ -44,6 +42,7 @@ namespace Com.IsartDigital.RainbowRage.Manager
             DontDestroyOnLoad(gameObject);
             #endregion
 
+            //_MasterBus = RuntimeManager.GetBus(Utils.BUS_MATER_PATH);
             _MusicVCA = RuntimeManager.GetVCA(Utils.VCA_MUSIC_PATH);
             _SFXVCA = RuntimeManager.GetVCA(Utils.VCA_SFX_PATH);
 
@@ -111,9 +110,11 @@ namespace Com.IsartDigital.RainbowRage.Manager
             PlaySound(pEventPaths[lRandomIndex], pPosition);
         }
 
-        public void ChangeMusicVolume(float pValue) => _MusicVCA.setVolume(Mathf.Lerp(MIN_SOUND_VALUE, MAX_SOUND_VALUE, pValue));
-        
-        public void ChangeSFXVolume(float pValue) => _SFXVCA.setVolume(Mathf.Lerp(MIN_SOUND_VALUE, MAX_SOUND_VALUE, pValue));
-        
+        public void ChangeMusicVolume(float pValue) => _MusicVCA.setVolume(pValue);
+
+        public void ChangeSFXVolume(float pValue) => _SFXVCA.setVolume(pValue);
+
+        public void ChangeMasterVolume(float pValue) => _MasterBus.setVolume(pValue);
+
     }
 }

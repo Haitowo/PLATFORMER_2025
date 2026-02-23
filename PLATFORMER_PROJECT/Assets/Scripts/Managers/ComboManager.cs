@@ -28,6 +28,11 @@ namespace Com.IsartDigital.RainbowRage.Manager
         // ----------------~~~~~~~~~~~~~~~~~~~==========================# // READY
         private void Awake()
         {
+#if UNITY_ANDROID
+            transform.localScale = Vector3.One * 3f;
+#else
+            transform.localScale = Vector3.one;
+#endif
             _EventManager.onActivateCombo += PlayCombo;
         }
 
