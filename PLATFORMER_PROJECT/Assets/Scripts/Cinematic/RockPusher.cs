@@ -10,7 +10,7 @@ public class RockPusher : MonoBehaviour
     public float moveSpeed = 3f;
     public float stopDistance = 0.5f; // how close NPC gets before "pushing"
 
-    private bool isActive = false;
+    public bool isActive = false;
     private bool hasPushed = false;
     private Animator animator; // optional
 
