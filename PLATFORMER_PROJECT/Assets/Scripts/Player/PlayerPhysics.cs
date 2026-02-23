@@ -136,7 +136,7 @@ namespace Com.IsartDigital.RainbowRage.Controller
                 ? (lLeftHit.distance < lRightHit.distance ? lLeftHit : lRightHit)
                 : (lLeftHit.collider != null ? lLeftHit : lRightHit);
 
-            Debug.Log(lBestHit.normal);
+            
 
             if (lBestHit.collider != null && velocity.y <= 0f)
             {

@@ -2,6 +2,7 @@ using Com.IsartDigital.RainbowRage.Controller;
 using Com.IsartDigital.RainbowRage.Manager;
 using FMOD;
 using System.Collections.Generic;
+using Unity.Mathematics;
 using Unity.VisualScripting;
 using UnityEngine;
 
@@ -12,6 +13,9 @@ public class GhostTrailManager : MonoBehaviour
     [Header("Ghost Trail Properties")]
     [SerializeField] private float _SpawnFrequency = .01f;
     [SerializeField] private int _MaximumAmountOfImages = 20;
+    [SerializeField] private float _AlphaFalloff = 2f;
+    [SerializeField] private float _FadeOutDuration = 1f;
+    [SerializeField] private Material _ShaderTrail;
 
 
     [Header("References")]
@@ -19,7 +23,11 @@ public class GhostTrailManager : MonoBehaviour
     [SerializeField] private Material _PlayerMaterial;
     [SerializeField] private GameObject _Player;
 
-    private Queue<GhostTrail> _Images = new Queue<GhostTrail>(); 
+    private Queue<GhostTrail> _ImagesCharge = new Queue<GhostTrail>(); 
+    private Queue<GhostTrail> _ImagesGroundSmash = new Queue<GhostTrail>(); 
+    private float _FadeOutTimer = 0f;
+    private bool _IsFadingOut = false;
+
     private void Start()
     {
         
@@ -28,26 +36,68 @@ public class GhostTrailManager : MonoBehaviour
     
     private void Update()
     {
-        if (InputManager.IsCharging) GenerateTrail();
+        if (InputManager.IsCharging)
+        {
+            _IsFadingOut = false;
+            _FadeOutTimer = 0f;
+            GenerateTrailCharge();
+        }
+        else if (_ImagesCharge.Count > 0)
+        {
+            _IsFadingOut = true;
+            _FadeOutTimer += Time.deltaTime;
+
+            float lGlobalAlpha = 0.25f - (_FadeOutTimer / _FadeOutDuration);
+
+            if (lGlobalAlpha <= 0f)
+            {
+                lGlobalAlpha = 0f;
+                _IsFadingOut = false;
+            }
+
+            RefreshAllAlphas(_ImagesCharge, lGlobalAlpha);
+        }
+
+        if (InputManager.IsDoingGroundSmash)
+        {
+            _IsFadingOut = false;
+            _FadeOutTimer = 0f;
+            GenerateTrailGroundSmash();
+        }
+        else if (_ImagesGroundSmash.Count > 0)
+        {
+            _IsFadingOut = true;
+            _FadeOutTimer += Time.deltaTime;
+
+            float lGlobalAlpha = 0.25f - (_FadeOutTimer / _FadeOutDuration);
+
+            if (lGlobalAlpha <= 0f)
+            {
+                lGlobalAlpha = 0f;
+                _IsFadingOut = false;
+            }
+
+            RefreshAllAlphas(_ImagesGroundSmash, lGlobalAlpha);
+        }
     }
 
 
-    private void GenerateTrail()
+    private void GenerateTrailCharge()
     {
         _Timer += Time.deltaTime;
 
         if (_Timer >= _SpawnFrequency)
         {
 
-            if (_Images.Count > _MaximumAmountOfImages)
+            if (_ImagesCharge.Count > _MaximumAmountOfImages)
             {
-                GhostTrail lLastImage = GetLastImageReference();
+                GhostTrail lLastImage = GetLastImageReference(_ImagesCharge);
 
                 lLastImage = PlaceImageOnPlayerPosition(lLastImage);
                 ShowImage(lLastImage);
 
-                _Images.Dequeue();
-                _Images.Enqueue(lLastImage);
+                _ImagesCharge.Dequeue();
+                _ImagesCharge.Enqueue(lLastImage);
 
                 _Timer = 0;
             }
@@ -55,7 +105,7 @@ public class GhostTrailManager : MonoBehaviour
             {
                 _Timer = 0;
 
-                GhostTrail lImage = SpawnImage();
+                GhostTrail lImage = SpawnImage(_ImagesCharge);
                 lImage = PlaceImageOnPlayerPosition(lImage);
                 lImage = GenerateBlankImageMesh(
                                                 lImage, 
@@ -68,25 +118,73 @@ public class GhostTrailManager : MonoBehaviour
 
                 float lS = 1f;
                 float lV = 1f;
-                LerpColorToRainbow(out float lH);
-                ApplyColorToImageMesh(lImageMeshRenderer, lH, lS, lV);
+                LerpColorToRainbow(_ImagesCharge, out float lH);
+                ApplyColorToImageMesh(lImageMeshRenderer, lH, lS, lV, 0.25f);
             }
+
+            RefreshAllAlphas(_ImagesCharge);
         }
 
     }
 
-    private GhostTrail SpawnImage()
+    private void GenerateTrailGroundSmash()
+    {
+        _Timer += Time.deltaTime;
+
+        if (_Timer >= _SpawnFrequency)
+        {
+
+            if (_ImagesGroundSmash.Count > _MaximumAmountOfImages)
+            {
+                GhostTrail lLastImage = GetLastImageReference(_ImagesGroundSmash);
+
+                lLastImage = PlaceImageOnPlayerPosition(lLastImage);
+                ShowImage(lLastImage);
+
+                _ImagesGroundSmash.Dequeue();
+                _ImagesGroundSmash.Enqueue(lLastImage);
+
+                _Timer = 0;
+            }
+            else
+            {
+                _Timer = 0;
+
+                GhostTrail lImage = SpawnImage(_ImagesGroundSmash);
+                lImage = PlaceImageOnPlayerPosition(lImage);
+                lImage = GenerateBlankImageMesh(
+                                                lImage, 
+                                                out MeshRenderer lImageMeshRenderer,
+                                                out MeshFilter lImageMeshFilter,
+                                                out Mesh lImageMesh
+                                                );
+
+                ApplyPlayerMeshIntoImageMesh(lImageMeshRenderer, lImageMeshFilter, lImageMesh);
+
+                float lS = 1f;
+                float lV = 1f;
+                LerpColorToRainbow(_ImagesGroundSmash, out float lH);
+                ApplyColorToImageMesh(lImageMeshRenderer, lH, lS, lV, 0.25f);
+            }
+
+            RefreshAllAlphas(_ImagesGroundSmash);
+        }
+
+    }
+
+    private GhostTrail SpawnImage(Queue<GhostTrail> pQueue)
     {
         GhostTrail lImage = new GameObject().AddComponent<GhostTrail>();
         lImage.transform.SetPositionAndRotation(_Player.transform.position, _Player.transform.rotation);
-        _Images.Enqueue(lImage);
+        pQueue.Enqueue(lImage);
 
         return lImage;
     }
 
     private GhostTrail PlaceImageOnPlayerPosition(GhostTrail pImage)
     {
-        pImage.transform.SetPositionAndRotation(_Player.transform.position, _Player.transform.rotation);
+        Vector3 lTargetPos = new Vector3(_Player.transform.position.x, _Player.transform.position.y, 16);
+        pImage.transform.SetPositionAndRotation(lTargetPos, _Player.transform.rotation);
 
         return pImage;
     }
@@ -106,20 +204,40 @@ public class GhostTrailManager : MonoBehaviour
     private void ApplyPlayerMeshIntoImageMesh(MeshRenderer pImageMeshRenderer, MeshFilter pImageMeshFilter, Mesh pImageMesh)
     {
         pImageMeshFilter.mesh = pImageMesh;
-        pImageMeshRenderer.material = _PlayerMaterial;
+        pImageMeshRenderer.material = _ShaderTrail;
     }
 
-    private void LerpColorToRainbow(out float lH)
+    private void LerpColorToRainbow(Queue<GhostTrail> pImagesQueue, out float lH)
     {
-        float lCurrentImageAmount = _Images.Count - 1;
+        float lCurrentImageAmount = pImagesQueue.Count - 1;
         float lRatio = lCurrentImageAmount / (float)_MaximumAmountOfImages;
 
         lH = Mathf.Lerp(0, 1, lRatio);
     }
 
-    private void ApplyColorToImageMesh(MeshRenderer pImageMeshRenderer, float pH, float pS, float pV)
+    private void RefreshAllAlphas(Queue<GhostTrail> lQueue, float pGlobalAlpha = 1f)
     {
-        pImageMeshRenderer.material.color = Color.HSVToRGB(pH, pS, pV);
+        GhostTrail[] lImages = lQueue.ToArray();
+        int lCount = lImages.Length;
+
+        for (int i = 0; i < lCount; i++)
+        {
+            MeshRenderer lRenderer = lImages[i].GetComponent<MeshRenderer>();
+            if (lRenderer == null) continue;
+
+            float lAlpha = Mathf.Pow((float)i / (lCount - 1), _AlphaFalloff) * pGlobalAlpha;
+
+            Color lColor = lRenderer.material.GetColor("_BaseColor_Tint");
+            lColor.a = lAlpha;
+            lRenderer.material.SetColor("_BaseColor_Tint", lColor);
+        }
+    }
+
+    private void ApplyColorToImageMesh(MeshRenderer pImageMeshRenderer, float pH, float pS, float pV, float pAlpha)
+    {
+        Color lColor = Color.HSVToRGB(pH, pS, pV);
+        lColor.a = pAlpha;
+        pImageMeshRenderer.material.SetColor("_BaseColor_Tint", lColor);
     }
 
     private void ShowImage(GhostTrail lLastImage)
@@ -127,9 +245,9 @@ public class GhostTrailManager : MonoBehaviour
         lLastImage.gameObject.SetActive(true);
     }
 
-    private GhostTrail GetLastImageReference()
+    private GhostTrail GetLastImageReference(Queue<GhostTrail> pImagesQueue)
     {
-        return _Images.Peek();
+        return pImagesQueue.Peek();
     }
 
 }
