@@ -12,7 +12,7 @@ public class ReturnToMenuButton : ShowMenuButton
     protected override void OnClick()
     {
         m_EventManager.onReturnToMenuPress?.Invoke(_MenuPrefab);
-        RuntimeManager.PlayOneShot(m_ClickSound, transform.position);
+        SoundManager.Instance.PlaySound(m_ClickSound, transform.position);
     }
 
 }

@@ -16,13 +16,13 @@ namespace Com.IsartDigital.RainbowRage.Manager
     {
         [SerializeField] private GameObject _LoginMenu;
         [SerializeField] private GameObject _CreateAccountMenu;
-        [SerializeField] private GameObject _FMODMusicMenu;
 
         [SerializeField] private GameObject _Titlecard;
 
         [SerializeField] private GameObject[] _Levels;
 
         [SerializeField] private EventReference _SFXClick;
+        [SerializeField] private EventReference _MenuMusic;
 
         private GameObject _Hud;
 
@@ -35,10 +35,14 @@ namespace Com.IsartDigital.RainbowRage.Manager
         private const float CUTOFF_VALUE_MIN = -1;
         private const float CUTOFF_VALUE_MAX = 2;
 
-        private void Awake()
+        private SoundManager _SoundManager => SoundManager.Instance;
+
+        private void Start()
         {
             ConnectEvents();
             GetLoginMenus();
+
+            _SoundManager.PlayMusic(_MenuMusic);
         }
 
         private void ConnectEvents()
@@ -143,15 +147,17 @@ namespace Com.IsartDigital.RainbowRage.Manager
 
         private void LoadLevel(int pLevelNumber)
         {
+            _SoundManager.StopMusic();
             _EventManager.onTransitionCalled?.Invoke(CUTOFF_VALUE_MIN, CUTOFF_VALUE_MAX, _DurationTransition, null);
-            _FMODMusicMenu.SetActive(false);
             Instantiate(_Levels[pLevelNumber]);
             HideAllMenus();
+            _SoundManager.PlayLevelMusic(pLevelNumber);
+
         }
 
         private void OnPlayerLoggedIn()
         {
-            RuntimeManager.PlayOneShot(_SFXClick);
+            _SoundManager.PlaySound(_SFXClick, transform.position);
             ShowMenu(_Titlecard);
         }
 

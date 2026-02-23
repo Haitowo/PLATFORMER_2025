@@ -21,7 +21,6 @@ namespace Com.IsartDigital.RainbowRage.Other
         public const string ERR_CHECKPOINTS = "Respawn called but no checkpoints available.";
         public const string ERR_GAMEMANAGER = "LEVEL INSTANCE INVALID! CAN'T PAUSE";
 
-
         //PATH
         public const string DATA_PATH = "/Data/Data.json";
         public const string USERNAME_PATH = "/Data/Username.json";
@@ -41,6 +40,10 @@ namespace Com.IsartDigital.RainbowRage.Other
 
         //MATERIAL - PROPERTIES
         public const string CUTOFF_PROPERTY = "_CutOff";
+
+        //FMOD - PATH
+        public const string BUS_MUSIC_PATH = "bus:/Music";
+        public const string BUS_SFX_PATH = "bus:/SFX";
 
         //HEADER
         public const string HEADER_BUTTON = "Buttons";

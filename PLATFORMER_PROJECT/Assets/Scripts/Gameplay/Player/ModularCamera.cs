@@ -99,7 +99,7 @@ namespace Com.IsartDigital.RainbowRage.Gameplay.ModularCam
         public void UnlockCamera(object pRequester)
         {
             lockModule?.Unlock(pRequester);
-            // SetZoom(IsCameraLocked ? lockModule.LockedZoom : _BaseZoom);
+            SetZoom(IsCameraLocked ? lockModule.LockedZoom : _BaseZoom);
         }
 
         public void SetZoomOnly(float pZoom, object pRequester)
