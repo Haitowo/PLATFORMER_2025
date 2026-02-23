@@ -16,9 +16,10 @@ namespace Com.IsartDigital.RainbowRage.Gameplay
 
         private EventManager _EventManager => EventManager.GetInstance();
 
-        private void OnTriggerEnter(Collider pOther)
+        private void OnTriggerEnter2D(Collider2D pCollision)
         {
-            if(!pOther.CompareTag(Utils.PLAYER_TAG)) return;
+            if (!pCollision.CompareTag(Utils.PLAYER_TAG))
+                return;
 
             _EventManager.onLevelFinished?.Invoke();
         }

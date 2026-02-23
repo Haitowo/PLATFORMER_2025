@@ -64,6 +64,7 @@ namespace Com.IsartDigital.RainbowRage.Manager
         private void OnDestroy()
         {
             Instance = null;
+            _CheckPointsList.Clear();
         }
     }
 }
