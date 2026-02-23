@@ -205,6 +205,9 @@
 		<property name="length">
 			<value>73.333333333333329</value>
 		</property>
+		<property name="triggerConditionMode">
+			<value>1</value>
+		</property>
 		<property name="quantizationInterval">
 			<value>5</value>
 		</property>
@@ -221,7 +224,7 @@
 			<destination>{078848f3-5fd7-4f4a-8206-d75815605916}</destination>
 		</relationship>
 		<relationship name="triggerConditions">
-			<destination>{40e8d3b9-a7d2-4565-904e-a4484971e539}</destination>
+			<destination>{5fd1d7c6-05ee-4104-b59f-e47f571e3086}</destination>
 		</relationship>
 	</object>
 	<object class="MixerBusEffectChain" id="{d4f07686-f6e5-435a-96ce-57992bef7137}">
@@ -256,16 +259,10 @@
 			<destination>{ef18104f-36a1-4c1d-aad7-97284bc1d08c}</destination>
 		</relationship>
 	</object>
-	<object class="ParameterCondition" id="{40e8d3b9-a7d2-4565-904e-a4484971e539}">
-		<property name="minimum">
+	<object class="EventCondition" id="{5fd1d7c6-05ee-4104-b59f-e47f571e3086}">
+		<property name="eventState">
 			<value>1</value>
 		</property>
-		<property name="maximum">
-			<value>1</value>
-		</property>
-		<relationship name="parameter">
-			<destination>{a62ec95f-a088-45bb-be8f-73fd895d9a74}</destination>
-		</relationship>
 	</object>
 	<object class="MixerBusFader" id="{8c1c93cc-badd-4469-840c-bf82117353a9}" />
 	<object class="AutomationPoint" id="{97cd4ee4-8d1e-4991-bef0-7e51029bce69}">

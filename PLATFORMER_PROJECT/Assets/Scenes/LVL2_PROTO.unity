@@ -119,6 +119,42 @@ NavMeshSettings:
     debug:
       m_Flags: 0
   m_NavMeshData: {fileID: 0}
+--- !u!1 &1617638060 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 3954984588300231945, guid: 07ed1ee368babc147956846b10eb11af, type: 3}
+  m_PrefabInstance: {fileID: 1791384795274157720}
+  m_PrefabAsset: {fileID: 0}
+--- !u!114 &1617638072
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1617638060}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 9a6610d2e704f1648819acc8d7460285, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  CollisionTag: 
+  EventReference:
+    Guid:
+      Data1: 1759996426
+      Data2: 1142513747
+      Data3: -144593015
+      Data4: 1607421088
+    Path: event:/MUSIC/MUSIC_LVL_2
+  Event: 
+  EventPlayTrigger: 1
+  EventStopTrigger: 2
+  AllowFadeout: 1
+  TriggerOnce: 0
+  Preload: 0
+  NonRigidbodyVelocity: 0
+  Params: []
+  OverrideAttenuation: 0
+  OverrideMinDistance: 1
+  OverrideMaxDistance: 20
 --- !u!1001 &1791384795274157720
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -188,7 +224,10 @@ PrefabInstance:
     - {fileID: 5122474361555749034, guid: 07ed1ee368babc147956846b10eb11af, type: 3}
     - {fileID: 8051111424179572330, guid: 07ed1ee368babc147956846b10eb11af, type: 3}
     m_AddedGameObjects: []
-    m_AddedComponents: []
+    m_AddedComponents:
+    - targetCorrespondingSourceObject: {fileID: 3954984588300231945, guid: 07ed1ee368babc147956846b10eb11af, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 1617638072}
   m_SourcePrefab: {fileID: 100100000, guid: 07ed1ee368babc147956846b10eb11af, type: 3}
 --- !u!1660057539 &9223372036854775807
 SceneRoots:
