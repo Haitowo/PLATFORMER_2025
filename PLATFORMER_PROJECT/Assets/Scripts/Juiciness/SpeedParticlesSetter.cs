@@ -16,6 +16,6 @@ public class SpeedParticlesSetter : MonoBehaviour
     // Update is called once per frame
     void Update()
     {
-       ShapeModule.radius = _Camera.GetCurrentTargetZoom();
+       ShapeModule.radius = _Camera.GetCurrentTargetZoom()*2f;
     }
 }
