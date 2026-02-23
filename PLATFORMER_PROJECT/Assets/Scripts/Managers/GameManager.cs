@@ -5,7 +5,7 @@ using FMODUnity;
 using System.Collections.Generic;
 using UnityEngine;
 
-// Author : Florian MAJCHER & Maïtson PIERRE - Isart DIGITAL
+// Author : Florian MAJCHER & MaÃ¯tson PIERRE - Isart DIGITAL
 // DATE : 00/00/0000 - Beginning of the class
 
 namespace Com.IsartDigital.RainbowRage.Manager
@@ -16,7 +16,7 @@ namespace Com.IsartDigital.RainbowRage.Manager
         [SerializeField] private GameObject[] _LevelsPrefab;
 
         private bool _Paused;
-        private const float PAUSED_TIME_VALUE = .001f;
+        private const float PAUSED_TIME_VALUE = .00001f;
         private const float UNPAUSED_TIME_VALUE = 1f;
 
         private EventManager _EventManager => EventManager.GetInstance();
