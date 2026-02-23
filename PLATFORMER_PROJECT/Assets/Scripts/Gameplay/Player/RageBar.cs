@@ -15,8 +15,6 @@ public class RageBar : MonoBehaviour
     private Image _Image;
 
     private float _GaugeDecreaseValue;
-    private float _Time;
-
     private void Awake()
     {
         _Image = GetComponent<Image>();
@@ -27,7 +25,7 @@ public class RageBar : MonoBehaviour
     
     private void Update()
     {
-        _GaugeDecreaseValue = _BaseDecreaseValue * _DecreaseMultiplier;
+        _GaugeDecreaseValue = _BaseDecreaseValue * Time.deltaTime;
 
         _Image.fillAmount -= _GaugeDecreaseValue;
         _Image.fillAmount = Mathf.Clamp01(_Image.fillAmount);

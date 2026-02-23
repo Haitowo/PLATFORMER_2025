@@ -11,6 +11,7 @@ namespace Com.IsartDigital.RainbowRage.Gameplay.Collidable
     {
         // ----------------~~~~~~~~~~~~~~~~~~~==========================# // VARIABLES
         [SerializeField] private ParticleSystem _DestroyParticles;
+        [SerializeField] private ParticleSystem _RageParticles;
         private EventManager _EventManager => EventManager.GetInstance();
 
         // ----------------~~~~~~~~~~~~~~~~~~~==========================# // READY
@@ -23,6 +24,7 @@ namespace Com.IsartDigital.RainbowRage.Gameplay.Collidable
 
             _DestroyParticles.transform.parent = null;
             _DestroyParticles.Play();
+            _RageParticles.Play();
 
             _EventManager.onActivateCombo?.Invoke();
             Destroy(_DestroyParticles.gameObject, _DestroyParticles.main.duration);
