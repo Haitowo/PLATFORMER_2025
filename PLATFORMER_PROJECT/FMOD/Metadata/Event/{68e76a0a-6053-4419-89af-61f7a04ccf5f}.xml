@@ -330,7 +330,7 @@
 			<destination>{b1749f3b-1925-4829-a67b-282e58fff791}</destination>
 		</relationship>
 		<relationship name="triggerConditions">
-			<destination>{32f43ba2-2be6-4a5c-9b5e-88f44eead9eb}</destination>
+			<destination>{057f5187-228b-4578-9cdf-7b2c437a7be5}</destination>
 		</relationship>
 	</object>
 	<object class="NamedMarker" id="{b1749f3b-1925-4829-a67b-282e58fff791}">
@@ -419,16 +419,10 @@
 			<destination>{3c389e67-5648-4f58-ad89-f4952e9a18cc}</destination>
 		</relationship>
 	</object>
-	<object class="ParameterCondition" id="{32f43ba2-2be6-4a5c-9b5e-88f44eead9eb}">
-		<property name="minimum">
-			<value>2</value>
+	<object class="EventCondition" id="{057f5187-228b-4578-9cdf-7b2c437a7be5}">
+		<property name="eventState">
+			<value>1</value>
 		</property>
-		<property name="maximum">
-			<value>2</value>
-		</property>
-		<relationship name="parameter">
-			<destination>{a62ec95f-a088-45bb-be8f-73fd895d9a74}</destination>
-		</relationship>
 	</object>
 	<object class="MixerBusFader" id="{25e41cff-547c-41ba-9d67-cf4e744cbd21}" />
 	<object class="AutomationPoint" id="{95269b2b-7c40-4934-a1a4-226c9cb8b74f}">
