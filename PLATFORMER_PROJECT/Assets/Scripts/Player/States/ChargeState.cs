@@ -27,6 +27,8 @@ namespace Com.IsartDigital.RainbowRage.Controller.State
 
         private ModularCamera _Camera;
 
+        private SoundManager _SoundManager => SoundManager.Instance;
+
         public ChargeState(PlayerController pPlayer, StateMachine pStateMachine, Animator pAnimator)
             : base(pPlayer, pStateMachine, pAnimator) { }
 
@@ -53,8 +55,8 @@ namespace Com.IsartDigital.RainbowRage.Controller.State
             m_Animator.SetBool("IsCharging", true);
             Manager.EventManager.GetInstance().onActivateParticles?.Invoke();
 
-            RuntimeManager.PlayOneShot(m_Player.chargeSFX, m_Player.transform.position);
-            m_Player.trailRenderer.emitting = true;
+            _SoundManager.PlaySound(m_Player.chargeSFX, m_Player.transform.position);
+            // m_Player.trailRenderer.emitting = true;
         }
 
         public override void Update()
@@ -71,7 +73,7 @@ namespace Com.IsartDigital.RainbowRage.Controller.State
             {
                 m_Player._JumpBufferTimer = 0f;
                 m_Player._CoyoteTimer = 0f;
-                RuntimeManager.PlayOneShot(m_Player.jumpSFX, m_Player.transform.position);
+                _SoundManager.PlaySound(m_Player.jumpSFX, m_Player.transform.position);
                 m_Player.physics.velocity.y = m_Player.jumpForce;
                 m_Player.physics.currentGravity = m_Player.physics.JumpGravityStrength;
             }
@@ -150,7 +152,7 @@ namespace Com.IsartDigital.RainbowRage.Controller.State
         {
             base.OnExit();
             m_Animator.SetBool("IsCharging", false);
-            m_Player.trailRenderer.emitting = false;
+            // m_Player.trailRenderer.emitting = false;
             if (!_Camera.IsCameraLocked)
             {
                 _Camera.SetZoom(_Camera.GetCurrentTargetZoom());

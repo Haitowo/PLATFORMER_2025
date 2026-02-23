@@ -59,11 +59,13 @@ namespace Com.IsartDigital.RainbowRage.Manager
 
             Vector3 lSpawnPos = _CheckPointsList[currentCheckPointIndex].transform.position;
             _PlayerPrefab.Respawn(lSpawnPos);
+            _EventManager.onPlayerRespawn?.Invoke();
         }
 
         private void OnDestroy()
         {
             Instance = null;
+            _CheckPointsList.Clear();
         }
     }
 }

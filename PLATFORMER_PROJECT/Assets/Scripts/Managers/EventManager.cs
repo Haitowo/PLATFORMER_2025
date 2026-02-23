@@ -19,6 +19,7 @@ namespace Com.IsartDigital.RainbowRage.Manager
         public Action onExitMenuButtonPress;
         public Action<GameObject> onReturnToMenuPress;
         public Action onLevelRestartButtonPress;
+        public Action onShowLeaderboardButtonPress;
         public Action<LevelManager> onLevelStart;
         public Action<int> onRestartLevelRequest;
         public Action<GameObject> onHudSpawn;
@@ -39,8 +40,11 @@ namespace Com.IsartDigital.RainbowRage.Manager
         public Action onDisableParticles;
         public Action onPlayerBounce;
         public Action onLevelFinished;
+        public Action<int> onSwitchLevel;
         public Action<float, float, float, Action> onTransitionCalled;
         public Action onTransitionFinished;
+        public Action<Transform> onPlayerSpawned;
+        public Action onPlayerRespawn;
 
         private void Awake()
         {

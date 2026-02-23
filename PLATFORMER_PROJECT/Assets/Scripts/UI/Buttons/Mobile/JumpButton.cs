@@ -1,3 +1,4 @@
+using Com.IsartDigital.RainbowRage.Controller;
 using Com.IsartDigital.RainbowRage.Manager;
 using Com.IsartDigital.RainbowRage.UI.Buttons;
 using UnityEngine;
@@ -28,7 +29,7 @@ public class JumpButton : AButton, IPointerUpHandler, IPointerDownHandler
     {
         bCanGroundSmash = pIsGrounded;
 
-        if (bCanGroundSmash)
+        if (bCanGroundSmash && !PlayerController.CanJump)
         {
             gameObject.gameObject.SetActive(true);
         }
