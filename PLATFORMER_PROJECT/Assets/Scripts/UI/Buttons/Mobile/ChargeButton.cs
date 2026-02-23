@@ -7,6 +7,11 @@ public class ChargeButton : AButton, IPointerUpHandler, IPointerDownHandler
 {
     bool bClickButton = true;
     bool bIsCharging = false;
+
+    void Start()
+    {
+        
+    }
     protected override void OnClick()
     {
         bClickButton = true;
