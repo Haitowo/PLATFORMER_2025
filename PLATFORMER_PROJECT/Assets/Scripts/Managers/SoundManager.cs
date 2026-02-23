@@ -20,8 +20,8 @@ namespace Com.IsartDigital.RainbowRage.Manager
         private const float MAX_SOUND_VALUE = 1f;
         private const float MIN_SOUND_VALUE = 0f;
 
-        private Bus _MusicVCA;
-        private Bus _SFXVCA;
+        private VCA _MusicVCA;
+        private VCA _SFXVCA;
 
         private EventInstance _MusicInstance;
 
@@ -44,8 +44,8 @@ namespace Com.IsartDigital.RainbowRage.Manager
             DontDestroyOnLoad(gameObject);
             #endregion
 
-            _MusicVCA = RuntimeManager.GetBus(Utils.BUS_MUSIC_PATH);
-            _SFXVCA = RuntimeManager.GetBus(Utils.BUS_SFX_PATH);
+            _MusicVCA = RuntimeManager.GetVCA(Utils.VCA_MUSIC_PATH);
+            _SFXVCA = RuntimeManager.GetVCA(Utils.VCA_SFX_PATH);
 
             SetupMusicLevels();
         }
