@@ -10,6 +10,10 @@ public class LevelManager : MonoBehaviour
 {
     [SerializeField] private int _LevelNumber;
 
+    private float _DurationTransition = 1f;
+    private const float CUTOFF_VALUE_MIN = -1;
+    private const float CUTOFF_VALUE_MAX = 2;
+
     private CustomSignals _EventManager;
 
     private SoundManager _SoundManager => SoundManager.Instance;
@@ -54,6 +58,7 @@ public class LevelManager : MonoBehaviour
     {
         _LevelNumber++;
         SetCurrentLevelForSave();
+        _EventManager.onSwitchLevel?.Invoke(_LevelNumber);
     }
 
     private void SetLevelMusic(int pLevelIndex) => _SoundManager.PlayLevelMusic(pLevelIndex);
