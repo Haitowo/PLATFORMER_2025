@@ -324,13 +324,7 @@ Animator:
   m_LinearVelocityBlending: 0
   m_StabilizeFeet: 0
   m_AnimatePhysics: 0
-  m_WarningMessage: "\nBinding warning: Some generic clip(s) animate transforms that
-    are already bound by a Humanoid avatar. These transforms can only be changed
-    by Humanoid clips.\n\tTransform 'JNT_Hips'\n\tTransform 'JNT_RightFoot'\n\tTransform
-    'JNT_RightMidleProxy'\n\tTransform 'JNT_LeftLittleProxy'\n\tTransform 'JNT_LeftThumbProxy'\n\tTransform
-    'JNT_RightLittleDist'\n\tTransform 'JNT_LeftUpperLeg'\n\tTransform 'JNT_Spine'\n\tTransform
-    'JNT_LowerArm'\n\tTransform 'JNT_Hips'\n\tand more ...\n\tFrom animation clip
-    'Take 001'"
+  m_WarningMessage: 
   m_HasTransformHierarchy: 1
   m_AllowConstantClipSamplingOptimization: 1
   m_KeepAnimatorStateOnDisable: 0
@@ -462,7 +456,7 @@ MonoBehaviour:
   baseChargeSpeed: 0
   currentChargeDirection: {x: 0, y: 0}
   groundSmashStrength: 700
-  jumpForce: 20
+  jumpForce: 22
   _CoyoteTime: 0.2
   _JumpBufferTime: 0.2
   _CoyoteTimer: 0

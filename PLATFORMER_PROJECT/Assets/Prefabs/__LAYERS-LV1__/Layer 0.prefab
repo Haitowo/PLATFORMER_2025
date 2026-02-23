@@ -1,5 +1,64 @@
 %YAML 1.1
 %TAG !u! tag:unity3d.com,2011:
+--- !u!1 &2075157827734881260
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 7697666664071356029}
+  - component: {fileID: 7200065339722066054}
+  m_Layer: 0
+  m_Name: NPC Sheep
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &7697666664071356029
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2075157827734881260}
+  serializedVersion: 2
+  m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
+  m_LocalPosition: {x: -4.134425, y: 0.68850875, z: 3.1745243}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 316029570696574936}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &7200065339722066054
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2075157827734881260}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 30eefe33aa7af8047861e39d4f98a88c, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  npcPrefab: {fileID: 4837989144025721538, guid: a2a5b64221ffdf84b869cf2c9d046244, type: 3}
+  npcCount: 5
+  spawnHeight: 0
+  boundaryStart: -10
+  boundaryEnd: 10
+  minSpacingBetweenNPCs: 1.5
+  minNormalSpeed: 0.5
+  maxNormalSpeed: 1.5
+  normalChangeDirectionInterval: 3
+  minPanicSpeed: 2
+  maxPanicSpeed: 5
+  panicChangeDirectionInterval: 1
+  isPanicking: 0
+  npcSprites: []
+  spawnNPCZIndex: -30
 --- !u!1 &4902479999551622444
 GameObject:
   m_ObjectHideFlags: 0
@@ -85,6 +144,7 @@ Transform:
   - {fileID: 3176576602510523237}
   - {fileID: 4701971276989331784}
   - {fileID: 1920961116831958794}
+  - {fileID: 7697666664071356029}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1001 &763389501445812767

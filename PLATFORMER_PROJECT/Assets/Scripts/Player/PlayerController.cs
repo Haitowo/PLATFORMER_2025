@@ -43,7 +43,7 @@ namespace Com.IsartDigital.RainbowRage.Controller
         [SerializeField] private float _JumpBufferTime = 0.2f;
         public float _CoyoteTimer = 0f;
         public float _JumpBufferTimer = 0f;
-        private bool _JumpConsumed;
+        public static bool CanJump;
 
         [Header(Utils.HEADER_REFERENCES)]
         [SerializeField] private Animator _Animator;
@@ -108,7 +108,8 @@ namespace Com.IsartDigital.RainbowRage.Controller
 
         private void HandleInput()
         {
-            if (_JumpBufferTimer > 0f && _CoyoteTimer > 0f && !InputManager.IsCharging)
+            CanJump = _JumpBufferTimer > 0f && _CoyoteTimer > 0f && !InputManager.IsCharging;
+            if (CanJump)
             {
                 _JumpBufferTimer = 0f;
                 _CoyoteTimer = 0f;
