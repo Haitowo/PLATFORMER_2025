@@ -590,9 +590,15 @@ MonoBehaviour:
   _ComboSpawnDuration: 0.25
   _DespawnDuration: 0.25
   _BaseScale: 1
-  _ScalePerCombo: 0.1
-  _MaxScale: 3
-  _ComboColors: []
+  _ScalePerCombo: 0.2
+  _MaxScale: 6
+  _ComboColors:
+  - {r: 1, g: 0, b: 0, a: 1}
+  - {r: 0, g: 0.19600487, b: 1, a: 1}
+  - {r: 0.09372544, g: 1, b: 0, a: 1}
+  - {r: 1, g: 0.9990684, b: 0, a: 1}
+  - {r: 1, g: 0.5471425, b: 0, a: 1}
+  - {r: 0.4110613, g: 0, b: 1, a: 1}
 --- !u!1 &3325543622470668521
 GameObject:
   m_ObjectHideFlags: 0
@@ -877,7 +883,7 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.808713, y: 0.25141335}
   m_AnchorMax: {x: 0.808713, y: 0.25141335}
-  m_AnchoredPosition: {x: -1.8900146, y: -2.8929443}
+  m_AnchoredPosition: {x: -1.8898926, y: -2.8929443}
   m_SizeDelta: {x: 256, y: 258.89}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!222 &1641712328921501339
@@ -1017,7 +1023,7 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.68575, y: 0.22350855}
   m_AnchorMax: {x: 0.68575, y: 0.22350855}
-  m_AnchoredPosition: {x: 4, y: -2}
+  m_AnchoredPosition: {x: 4, y: -1.9996033}
   m_SizeDelta: {x: 160.753, y: 163.1957}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!222 &5361969976091816783
@@ -1443,7 +1449,7 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.74, y: 1}
   m_AnchorMax: {x: 0.74, y: 1}
-  m_AnchoredPosition: {x: -22.919, y: -138}
+  m_AnchoredPosition: {x: -22.918945, y: -138}
   m_SizeDelta: {x: 280.9975, y: 125.51001}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!222 &293725731216633725

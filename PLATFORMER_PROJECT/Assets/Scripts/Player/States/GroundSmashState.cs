@@ -45,6 +45,8 @@ namespace Com.IsartDigital.RainbowRage.Controller.State
                 // Not grounded, reset the timer
                 m_GroundedTimer = 0f;
             }
+
+            m_Player.physics.CheckLayers(m_Player.transform.position, Vector2.down, m_Player.physics.layersToCheck, false);
         }
 
         public override void FixedUpdate()
@@ -52,8 +54,6 @@ namespace Com.IsartDigital.RainbowRage.Controller.State
             base.FixedUpdate();
 
             m_Player.Move();
-            m_Player.physics.CheckLayers(m_Player.transform.position, Vector2.down, m_Player.physics.layersToCheck, false);
-
         }
 
         public override void OnExit()
