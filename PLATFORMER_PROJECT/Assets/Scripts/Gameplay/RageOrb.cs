@@ -83,7 +83,6 @@ public class RageOrb : MonoBehaviour
         RageBar.Instance.AddRage();
 
         RageBar.Instance.transform.parent.DOKill();
-        RageBar.Instance.transform.parent.localScale = Vector3.one*3f;
 
         RageBar.Instance.transform.parent.DOPunchScale(Vector3.one * 1.1f, 0.2f, 10, 1);
 
