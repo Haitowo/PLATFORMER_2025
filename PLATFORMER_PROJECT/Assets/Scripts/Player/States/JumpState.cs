@@ -16,8 +16,7 @@ namespace Com.IsartDigital.RainbowRage.Controller.State
         {
             base.OnEnter();
 
-            m_Animator.SetBool("IsFalling", true);
-
+            m_Animator.SetBool("IsJumping", true);
 
             m_Player.StartJumpWithDelay();
         }
@@ -27,20 +26,21 @@ namespace Com.IsartDigital.RainbowRage.Controller.State
             
             if (InputManager.IsDoingGroundSmash) m_StateMachine.ChangeState(EState.GroundSmash);
 
-            if (m_Player.physics.velocity.y <= 0.5f && !InputManager.IsCharging) m_StateMachine.ChangeState(EState.Fall);
+            if (m_Player.physics.velocity.y <= 0.5f) m_StateMachine.ChangeState(EState.Fall);
         }
 
         public override void FixedUpdate()
         {
             base.FixedUpdate();
 
-            if (!InputManager.IsCharging) m_Player.Move();
+            m_Player.Move();
             m_Player.physics.CheckLayers(m_Player.transform.position, Vector2.down, m_Player.physics.layerKillzone, false);
         }
 
         public override void OnExit()
         {
             base.OnExit();
+            m_Animator.SetBool("IsJumping", false);
         }
     }
 }

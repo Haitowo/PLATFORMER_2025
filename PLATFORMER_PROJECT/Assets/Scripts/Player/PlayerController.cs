@@ -78,6 +78,9 @@ namespace Com.IsartDigital.RainbowRage.Controller
             _Camera.offsetModule.UpdateDirection(physics.velocity);
             HandleTimers();
             HandleInput();
+
+            _Animator.SetBool("IsJumpPressed", InputManager.IsJumping);
+            _Animator.SetBool("IsMovingX", InputManager.Movement.x != 0);
         }
 
         private void FixedUpdate()
@@ -120,7 +123,8 @@ namespace Com.IsartDigital.RainbowRage.Controller
 
         public void Move()
         {
-            _Animator.SetBool("IsMovingX", InputManager.Movement.x != 0);
+           
+           
 
             if (_IsFacingRight && InputManager.Movement.x < 0) TurnPlayer(false);
             else if (!_IsFacingRight && InputManager.Movement.x > 0) TurnPlayer(true);

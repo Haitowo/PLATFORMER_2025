@@ -3004,6 +3004,46 @@ PrefabInstance:
       propertyPath: 'm_Sprites.Array.data[11]'
       value: 
       objectReference: {fileID: -2830375695787591884, guid: 7525f4044ae50c147aeab0486e59e9f0, type: 3}
+    - target: {fileID: 2545451767783165662, guid: 068030cd05ad9304dba7eb198397f0dc, type: 3}
+      propertyPath: m_Spline.m_ControlPoints.Array.size
+      value: 4
+      objectReference: {fileID: 0}
+    - target: {fileID: 2545451767783165662, guid: 068030cd05ad9304dba7eb198397f0dc, type: 3}
+      propertyPath: m_Spline.m_ControlPoints.Array.data[0].position.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 2545451767783165662, guid: 068030cd05ad9304dba7eb198397f0dc, type: 3}
+      propertyPath: m_Spline.m_ControlPoints.Array.data[0].position.y
+      value: 9
+      objectReference: {fileID: 0}
+    - target: {fileID: 2545451767783165662, guid: 068030cd05ad9304dba7eb198397f0dc, type: 3}
+      propertyPath: m_Spline.m_ControlPoints.Array.data[3].position.x
+      value: 5
+      objectReference: {fileID: 0}
+    - target: {fileID: 2545451767783165662, guid: 068030cd05ad9304dba7eb198397f0dc, type: 3}
+      propertyPath: m_Spline.m_ControlPoints.Array.data[3].position.y
+      value: 9
+      objectReference: {fileID: 0}
+    - target: {fileID: 2545451767783165662, guid: 068030cd05ad9304dba7eb198397f0dc, type: 3}
+      propertyPath: m_Spline.m_ControlPoints.Array.data[4].position.x
+      value: 5
+      objectReference: {fileID: 0}
+    - target: {fileID: 2545451767783165662, guid: 068030cd05ad9304dba7eb198397f0dc, type: 3}
+      propertyPath: m_Spline.m_ControlPoints.Array.data[4].position.y
+      value: -5.5
+      objectReference: {fileID: 0}
+    - target: {fileID: 2545451767783165662, guid: 068030cd05ad9304dba7eb198397f0dc, type: 3}
+      propertyPath: m_Spline.m_ControlPoints.Array.data[5].position.x
+      value: 5
+      objectReference: {fileID: 0}
+    - target: {fileID: 2545451767783165662, guid: 068030cd05ad9304dba7eb198397f0dc, type: 3}
+      propertyPath: m_Spline.m_ControlPoints.Array.data[5].position.y
+      value: -5.5
+      objectReference: {fileID: 0}
+    - target: {fileID: 2545451767783165662, guid: 068030cd05ad9304dba7eb198397f0dc, type: 3}
+      propertyPath: m_Spline.m_ControlPoints.Array.data[6].position.y
+      value: -5.5
+      objectReference: {fileID: 0}
     - target: {fileID: 2663634411763081327, guid: 068030cd05ad9304dba7eb198397f0dc, type: 3}
       propertyPath: npcCount
       value: 4
@@ -3335,6 +3375,22 @@ PrefabInstance:
     - target: {fileID: 4727394541906396844, guid: 068030cd05ad9304dba7eb198397f0dc, type: 3}
       propertyPath: m_LocalPosition.x
       value: 10.36
+      objectReference: {fileID: 0}
+    - target: {fileID: 4771736164258587797, guid: 068030cd05ad9304dba7eb198397f0dc, type: 3}
+      propertyPath: m_LocalAABB.m_Center.x
+      value: 2.5019531
+      objectReference: {fileID: 0}
+    - target: {fileID: 4771736164258587797, guid: 068030cd05ad9304dba7eb198397f0dc, type: 3}
+      propertyPath: m_LocalAABB.m_Center.y
+      value: 11.525391
+      objectReference: {fileID: 0}
+    - target: {fileID: 4771736164258587797, guid: 068030cd05ad9304dba7eb198397f0dc, type: 3}
+      propertyPath: m_LocalAABB.m_Extent.x
+      value: 3.9375277
+      objectReference: {fileID: 0}
+    - target: {fileID: 4771736164258587797, guid: 068030cd05ad9304dba7eb198397f0dc, type: 3}
+      propertyPath: m_LocalAABB.m_Extent.y
+      value: 3.9140902
       objectReference: {fileID: 0}
     - target: {fileID: 4871031970518133958, guid: 068030cd05ad9304dba7eb198397f0dc, type: 3}
       propertyPath: m_Sprites.Array.size
@@ -3752,6 +3808,14 @@ PrefabInstance:
       propertyPath: m_LocalAABB.m_Extent.x
       value: 7.688815
       objectReference: {fileID: 0}
+    - target: {fileID: 7537634016697015843, guid: 068030cd05ad9304dba7eb198397f0dc, type: 3}
+      propertyPath: m_Size.y
+      value: 8.13416
+      objectReference: {fileID: 0}
+    - target: {fileID: 7537634016697015843, guid: 068030cd05ad9304dba7eb198397f0dc, type: 3}
+      propertyPath: m_Offset.y
+      value: 11.506029
+      objectReference: {fileID: 0}
     - target: {fileID: 7787571186795601410, guid: 068030cd05ad9304dba7eb198397f0dc, type: 3}
       propertyPath: m_Size.y
       value: 29.656937
@@ -4032,8 +4096,14 @@ PrefabInstance:
       propertyPath: m_LocalPosition.x
       value: 331.91272
       objectReference: {fileID: 0}
-    m_RemovedComponents: []
-    m_RemovedGameObjects: []
+    m_RemovedComponents:
+    - {fileID: 3928581250249767196, guid: 068030cd05ad9304dba7eb198397f0dc, type: 3}
+    m_RemovedGameObjects:
+    - {fileID: 2223216397593910559, guid: 068030cd05ad9304dba7eb198397f0dc, type: 3}
+    - {fileID: 4902479999551622444, guid: 068030cd05ad9304dba7eb198397f0dc, type: 3}
+    - {fileID: 743353802474720859, guid: 068030cd05ad9304dba7eb198397f0dc, type: 3}
+    - {fileID: 6011835865829112289, guid: 068030cd05ad9304dba7eb198397f0dc, type: 3}
+    - {fileID: 2256105100367346801, guid: 068030cd05ad9304dba7eb198397f0dc, type: 3}
     m_AddedGameObjects: []
     m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: 068030cd05ad9304dba7eb198397f0dc, type: 3}
@@ -4624,7 +4694,9 @@ PrefabInstance:
       value: 
       objectReference: {fileID: 2100000, guid: 955375fc96f78b3479e2e23d5800c2c8, type: 2}
     m_RemovedComponents: []
-    m_RemovedGameObjects: []
+    m_RemovedGameObjects:
+    - {fileID: 4780595064701231710, guid: 7d46aa572d8731147a4fab426a12f717, type: 3}
+    - {fileID: 2434099538677579063, guid: 7d46aa572d8731147a4fab426a12f717, type: 3}
     m_AddedGameObjects: []
     m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: 7d46aa572d8731147a4fab426a12f717, type: 3}
