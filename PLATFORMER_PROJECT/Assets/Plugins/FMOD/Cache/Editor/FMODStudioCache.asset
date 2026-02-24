@@ -70,7 +70,7 @@ MonoBehaviour:
     Data3: -961172810
     Data4: -2099839938
   Banks:
-  - {fileID: -2728181775156095828}
+  - {fileID: -2951126682242351315}
   IsStream: 0
   Is3D: 0
   IsOneShot: 0
@@ -184,7 +184,7 @@ MonoBehaviour:
   MinDistance: 1
   MaxDistance: 20
   Length: 97777
---- !u!114 &-2728181775156095828
+--- !u!114 &-2951126682242351315
 MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
@@ -194,12 +194,12 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: c18180ecb35941f4682ae60107b85b7c, type: 3}
-  m_Name: bank:/MASTER.bank
+  m_Name: bank:/Master.bank
   m_EditorClassIdentifier: 
-  Path: FMOD/Build/Desktop/MASTER.bank
-  Name: MASTER
-  StudioPath: bank:/MASTER
-  lastModified: 639074654367951671
+  Path: FMOD/Build/Desktop/Master.bank
+  Name: Master
+  StudioPath: bank:/Master
+  lastModified: 639075232559598320
   FileSizes:
   - Name: Desktop
     Value: 3376
@@ -303,7 +303,7 @@ MonoBehaviour:
   Path: FMOD/Build/Desktop/Master.strings.bank
   Name: Master.strings
   StudioPath: bank:/Master.strings
-  lastModified: 639074654367951671
+  lastModified: 639075232559608687
   FileSizes:
   - Name: Desktop
     Value: 1758
@@ -350,7 +350,7 @@ MonoBehaviour:
   - {fileID: -636729706919587766}
   - {fileID: 3187207218429121709}
   - {fileID: 4600627846083348435}
-  - {fileID: -2728181775156095828}
+  - {fileID: -2951126682242351315}
   EditorEvents:
   - {fileID: -805970059695567365}
   - {fileID: -3221244918850210666}
@@ -367,11 +367,12 @@ MonoBehaviour:
   - {fileID: -7373263631211486670}
   EditorParameters:
   - {fileID: -8476502889963961969}
-  MasterBanks: []
+  MasterBanks:
+  - {fileID: -2951126682242351315}
   StringsBanks:
   - {fileID: -636729706919587766}
   cacheVersion: 131857
-  cacheTime: 639074654368716711
+  cacheTime: 639075232562763098
   SerializableEventsDict:
   - key: event:/MUSIC/MUSIC_LVL_2
     index: 0
@@ -495,7 +496,7 @@ MonoBehaviour:
   Path: FMOD/Build/Desktop/Music.bank
   Name: Music
   StudioPath: bank:/Music
-  lastModified: 639074654368676720
+  lastModified: 639075232561453494
   FileSizes:
   - Name: Desktop
     Value: 24446848
@@ -517,7 +518,7 @@ MonoBehaviour:
   Path: FMOD/Build/Desktop/SFX.bank
   Name: SFX
   StudioPath: bank:/SFX
-  lastModified: 639074654368716711
+  lastModified: 639075232562763098
   FileSizes:
   - Name: Desktop
     Value: 682080
