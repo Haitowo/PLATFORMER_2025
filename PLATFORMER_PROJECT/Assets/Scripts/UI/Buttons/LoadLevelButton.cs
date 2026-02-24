@@ -22,7 +22,12 @@ namespace Com.IsartDigital.RainbowRage.UI.Buttons
 
         protected override void OnClick()
         {
-            if (!_Clickable) return;
+            if (!_Clickable)
+            {
+                Debug.Log("ddeedee");
+                return;
+            }
+
 
             m_EventManager.onLoadLevelButtonPress?.Invoke(_LevelNumber);
             SoundManager.Instance.PlaySound(m_ClickSound, transform.position);
