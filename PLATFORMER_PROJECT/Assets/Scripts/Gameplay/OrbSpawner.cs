@@ -20,10 +20,4 @@ public class OrbSpawner : MonoBehaviour
                 healthOrb.delayBeforeAttract += Random.Range(0f, 0.3f);
         }
     }
-
-
-    private void OnDestroy()
-    {
-        SpawnOrbs();
-    }
 }

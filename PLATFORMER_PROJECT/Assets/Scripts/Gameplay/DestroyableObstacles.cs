@@ -14,6 +14,7 @@ namespace Com.IsartDigital.RainbowRage.Gameplay.Collidable
         // ----------------~~~~~~~~~~~~~~~~~~~==========================# // VARIABLES
         [SerializeField] private ParticleSystem _DestroyParticles;
         [SerializeField] private EventReference _DestroySound;
+        [SerializeField] private OrbSpawner _Spawner;
 
         private SoundManager _SoundManager => SoundManager.Instance;
         private CustomEventManager _EventManager => CustomEventManager.GetInstance();
@@ -30,6 +31,7 @@ namespace Com.IsartDigital.RainbowRage.Gameplay.Collidable
             _DestroyParticles.Play();
 
             _EventManager.onActivateCombo?.Invoke();
+            _Spawner.SpawnOrbs();
             _SoundManager.PlaySound(_DestroySound, transform.position);
             Destroy(_DestroyParticles.gameObject, _DestroyParticles.main.duration);
             Destroy(gameObject);
