@@ -12,6 +12,8 @@ GameObject:
   - component: {fileID: 8863494138569820670}
   - component: {fileID: 3069533858195669591}
   - component: {fileID: 6393133876622223523}
+  - component: {fileID: 4391540270219461938}
+  - component: {fileID: 1384790872751370435}
   m_Layer: 0
   m_Name: Managers
   m_TagString: Untagged
@@ -78,3 +80,38 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 81e8050637afe7043b2889a2b6016ccc, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+--- !u!114 &4391540270219461938
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 6414357151141242907}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ceffa0bb9a34020408f13ea086356bed, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  _CheckPointsList:
+  - {fileID: 0}
+  - {fileID: 0}
+  - {fileID: 0}
+  _PlayerPrefab: {fileID: 0}
+  currentCheckPointIndex: 0
+--- !u!114 &1384790872751370435
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 6414357151141242907}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 577705d79d0e9a947ab5fdc4824f186f, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  _SpawnFrequency: 0.05
+  _MaximumAmountOfImages: 25
+  _PlayerRenderer: {fileID: 0}
+  _PlayerMaterial: {fileID: 2100000, guid: 16a551594bdfcc54bafcff8f999aeaf5, type: 2}
+  _Player: {fileID: 0}

@@ -22,6 +22,8 @@ namespace Com.IsartDigital.RainbowRage.Controller.State
         public override void Update()
         {
             base.Update();
+            if (InputManager.IsCharging) m_StateMachine.ChangeState(EState.Charge);
+            if (InputManager.IsDoingGroundSmash) m_StateMachine.ChangeState(EState.GroundSmash);
         }
 
         public override void FixedUpdate()
@@ -29,13 +31,15 @@ namespace Com.IsartDigital.RainbowRage.Controller.State
             base.FixedUpdate();
 
             m_Player.Move();
+            m_Player.physics.CheckLayers(m_Player.transform.position, Vector2.down, m_Player.physics.layerKillzone, false);
+
         }
 
         public override void OnExit()
         {
             base.OnExit();
 
-            m_Player.physics.CheckLayers(m_Player.transform.position, Vector2.down, m_Player.physics.layersToCheck, true);
+            m_Player.physics.CheckLayers(m_Player.transform.position, Vector2.down, m_Player.physics.layerKillzone, true);
         }
     }
 }

@@ -1,4 +1,5 @@
 using Com.IsartDigital.RainbowRage.Manager;
+using FMODUnity;
 using UnityEngine;
 
 
@@ -11,6 +12,7 @@ namespace Com.IsartDigital.RainbowRage.UI.Buttons
         protected override void OnClick()
         {
             m_EventManager.onExitMenuButtonPress?.Invoke();
+            SoundManager.Instance.PlaySound(m_ClickSound, transform.position);
         }
     }
 }

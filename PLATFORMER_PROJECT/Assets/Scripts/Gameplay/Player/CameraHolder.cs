@@ -11,7 +11,11 @@ namespace Com.IsartDigital.RainbowRage.Gameplay.CameraHolder
     public class CameraHolder : MonoBehaviour
     {
         public Vector3 lockPosition;
+        public float cameraYOffset;
+        public float cameraHorizontalOffset;
         public float zoom;
+
+        [SerializeField] private bool lockCameraPosition = true;
 
         private ModularCamera _Camera;
 
@@ -23,15 +27,23 @@ namespace Com.IsartDigital.RainbowRage.Gameplay.CameraHolder
         private void OnTriggerEnter2D(Collider2D pCollision)
         {
             if (!pCollision.CompareTag(Utils.PLAYER_TAG)) return;
-            _Camera.LockCamera(lockPosition);
-            _Camera.SetZoom(zoom);
+
+            if (lockCameraPosition)
+                _Camera.LockCamera(lockPosition, zoom, this);
+            else
+                _Camera.SetZoomOnly(zoom, this); 
+
+            _Camera.offsetModule._BaseY = cameraYOffset;
+            _Camera.offsetModule._HorizontalOffset = cameraHorizontalOffset;
         }
 
         private void OnTriggerExit2D(Collider2D pCollision)
         {
             if (!pCollision.CompareTag(Utils.PLAYER_TAG)) return;
-            _Camera.UnlockCamera();
-            _Camera.SetZoom(_Camera._BaseZoom);
+            if (lockCameraPosition)
+                _Camera.UnlockCamera(this);
+            else
+                _Camera.ClearZoomOnly(this);
         }
     }
 }

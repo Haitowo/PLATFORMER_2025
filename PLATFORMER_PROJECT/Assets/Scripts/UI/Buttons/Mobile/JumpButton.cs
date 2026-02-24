@@ -1,3 +1,4 @@
+using Com.IsartDigital.RainbowRage.Controller;
 using Com.IsartDigital.RainbowRage.Manager;
 using Com.IsartDigital.RainbowRage.UI.Buttons;
 using UnityEngine;
@@ -9,7 +10,7 @@ using UnityEngine.EventSystems;
 public class JumpButton : AButton, IPointerUpHandler, IPointerDownHandler
 {
     bool bClickButton = true;
-
+    
     bool bCanGroundSmash = false;
 
     void Start()
@@ -19,19 +20,21 @@ public class JumpButton : AButton, IPointerUpHandler, IPointerDownHandler
 
     protected override void OnClick()
     {
-        if(bCanGroundSmash)
-        {
-            m_EventManager.onGroundSmashScreenButtonPress?.Invoke();
-            bCanGroundSmash = false;
-        }
 
         bClickButton = true;
-        bCanGroundSmash = true;
+        
     }
 
-    private void OnGround()
+    private void OnGround(bool pIsGrounded)
     {
-        bCanGroundSmash = false;
+        bCanGroundSmash = pIsGrounded;
+
+        if (bCanGroundSmash && !PlayerController.CanJump)
+        {
+            gameObject.gameObject.SetActive(true);
+        }
+        else if (!bCanGroundSmash) gameObject.SetActive(false);
+
     }
    
 
@@ -50,5 +53,15 @@ public class JumpButton : AButton, IPointerUpHandler, IPointerDownHandler
         {
             m_EventManager.onJumpScreenButtonPress?.Invoke(true);
         }
+    }
+
+    private void OnDisable()
+    {
+        m_EventManager.onJumpScreenButtonPress?.Invoke(false);
+    }
+
+    private void OnDestroy()
+    {
+        m_EventManager.onGround -= OnGround;
     }
 }

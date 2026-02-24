@@ -28,15 +28,16 @@ namespace Com.IsartDigital.RainbowRage.Gameplay.ModularCam
         public float _BaseZoom = 8f;
 
         [Header(Utils.HEADER_EFFECTS)]
-        [SerializeField] private ParticleSystem _SpeedFX;
+        [SerializeField] private ParticleSystem[] _AllVFXToActivate;
 
         private EventManager _EventManager => EventManager.GetInstance();
 
         private void Start()
         {
-            _EventManager.onPlayerCharging += ActivateParticles;
-            _EventManager.onPlayerStopCharging += DisactivateParticles;
+            _EventManager.onActivateParticles += ActivateParticles;
+            _EventManager.onDisableParticles += DisactivateParticles;
             _TargetZoom = _BaseZoom;
+            _EventManager.onPlayerSpawned += SetTarget;
         }
 
         private void LateUpdate()
@@ -89,21 +90,77 @@ namespace Com.IsartDigital.RainbowRage.Gameplay.ModularCam
             shakeModule?.AddShake(pAmplitude);
         }
 
-        public void LockCamera(Vector3 pPosition)
+        public void LockCamera(Vector3 pPosition, float pZoom, object pRequester)
         {
-            lockModule?.Lock(pPosition);
+            lockModule?.Lock(pPosition, pZoom, pRequester);
+
+            SetZoom(lockModule.LockedZoom);
         }
 
-        public void UnlockCamera()
+        public void UnlockCamera(object pRequester)
         {
-            lockModule?.Unlock();
+            lockModule?.Unlock(pRequester);
+            SetZoom(IsCameraLocked ? lockModule.LockedZoom : _BaseZoom);
+        }
+
+        public void SetZoomOnly(float pZoom, object pRequester)
+        {
+            lockModule?.SetZoomOnly(pZoom, pRequester);
+            SetZoom(pZoom);
+        }
+
+        public void ClearZoomOnly(object pRequester)
+        {
+            lockModule?.ClearZoomOnly(pRequester);
+            // Restore zoom based on what's active
+            if (lockModule != null)
+            {
+                if (IsCameraLocked)
+                    SetZoom(lockModule.LockedZoom);
+                else if (lockModule.HasZoomOnly)
+                    SetZoom(lockModule.CurrentZoomOnly);
+                else
+                    SetZoom(_BaseZoom);
+            }
+        }
+
+        public float GetCurrentTargetZoom()
+        {
+            // Priority: locked zoom > zoom-only > base zoom
+            if (lockModule != null)
+            {
+                if (IsCameraLocked)
+                    return lockModule.LockedZoom;
+                else if (lockModule.HasZoomOnly)
+                    return lockModule.CurrentZoomOnly;
+            }
+            return _BaseZoom;
         }
 
         public bool IsCameraLocked => lockModule != null && lockModule.IsLocked;
+        public bool IsZoomLocked => lockModule != null && lockModule.HasZoomOnly;
 
-        private void ActivateParticles() => _SpeedFX?.Play();
+        private void ActivateParticles()
+        {
+            foreach (ParticleSystem lParticles in _AllVFXToActivate)
+                lParticles.Play();
+        }
 
-        private void DisactivateParticles() => _SpeedFX?.Stop();
+        private void DisactivateParticles()
+        {
+            foreach (ParticleSystem lParticles in _AllVFXToActivate)
+                lParticles.Stop();
+        }
+
+        private void OnDisable()
+        {
+            if (_EventManager != null)
+            {
+                _EventManager.onPlayerSpawned -= SetTarget;
+                _EventManager.onActivateParticles -= ActivateParticles;
+                _EventManager.onDisableParticles -= DisactivateParticles;
+            }
+        }
     }
 
     public static class VectorExtension

@@ -1,6 +1,7 @@
 using Com.IsartDigital.RainbowRage.Manager;
+using FMODUnity;
 using UnityEngine;
-using static UnityEngine.ParticleSystem;
+using CustomEventManager = Com.IsartDigital.RainbowRage.Manager.EventManager;
 
 // Author : Florian MAJCHER - Isart DIGITAL
 // DATE : 00/00/0000 - Beginning of the class
@@ -12,7 +13,11 @@ namespace Com.IsartDigital.RainbowRage.Gameplay.Collidable
     {
         // ----------------~~~~~~~~~~~~~~~~~~~==========================# // VARIABLES
         [SerializeField] private ParticleSystem _DestroyParticles;
-        private EventManager _EventManager => EventManager.GetInstance();
+        [SerializeField] private EventReference _DestroySound;
+        [SerializeField] private OrbSpawner _Spawner;
+
+        private SoundManager _SoundManager => SoundManager.Instance;
+        private CustomEventManager _EventManager => CustomEventManager.GetInstance();
 
         // ----------------~~~~~~~~~~~~~~~~~~~==========================# // READY
         private void Start() => _EventManager.onPlayerDestroyObstacle += PlayerDestroyObstacle;
@@ -25,7 +30,10 @@ namespace Com.IsartDigital.RainbowRage.Gameplay.Collidable
             _DestroyParticles.transform.parent = null;
             _DestroyParticles.Play();
 
-            Destroy(_DestroyParticles.gameObject, _DestroyParticles.main.duration + _DestroyParticles.main.startLifetime.constantMax);
+            _EventManager.onActivateCombo?.Invoke();
+            _Spawner.SpawnOrbs();
+            _SoundManager.PlaySound(_DestroySound, transform.position);
+            Destroy(_DestroyParticles.gameObject, _DestroyParticles.main.duration);
             Destroy(gameObject);
         }
 

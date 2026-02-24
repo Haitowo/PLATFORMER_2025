@@ -13,6 +13,7 @@ namespace Com.IsartDigital.RainbowRage.UI.Buttons
         protected override void OnClick()
         {
             m_EventManager.onShowMenuButtonPress?.Invoke(_MenuPrefab);
+            SoundManager.Instance.PlaySound(m_ClickSound, transform.position);
         }
     }
 }

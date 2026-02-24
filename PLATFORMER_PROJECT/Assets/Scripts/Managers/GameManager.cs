@@ -1,10 +1,11 @@
 using Com.IsartDigital.RainbowRage.Controller;
 using Com.IsartDigital.RainbowRage.Gameplay.Collidable;
 using Com.IsartDigital.RainbowRage.Other;
+using FMODUnity;
 using System.Collections.Generic;
 using UnityEngine;
 
-// Author : Florian MAJCHER & Maïtson PIERRE - Isart DIGITAL
+// Author : Florian MAJCHER & MaÃ¯tson PIERRE - Isart DIGITAL
 // DATE : 00/00/0000 - Beginning of the class
 
 namespace Com.IsartDigital.RainbowRage.Manager
@@ -13,13 +14,9 @@ namespace Com.IsartDigital.RainbowRage.Manager
     {
         // ----------------~~~~~~~~~~~~~~~~~~~==========================# // VARIABLES
         [SerializeField] private GameObject[] _LevelsPrefab;
-        [SerializeField] private List<CheckPoints> _CheckPointsList = new List<CheckPoints>();
-        [SerializeField] private PlayerController _PlayerPrefab;
-
-        [HideInInspector] public int currentCheckPointIndex = 0;
 
         private bool _Paused;
-        private const float PAUSED_TIME_VALUE = .001f;
+        private const float PAUSED_TIME_VALUE = .00001f;
         private const float UNPAUSED_TIME_VALUE = 1f;
 
         private EventManager _EventManager => EventManager.GetInstance();
@@ -33,7 +30,6 @@ namespace Com.IsartDigital.RainbowRage.Manager
 
         private void Start()
         {
-            InitCheckpointsIndex();
             ConnectEvents();
         }
 
@@ -46,8 +42,6 @@ namespace Com.IsartDigital.RainbowRage.Manager
         private void ConnectEvents()
         {
             _EventManager.onRestartLevelRequest += OnRestartLevelRequest;
-            _EventManager.onPlayerCollideCheckpoints += SavePlayerPos;
-            _EventManager.onPlayerDied += RespawnPlayer;
             _EventManager.onReturnToMenuPress += OnReturnToMenuPress;
             _EventManager.onLevelStart += OnLevelStart;
             _EventManager.onPause += OnPause;
@@ -87,8 +81,6 @@ namespace Com.IsartDigital.RainbowRage.Manager
         private void DisconnectEvents()
         {
             _EventManager.onRestartLevelRequest -= OnRestartLevelRequest;
-            _EventManager.onPlayerCollideCheckpoints -= SavePlayerPos;
-            _EventManager.onPlayerDied -= RespawnPlayer;
             _EventManager.onReturnToMenuPress -= OnReturnToMenuPress;
             _EventManager.onLevelStart -= OnLevelStart;
             _EventManager.onPause -= OnPause;
@@ -97,32 +89,5 @@ namespace Com.IsartDigital.RainbowRage.Manager
         private void OnLevelStart(LevelManager pLevel) => _CurrentLevel = pLevel;
         
         private void OnDisable() => DisconnectEvents();
-        
-        private void SavePlayerPos(int pCheckpointIndex)
-        {
-            if (pCheckpointIndex < 0 || pCheckpointIndex >= _CheckPointsList.Count)
-                return;
-
-            currentCheckPointIndex = pCheckpointIndex;
-            _EventManager.onSavingInfos?.Invoke();
-        }
-
-        private void InitCheckpointsIndex()
-        {
-            for (int i = 0; i < _CheckPointsList.Count; i++)
-                _CheckPointsList[i].index = i;
-        }
-
-        private void RespawnPlayer()
-        {
-            if (_CheckPointsList == null || _CheckPointsList.Count == 0)
-            {
-                Debug.LogWarning(Utils.ERR_CHECKPOINTS);
-                return;
-            }
-
-            Vector3 lSpawnPos = _CheckPointsList[currentCheckPointIndex].transform.position;
-            _PlayerPrefab.Respawn(lSpawnPos);
-        }
     }
 }
