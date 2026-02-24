@@ -193,7 +193,6 @@ namespace Com.IsartDigital.RainbowRage.Manager
 
             DestroyHud();
             Destroy(_CurrentLevel.gameObject);
-            _SoundManager.StopAllSFX();
             Destroy(_CurrentCameraLevel.gameObject);
         }
 
