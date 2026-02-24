@@ -16,6 +16,7 @@ namespace Com.IsartDigital.RainbowRage.Controller.State
         {
             base.OnEnter();
 
+            m_Animator.Play("LicorneDiveA");
             m_Animator.SetBool("IsGroundSmash", true);
 
             m_Player.GroundSmash();
