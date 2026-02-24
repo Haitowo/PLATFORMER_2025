@@ -20,12 +20,33 @@ namespace Com.IsartDigital.RainbowRage.Controller.State
 
             m_Player.GroundSmash();
             Manager.EventManager.GetInstance().onActivateParticles?.Invoke();
-            m_Player.trailRenderer.emitting = true;
+            // m_Player.trailRenderer.emitting = true;
         }
+
+        private float m_GroundedTimer = 0f;
+        private const float GROUNDED_DELAY = 0.008f;
 
         public override void Update()
         {
-            base.Update();
+            if (m_Player.physics.IsGrounded)
+            {
+                m_GroundedTimer += Time.deltaTime;
+
+                if (m_GroundedTimer >= GROUNDED_DELAY)
+                {
+                    if (InputManager.Movement.x == 0)
+                        m_StateMachine.ChangeState(EState.Idle);
+                    else
+                        m_StateMachine.ChangeState(EState.Walk);
+                }
+            }
+            else
+            {
+                // Not grounded, reset the timer
+                m_GroundedTimer = 0f;
+            }
+
+            m_Player.physics.CheckLayers(m_Player.transform.position, Vector2.down, m_Player.physics.layersToCheck, false);
         }
 
         public override void FixedUpdate()
@@ -33,8 +54,6 @@ namespace Com.IsartDigital.RainbowRage.Controller.State
             base.FixedUpdate();
 
             m_Player.Move();
-            m_Player.physics.CheckLayers(m_Player.transform.position, Vector2.down, m_Player.physics.layersToCheck, false);
-
         }
 
         public override void OnExit()
@@ -45,7 +64,7 @@ namespace Com.IsartDigital.RainbowRage.Controller.State
 
             m_Animator.SetBool("IsGroundSmash", false);
             Manager.EventManager.GetInstance().onDisableParticles?.Invoke();
-            m_Player.trailRenderer.emitting = false;
+            // m_Player.trailRenderer.emitting = false;
         }
     }
 }

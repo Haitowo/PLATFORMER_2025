@@ -7,9 +7,10 @@ using System.Linq;
 using UnityEditor;
 using UnityEngine;
 using UnityEngine.SceneManagement;
+using DG.Tweening;
 
 
-// Author : Ma�tson PIERRE
+// Author : Maïtson PIERRE
 
 namespace Com.IsartDigital.RainbowRage.Manager
 { 
@@ -92,7 +93,6 @@ namespace Com.IsartDigital.RainbowRage.Manager
             if (IsMenuAlreadyLoaded(pMenuPrefab))
             {
                 lMenu = _AlreadyLoadedMenus[pMenuPrefab.name].gameObject;
-                lMenu.SetActive(true);
             }
             else
             {
@@ -101,6 +101,7 @@ namespace Com.IsartDigital.RainbowRage.Manager
             }
 
             _InteractibleMenus.Push(lMenu);
+            AnimateShowMenu(lMenu);
         }
 
         private void ExitCurrentMenu()
@@ -108,7 +109,7 @@ namespace Com.IsartDigital.RainbowRage.Manager
             if (_AlreadyLoadedMenus.Count == 0) return;
 
             GameObject lMenu = _InteractibleMenus.Peek();
-            lMenu.SetActive(false);
+            AnimateHideMenu(lMenu);
 
             _InteractibleMenus.Pop();
         }
@@ -154,9 +155,11 @@ namespace Com.IsartDigital.RainbowRage.Manager
         {
             if (_CurrentLevel != null)
                 SwitchLevel();
+
             _SoundManager.StopMusic();
             _EventManager.onTransitionCalled?.Invoke(CUTOFF_VALUE_MIN, CUTOFF_VALUE_MAX, _DurationTransition, null);
             _CurrentLevel = Instantiate(_Levels[pLevelNumber]);
+            _EventManager.onLevelLoaded?.Invoke();
             HideAllMenus();
             _SoundManager.PlayLevelMusic(pLevelNumber);
             _CurrentCameraLevel = FindAnyObjectByType<ModularCamera>();
@@ -187,8 +190,10 @@ namespace Com.IsartDigital.RainbowRage.Manager
 
         private void SwitchLevel()
         {
+
             DestroyHud();
             Destroy(_CurrentLevel.gameObject);
+            _SoundManager.StopAllSFX();
             Destroy(_CurrentCameraLevel.gameObject);
         }
 
@@ -201,6 +206,42 @@ namespace Com.IsartDigital.RainbowRage.Manager
             _EventManager.onLevelRestartButtonPress -= OnRestartLevelPress;
             _EventManager.onReturnToMenuPress -= OnReturnToMenuPress;
             _EventManager.onHudSpawn -= OnHudSpawn;
+        }
+
+        private void AnimateShowMenu(GameObject pMenu)
+        {
+            pMenu.SetActive(true);
+
+            // Récupère tous les enfants directs (UI) pour les animer
+            foreach (Transform lChild in pMenu.transform)
+            {
+                if (lChild.name == "Background")
+                    continue;
+
+                lChild.localScale = Vector3.zero;
+
+                Sequence lSequence = DOTween.Sequence().SetUpdate(true);
+                lSequence.Append(lChild.DOScale(1.1f, 0.25f).SetEase(Ease.OutBack));
+                lSequence.Append(lChild.DOScale(1f, 0.1f));
+            }
+        }
+
+        private void AnimateHideMenu(GameObject pMenu)
+        {
+            foreach (Transform lChild in pMenu.transform)
+            {
+                if (lChild.name == "Background")
+                    continue;
+
+                Sequence lSequence = DOTween.Sequence().SetUpdate(true);
+                lSequence.Append(lChild.DOScale(0f, 0.2f).SetEase(Ease.InBack));
+                lSequence.OnComplete(() =>
+                {
+                    pMenu.SetActive(false);
+                    foreach (Transform c in pMenu.transform)
+                        c.localScale = Vector3.one;
+                });
+            }
         }
 
         private void OnDisable()

@@ -37,10 +37,10 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: fecb8ef7f94ca804a8ab72049b86782e, type: 3}
-  m_Name: parameter:/HIGH CUT
+  m_Name: parameter:/DESTRUCTION
   m_EditorClassIdentifier: 
-  Name: HIGH CUT
-  StudioPath: parameter:/Music/HIGH CUT
+  Name: DESTRUCTION
+  StudioPath: parameter:/DESTRUCTION
   Min: 0
   Max: 1
   Default: 0
@@ -51,7 +51,7 @@ MonoBehaviour:
   IsGlobal: 1
   Labels: []
   Exists: 1
---- !u!114 &-7075591051226399735
+--- !u!114 &-7373263631211486670
 MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
@@ -60,21 +60,24 @@ MonoBehaviour:
   m_GameObject: {fileID: 0}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: fecb8ef7f94ca804a8ab72049b86782e, type: 3}
-  m_Name: parameter:/MUSIC_LVL_2/NEXT LVL
+  m_Script: {fileID: 11500000, guid: ceb653cd98e289a4e8697a1af55201f2, type: 3}
+  m_Name: snapshot:/DESTRUCTION
   m_EditorClassIdentifier: 
-  Name: NEXT LVL
-  StudioPath: 
-  Min: 0
-  Max: 2
-  Default: 0
-  ID:
-    data1: 367577525
-    data2: 3979445639
-  Type: 1
-  IsGlobal: 0
-  Labels: []
-  Exists: 1
+  Path: snapshot:/DESTRUCTION
+  Guid:
+    Data1: -1980025364
+    Data2: 1298231192
+    Data3: -961172810
+    Data4: -2099839938
+  Banks:
+  - {fileID: -2728181775156095828}
+  IsStream: 0
+  Is3D: 0
+  IsOneShot: 0
+  Parameters: []
+  MinDistance: 0
+  MaxDistance: 0
+  Length: 0
 --- !u!114 &-7040901953692307821
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -112,41 +115,17 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: fecb8ef7f94ca804a8ab72049b86782e, type: 3}
-  m_Name: parameter:/MUSIC_LVL_1/IDLE
+  m_Name: parameter:/MUSIC_LVL_1/RAGE
   m_EditorClassIdentifier: 
-  Name: IDLE
+  Name: RAGE
   StudioPath: 
   Min: 0
   Max: 1
-  Default: 0
+  Default: 1
   ID:
     data1: 777014191
     data2: 3063787210
   Type: 0
-  IsGlobal: 0
-  Labels: []
-  Exists: 1
---- !u!114 &-5029085907125766880
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 0}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: fecb8ef7f94ca804a8ab72049b86782e, type: 3}
-  m_Name: parameter:/MUSIC_MENU/NEXT LVL
-  m_EditorClassIdentifier: 
-  Name: NEXT LVL
-  StudioPath: 
-  Min: 0
-  Max: 2
-  Default: 0
-  ID:
-    data1: 367577525
-    data2: 3979445639
-  Type: 1
   IsGlobal: 0
   Labels: []
   Exists: 1
@@ -174,38 +153,10 @@ MonoBehaviour:
   Is3D: 0
   IsOneShot: 0
   Parameters:
-  - {fileID: 2316341702723047137}
   - {fileID: -5323844979953394839}
   MinDistance: 1
   MaxDistance: 20
   Length: 96000
---- !u!114 &-3321488157458844445
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 0}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: ceb653cd98e289a4e8697a1af55201f2, type: 3}
-  m_Name: snapshot:/HIGH CUT
-  m_EditorClassIdentifier: 
-  Path: snapshot:/HIGH CUT
-  Guid:
-    Data1: -1980025364
-    Data2: 1298231192
-    Data3: -961172810
-    Data4: -2099839938
-  Banks:
-  - {fileID: 848310857363167938}
-  IsStream: 0
-  Is3D: 0
-  IsOneShot: 0
-  Parameters: []
-  MinDistance: 0
-  MaxDistance: 0
-  Length: 0
 --- !u!114 &-3221244918850210666
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -229,11 +180,32 @@ MonoBehaviour:
   IsStream: 1
   Is3D: 0
   IsOneShot: 0
-  Parameters:
-  - {fileID: -5029085907125766880}
+  Parameters: []
   MinDistance: 1
   MaxDistance: 20
   Length: 97777
+--- !u!114 &-2728181775156095828
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: c18180ecb35941f4682ae60107b85b7c, type: 3}
+  m_Name: bank:/MASTER.bank
+  m_EditorClassIdentifier: 
+  Path: FMOD/Build/Desktop/MASTER.bank
+  Name: MASTER
+  StudioPath: bank:/MASTER
+  lastModified: 639074654367951671
+  FileSizes:
+  - Name: Desktop
+    Value: 3376
+  - Name: Mobile
+    Value: 3376
+  Exists: 1
 --- !u!114 &-2233956543646142806
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -313,7 +285,6 @@ MonoBehaviour:
   IsOneShot: 0
   Parameters:
   - {fileID: -283225777356874043}
-  - {fileID: -7075591051226399735}
   MinDistance: 1
   MaxDistance: 20
   Length: 85333
@@ -332,10 +303,12 @@ MonoBehaviour:
   Path: FMOD/Build/Desktop/Master.strings.bank
   Name: Master.strings
   StudioPath: bank:/Master.strings
-  lastModified: 639073703432814351
+  lastModified: 639074654367951671
   FileSizes:
   - Name: Desktop
-    Value: 1672
+    Value: 1758
+  - Name: Mobile
+    Value: 1758
   Exists: 1
 --- !u!114 &-283225777356874043
 MonoBehaviour:
@@ -347,13 +320,13 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: fecb8ef7f94ca804a8ab72049b86782e, type: 3}
-  m_Name: parameter:/MUSIC_LVL_2/IDLE
+  m_Name: parameter:/MUSIC_LVL_2/RAGE
   m_EditorClassIdentifier: 
-  Name: IDLE
+  Name: RAGE
   StudioPath: 
   Min: 0
   Max: 1
-  Default: 0
+  Default: 1
   ID:
     data1: 777014191
     data2: 3063787210
@@ -377,7 +350,7 @@ MonoBehaviour:
   - {fileID: -636729706919587766}
   - {fileID: 3187207218429121709}
   - {fileID: 4600627846083348435}
-  - {fileID: 848310857363167938}
+  - {fileID: -2728181775156095828}
   EditorEvents:
   - {fileID: -805970059695567365}
   - {fileID: -3221244918850210666}
@@ -391,14 +364,14 @@ MonoBehaviour:
   - {fileID: -7040901953692307821}
   - {fileID: -9125000201811796549}
   - {fileID: 6849727670851944513}
-  - {fileID: -3321488157458844445}
+  - {fileID: -7373263631211486670}
   EditorParameters:
   - {fileID: -8476502889963961969}
   MasterBanks: []
   StringsBanks:
   - {fileID: -636729706919587766}
   cacheVersion: 131857
-  cacheTime: 639074364474158679
+  cacheTime: 639074654368716711
   SerializableEventsDict:
   - key: event:/MUSIC/MUSIC_LVL_2
     index: 0
@@ -424,52 +397,8 @@ MonoBehaviour:
     index: 10
   - key: event:/SFX/GROUND_SF_SOUND
     index: 11
-  - key: snapshot:/HIGH CUT
+  - key: snapshot:/DESTRUCTION
     index: 12
---- !u!114 &848310857363167938
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 0}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: c18180ecb35941f4682ae60107b85b7c, type: 3}
-  m_Name: bank:/MASTER.bank
-  m_EditorClassIdentifier: 
-  Path: FMOD/Build/Desktop/MASTER.bank
-  Name: MASTER
-  StudioPath: bank:/MASTER
-  lastModified: 639073703432804280
-  FileSizes:
-  - Name: Desktop
-    Value: 3196
-  Exists: 1
---- !u!114 &2316341702723047137
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 0}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: fecb8ef7f94ca804a8ab72049b86782e, type: 3}
-  m_Name: parameter:/MUSIC_LVL_1/NEXT LVL
-  m_EditorClassIdentifier: 
-  Name: NEXT LVL
-  StudioPath: 
-  Min: 0
-  Max: 2
-  Default: 0
-  ID:
-    data1: 367577525
-    data2: 3979445639
-  Type: 1
-  IsGlobal: 0
-  Labels: []
-  Exists: 1
 --- !u!114 &2521001968780985618
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -566,10 +495,12 @@ MonoBehaviour:
   Path: FMOD/Build/Desktop/Music.bank
   Name: Music
   StudioPath: bank:/Music
-  lastModified: 639074364474133552
+  lastModified: 639074654368676720
   FileSizes:
   - Name: Desktop
-    Value: 5889120
+    Value: 24446848
+  - Name: Mobile
+    Value: 22747200
   Exists: 1
 --- !u!114 &4600627846083348435
 MonoBehaviour:
@@ -586,10 +517,12 @@ MonoBehaviour:
   Path: FMOD/Build/Desktop/SFX.bank
   Name: SFX
   StudioPath: bank:/SFX
-  lastModified: 639074364474158679
+  lastModified: 639074654368716711
   FileSizes:
   - Name: Desktop
-    Value: 186272
+    Value: 682080
+  - Name: Mobile
+    Value: 887072
   Exists: 1
 --- !u!114 &6849727670851944513
 MonoBehaviour:

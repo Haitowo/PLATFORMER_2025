@@ -39,6 +39,8 @@ namespace Com.IsartDigital.RainbowRage.Controller.State
 
             _CurrentState = _States[pNewState];
             _CurrentState.OnEnter();
+
+            Debug.Log(_CurrentState.GetType().Name);
         }
 
         public bool CheckCurrentState(EState pStateToCheck)

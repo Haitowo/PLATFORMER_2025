@@ -4,7 +4,7 @@ using UnityEngine.Rendering;
 
 public class GhostTrail : MonoBehaviour
 {
-    private float _Lifetime = .3f;
+    private float _Lifetime = 0.35f;
     private float _Timer = 0;
     public bool enableDestroy = false;
 

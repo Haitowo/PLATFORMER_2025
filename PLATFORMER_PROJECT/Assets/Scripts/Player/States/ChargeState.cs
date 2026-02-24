@@ -1,6 +1,5 @@
 using Com.IsartDigital.RainbowRage.Gameplay.ModularCam;
 using Com.IsartDigital.RainbowRage.Manager;
-using FMODUnity;
 using UnityEngine;
 
 namespace Com.IsartDigital.RainbowRage.Controller.State
@@ -55,13 +54,18 @@ namespace Com.IsartDigital.RainbowRage.Controller.State
             m_Animator.SetBool("IsCharging", true);
             Manager.EventManager.GetInstance().onActivateParticles?.Invoke();
 
-            _SoundManager.PlaySound(m_Player.chargeSFX, m_Player.transform.position);
-            m_Player.trailRenderer.emitting = true;
+            _SoundManager?.PlaySound(m_Player.chargeSFX, m_Player.transform.position);
+            // m_Player.trailRenderer.emitting = true;
         }
 
         public override void Update()
         {
             base.Update();
+
+            if(InputManager.IsJumping && m_Player.physics.IsGrounded)
+            {
+                m_Player.StartJumpWithDelay();
+            }
 
             _ChargeDirection = m_Player.currentChargeDirection.x;
             if (!_IsCharging)
@@ -73,9 +77,7 @@ namespace Com.IsartDigital.RainbowRage.Controller.State
             {
                 m_Player._JumpBufferTimer = 0f;
                 m_Player._CoyoteTimer = 0f;
-                _SoundManager.PlaySound(m_Player.jumpSFX, m_Player.transform.position);
-                m_Player.physics.velocity.y = m_Player.jumpForce;
-                m_Player.physics.currentGravity = m_Player.physics.JumpGravityStrength;
+                m_Player.StartJumpWithDelay();
             }
 
             m_Player.physics.CheckLayers(m_Player.physics.GetFrontRayOrigin(), _ChargeDirection > 0 ? Vector2.right : Vector2.left, m_Player.physics.layersToCheck, false);
@@ -152,7 +154,7 @@ namespace Com.IsartDigital.RainbowRage.Controller.State
         {
             base.OnExit();
             m_Animator.SetBool("IsCharging", false);
-            m_Player.trailRenderer.emitting = false;
+            // m_Player.trailRenderer.emitting = false;
             if (!_Camera.IsCameraLocked)
             {
                 _Camera.SetZoom(_Camera.GetCurrentTargetZoom());
