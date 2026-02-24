@@ -138,6 +138,16 @@ MonoBehaviour:
   _ComboDurationMax: 2
   _ComboSpawnDuration: 0.25
   _DespawnDuration: 0.25
+  _BaseScale: 1
+  _ScalePerCombo: 0.1
+  _MaxScale: 3
+  _ComboColors:
+  - {r: 1, g: 0, b: 0, a: 1}
+  - {r: 0, g: 0.19600487, b: 1, a: 1}
+  - {r: 0.09372544, g: 1, b: 0, a: 1}
+  - {r: 1, g: 0.9990684, b: 0, a: 1}
+  - {r: 1, g: 0.5471425, b: 0, a: 1}
+  - {r: 0.4110613, g: 0, b: 1, a: 1}
 --- !u!1 &528870041798147567
 GameObject:
   m_ObjectHideFlags: 0
@@ -278,7 +288,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_Sprite: {fileID: -4523987644390570291, guid: 1bf6a1aa984386e40a2a57f3768f1b39, type: 3}
+  m_Sprite: {fileID: -5355748696295728690, guid: b7ec40e1178684bdeace340fdedae26a, type: 3}
   m_Type: 0
   m_PreserveAspect: 0
   m_FillCenter: 1
@@ -770,9 +780,9 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: b5f4d554a206b3c488e304aba6e7269d, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  _BaseDecreaseValue: 0
+  _BaseDecreaseValue: 0.02
   _DecreaseMultiplier: 0.08
-  _IncreaseValue: 0.8
+  _IncreaseValue: 0.01
 --- !u!222 &7039206256811626825
 CanvasRenderer:
   m_ObjectHideFlags: 0

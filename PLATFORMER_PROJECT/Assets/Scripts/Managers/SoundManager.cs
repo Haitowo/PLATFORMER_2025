@@ -14,16 +14,15 @@ namespace Com.IsartDigital.RainbowRage.Manager
     public class SoundManager : MonoBehaviour
     {
         // ----------------~~~~~~~~~~~~~~~~~~~==========================# // VARIABLES
-        [SerializeField] private EventReference[] _LevelMusics;
+        [SerializeField] public EventReference[] _LevelMusics;
         [SerializeField] private EventReference[] _Snapshots;
 
-        private const float MAX_SOUND_VALUE = 1f;
-        private const float MIN_SOUND_VALUE = 0f;
-
+        private Bus _MasterBus;
+        private Bus _SFXBus;
         private VCA _MusicVCA;
         private VCA _SFXVCA;
 
-        private EventInstance _MusicInstance;
+        public EventInstance _MusicInstance;
 
         private Dictionary<int, EventReference> _MusicByLevel = new();
         private Dictionary<EventReference, EventInstance> _ActiveSnapshots = new();
@@ -44,8 +43,11 @@ namespace Com.IsartDigital.RainbowRage.Manager
             DontDestroyOnLoad(gameObject);
             #endregion
 
+            _MasterBus = RuntimeManager.GetBus(Utils.BUS_MATER_PATH);
+            _SFXBus = RuntimeManager.GetBus(Utils.BUS_SFX_PATH);
             _MusicVCA = RuntimeManager.GetVCA(Utils.VCA_MUSIC_PATH);
             _SFXVCA = RuntimeManager.GetVCA(Utils.VCA_SFX_PATH);
+
 
             SetupMusicLevels();
         }
@@ -101,6 +103,8 @@ namespace Com.IsartDigital.RainbowRage.Manager
             }
         }
 
+        public void StopAllSFX() =>_SFXBus.stopAllEvents(STOP_MODE.IMMEDIATE);
+
         public void PlaySound(EventReference pSound, Vector3 pPosition) => RuntimeManager.PlayOneShot(pSound, pPosition);
 
         public void PlayRandomSound(EventReference[] pEventPaths, Vector3 pPosition)
@@ -111,9 +115,11 @@ namespace Com.IsartDigital.RainbowRage.Manager
             PlaySound(pEventPaths[lRandomIndex], pPosition);
         }
 
-        public void ChangeMusicVolume(float pValue) => _MusicVCA.setVolume(Mathf.Lerp(MIN_SOUND_VALUE, MAX_SOUND_VALUE, pValue));
-        
-        public void ChangeSFXVolume(float pValue) => _SFXVCA.setVolume(Mathf.Lerp(MIN_SOUND_VALUE, MAX_SOUND_VALUE, pValue));
-        
+        public void ChangeMusicVolume(float pValue) => _MusicVCA.setVolume(pValue);
+
+        public void ChangeSFXVolume(float pValue) => _SFXVCA.setVolume(pValue);
+
+        public void ChangeMasterVolume(float pValue) => _MasterBus.setVolume(pValue);
+
     }
 }

@@ -23,6 +23,7 @@ namespace Com.IsartDigital.RainbowRage.Controller.State
         {
             base.Update();
             if (InputManager.IsCharging) m_StateMachine.ChangeState(EState.Charge);
+            if (InputManager.IsDoingGroundSmash) m_StateMachine.ChangeState(EState.GroundSmash);
         }
 
         public override void FixedUpdate()
