@@ -1,4 +1,6 @@
 using System.Collections.Generic;
+using Com.IsartDigital.RainbowRage.Manager;
+using FMODUnity;
 using UnityEngine;
 
 public class PanicNPC : MonoBehaviour
@@ -22,6 +24,8 @@ public class PanicNPC : MonoBehaviour
     private float changeDirectionTimer;
     private float changeDirectionInterval;
     private int moveDirection;
+    private float walkingTiltSpeed = 8f;
+    private float panicTitlSpeed = 12f;
 
     private float normalTiltAmount = 5f;
     private float panicTiltAmount = 15f;
@@ -41,16 +45,29 @@ public class PanicNPC : MonoBehaviour
     [SerializeField] private float despawnDistance = 15f; 
     [SerializeField] private float spinSpeed = 720f;
 
+    [SerializeField] private ParticleSystem _DestroyParticles;
+    [SerializeField] private EventReference _DestroySound;
+    [SerializeField] private OrbSpawner _Spawner;
+
+    private SoundManager _SoundManager => SoundManager.Instance;
+
     public void Initialize(
         float minNormalSpeed, float maxNormalSpeed, float normalInterval,
         float minPanicSpeed, float maxPanicSpeed, float panicInterval,
-        float leftBound, float rightBound, List<Sprite> sprites)
+        float leftBound, float rightBound, EventReference pDestroySound, 
+        ParticleSystem destroyParticles, float panicTilt, float normalTilt, float tiltSpeed)
     {
+
+        _Spawner = GetComponent<OrbSpawner>();
+        _DestroyParticles = destroyParticles;
+        _DestroySound = pDestroySound;
+        this.tiltSpeed = tiltSpeed;
+        panicTiltAmount = panicTilt;
+        normalTiltAmount = normalTilt;
         normalMinSpeed = minNormalSpeed;
         normalMaxSpeed = maxNormalSpeed;
         normalDirectionInterval = normalInterval;
 
-        SpriteList = sprites;
         panicMinSpeed = minPanicSpeed;
         panicMaxSpeed = maxPanicSpeed;
         panicDirectionInterval = panicInterval;
@@ -75,7 +92,7 @@ public class PanicNPC : MonoBehaviour
 
     void SetNormalBehavior()
     {
-        GetComponent<SpriteRenderer>().sprite = SpriteList[0];
+        // GetComponent<SpriteRenderer>().sprite = SpriteList[0];
         moveSpeed = Random.Range(normalMinSpeed, normalMaxSpeed);
         changeDirectionInterval = normalDirectionInterval;
         changeDirectionTimer = Random.Range(0, normalDirectionInterval);
@@ -83,7 +100,7 @@ public class PanicNPC : MonoBehaviour
 
     void SetPanicBehavior()
     {
-        GetComponent<SpriteRenderer>().sprite = SpriteList[1];
+        // GetComponent<SpriteRenderer>().sprite = SpriteList[1];
         moveSpeed = Random.Range(panicMinSpeed, panicMaxSpeed);
         changeDirectionInterval = panicDirectionInterval;
         changeDirectionTimer = Random.Range(0, panicDirectionInterval);
@@ -95,7 +112,7 @@ public class PanicNPC : MonoBehaviour
     /// </summary>
     public void TriggerKnockback(Vector2 hitDirection)
     {
-        BoxCollider2D collider = GetComponent<BoxCollider2D>();
+        Collider2D collider = GetComponent<Collider2D>();
         collider.enabled = false;
         if (isKnockedBack) return;
 
@@ -108,7 +125,13 @@ public class PanicNPC : MonoBehaviour
         if (rb == null)
             rb = gameObject.AddComponent<Rigidbody2D>();
 
+        _DestroyParticles.transform.parent = null;
+        _DestroyParticles.Play();
+
         _EventManager.onActivateCombo?.Invoke();
+        _Spawner.SpawnOrbs();
+        _SoundManager.PlaySound(_DestroySound, transform.position);
+
         rb.gravityScale = 2f;
         rb.collisionDetectionMode = CollisionDetectionMode2D.Continuous;
 
@@ -124,8 +147,11 @@ public class PanicNPC : MonoBehaviour
 
     private System.Collections.IEnumerator KnockbackRoutine()
     {
-        Vector3 startPos = transform.position;
-        GetComponent<SpriteRenderer>().sortingOrder = 20;
+        Vector3 startPos = new Vector3(
+            transform.position.x,
+            transform.position.y,
+            20f
+        );
 
         while (true)
         {
@@ -194,7 +220,7 @@ public class PanicNPC : MonoBehaviour
     void WalkingTilt()
     {
         float tiltAmount = isPanicking ? panicTiltAmount : normalTiltAmount;
-        float speedMultiplier = isPanicking ? 12f : 8f;
+        float speedMultiplier = isPanicking ? panicTitlSpeed : walkingTiltSpeed;
 
         currentTilt += tiltSpeed * Time.deltaTime * moveDirection * speedMultiplier;
         float tilt = Mathf.Sin(currentTilt) * tiltAmount;

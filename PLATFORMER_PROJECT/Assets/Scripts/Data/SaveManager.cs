@@ -42,6 +42,7 @@ namespace Com.IsartDigital.RainbowRage.Login
             Instance = this;
             DontDestroyOnLoad(this);
             #endregion
+            Application.targetFrameRate = 60;
         }
 
         private void Start() => _EventManager.onSavingInfos += HandleSave;
