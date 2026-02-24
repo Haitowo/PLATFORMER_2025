@@ -583,6 +583,14 @@ MonoBehaviour:
   npcPrefab: {fileID: 5809682456434719329, guid: 43eec3c911d6b9348af45b74d0d68f20, type: 3}
   npcCount: 6
   spawnHeight: 0
+  _DestroyParticles: {fileID: 1552643313094271678}
+  _DestroySound:
+    Guid:
+      Data1: -44426231
+      Data2: 1263661888
+      Data3: 252997295
+      Data4: 1936116381
+    Path: event:/SFX/CHARGING_SF_SOUND
   boundaryStart: -2.8
   boundaryEnd: 15.8
   minSpacingBetweenNPCs: 0.31
@@ -2132,6 +2140,14 @@ MonoBehaviour:
   npcPrefab: {fileID: 5809682456434719329, guid: 43eec3c911d6b9348af45b74d0d68f20, type: 3}
   npcCount: 4
   spawnHeight: 0
+  _DestroyParticles: {fileID: 1552643313094271678}
+  _DestroySound:
+    Guid:
+      Data1: -44426231
+      Data2: 1263661888
+      Data3: 252997295
+      Data4: 1936116381
+    Path: event:/SFX/CHARGING_SF_SOUND
   boundaryStart: -2.8
   boundaryEnd: 6.14
   minSpacingBetweenNPCs: 0.31
@@ -9788,6 +9804,14 @@ MonoBehaviour:
   npcPrefab: {fileID: 5809682456434719329, guid: 43eec3c911d6b9348af45b74d0d68f20, type: 3}
   npcCount: 20
   spawnHeight: 0
+  _DestroyParticles: {fileID: 0}
+  _DestroySound:
+    Guid:
+      Data1: 0
+      Data2: 0
+      Data3: 0
+      Data4: 0
+    Path: 
   boundaryStart: -17.61
   boundaryEnd: 33.9
   minSpacingBetweenNPCs: 1.5
@@ -15425,6 +15449,11 @@ PrefabInstance:
       addedObject: {fileID: 1746147998011106927}
     m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: d5c1e76e8abdb744d852cb457ee80678, type: 3}
+--- !u!198 &1552643313094271678 stripped
+ParticleSystem:
+  m_CorrespondingSourceObject: {fileID: 3951747471523522646, guid: d5c1e76e8abdb744d852cb457ee80678, type: 3}
+  m_PrefabInstance: {fileID: 2547759475963169512}
+  m_PrefabAsset: {fileID: 0}
 --- !u!4 &2826490931854245168 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: 316029570696574936, guid: d5c1e76e8abdb744d852cb457ee80678, type: 3}

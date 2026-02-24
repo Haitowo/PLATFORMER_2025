@@ -1,5 +1,6 @@
 using System.Collections.Generic;
 using Com.IsartDigital.RainbowRage.Cinematic;
+using FMODUnity;
 using UnityEngine;
 
 public class NPCPanicSpawner : MonoBehaviour
@@ -8,6 +9,9 @@ public class NPCPanicSpawner : MonoBehaviour
     [SerializeField] private GameObject npcPrefab;
     [SerializeField] private int npcCount = 5;
     [SerializeField] private float spawnHeight = 0f;
+
+    [SerializeField] private ParticleSystem _DestroyParticles;
+    [SerializeField] private EventReference _DestroySound;
 
     [Header("Boundaries")]
     [SerializeField] private float boundaryStart = -10f; 
@@ -96,7 +100,7 @@ public class NPCPanicSpawner : MonoBehaviour
                 minNormalSpeed, maxNormalSpeed, normalChangeDirectionInterval,
                 minPanicSpeed, maxPanicSpeed, panicChangeDirectionInterval,
                 transform.position.x + boundaryStart,
-                transform.position.x + boundaryEnd, npcSprites
+                transform.position.x + boundaryEnd, npcSprites, _DestroySound, _DestroyParticles
             );
 
             allNPCs[i] = panicScript;
