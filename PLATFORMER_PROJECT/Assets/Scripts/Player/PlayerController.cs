@@ -50,7 +50,7 @@ namespace Com.IsartDigital.RainbowRage.Controller
         [SerializeField] private GameObject _Visual;
 
         [Header (Utils.HEADER_JUICINESS)]
-        [SerializeField] public TrailRenderer trailRenderer;
+        // [SerializeField] public TrailRenderer trailRenderer;
 
         public StateMachine stateMachine;
         public PlayerPhysics physics;
@@ -165,6 +165,24 @@ namespace Com.IsartDigital.RainbowRage.Controller
                 _SoundManager.PlaySound(_FootstepEvent, transform.position);
                 yield return new WaitForSeconds(_StepInterval);
             }
+        }
+
+        public void StartJumpWithDelay()
+        {
+            physics.currentGravity = physics.JumpGravityStrength;
+            physics.velocity.y = InputManager.IsCharging ? jumpForce * 0.9f : jumpForce;
+            SoundManager.Instance?.PlaySound(jumpSFX, transform.position);
+            // StartCoroutine(JumpWithDelay(5));
+        }
+
+        private IEnumerator JumpWithDelay(int pFrames)
+        {
+            for (int i = 0; i < pFrames; i++)
+                yield return null; 
+
+            physics.currentGravity = physics.JumpGravityStrength;
+            physics.velocity.y = jumpForce;
+            SoundManager.Instance.PlaySound(jumpSFX, transform.position);
         }
 
         public void GroundSmash() => physics.velocity = Vector2.down * groundSmashStrength * Time.fixedDeltaTime;

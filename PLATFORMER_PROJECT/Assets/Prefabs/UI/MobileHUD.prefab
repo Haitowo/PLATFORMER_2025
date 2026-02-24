@@ -67,7 +67,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_Sprite: {fileID: -4523987644390570291, guid: 1bf6a1aa984386e40a2a57f3768f1b39, type: 3}
+  m_Sprite: {fileID: -5355748696295728690, guid: b7ec40e1178684bdeace340fdedae26a, type: 3}
   m_Type: 0
   m_PreserveAspect: 0
   m_FillCenter: 1
@@ -443,7 +443,9 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: b5f4d554a206b3c488e304aba6e7269d, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  _DecreaseMultiplier: 0.0001
+  _BaseDecreaseValue: 0.02
+  _DecreaseMultiplier: 0.08
+  _IncreaseValue: 0.01
 --- !u!1 &2779496357809074331
 GameObject:
   m_ObjectHideFlags: 0
@@ -587,6 +589,16 @@ MonoBehaviour:
   _ComboDurationMax: 2
   _ComboSpawnDuration: 0.25
   _DespawnDuration: 0.25
+  _BaseScale: 1
+  _ScalePerCombo: 0.2
+  _MaxScale: 6
+  _ComboColors:
+  - {r: 1, g: 0, b: 0, a: 1}
+  - {r: 0, g: 0.19600487, b: 1, a: 1}
+  - {r: 0.09372544, g: 1, b: 0, a: 1}
+  - {r: 1, g: 0.9990684, b: 0, a: 1}
+  - {r: 1, g: 0.5471425, b: 0, a: 1}
+  - {r: 0.4110613, g: 0, b: 1, a: 1}
 --- !u!1 &3325543622470668521
 GameObject:
   m_ObjectHideFlags: 0
@@ -871,7 +883,7 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.808713, y: 0.25141335}
   m_AnchorMax: {x: 0.808713, y: 0.25141335}
-  m_AnchoredPosition: {x: -1.8900146, y: -2.8929443}
+  m_AnchoredPosition: {x: -1.8898926, y: -2.8929443}
   m_SizeDelta: {x: 256, y: 258.89}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!222 &1641712328921501339
@@ -1011,7 +1023,7 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.68575, y: 0.22350855}
   m_AnchorMax: {x: 0.68575, y: 0.22350855}
-  m_AnchoredPosition: {x: 4, y: -2}
+  m_AnchoredPosition: {x: 4, y: -1.9996033}
   m_SizeDelta: {x: 160.753, y: 163.1957}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!222 &5361969976091816783
@@ -1437,7 +1449,7 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.74, y: 1}
   m_AnchorMax: {x: 0.74, y: 1}
-  m_AnchoredPosition: {x: -22.919, y: -138}
+  m_AnchoredPosition: {x: -22.918945, y: -138}
   m_SizeDelta: {x: 280.9975, y: 125.51001}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!222 &293725731216633725

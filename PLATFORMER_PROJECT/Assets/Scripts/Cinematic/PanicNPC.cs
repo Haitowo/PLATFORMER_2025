@@ -1,4 +1,6 @@
 using System.Collections.Generic;
+using Com.IsartDigital.RainbowRage.Manager;
+using FMODUnity;
 using UnityEngine;
 
 public class PanicNPC : MonoBehaviour
@@ -28,6 +30,8 @@ public class PanicNPC : MonoBehaviour
     private float tiltSpeed = 5f;
     private float currentTilt = 0f;
 
+    private Com.IsartDigital.RainbowRage.Manager.EventManager _EventManager => Com.IsartDigital.RainbowRage.Manager.EventManager.GetInstance();
+
     private bool isKnockedBack = false;
     private Rigidbody2D rb;
 
@@ -39,11 +43,21 @@ public class PanicNPC : MonoBehaviour
     [SerializeField] private float despawnDistance = 15f; 
     [SerializeField] private float spinSpeed = 720f;
 
+    [SerializeField] private ParticleSystem _DestroyParticles;
+    [SerializeField] private EventReference _DestroySound;
+    [SerializeField] private OrbSpawner _Spawner;
+
+    private SoundManager _SoundManager => SoundManager.Instance;
+
     public void Initialize(
         float minNormalSpeed, float maxNormalSpeed, float normalInterval,
         float minPanicSpeed, float maxPanicSpeed, float panicInterval,
-        float leftBound, float rightBound, List<Sprite> sprites)
+        float leftBound, float rightBound, List<Sprite> sprites, EventReference pDestroySound, ParticleSystem destroyParticles)
     {
+
+        _Spawner = GetComponent<OrbSpawner>();
+        _DestroyParticles = destroyParticles;
+        _DestroySound = pDestroySound;
         normalMinSpeed = minNormalSpeed;
         normalMaxSpeed = maxNormalSpeed;
         normalDirectionInterval = normalInterval;
@@ -99,12 +113,19 @@ public class PanicNPC : MonoBehaviour
 
         isKnockedBack = true;
 
-
+        
         enabled = false; 
 
         rb = GetComponent<Rigidbody2D>();
         if (rb == null)
             rb = gameObject.AddComponent<Rigidbody2D>();
+
+        _DestroyParticles.transform.parent = null;
+        _DestroyParticles.Play();
+
+        _EventManager.onActivateCombo?.Invoke();
+        _Spawner.SpawnOrbs();
+        _SoundManager.PlaySound(_DestroySound, transform.position);
 
         rb.gravityScale = 2f;
         rb.collisionDetectionMode = CollisionDetectionMode2D.Continuous;

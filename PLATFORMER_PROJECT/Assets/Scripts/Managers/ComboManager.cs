@@ -18,6 +18,11 @@ namespace Com.IsartDigital.RainbowRage.Manager
         [SerializeField] private float _ComboDurationMax = 2f;
         [SerializeField] private float _ComboSpawnDuration = .25f;
         [SerializeField] private float _DespawnDuration = .25f;
+        [SerializeField] private float _BaseScale = 1f;
+        [SerializeField] private float _ScalePerCombo = 0.1f;
+        [SerializeField] private float _MaxScale = 3f;
+
+        [SerializeField] private List<Color> _ComboColors = new List<Color>();
 
         private int _CurrentCombo;
 
@@ -28,6 +33,11 @@ namespace Com.IsartDigital.RainbowRage.Manager
         // ----------------~~~~~~~~~~~~~~~~~~~==========================# // READY
         private void Awake()
         {
+#if UNITY_ANDROID
+            transform.localScale = Vector3.one * 3f;
+#else
+            transform.localScale = Vector3.one;
+#endif
             _EventManager.onActivateCombo += PlayCombo;
         }
 
@@ -35,14 +45,16 @@ namespace Com.IsartDigital.RainbowRage.Manager
         {
             _CurrentCombo++;
 
+            float lTargetScale = GetScaleFromCombo();
+
             _ComboText.text = $"x{_CurrentCombo} Combo !";
-            _ComboText.transform.DOScale(Vector3.one, _ComboSpawnDuration).From(Vector3.zero).SetEase(Ease.OutElastic);
+            _ComboText.color = GetRandomColorFromPool();
+            _ComboText.transform.DOKill();
+            _ComboText.transform.DOScale(Vector3.one * lTargetScale, _ComboSpawnDuration).From(Vector3.zero).SetEase(Ease.OutBack);
 
             if (_ComboCoroutine != null)
                 StopCoroutine(_ComboCoroutine);
 
-            _ComboText.transform.DOKill();
-            _ComboText.transform.DOScale(Vector3.one, _ComboSpawnDuration).From(Vector3.zero).SetEase(Ease.OutBack);
             _ComboCoroutine = StartCoroutine(ComboTimer());
         }
 
@@ -60,6 +72,21 @@ namespace Com.IsartDigital.RainbowRage.Manager
             _ComboText.transform.DOScale(Vector3.zero, _DespawnDuration).SetEase(Ease.InBack);
 
             _ComboCoroutine = null;
+        }
+
+        private Color GetRandomColorFromPool()
+        {
+            if (_ComboColors == null || _ComboColors.Count == 0)
+                return Color.white;
+
+            int lIndex = Random.Range(0, _ComboColors.Count);
+            return _ComboColors[lIndex];
+        }
+
+        private float GetScaleFromCombo()
+        {
+            float lTargetScale = _BaseScale + (_CurrentCombo * _ScalePerCombo);
+            return Mathf.Clamp(lTargetScale, _BaseScale, _MaxScale);
         }
 
         private void OnDestroy() => _EventManager.onActivateCombo -= PlayCombo;

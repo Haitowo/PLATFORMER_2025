@@ -22,7 +22,7 @@ namespace Com.IsartDigital.RainbowRage.Manager
 
         public void HitStop(float pDuration, float pTimeScale = 0f) 
         {
-            if (_Coroutine != null) StopCoroutine(_Coroutine);
+            if (_Coroutine != null) return;
             _Coroutine = StartCoroutine(HitStopCoroutine(pDuration, pTimeScale));
         }
         
