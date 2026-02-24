@@ -1,3 +1,4 @@
+using Com.IsartDigital.RainbowRage.Manager;
 using UnityEngine;
 
 public class LayerChangeTrigger : MonoBehaviour
@@ -14,6 +15,13 @@ public class LayerChangeTrigger : MonoBehaviour
         }
     }
 
+    private void Update()
+    {
+        if (InputManager.Movement.y < 0)
+        {
+            gameobjectTraversable.layer = LayerMask.NameToLayer(layerOnExit);
+        }
+    }
     private void OnTriggerExit2D(Collider2D other)
     {
         if (other.CompareTag("Player"))
