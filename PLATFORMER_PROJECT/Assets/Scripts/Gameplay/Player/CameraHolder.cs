@@ -44,6 +44,9 @@ namespace Com.IsartDigital.RainbowRage.Gameplay.CameraHolder
                 _Camera.UnlockCamera(this);
             else
                 _Camera.ClearZoomOnly(this);
+
+            _Camera.offsetModule._BaseY = _Camera.offsetModule._BaseYPos;
+            _Camera.offsetModule._HorizontalOffset = _Camera.offsetModule._BaseHorizontalOffset;
         }
     }
 }

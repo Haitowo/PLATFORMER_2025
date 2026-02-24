@@ -26,7 +26,10 @@ namespace Com.IsartDigital.RainbowRage.Manager
         LevelManager _CurrentLevel;
 
         // ----------------~~~~~~~~~~~~~~~~~~~==========================# // READY
-        private void Awake() => Instance = this;
+        private void Awake() 
+        {
+            Instance = this;
+        }
 
         private void Start()
         {
