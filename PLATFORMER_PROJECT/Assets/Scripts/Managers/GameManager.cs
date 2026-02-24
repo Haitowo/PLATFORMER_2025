@@ -77,6 +77,8 @@ namespace Com.IsartDigital.RainbowRage.Manager
             if (_CurrentLevel != null)
             {
                 Destroy(_CurrentLevel.gameObject);
+                Time.timeScale = UNPAUSED_TIME_VALUE;
+                _CurrentLevel = null;
             }
         }
 
