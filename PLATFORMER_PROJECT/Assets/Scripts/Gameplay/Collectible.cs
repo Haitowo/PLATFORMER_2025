@@ -16,7 +16,6 @@ namespace Com.IsartDigital.RainbowRage.Gameplay.Collidable
         {
             Destroy(gameObject);
             EventManager.GetInstance().onCollectibleCollected?.Invoke();
-            Debug.Log("COLLECTED");
         }
     }
 }

@@ -17,7 +17,7 @@ namespace Com.IsartDigital.RainbowRage.UI
     {
         // ----------------~~~~~~~~~~~~~~~~~~~==========================# // VARIABLES
         [SerializeField] private List<TMP_Text> _AllNames;
-        [SerializeField] private string _LeaderboardLevel = "LEVEL 01";
+        [SerializeField] private string _LeaderboardLevel = "LEVEL 1";
 
         private List<UserScore> _Ranking = new();
 
@@ -32,7 +32,7 @@ namespace Com.IsartDigital.RainbowRage.UI
         private void Start()
         {
             if (string.IsNullOrEmpty(SaveManager.Instance.CurrentLevel))
-                _LeaderboardLevel = "LEVEL 01";
+                _LeaderboardLevel = "LEVEL 1";
             else
                 _LeaderboardLevel = SaveManager.Instance.CurrentLevel;
 

@@ -155,9 +155,11 @@ namespace Com.IsartDigital.RainbowRage.Manager
         {
             if (_CurrentLevel != null)
                 SwitchLevel();
+
             _SoundManager.StopMusic();
             _EventManager.onTransitionCalled?.Invoke(CUTOFF_VALUE_MIN, CUTOFF_VALUE_MAX, _DurationTransition, null);
             _CurrentLevel = Instantiate(_Levels[pLevelNumber]);
+            _EventManager.onLevelLoaded?.Invoke();
             HideAllMenus();
             _SoundManager.PlayLevelMusic(pLevelNumber);
             _CurrentCameraLevel = FindAnyObjectByType<ModularCamera>();
