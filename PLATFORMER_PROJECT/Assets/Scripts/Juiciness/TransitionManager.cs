@@ -21,7 +21,9 @@ namespace Com.IsartDigital.RainbowRage.Manager
 
         private EventManager _EventManager => EventManager.GetInstance();
 
-        private void Awake()
+        private Coroutine _CurrentTransition;
+
+        private void Start()
         {
             _EventManager.onTransitionCalled += StartTransition;
             StartTransition(CUTOFF_VALUE_MIN, CUTOFF_VALUE_MAX, _DurationTransition, null);
@@ -29,7 +31,10 @@ namespace Com.IsartDigital.RainbowRage.Manager
         
         public void StartTransition(float pFrom, float pTo, float pDuration, Action pOnComplete)
         {
-            StartCoroutine(TransitionRoutine(pFrom, pTo, pDuration, pOnComplete));
+            if (_CurrentTransition != null)
+                StopCoroutine(_CurrentTransition);
+
+            _CurrentTransition = StartCoroutine(TransitionRoutine(pFrom, pTo, pDuration, pOnComplete));
         }
 
         private IEnumerator TransitionRoutine(float pFrom, float pTo, float pDuration, Action pOnComplete)
@@ -38,7 +43,7 @@ namespace Com.IsartDigital.RainbowRage.Manager
 
             while (lEpased < pDuration)
             {
-                lEpased += Time.deltaTime;
+                lEpased += Time.unscaledDeltaTime;
                 float t = Mathf.Clamp01(lEpased / pDuration);
 
                 float lValue = Mathf.Lerp(pFrom, pTo, t);
@@ -48,6 +53,7 @@ namespace Com.IsartDigital.RainbowRage.Manager
             }
 
             pOnComplete?.Invoke();
+            _CurrentTransition = null;
         }
     }
 }
