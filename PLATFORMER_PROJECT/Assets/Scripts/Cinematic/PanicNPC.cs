@@ -52,7 +52,7 @@ public class PanicNPC : MonoBehaviour
     public void Initialize(
         float minNormalSpeed, float maxNormalSpeed, float normalInterval,
         float minPanicSpeed, float maxPanicSpeed, float panicInterval,
-        float leftBound, float rightBound, List<Sprite> sprites, EventReference pDestroySound, ParticleSystem destroyParticles)
+        float leftBound, float rightBound, EventReference pDestroySound, ParticleSystem destroyParticles)
     {
 
         _Spawner = GetComponent<OrbSpawner>();
@@ -62,7 +62,6 @@ public class PanicNPC : MonoBehaviour
         normalMaxSpeed = maxNormalSpeed;
         normalDirectionInterval = normalInterval;
 
-        SpriteList = sprites;
         panicMinSpeed = minPanicSpeed;
         panicMaxSpeed = maxPanicSpeed;
         panicDirectionInterval = panicInterval;
@@ -87,7 +86,7 @@ public class PanicNPC : MonoBehaviour
 
     void SetNormalBehavior()
     {
-        GetComponent<SpriteRenderer>().sprite = SpriteList[0];
+        // GetComponent<SpriteRenderer>().sprite = SpriteList[0];
         moveSpeed = Random.Range(normalMinSpeed, normalMaxSpeed);
         changeDirectionInterval = normalDirectionInterval;
         changeDirectionTimer = Random.Range(0, normalDirectionInterval);
@@ -95,7 +94,7 @@ public class PanicNPC : MonoBehaviour
 
     void SetPanicBehavior()
     {
-        GetComponent<SpriteRenderer>().sprite = SpriteList[1];
+        // GetComponent<SpriteRenderer>().sprite = SpriteList[1];
         moveSpeed = Random.Range(panicMinSpeed, panicMaxSpeed);
         changeDirectionInterval = panicDirectionInterval;
         changeDirectionTimer = Random.Range(0, panicDirectionInterval);
@@ -142,8 +141,11 @@ public class PanicNPC : MonoBehaviour
 
     private System.Collections.IEnumerator KnockbackRoutine()
     {
-        Vector3 startPos = transform.position;
-        GetComponent<SpriteRenderer>().sortingOrder = 20;
+        Vector3 startPos = new Vector3(
+            transform.position.x,
+            transform.position.y,
+            20f
+        );
 
         while (true)
         {
