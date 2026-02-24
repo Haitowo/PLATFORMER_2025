@@ -46,6 +46,7 @@ namespace Com.IsartDigital.RainbowRage.Manager
         public Action onTransitionFinished;
         public Action<Transform> onPlayerSpawned;
         public Action onPlayerRespawn;
+        public Action<int> onCallLevelToLoad;
 
         private void Awake()
         {
