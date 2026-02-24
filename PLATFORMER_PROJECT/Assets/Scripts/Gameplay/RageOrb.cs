@@ -23,11 +23,13 @@ public class RageOrb : MonoBehaviour
     private Vector3 controlPoint;
     private Vector3 _BaseScale;
 
+    private Tween _CurrentPunch;
+
     private void Start()
     {
 
         spawnCenter = transform.position;
-
+        RageBar.Instance.transform.parent.localScale = Vector3.one;
         _BaseScale = RageBar.Instance.transform.parent.localScale;
         Vector2 randomOffset = Random.insideUnitCircle.normalized * strayRadius;
         strayTarget = spawnCenter + new Vector3(randomOffset.x, randomOffset.y, 0f) + new Vector3(Random.value, Random.value, 0) * randomOffset.x;
@@ -91,9 +93,13 @@ public class RageOrb : MonoBehaviour
 
         lParent.localScale = _BaseScale;
 
-        // punch scale
-        lParent.DOPunchScale(Vector3.one * lPunchMultiplier, 0.2f, 10, 1)
-               .SetEase(Ease.OutQuad)
+        if (_CurrentPunch != null && _CurrentPunch.IsActive())
+        {
+            _CurrentPunch.Kill();
+            lParent.localScale = _BaseScale;
+        }
+
+        lParent.DOPunchScale(Vector3.one * lPunchMultiplier, 0.2f, 10, 1).SetId("RagePunch").SetEase(Ease.OutQuad)
                .OnComplete(() =>
                {
                    lParent.localScale = _BaseScale;
