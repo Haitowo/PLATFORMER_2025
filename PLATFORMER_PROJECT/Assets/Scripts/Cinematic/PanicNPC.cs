@@ -24,6 +24,8 @@ public class PanicNPC : MonoBehaviour
     private float changeDirectionTimer;
     private float changeDirectionInterval;
     private int moveDirection;
+    private float walkingTiltSpeed = 8f;
+    private float panicTitlSpeed = 12f;
 
     private float normalTiltAmount = 5f;
     private float panicTiltAmount = 15f;
@@ -52,12 +54,16 @@ public class PanicNPC : MonoBehaviour
     public void Initialize(
         float minNormalSpeed, float maxNormalSpeed, float normalInterval,
         float minPanicSpeed, float maxPanicSpeed, float panicInterval,
-        float leftBound, float rightBound, EventReference pDestroySound, ParticleSystem destroyParticles)
+        float leftBound, float rightBound, EventReference pDestroySound, 
+        ParticleSystem destroyParticles, float panicTilt, float normalTilt, float tiltSpeed)
     {
 
         _Spawner = GetComponent<OrbSpawner>();
         _DestroyParticles = destroyParticles;
         _DestroySound = pDestroySound;
+        this.tiltSpeed = tiltSpeed;
+        panicTiltAmount = panicTilt;
+        normalTiltAmount = normalTilt;
         normalMinSpeed = minNormalSpeed;
         normalMaxSpeed = maxNormalSpeed;
         normalDirectionInterval = normalInterval;
@@ -106,7 +112,7 @@ public class PanicNPC : MonoBehaviour
     /// </summary>
     public void TriggerKnockback(Vector2 hitDirection)
     {
-        BoxCollider2D collider = GetComponent<BoxCollider2D>();
+        Collider2D collider = GetComponent<Collider2D>();
         collider.enabled = false;
         if (isKnockedBack) return;
 
@@ -214,7 +220,7 @@ public class PanicNPC : MonoBehaviour
     void WalkingTilt()
     {
         float tiltAmount = isPanicking ? panicTiltAmount : normalTiltAmount;
-        float speedMultiplier = isPanicking ? 12f : 8f;
+        float speedMultiplier = isPanicking ? panicTitlSpeed : walkingTiltSpeed;
 
         currentTilt += tiltSpeed * Time.deltaTime * moveDirection * speedMultiplier;
         float tilt = Mathf.Sin(currentTilt) * tiltAmount;
