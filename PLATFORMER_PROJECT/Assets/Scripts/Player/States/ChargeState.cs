@@ -1,6 +1,5 @@
 using Com.IsartDigital.RainbowRage.Gameplay.ModularCam;
 using Com.IsartDigital.RainbowRage.Manager;
-using FMODUnity;
 using UnityEngine;
 
 namespace Com.IsartDigital.RainbowRage.Controller.State

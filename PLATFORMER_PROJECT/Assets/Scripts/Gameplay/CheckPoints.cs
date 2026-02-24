@@ -16,12 +16,16 @@ namespace Com.IsartDigital.RainbowRage.Gameplay.Collidable
         private EventManager _EventManager => EventManager.GetInstance();
         [HideInInspector] public int index;
 
+        [SerializeField] private ParticleSystem _ConfettisParticles;
+
         private void OnTriggerEnter2D(Collider2D pCollision)
         {
             if(!pCollision.CompareTag(Utils.PLAYER_TAG))
                 return;
 
             _EventManager.onPlayerCollideCheckpoints?.Invoke(index);
+            _ConfettisParticles.Play();
+            Destroy(_ConfettisParticles.gameObject, _ConfettisParticles.main.duration);
         }
     }
 }
