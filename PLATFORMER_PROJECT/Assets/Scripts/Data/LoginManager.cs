@@ -7,6 +7,8 @@ using UnityEngine;
 using TMPro;
 using UnityEngine.UI;
 using Com.IsartDigital.RainbowRage.Manager;
+using FMODUnity;
+using CustomEventManager = Com.IsartDigital.RainbowRage.Manager.EventManager;
 
 // Author : Florian MAJCHER - Isart DIGITAL
 // DATE : 00/00/0000 - Beginning of the class
@@ -27,6 +29,8 @@ namespace Com.IsartDigital.RainbowRage.Login
         [SerializeField] private Button _ConfirmCreationButton;
         [SerializeField] private Button _SkipLoginButton;
 
+        [SerializeField] private EventReference _ButtonSound;
+
         public Dictionary<string, DataUsername> LoginDico { get; private set; } = new Dictionary<string, DataUsername>();
         public DataUsername CurrentUsername { get; private set; }
 
@@ -36,7 +40,8 @@ namespace Com.IsartDigital.RainbowRage.Login
 
         private const int MIN_NUMBER_OF_LETTERS = 8;
         
-        private EventManager _EventManager => EventManager.GetInstance();
+        private CustomEventManager _EventManager => CustomEventManager.GetInstance();
+        private SoundManager _SoundManager => SoundManager.Instance;
 
         // ----------------~~~~~~~~~~~~~~~~~~~==========================# // READY
         private void Awake()
@@ -135,6 +140,9 @@ namespace Com.IsartDigital.RainbowRage.Login
             _Users.Add(lNewUser);
             CurrentUsername = lNewUser;
             SaveUsers();
+
+            _SoundManager.PlaySound(_ButtonSound, transform.position);
+            _EventManager.onPlayerLoggedIn?.Invoke();
         }
     }
 }
