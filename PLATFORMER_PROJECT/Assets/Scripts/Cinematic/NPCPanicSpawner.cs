@@ -91,7 +91,7 @@ public class NPCPanicSpawner : MonoBehaviour
                 0
             );
 
-            GameObject npc = Instantiate(npcPrefab, spawnPos, Quaternion.identity);
+            GameObject npc = Instantiate(npcPrefab, spawnPos, Quaternion.identity, transform);
 
             npc.GetComponent<SpriteRenderer>().sortingOrder = spawnNPCZIndex;
 
