@@ -36,7 +36,7 @@ public class GhostTrailManager : MonoBehaviour
 
     private void Update()
     {
-        if (InputManager.IsCharging)
+        if (InputManager.IsCharging && _PlayerController.stateMachine.CheckCurrentState(Com.IsartDigital.RainbowRage.Controller.State.EState.Charge))
         {
             _IsFadingOut = false;
             _FadeOutTimer = 0f;

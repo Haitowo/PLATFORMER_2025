@@ -13,6 +13,8 @@ namespace Com.IsartDigital.RainbowRage.Controller.State
         public override void OnEnter()
         {
             base.OnEnter();
+
+            if(InputManager.IsCharging) m_StateMachine.ChangeState(EState.Charge);
             
             m_Player.physics.currentGravity = m_Player.physics.FallGravityStrength;
 
@@ -22,7 +24,7 @@ namespace Com.IsartDigital.RainbowRage.Controller.State
         public override void Update()
         {
             base.Update();
-            if (InputManager.IsCharging) m_StateMachine.ChangeState(EState.Charge);
+            // if (InputManager.IsCharging) m_StateMachine.ChangeState(EState.Charge);
             if (InputManager.IsDoingGroundSmash) m_StateMachine.ChangeState(EState.GroundSmash);
         }
 
@@ -39,6 +41,7 @@ namespace Com.IsartDigital.RainbowRage.Controller.State
         {
             base.OnExit();
 
+            m_Animator.SetBool("IsFalling", false);
             m_Player.physics.CheckLayers(m_Player.transform.position, Vector2.down, m_Player.physics.layerKillzone, true);
         }
     }
