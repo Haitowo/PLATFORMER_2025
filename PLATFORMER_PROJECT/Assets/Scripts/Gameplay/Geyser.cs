@@ -64,6 +64,8 @@ namespace Com.IsartDigital.RainbowRage.Gameplay
                     _OriginalPosition.y + (_ActiveHeight - _OriginalScale.y) / 2f,
                     _OriginalPosition.z
                 );
+
+                _GeyserVisual.GetComponent<Animator>().Play("Geyser Out");
             }
 
             if (_GeyserCollider2D != null)

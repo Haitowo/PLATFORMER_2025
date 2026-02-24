@@ -28,6 +28,8 @@ public class PanicNPC : MonoBehaviour
     private float tiltSpeed = 5f;
     private float currentTilt = 0f;
 
+    private Com.IsartDigital.RainbowRage.Manager.EventManager _EventManager => Com.IsartDigital.RainbowRage.Manager.EventManager.GetInstance();
+
     private bool isKnockedBack = false;
     private Rigidbody2D rb;
 
@@ -99,13 +101,14 @@ public class PanicNPC : MonoBehaviour
 
         isKnockedBack = true;
 
-
+        
         enabled = false; 
 
         rb = GetComponent<Rigidbody2D>();
         if (rb == null)
             rb = gameObject.AddComponent<Rigidbody2D>();
 
+        _EventManager.onActivateCombo?.Invoke();
         rb.gravityScale = 2f;
         rb.collisionDetectionMode = CollisionDetectionMode2D.Continuous;
 
