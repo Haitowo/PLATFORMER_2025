@@ -28,8 +28,6 @@ namespace Com.IsartDigital.RainbowRage.Data
         private const int SIXTY = 60;
         private const string ZERO_TIME = "00";
 
-        private int CheckPointIndex => _CheckpointManager.currentCheckPointIndex;
-
         private SaveManager _SaveManager => SaveManager.Instance;
         private CheckpointManager _CheckpointManager => CheckpointManager.Instance;
 
@@ -58,7 +56,11 @@ namespace Com.IsartDigital.RainbowRage.Data
             int lTimeInSeconds = Mathf.FloorToInt(_CountTime);
             int lCollectibles = 0;
 
-            return new DataSave(_Score, lTimeInSeconds, lCollectibles, CheckPointIndex);
+            int lCheckpointIndex = CheckpointManager.Instance != null
+                      ? CheckpointManager.Instance.currentCheckPointIndex
+                      : 0;
+
+            return new DataSave(_Score, lTimeInSeconds, lCollectibles, lCheckpointIndex);
         }
     }
 }

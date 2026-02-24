@@ -22,6 +22,7 @@ public class GhostTrailManager : MonoBehaviour
     [SerializeField] private SkinnedMeshRenderer _PlayerRenderer;
     [SerializeField] private Material _PlayerMaterial;
     [SerializeField] private GameObject _Player;
+    [SerializeField] private PlayerController _PlayerController;
 
     private Queue<GhostTrail> _ImagesCharge = new Queue<GhostTrail>(); 
     private Queue<GhostTrail> _ImagesGroundSmash = new Queue<GhostTrail>(); 
@@ -33,7 +34,6 @@ public class GhostTrailManager : MonoBehaviour
         
     }
 
-    
     private void Update()
     {
         if (InputManager.IsCharging)
@@ -58,7 +58,7 @@ public class GhostTrailManager : MonoBehaviour
             RefreshAllAlphas(_ImagesCharge, lGlobalAlpha);
         }
 
-        if (InputManager.IsDoingGroundSmash)
+        if (InputManager.IsDoingGroundSmash && !_PlayerController.physics.IsGrounded)
         {
             _IsFadingOut = false;
             _FadeOutTimer = 0f;

@@ -150,7 +150,7 @@ TextureImporter:
     serializedVersion: 2
     sprites:
     - serializedVersion: 2
-      name: Sprite_UI_Button_0
+      name: Sprite_UI_Button_Home
       rect:
         serializedVersion: 2
         x: 29
@@ -158,7 +158,7 @@ TextureImporter:
         width: 742
         height: 739
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -172,7 +172,7 @@ TextureImporter:
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Sprite_UI_Button_1
+      name: Sprite_UI_Button_Restart
       rect:
         serializedVersion: 2
         x: 1571
@@ -180,7 +180,7 @@ TextureImporter:
         width: 774
         height: 770
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -194,7 +194,7 @@ TextureImporter:
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Sprite_UI_Button_2
+      name: Sprite_UI_Button_Quit
       rect:
         serializedVersion: 2
         x: 2997
@@ -202,7 +202,7 @@ TextureImporter:
         width: 799
         height: 795
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -216,73 +216,7 @@ TextureImporter:
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Sprite_UI_Button_3
-      rect:
-        serializedVersion: 2
-        x: 3789
-        y: 1632
-        width: 31
-        height: 53
-      alignment: 0
-      pivot: {x: 0, y: 0}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: -1
-      bones: []
-      spriteID: d447d61dab4f265c0800000000000000
-      internalID: -4223544417305398195
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: Sprite_UI_Button_4
-      rect:
-        serializedVersion: 2
-        x: 3816
-        y: 1612
-        width: 11
-        height: 20
-      alignment: 0
-      pivot: {x: 0, y: 0}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: -1
-      bones: []
-      spriteID: 9b875919ae7f5aa40800000000000000
-      internalID: 5378977916800825529
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: Sprite_UI_Button_5
-      rect:
-        serializedVersion: 2
-        x: 3814
-        y: 1436
-        width: 18
-        height: 14
-      alignment: 0
-      pivot: {x: 0, y: 0}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: -1
-      bones: []
-      spriteID: a0a0bfb9043e348f0800000000000000
-      internalID: -557352062229476854
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: Sprite_UI_Button_6
+      name: Sprite_UI_Button_Pause
       rect:
         serializedVersion: 2
         x: 33
@@ -290,7 +224,7 @@ TextureImporter:
         width: 744
         height: 742
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -304,7 +238,7 @@ TextureImporter:
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Sprite_UI_Button_7
+      name: Sprite_UI_Button_Settings
       rect:
         serializedVersion: 2
         x: 1548
@@ -312,7 +246,7 @@ TextureImporter:
         width: 842
         height: 838
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -326,7 +260,7 @@ TextureImporter:
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Sprite_UI_Button_8
+      name: Sprite_UI_Button_Sound
       rect:
         serializedVersion: 2
         x: 3003
@@ -334,7 +268,7 @@ TextureImporter:
         width: 800
         height: 797
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -351,7 +285,7 @@ TextureImporter:
     customData: 
     physicsShape: []
     bones: []
-    spriteID: 
+    spriteID: 4b1d4c43c9d22f644af4d5f818f4a2ea
     internalID: 0
     vertices: []
     indices: 
@@ -361,15 +295,15 @@ TextureImporter:
     spriteCustomMetadata:
       entries: []
     nameFileIdTable:
-      Sprite_UI_Button_0: 3411891658805354217
-      Sprite_UI_Button_1: 5904467062011181650
-      Sprite_UI_Button_2: -2700349688016787708
       Sprite_UI_Button_3: -4223544417305398195
       Sprite_UI_Button_4: 5378977916800825529
       Sprite_UI_Button_5: -557352062229476854
-      Sprite_UI_Button_6: -5355748696295728690
-      Sprite_UI_Button_7: -4712474965533093639
-      Sprite_UI_Button_8: -6180686796644061497
+      Sprite_UI_Button_Home: 3411891658805354217
+      Sprite_UI_Button_Pause: -5355748696295728690
+      Sprite_UI_Button_Quit: -2700349688016787708
+      Sprite_UI_Button_Restart: 5904467062011181650
+      Sprite_UI_Button_Settings: -4712474965533093639
+      Sprite_UI_Button_Sound: -6180686796644061497
   mipmapLimitGroupName: 
   pSDRemoveMatte: 0
   userData: 

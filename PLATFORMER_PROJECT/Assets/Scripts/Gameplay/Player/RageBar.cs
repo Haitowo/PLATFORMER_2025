@@ -6,28 +6,31 @@ using UnityEngine.UI;
 
 public class RageBar : MonoBehaviour
 {
+    public static RageBar Instance;
     [SerializeField] private float _BaseDecreaseValue = .01f;
     [SerializeField] private float _DecreaseMultiplier = 0.01f;
-    [SerializeField] private float _IncreaseValue = .8f;
+    [SerializeField] public float _IncreaseValue = .001f;
     private const float MAX_HEALTH_VALUE = 1f; 
     private const float HEALTH_DEPLETED = 0f; 
 
     private Image _Image;
 
     private float _GaugeDecreaseValue;
-    private float _Time;
-
     private void Awake()
     {
+        Instance = this;
         _Image = GetComponent<Image>();
-        EventManager.GetInstance().onPlayerDestroyObstacle += OnPlayerDestroyObstacle;
         EventManager.GetInstance().onPlayerDied += OnPlayerDied;
+
+#if UNITY_ANDROID
+        transform.localScale = Vector3.one;
+#endif
     }
 
     
     private void Update()
     {
-        _GaugeDecreaseValue = _BaseDecreaseValue * _DecreaseMultiplier;
+        _GaugeDecreaseValue = _BaseDecreaseValue * Time.deltaTime;
         SoundManager.Instance._MusicInstance.setParameterByName("RAGE", Mathf.Clamp(_Image.fillAmount - 0.2f, 0, 1));
         _Image.fillAmount -= _GaugeDecreaseValue;
         _Image.fillAmount = Mathf.Clamp01(_Image.fillAmount);
@@ -39,7 +42,7 @@ public class RageBar : MonoBehaviour
 
     }
 
-    private void OnPlayerDestroyObstacle(Collider2D pCollider)
+    public void AddRage()
     {
         _Image.fillAmount += _IncreaseValue;
     }
@@ -47,5 +50,14 @@ public class RageBar : MonoBehaviour
     private void OnPlayerDied()
     {
         _Image.fillAmount = MAX_HEALTH_VALUE;
+    }
+
+    public Vector3 GetWorldPosition()
+    {
+
+        Vector3 screenPos = RectTransformUtility.WorldToScreenPoint(null, transform.position);
+        Vector3 worldPos = Camera.main.ScreenToWorldPoint(new Vector3(screenPos.x, screenPos.y, 0f));
+        worldPos.z = 0f;
+        return worldPos;
     }
 }

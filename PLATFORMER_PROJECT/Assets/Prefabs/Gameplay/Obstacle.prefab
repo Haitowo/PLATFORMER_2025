@@ -4903,7 +4903,7 @@ GameObject:
   - component: {fileID: 7426725903690376173}
   - component: {fileID: 1178255733790797698}
   - component: {fileID: 894593294900254455}
-  - component: {fileID: 1662610237028121362}
+  - component: {fileID: 7258920654757578085}
   m_Layer: 6
   m_Name: Obstacle
   m_TagString: Untagged
@@ -4996,6 +4996,14 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   _DestroyParticles: {fileID: 1885533283546205849}
+  _DestroySound:
+    Guid:
+      Data1: -44426231
+      Data2: 1263661888
+      Data3: 252997295
+      Data4: 1936116381
+    Path: event:/SFX/CHARGING_SF_SOUND
+  _Spawner: {fileID: 7258920654757578085}
 --- !u!61 &894593294900254455
 BoxCollider2D:
   m_ObjectHideFlags: 0
@@ -5042,7 +5050,7 @@ BoxCollider2D:
   m_AutoTiling: 0
   m_Size: {x: 1.19, y: 0.22803175}
   m_EdgeRadius: 0
---- !u!114 &1662610237028121362
+--- !u!114 &7258920654757578085
 MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
@@ -5051,28 +5059,12 @@ MonoBehaviour:
   m_GameObject: {fileID: 9129860336770712528}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 9a6610d2e704f1648819acc8d7460285, type: 3}
+  m_Script: {fileID: 11500000, guid: 5ec2a4b16ad55904e96737e7cbe7c558, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  CollisionTag: 
-  EventReference:
-    Guid:
-      Data1: -44426231
-      Data2: 1263661888
-      Data3: 252997295
-      Data4: 1936116381
-    Path: event:/SFX/CHARGING_SF_SOUND
-  Event: 
-  EventPlayTrigger: 2
-  EventStopTrigger: 0
-  AllowFadeout: 1
-  TriggerOnce: 0
-  Preload: 0
-  NonRigidbodyVelocity: 0
-  Params: []
-  OverrideAttenuation: 0
-  OverrideMinDistance: 1
-  OverrideMaxDistance: 20
+  orbPrefab: {fileID: 4059357180863906713, guid: 9e17c1ba662812147b7b977f0f3a1e94, type: 3}
+  orbCount: 6
+  spawnRadius: 3
 --- !u!1001 &1870490970298394510
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -5137,6 +5129,10 @@ PrefabInstance:
       propertyPath: m_ConstrainProportionsScale
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: -7511558181221131132, guid: 1bb68cb60fdc243be951f3c06514baee, type: 3}
+      propertyPath: 'm_Materials.Array.data[0]'
+      value: 
+      objectReference: {fileID: 2100000, guid: 628fb4ef38f694d47b9b9baf025861f2, type: 2}
     - target: {fileID: 919132149155446097, guid: 1bb68cb60fdc243be951f3c06514baee, type: 3}
       propertyPath: m_Name
       value: SM_Platform_Destructible

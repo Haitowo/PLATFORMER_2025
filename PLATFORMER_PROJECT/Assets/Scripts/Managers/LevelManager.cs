@@ -67,7 +67,7 @@ public class LevelManager : MonoBehaviour
     {
         if (_SaveManager == null) return;
 
-        _SaveManager.CurrentLevel = $"LEVEL {_LevelNumber.ToString() + 1}";
+        _SaveManager.CurrentLevel = $"LEVEL {_LevelNumber + 1}";
     }
 
 }

@@ -40,7 +40,7 @@ namespace Com.IsartDigital.RainbowRage.UI
             switch (_VolumeType)
             {
                 case EVolumeType.MASTER:
-                    //_SoundManager.ChangeMasterVolume(lLinear);
+                    _SoundManager.ChangeMasterVolume(lLinear);
                     break;
                 case EVolumeType.MUSIC:
                     _SoundManager.ChangeMusicVolume(lLinear);
