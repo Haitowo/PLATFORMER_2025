@@ -14497,6 +14497,9 @@ PrefabInstance:
     - targetCorrespondingSourceObject: {fileID: 3171803095181444639, guid: 1899d19fc38e0074e9ff69279cb67039, type: 3}
       insertIndex: -1
       addedObject: {fileID: 6789526692288938174}
+    - targetCorrespondingSourceObject: {fileID: 3171803095181444639, guid: 1899d19fc38e0074e9ff69279cb67039, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 4151719952586888305}
   m_SourcePrefab: {fileID: 100100000, guid: 1899d19fc38e0074e9ff69279cb67039, type: 3}
 --- !u!4 &1090778800145346925 stripped
 Transform:
@@ -14520,6 +14523,37 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 2afba83ceb4d9314aac369ece690e875, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+--- !u!114 &4151719952586888305
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 3954984588300231945}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 9a6610d2e704f1648819acc8d7460285, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  CollisionTag: 
+  EventReference:
+    Guid:
+      Data1: 1759996426
+      Data2: 1142513747
+      Data3: -144593015
+      Data4: 1607421088
+    Path: event:/MUSIC/MUSIC_LVL_2
+  Event: 
+  EventPlayTrigger: 1
+  EventStopTrigger: 2
+  AllowFadeout: 1
+  TriggerOnce: 0
+  Preload: 0
+  NonRigidbodyVelocity: 0
+  Params: []
+  OverrideAttenuation: 0
+  OverrideMinDistance: 1
+  OverrideMaxDistance: 20
 --- !u!114 &6108467973915792658 stripped
 MonoBehaviour:
   m_CorrespondingSourceObject: {fileID: 5630569193655514628, guid: 1899d19fc38e0074e9ff69279cb67039, type: 3}
