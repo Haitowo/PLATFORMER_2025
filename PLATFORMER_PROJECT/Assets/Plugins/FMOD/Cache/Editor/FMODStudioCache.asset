@@ -70,7 +70,7 @@ MonoBehaviour:
     Data3: -961172810
     Data4: -2099839938
   Banks:
-  - {fileID: 4375077935818915167}
+  - {fileID: -2728181775156095828}
   IsStream: 0
   Is3D: 0
   IsOneShot: 0
@@ -184,6 +184,28 @@ MonoBehaviour:
   MinDistance: 1
   MaxDistance: 20
   Length: 97777
+--- !u!114 &-2728181775156095828
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: c18180ecb35941f4682ae60107b85b7c, type: 3}
+  m_Name: bank:/MASTER.bank
+  m_EditorClassIdentifier: 
+  Path: FMOD/Build/Desktop/MASTER.bank
+  Name: MASTER
+  StudioPath: bank:/MASTER
+  lastModified: 639074654367951671
+  FileSizes:
+  - Name: Desktop
+    Value: 3376
+  - Name: Mobile
+    Value: 3376
+  Exists: 1
 --- !u!114 &-2233956543646142806
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -281,7 +303,7 @@ MonoBehaviour:
   Path: FMOD/Build/Desktop/Master.strings.bank
   Name: Master.strings
   StudioPath: bank:/Master.strings
-  lastModified: 639075232559608687
+  lastModified: 639074654367951671
   FileSizes:
   - Name: Desktop
     Value: 1758
@@ -328,7 +350,7 @@ MonoBehaviour:
   - {fileID: -636729706919587766}
   - {fileID: 3187207218429121709}
   - {fileID: 4600627846083348435}
-  - {fileID: 4375077935818915167}
+  - {fileID: -2728181775156095828}
   EditorEvents:
   - {fileID: -805970059695567365}
   - {fileID: -3221244918850210666}
@@ -345,12 +367,11 @@ MonoBehaviour:
   - {fileID: -7373263631211486670}
   EditorParameters:
   - {fileID: -8476502889963961969}
-  MasterBanks:
-  - {fileID: 4375077935818915167}
+  MasterBanks: []
   StringsBanks:
   - {fileID: -636729706919587766}
   cacheVersion: 131857
-  cacheTime: 639075232562763098
+  cacheTime: 639074654368716711
   SerializableEventsDict:
   - key: event:/MUSIC/MUSIC_LVL_2
     index: 0
@@ -474,34 +495,12 @@ MonoBehaviour:
   Path: FMOD/Build/Desktop/Music.bank
   Name: Music
   StudioPath: bank:/Music
-  lastModified: 639075232561453494
+  lastModified: 639074654368676720
   FileSizes:
   - Name: Desktop
     Value: 24446848
   - Name: Mobile
     Value: 22747200
-  Exists: 1
---- !u!114 &4375077935818915167
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 0}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: c18180ecb35941f4682ae60107b85b7c, type: 3}
-  m_Name: bank:/Master.bank
-  m_EditorClassIdentifier: 
-  Path: FMOD/Build/Desktop/Master.bank
-  Name: Master
-  StudioPath: bank:/Master
-  lastModified: 639075232559598320
-  FileSizes:
-  - Name: Desktop
-    Value: 3376
-  - Name: Mobile
-    Value: 3376
   Exists: 1
 --- !u!114 &4600627846083348435
 MonoBehaviour:
@@ -518,7 +517,7 @@ MonoBehaviour:
   Path: FMOD/Build/Desktop/SFX.bank
   Name: SFX
   StudioPath: bank:/SFX
-  lastModified: 639075232562763098
+  lastModified: 639074654368716711
   FileSizes:
   - Name: Desktop
     Value: 682080
