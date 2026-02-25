@@ -200,11 +200,11 @@ namespace Com.IsartDigital.RainbowRage.Manager
 
         private void SwitchLevel()
         {
-            _CurrentLevel = null;
-            _CurrentCameraLevel = null;
             DestroyHud();
             Destroy(_CurrentLevel.gameObject);
             Destroy(_CurrentCameraLevel.gameObject);
+            _CurrentLevel = null;
+            _CurrentCameraLevel = null;
         }
 
         private void DisconnectEvents()

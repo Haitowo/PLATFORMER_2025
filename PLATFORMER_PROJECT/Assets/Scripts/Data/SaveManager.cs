@@ -42,7 +42,12 @@ namespace Com.IsartDigital.RainbowRage.Login
             Instance = this;
             DontDestroyOnLoad(this);
             #endregion
+
+#if UNITY_ANDROID
             Application.targetFrameRate = 60;
+#else
+            Application.targetFrameRate = -1;
+#endif
         }
 
         private void Start() => _EventManager.onSavingInfos += HandleSave;
