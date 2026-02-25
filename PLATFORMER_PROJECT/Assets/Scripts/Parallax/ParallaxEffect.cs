@@ -44,12 +44,6 @@ namespace Com.IsartDigital.RainbowRage.Parallax
             float lMovement = _Camera.transform.position.x * (1 -  _ParallaxEffectSpeed);
 
             transform.position = new Vector3(_StartPos + lDistance, transform.position.y, transform.position.z);
-
-            while (lMovement > _StartPos + _Length)
-                _StartPos += _Length;
-
-            while (lMovement < _StartPos - _Length)
-                _StartPos -= _Length;
         }
     }
 }
