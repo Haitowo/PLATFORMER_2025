@@ -33,6 +33,11 @@ namespace Com.IsartDigital.RainbowRage.Juiciness
             transform.DOKill();
             transform.DOPunchScale(Vector3.one * _Strength,  _Duration, _Vibrato, _Elasticity);
         }
-        
+
+        private void OnDestroy()
+        {
+            _EventManager.onPlayerBounce -= PlayBounce;
+        }
+
     }
 }

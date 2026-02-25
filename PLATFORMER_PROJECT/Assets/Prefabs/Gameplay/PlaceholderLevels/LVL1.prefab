@@ -2613,6 +2613,10 @@ PrefabInstance:
       propertyPath: m_Spline.m_ControlPoints.Array.data[3].position.x
       value: 30
       objectReference: {fileID: 0}
+    - target: {fileID: 4246466420259497763, guid: 068030cd05ad9304dba7eb198397f0dc, type: 3}
+      propertyPath: m_Name
+      value: Checkpoint
+      objectReference: {fileID: 0}
     - target: {fileID: 4302625436568455422, guid: 068030cd05ad9304dba7eb198397f0dc, type: 3}
       propertyPath: m_LocalPosition.x
       value: -185.19
@@ -2711,16 +2715,24 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 7480165783035912788, guid: 068030cd05ad9304dba7eb198397f0dc, type: 3}
       propertyPath: m_LocalAABB.m_Center.x
-      value: -5.4967594
+      value: -5.4967585
       objectReference: {fileID: 0}
     - target: {fileID: 7480165783035912788, guid: 068030cd05ad9304dba7eb198397f0dc, type: 3}
       propertyPath: m_LocalAABB.m_Extent.x
-      value: 10.938814
+      value: 10.938815
       objectReference: {fileID: 0}
     - target: {fileID: 8959489718884586787, guid: 068030cd05ad9304dba7eb198397f0dc, type: 3}
       propertyPath: npcPrefab
       value: 
       objectReference: {fileID: 6526592535014381043, guid: 05e251cacbb214ff88e993423e410a62, type: 3}
+    - target: {fileID: 9087831125049591340, guid: 068030cd05ad9304dba7eb198397f0dc, type: 3}
+      propertyPath: m_LocalPosition.x
+      value: 32.68
+      objectReference: {fileID: 0}
+    - target: {fileID: 9087831125049591340, guid: 068030cd05ad9304dba7eb198397f0dc, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: 5.87
+      objectReference: {fileID: 0}
     - target: {fileID: 9127771228465816803, guid: 068030cd05ad9304dba7eb198397f0dc, type: 3}
       propertyPath: m_LocalPosition.y
       value: 9.04
@@ -2768,9 +2780,9 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: bdd508abc3e10b641b162e5ea817263e, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
---- !u!114 &5755251533867349593 stripped
+--- !u!114 &9125338743669823774 stripped
 MonoBehaviour:
-  m_CorrespondingSourceObject: {fileID: 8996945587428661977, guid: 068030cd05ad9304dba7eb198397f0dc, type: 3}
+  m_CorrespondingSourceObject: {fileID: 5595414270840403358, guid: 068030cd05ad9304dba7eb198397f0dc, type: 3}
   m_PrefabInstance: {fileID: 3676433314901355648}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 0}
@@ -3079,14 +3091,18 @@ PrefabInstance:
       objectReference: {fileID: 4396445673854825441}
     - target: {fileID: 4391540270219461938, guid: bece168ae0d8c4644987bf6d72e30112, type: 3}
       propertyPath: _CheckPointsList.Array.size
-      value: 2
+      value: 3
       objectReference: {fileID: 0}
     - target: {fileID: 4391540270219461938, guid: bece168ae0d8c4644987bf6d72e30112, type: 3}
       propertyPath: '_CheckPointsList.Array.data[0]'
       value: 
-      objectReference: {fileID: 5755251533867349593}
+      objectReference: {fileID: 9125338743669823774}
     - target: {fileID: 4391540270219461938, guid: bece168ae0d8c4644987bf6d72e30112, type: 3}
       propertyPath: '_CheckPointsList.Array.data[1]'
+      value: 
+      objectReference: {fileID: 5446710153396311441}
+    - target: {fileID: 4391540270219461938, guid: bece168ae0d8c4644987bf6d72e30112, type: 3}
+      propertyPath: '_CheckPointsList.Array.data[2]'
       value: 
       objectReference: {fileID: 5446710153396311441}
     - target: {fileID: 5846292608397087138, guid: bece168ae0d8c4644987bf6d72e30112, type: 3}
