@@ -294,7 +294,7 @@ namespace Com.IsartDigital.RainbowRage.Controller
                     _EventManager.onPlayerDied?.Invoke();
                     break;
                 case ELayers.BOUNCE:
-                    _EventManager.onPlayerBounce?.Invoke();
+                    _EventManager.onPlayerBounce?.Invoke(lHit.collider.gameObject);
                     Bounce();
                     if (_PlayerController.stateMachine.CheckCurrentState(EState.GroundSmash))
                     {

@@ -24,7 +24,7 @@ namespace Com.IsartDigital.RainbowRage.Manager
 
         public static GameManager Instance { get; private set; }
 
-        LevelManager _CurrentLevel;
+        private LevelManager _CurrentLevel;
 
         // ----------------~~~~~~~~~~~~~~~~~~~==========================# // READY
         private void Awake() 
