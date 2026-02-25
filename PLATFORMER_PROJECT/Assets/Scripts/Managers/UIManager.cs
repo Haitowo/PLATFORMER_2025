@@ -40,6 +40,8 @@ namespace Com.IsartDigital.RainbowRage.Manager
         private const float CUTOFF_VALUE_MIN = -1;
         private const float CUTOFF_VALUE_MAX = 2;
 
+        private int _CurrentLevelIndex = 0;
+
         private SoundManager _SoundManager => SoundManager.Instance;
 
         private void Start()
@@ -148,7 +150,13 @@ namespace Com.IsartDigital.RainbowRage.Manager
 
         private void OnTransitionCalled(int pLevelNumber)
         {
-            _EventManager.onTransitionCalled?.Invoke(CUTOFF_VALUE_MAX, CUTOFF_VALUE_MIN, _DurationTransition, () => LoadLevel(pLevelNumber));
+            _CurrentLevelIndex = pLevelNumber;
+            _EventManager.onTransitionCalled?.Invoke(CUTOFF_VALUE_MAX, CUTOFF_VALUE_MIN, _DurationTransition, LoadPendingLevel);
+        }
+
+        private void LoadPendingLevel()
+        {
+            LoadLevel(_CurrentLevelIndex);
         }
 
         private void LoadLevel(int pLevelNumber)
@@ -178,6 +186,8 @@ namespace Com.IsartDigital.RainbowRage.Manager
 
         private void OnReturnToMenuPress(GameObject pMenu)
         {
+            _CurrentLevel = null;
+            _CurrentCameraLevel = null;
             HideAllMenus();
             DestroyHud();
             ShowMenu(pMenu);
@@ -190,11 +200,11 @@ namespace Com.IsartDigital.RainbowRage.Manager
 
         private void SwitchLevel()
         {
-
             DestroyHud();
             Destroy(_CurrentLevel.gameObject);
-            _SoundManager.StopAllSFX();
             Destroy(_CurrentCameraLevel.gameObject);
+            _CurrentLevel = null;
+            _CurrentCameraLevel = null;
         }
 
         private void DisconnectEvents()

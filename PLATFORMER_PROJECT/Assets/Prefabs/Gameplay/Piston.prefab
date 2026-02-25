@@ -78,7 +78,7 @@ SpriteRenderer:
   m_SortingLayerID: 0
   m_SortingLayer: 0
   m_SortingOrder: 2
-  m_Sprite: {fileID: 4384606997129701509, guid: d34299811f625ba49aa7ce20ab8bd499, type: 3}
+  m_Sprite: {fileID: 0}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
   m_FlipX: 0
   m_FlipY: 0
@@ -86,7 +86,7 @@ SpriteRenderer:
   m_Size: {x: 9.98, y: 4.72}
   m_AdaptiveModeThreshold: 0.5
   m_SpriteTileMode: 0
-  m_WasSpriteAssigned: 1
+  m_WasSpriteAssigned: 0
   m_MaskInteraction: 0
   m_SpriteSortPoint: 0
 --- !u!61 &3580387842789744292
@@ -213,7 +213,7 @@ SpriteRenderer:
   m_SortingLayerID: 0
   m_SortingLayer: 0
   m_SortingOrder: 1
-  m_Sprite: {fileID: 7414496679335999280, guid: 13c70043f3ab53f4286ed468fcfa8da6, type: 3}
+  m_Sprite: {fileID: 8892843581459692135, guid: 3388002c3a46b9b4ab420fee33294dcd, type: 3}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
   m_FlipX: 1
   m_FlipY: 0
@@ -236,13 +236,14 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 3b66f8589a2029946a102e7286dcb350, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  _TravelDistance: 3
+  _TravelDistance: {x: 0, y: 0, z: 0}
   _InitialDelayTime: 1
   _SlamSpeed: 15
   _WaitAtBottomTime: 1
   _RiseSpeed: 2
   _CameraToShake: {fileID: 0}
   _ShakeCameraOnSlam: 1
+  _KillPlayerOnSlam: 1
   _CameraShakeAmplitude: 1
   _CameraShakeDuration: 0.3
   ShouldReverseState: 0
@@ -281,15 +282,15 @@ BoxCollider2D:
   m_UsedByEffector: 0
   m_CompositeOperation: 0
   m_CompositeOrder: 0
-  m_Offset: {x: -0.02259636, y: 0.097579956}
+  m_Offset: {x: -0.02259636, y: -3.5534678}
   m_SpriteTilingProperty:
     border: {x: 0, y: 0, z: 0, w: 0}
     pivot: {x: 0.5, y: 0.5}
-    oldSize: {x: 9.81, y: 5.57}
+    oldSize: {x: 6.2999997, y: 20.15161}
     newSize: {x: 1, y: 1}
     adaptiveTilingThreshold: 0.5
     drawMode: 0
     adaptiveTiling: 0
   m_AutoTiling: 0
-  m_Size: {x: 9.736332, y: 5.7651596}
+  m_Size: {x: 9.736332, y: 13.067101}
   m_EdgeRadius: 0

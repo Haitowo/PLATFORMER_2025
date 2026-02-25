@@ -39,13 +39,15 @@ namespace Com.IsartDigital.RainbowRage.Manager
         public Action onSavingInfos;
         public Action onActivateParticles;
         public Action onDisableParticles;
-        public Action onPlayerBounce;
+        public Action<GameObject> onPlayerBounce;
         public Action onLevelFinished;
         public Action<int> onSwitchLevel;
         public Action<float, float, float, Action> onTransitionCalled;
         public Action onTransitionFinished;
         public Action<Transform> onPlayerSpawned;
         public Action onPlayerRespawn;
+        public Action<int> onCallLevelToLoad;
+        public Action onSplashBlood;
 
         private void Awake()
         {

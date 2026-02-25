@@ -648,6 +648,7 @@ MonoBehaviour:
   _LevelsPrefab:
   - {fileID: 8807308107003489155, guid: c06b4eb9cd722664ba7f81afc8e5c2d5, type: 3}
   - {fileID: 1574053818228202066, guid: 07ed1ee368babc147956846b10eb11af, type: 3}
+  _PauseMenuPrefab: {fileID: 0}
 --- !u!4 &1496035639
 Transform:
   m_ObjectHideFlags: 0
@@ -663,6 +664,17 @@ Transform:
   m_Children: []
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &1558235171 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 2678546279632029673, guid: 54f553f3da1f5884abe1ed8691f6f6bf, type: 3}
+  m_PrefabInstance: {fileID: 931783276}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 2da0c512f12947e489f739169773d7ca, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
 --- !u!114 &1581236678 stripped
 MonoBehaviour:
   m_CorrespondingSourceObject: {fileID: 2105599958840627620, guid: 54f553f3da1f5884abe1ed8691f6f6bf, type: 3}
@@ -847,13 +859,20 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   _Username: {fileID: 2070481650}
-  _CreateUsername: {fileID: 2101985214}
+  _CreateUsername: {fileID: 1558235171}
   _Password: {fileID: 2070481649}
   _CreatePassword: {fileID: 1581236678}
   _ConfirmPassword: {fileID: 543369385}
   _ConfirmLoginButton: {fileID: 2070481648}
   _ConfirmCreationButton: {fileID: 266469476}
   _SkipLoginButton: {fileID: 2070481652}
+  _ButtonSound:
+    Guid:
+      Data1: 298238842
+      Data2: 1092535096
+      Data3: -2041684561
+      Data4: 647351951
+    Path: event:/SFX/UI_CLICK_SOUND
 --- !u!4 &1792539190
 Transform:
   m_ObjectHideFlags: 0
@@ -1159,17 +1178,6 @@ RectTransform:
   m_AnchoredPosition: {x: 0, y: 0}
   m_SizeDelta: {x: 0, y: 0}
   m_Pivot: {x: 0, y: 0}
---- !u!114 &2101985214 stripped
-MonoBehaviour:
-  m_CorrespondingSourceObject: {fileID: 9187402941562333548, guid: 54f553f3da1f5884abe1ed8691f6f6bf, type: 3}
-  m_PrefabInstance: {fileID: 931783276}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 0}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 2da0c512f12947e489f739169773d7ca, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
 --- !u!1660057539 &9223372036854775807
 SceneRoots:
   m_ObjectHideFlags: 0
