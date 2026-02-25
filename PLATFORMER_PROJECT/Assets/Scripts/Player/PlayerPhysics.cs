@@ -321,7 +321,7 @@ namespace Com.IsartDigital.RainbowRage.Controller
 
         public void ForcePosition(Vector3 pPosition)
         {
-            transform.position = pPosition;
+            transform.position = new Vector3(pPosition.x, pPosition.y, 2);
             _PreviousPosition  = pPosition;
             _CurrentPosition   = pPosition;
             velocity           = Vector2.zero;
