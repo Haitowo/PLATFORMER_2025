@@ -23,47 +23,46 @@ namespace Com.IsartDigital.RainbowRage.Gameplay.Collidable
         [SerializeField] private float collectDistance = 0.3f;
 
         private Vector3 _initialScale;
-        private Transform _playerTransform;
+        private Transform _PlayerPrefab;
         private bool _isAttracted = false;
 
-        private void Start()
+        private EventManager _EventManager => EventManager.GetInstance();
+
+        private void Awake()
         {
             _initialScale = transform.localScale;
-            
-            GameObject player = GameObject.FindWithTag("Player");
-            if (player != null)
-                _playerTransform = player.transform;
+            _EventManager.onLevelLoaded += FindPlayer;
         }
 
-        private void MoveTowardPlayer(float distanceToPlayer)
+        private void MoveTowardPlayer(float lDistanceToPlayer)
         {
-            float dynamicSpeed = attractionSpeed * (attractionRadius / Mathf.Max(distanceToPlayer, 0.1f)) * accelerationFactor;
+            float lDynamicSpeed = attractionSpeed * (attractionRadius / Mathf.Max(lDistanceToPlayer, 0.1f)) * accelerationFactor;
 
             transform.position = Vector2.MoveTowards(
                 transform.position,
-                _playerTransform.position + new Vector3(0, 1f, 0),
-                dynamicSpeed * Time.deltaTime
+                _PlayerPrefab.position + new Vector3(0, 1f, 0),
+                lDynamicSpeed * Time.deltaTime
             );
 
-            float t = 1f - Mathf.Clamp01(distanceToPlayer / attractionRadius);
-            float targetScale = Mathf.Lerp(1f, minScale, t);
-            transform.localScale = Vector3.Lerp(transform.localScale, _initialScale * targetScale, scaleSpeed * Time.deltaTime);
+            float t = 1f - Mathf.Clamp01(lDistanceToPlayer / attractionRadius);
+            float lTargetScale = Mathf.Lerp(1f, minScale, t);
+            transform.localScale = Vector3.Lerp(transform.localScale, _initialScale * lTargetScale, scaleSpeed * Time.deltaTime);
         }
 
         private void Update()
         {
-            if (_playerTransform == null) return;
+            if (_PlayerPrefab == null) return;
 
-            float distanceToPlayer = Vector2.Distance(transform.position, _playerTransform.position + new Vector3(0, 1f, 0));
+            float lDistanceToPlayer = Vector2.Distance(transform.position, _PlayerPrefab.position + new Vector3(0, 1f, 0));
 
-            if (distanceToPlayer <= attractionRadius)
+            if (lDistanceToPlayer <= attractionRadius)
                 _isAttracted = true;
 
             if (_isAttracted)
             {
-                MoveTowardPlayer(distanceToPlayer);
+                MoveTowardPlayer(lDistanceToPlayer);
 
-                if (distanceToPlayer <= collectDistance)
+                if (lDistanceToPlayer <= collectDistance)
                 {
                     Destroy(gameObject);
                     EventManager.GetInstance().onCollectibleCollected?.Invoke();
@@ -83,6 +82,18 @@ namespace Com.IsartDigital.RainbowRage.Gameplay.Collidable
         {
             Gizmos.color = Color.yellow;
             Gizmos.DrawWireSphere(transform.position, attractionRadius);
+        }
+
+        private void FindPlayer()
+        {
+            PlayerController lPlayer = FindAnyObjectByType<PlayerController>();
+            _PlayerPrefab = lPlayer.transform;
+        }
+
+        private void OnDestroy()
+        {
+            _PlayerPrefab = null;
+            _EventManager.onLevelLoaded -= FindPlayer;
         }
     }
 }
