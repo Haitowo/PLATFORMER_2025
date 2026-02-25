@@ -134,7 +134,7 @@ public class PanicNPC : MonoBehaviour
 
         _DestroyParticles.transform.parent = null;
         _DestroyParticles.Play();
-        BloodSplashEffect.Instance.TriggerSplash();
+        _EventManager.onSplashBlood?.Invoke();
 
         _EventManager.onActivateCombo?.Invoke();
         _Spawner.SpawnOrbs();

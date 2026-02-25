@@ -1,3 +1,4 @@
+using Com.IsartDigital.RainbowRage.Manager;
 using System.Collections;
 using UnityEngine;
 using UnityEngine.UI;
@@ -39,12 +40,10 @@ public class BloodSplashEffect : MonoBehaviour
     private bool  _isFading;
     private Coroutine _fadeCoroutine;
 
+    private EventManager _EventManager => EventManager.GetInstance();
+
     private void Awake()
     {
-        // Singleton setup
-        if (Instance != null && Instance != this) { Destroy(gameObject); return; }
-        Instance = this;
-
         // Validate
         if (splashImage == null)
             Debug.LogError("[BloodSplash] No Image assigned! Attach a UI Image to 'splashImage'.");
@@ -55,6 +54,8 @@ public class BloodSplashEffect : MonoBehaviour
         // Start hidden
         SetAlpha(0f);
         splashImage.enabled = false;
+
+        _EventManager.onSplashBlood += TriggerSplash;
     }
 
     private void Update()
@@ -139,5 +140,10 @@ public class BloodSplashEffect : MonoBehaviour
         Color c = splashImage.color;
         c.a = alpha;
         splashImage.color = c;
+    }
+
+    private void OnDestroy()
+    {
+        _EventManager.onSplashBlood -= TriggerSplash;
     }
 }

@@ -47,6 +47,7 @@ namespace Com.IsartDigital.RainbowRage.Manager
         public Action<Transform> onPlayerSpawned;
         public Action onPlayerRespawn;
         public Action<int> onCallLevelToLoad;
+        public Action onSplashBlood;
 
         private void Awake()
         {
