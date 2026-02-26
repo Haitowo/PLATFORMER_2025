@@ -1,13 +1,7 @@
 fileFormatVersion: 2
-guid: 468a8428ada1b104da4280b7664e7206
+guid: 9b4a329c67da4224da3460a10998bb76
 TextureImporter:
-  internalIDToNameTable:
-  - first:
-      213: -8517920285470556110
-    second: SPR_Porte Fermee_0
-  - first:
-      213: 1338225541897610425
-    second: SPR_Porte Fermee_1
+  internalIDToNameTable: []
   externalObjects: {}
   serializedVersion: 13
   mipmaps:
@@ -51,10 +45,10 @@ TextureImporter:
   compressionQuality: 50
   spriteMode: 2
   spriteExtrude: 1
-  spriteMeshType: 1
+  spriteMeshType: 0
   alignment: 0
   spritePivot: {x: 0.5, y: 0.5}
-  spritePixelsToUnits: 100
+  spritePixelsToUnits: 256
   spriteBorder: {x: 0, y: 0, z: 0, w: 0}
   spriteGenerateFallbackPhysicsShape: 1
   alphaUsage: 1
@@ -99,49 +93,106 @@ TextureImporter:
     ignorePlatformSupport: 0
     androidETC2FallbackOverride: 0
     forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Android
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
   spriteSheet:
     serializedVersion: 2
     sprites:
     - serializedVersion: 2
-      name: SPR_Porte Fermee_0
+      name: SPR_Building_Factory_Entrance_0
       rect:
         serializedVersion: 2
-        x: 1222
-        y: 715
-        width: 20
-        height: 19
+        x: 1274
+        y: 823
+        width: 495
+        height: 720
       alignment: 0
       pivot: {x: 0, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
-      tessellationDetail: -1
+      tessellationDetail: 0
       bones: []
-      spriteID: 2300f6751a44ac980800000000000000
-      internalID: -8517920285470556110
+      spriteID: 3d531e1200273f14188f95c12abb737d
+      internalID: -192239648
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: SPR_Porte Fermee_1
+      name: SPR_Building_Factory_Entrance_1
       rect:
         serializedVersion: 2
-        x: 1563
-        y: 548
-        width: 474
-        height: 739
+        x: 1845
+        y: 824
+        width: 257
+        height: 715
       alignment: 0
       pivot: {x: 0, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
-      tessellationDetail: -1
+      tessellationDetail: 0
       bones: []
-      spriteID: 9b469264a05529210800000000000000
-      internalID: 1338225541897610425
+      spriteID: 588aa3e89a752154a9e40ab61891e355
+      internalID: -897980245
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SPR_Building_Factory_Entrance_2
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 0
+        width: 1226
+        height: 1561
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: c719672d7ff0909468853f2a61ef6d3f
+      internalID: 1057426611
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SPR_Building_Factory_Entrance_3
+      rect:
+        serializedVersion: 2
+        x: 1240
+        y: 28
+        width: 589
+        height: 746
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: fb1d879dc9f6248489f5c204e1604acc
+      internalID: 2029329697
       vertices: []
       indices: 
       edges: []
@@ -150,7 +201,7 @@ TextureImporter:
     customData: 
     physicsShape: []
     bones: []
-    spriteID: 
+    spriteID: b5f4d1ebd88012245a471e04a4b96120
     internalID: 0
     vertices: []
     indices: 
@@ -160,8 +211,10 @@ TextureImporter:
     spriteCustomMetadata:
       entries: []
     nameFileIdTable:
-      SPR_Porte Fermee_0: -8517920285470556110
-      SPR_Porte Fermee_1: 1338225541897610425
+      SPR_Building_Factory_Entrance_0: -192239648
+      SPR_Building_Factory_Entrance_1: -897980245
+      SPR_Building_Factory_Entrance_2: 1057426611
+      SPR_Building_Factory_Entrance_3: 2029329697
   mipmapLimitGroupName: 
   pSDRemoveMatte: 0
   userData: 
