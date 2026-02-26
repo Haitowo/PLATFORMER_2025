@@ -17,6 +17,8 @@ namespace Com.IsartDigital.RainbowRage.Manager
         [SerializeField] public EventReference[] _LevelMusics;
         [SerializeField] private EventReference[] _Snapshots;
 
+        private List<EventInstance> _ActiveSFX = new List<EventInstance>();
+
         private Bus _MasterBus;
         private Bus _SFXBus;
 
@@ -43,7 +45,6 @@ namespace Com.IsartDigital.RainbowRage.Manager
 
             _MasterBus = RuntimeManager.GetBus(Utils.BUS_MATER_PATH);
 
-
             SetupMusicLevels();
         }
 
@@ -66,6 +67,7 @@ namespace Com.IsartDigital.RainbowRage.Manager
             EventInstance lInstance = RuntimeManager.CreateInstance(pSound);
             lInstance.set3DAttributes(RuntimeUtils.To3DAttributes(pPosition));
             lInstance.start();
+            _ActiveSFX.Add(lInstance);
             return lInstance;
         }
 
@@ -114,10 +116,22 @@ namespace Com.IsartDigital.RainbowRage.Manager
             {
                 pInstance.stop(pStopMode);
                 pInstance.release();
+                _ActiveSFX.Remove(pInstance);
             }
         }
 
-        public void StopAllSFX() =>_SFXBus.stopAllEvents(STOP_MODE.IMMEDIATE);
+        public void StopAllSFX(STOP_MODE pStopMode = STOP_MODE.ALLOWFADEOUT)
+        {
+            for (int i = _ActiveSFX.Count - 1; i >= 0; i--)
+            {
+                if (_ActiveSFX[i].isValid())
+                {
+                    _ActiveSFX[i].stop(pStopMode);
+                    _ActiveSFX[i].release();
+                }
+                _ActiveSFX.RemoveAt(i);
+            }
+        }
 
         public void PlayRandomSound(EventReference[] pEventPaths, Vector3 pPosition)
         {

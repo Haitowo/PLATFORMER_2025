@@ -159,6 +159,7 @@ namespace Com.IsartDigital.RainbowRage.Manager
 
         private void LoadPendingLevel()
         {
+            _SoundManager.StopAllSFX();
             LoadLevel(_CurrentLevelIndex);
         }
 
