@@ -178,6 +178,7 @@
 		<relationship name="effects">
 			<destination>{b7256c68-bb4b-4832-8408-fdef6f8d462f}</destination>
 			<destination>{4c4ca0c8-074e-40d9-9e02-291abbebf3ca}</destination>
+			<destination>{98c5f9d4-b6eb-4a14-89cf-62ee4e79ad83}</destination>
 		</relationship>
 	</object>
 	<object class="MixerBusPanner" id="{07d17886-67a5-485b-9c79-9cbfc89f8397}" />
@@ -241,6 +242,20 @@
 	</object>
 	<object class="MixerBusFader" id="{b7256c68-bb4b-4832-8408-fdef6f8d462f}" />
 	<object class="SpatialiserEffect" id="{4c4ca0c8-074e-40d9-9e02-291abbebf3ca}" />
+	<object class="TremoloEffect" id="{98c5f9d4-b6eb-4a14-89cf-62ee4e79ad83}">
+		<property name="frequency">
+			<value>16.5</value>
+		</property>
+		<property name="depth">
+			<value>0.185000002</value>
+		</property>
+		<property name="phase">
+			<value>0.0649999976</value>
+		</property>
+		<relationship name="modulators">
+			<destination>{e785031f-c72b-4656-93d9-660cbc7f6f0d}</destination>
+		</relationship>
+	</object>
 	<object class="AutomationPoint" id="{315cea0f-43b3-474c-98b6-2dbe6789a8c0}">
 		<property name="position">
 			<value>0</value>
@@ -283,6 +298,14 @@
 	<object class="SFXReverbEffect" id="{5b218413-9987-4f3b-b110-59e6894de16f}">
 		<property name="wetLevel">
 			<value>-36</value>
+		</property>
+	</object>
+	<object class="LFOModulator" id="{e785031f-c72b-4656-93d9-660cbc7f6f0d}">
+		<property name="nameOfPropertyBeingModulated">
+			<value>depth</value>
+		</property>
+		<property name="depth">
+			<value>10</value>
 		</property>
 	</object>
 </objects>
