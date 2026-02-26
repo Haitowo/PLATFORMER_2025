@@ -14,9 +14,6 @@ namespace Com.IsartDigital.RainbowRage.UI
         [SerializeField] private Slider _SoundSlider;
         [SerializeField] private EVolumeType _VolumeType;
 
-        private float dB;
-        private float lSliderValue;
-
         private SoundManager _SoundManager => SoundManager.Instance;
 
         // ----------------~~~~~~~~~~~~~~~~~~~==========================# // READY

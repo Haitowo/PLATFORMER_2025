@@ -1,13 +1,14 @@
 using Com.IsartDigital.RainbowRage.Gameplay.ModularCam;
 using Com.IsartDigital.RainbowRage.Other;
+using DG.Tweening;
 using FMODUnity;
 using System;
 using System.Collections.Generic;
 using System.Linq;
 using UnityEditor;
 using UnityEngine;
+using UnityEngine.InputSystem;
 using UnityEngine.SceneManagement;
-using DG.Tweening;
 
 
 // Author : Maïtson PIERRE
@@ -18,6 +19,7 @@ namespace Com.IsartDigital.RainbowRage.Manager
     {
         [SerializeField] private GameObject _LoginMenu;
         [SerializeField] private GameObject _CreateAccountMenu;
+        [SerializeField] private GameObject _SettingsMenu;
 
         [SerializeField] private GameObject _Titlecard;
 
@@ -49,6 +51,7 @@ namespace Com.IsartDigital.RainbowRage.Manager
             ConnectEvents();
             GetLoginMenus();
 
+            
             _SoundManager.PlayMusic(_MenuMusic);
         }
 
@@ -171,6 +174,7 @@ namespace Com.IsartDigital.RainbowRage.Manager
             HideAllMenus();
             _SoundManager.PlayLevelMusic(pLevelNumber);
             _CurrentCameraLevel = FindAnyObjectByType<ModularCamera>();
+            _SettingsMenu.SetActive(false);
         }
 
         private void OnPlayerLoggedIn()
