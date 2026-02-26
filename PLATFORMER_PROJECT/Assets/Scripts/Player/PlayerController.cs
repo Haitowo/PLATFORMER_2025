@@ -2,6 +2,7 @@ using Com.IsartDigital.RainbowRage.Controller.State;
 using Com.IsartDigital.RainbowRage.Gameplay.ModularCam;
 using Com.IsartDigital.RainbowRage.Manager;
 using Com.IsartDigital.RainbowRage.Other;
+using FMOD.Studio;
 using FMODUnity;
 using System.Collections;
 using UnityEngine;
@@ -18,6 +19,7 @@ namespace Com.IsartDigital.RainbowRage.Controller
         [SerializeField] public EventReference chargeSFX;
         [SerializeField] public EventReference idleSFX;
         [SerializeField] private EventReference _FootstepEvent;
+        [SerializeField] private EventReference _GroundSmashEvent;
         private float _StepInterval = .4f;
 
         [Header(Utils.HEADER_GLOBAL)]
@@ -55,7 +57,6 @@ namespace Com.IsartDigital.RainbowRage.Controller
         public StateMachine stateMachine;
         public PlayerPhysics physics;
         private Manager.EventManager _EventManager => Manager.EventManager.GetInstance();
-        private SoundManager _SoundManager => SoundManager.Instance;
 
         private bool _IsFacingRight = true;
         public bool IsFacingRight => _IsFacingRight;
@@ -63,8 +64,15 @@ namespace Com.IsartDigital.RainbowRage.Controller
         private Coroutine _RotationCoroutine;
         private const float TURN_PLAYER = 90f;
 
+        public EventInstance FootStepEventInstance;
+        public EventInstance ChargeEventInstance;
+        public EventInstance GroundSmashEventInstance;
+
         private void Start()
         {
+            FootStepEventInstance = RuntimeManager.CreateInstance(_FootstepEvent);
+            ChargeEventInstance = RuntimeManager.CreateInstance(chargeSFX);
+            GroundSmashEventInstance = RuntimeManager.CreateInstance(_GroundSmashEvent);
             physics = GetComponent<PlayerPhysics>();
             baseChargeSpeed = maxChargeSpeed;
             stateMachine = new StateMachine(this, _Animator);
@@ -123,9 +131,6 @@ namespace Com.IsartDigital.RainbowRage.Controller
 
         public void Move()
         {
-           
-           
-
             if (_IsFacingRight && InputManager.Movement.x < 0) TurnPlayer(false);
             else if (!_IsFacingRight && InputManager.Movement.x > 0) TurnPlayer(true);
             
@@ -162,15 +167,15 @@ namespace Com.IsartDigital.RainbowRage.Controller
             _RotationCoroutine = null;
         }
 
-        public IEnumerator FootstepRoutine()
+        public void StartWalk()
         {
-            while (isWalking)
-            {
-                _SoundManager.PlaySound(_FootstepEvent, transform.position);
-                yield return new WaitForSeconds(_StepInterval);
-            }
+            FootStepEventInstance.start();
         }
 
+        public void StopWalk()
+        {
+            FootStepEventInstance.stop(FMOD.Studio.STOP_MODE.ALLOWFADEOUT);
+        }
         public void StartJumpWithDelay()
         {
             physics.currentGravity = physics.JumpGravityStrength;

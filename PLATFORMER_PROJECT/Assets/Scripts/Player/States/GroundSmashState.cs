@@ -20,6 +20,7 @@ namespace Com.IsartDigital.RainbowRage.Controller.State
             m_Animator.SetBool("IsGroundSmash", true);
 
             m_Player.GroundSmash();
+            m_Player.GroundSmashEventInstance.start();
             Manager.EventManager.GetInstance().onActivateParticles?.Invoke();
             // m_Player.trailRenderer.emitting = true;
         }
@@ -65,6 +66,7 @@ namespace Com.IsartDigital.RainbowRage.Controller.State
 
             m_Animator.SetBool("IsGroundSmash", false);
             Manager.EventManager.GetInstance().onDisableParticles?.Invoke();
+            m_Player.GroundSmashEventInstance.stop(FMOD.Studio.STOP_MODE.ALLOWFADEOUT);
             // m_Player.trailRenderer.emitting = false;
         }
     }
