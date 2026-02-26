@@ -975,7 +975,7 @@ SpriteShapeRenderer:
   m_LightmapParameters: {fileID: 0}
   m_SortingLayerID: 0
   m_SortingLayer: 0
-  m_SortingOrder: -1
+  m_SortingOrder: 0
   m_Color: {r: 1, g: 1, b: 1, a: 1}
   m_MaskInteraction: 0
   m_ShapeTexture: {fileID: 2800000, guid: 1805abdd8c66de843bd871ab4e00027c, type: 3}
@@ -8696,8 +8696,8 @@ SpriteShapeRenderer:
   - {fileID: 0}
   - {fileID: 0}
   m_LocalAABB:
-    m_Center: {x: 12.878294, y: 1.7878464, z: 0}
-    m_Extent: {x: 15.497445, y: 3.1885414, z: 0}
+    m_Center: {x: 12.424934, y: 0, z: 0}
+    m_Extent: {x: 14.880775, y: 1.4101833, z: 0}
   m_SpriteSortPoint: 0
 --- !u!114 &1985508947519624160
 MonoBehaviour:
@@ -9320,6 +9320,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: Traversable (2)
       objectReference: {fileID: 0}
+    - target: {fileID: 7145795440090541509, guid: d252ca4c61fd6654c88a6e6beeb2980a, type: 3}
+      propertyPath: m_SortingOrder
+      value: 0
+      objectReference: {fileID: 0}
     - target: {fileID: 8783882059414012188, guid: d252ca4c61fd6654c88a6e6beeb2980a, type: 3}
       propertyPath: m_LocalScale.x
       value: 1.6128
@@ -9474,11 +9478,11 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 8783882059414012188, guid: d252ca4c61fd6654c88a6e6beeb2980a, type: 3}
       propertyPath: m_LocalScale.y
-      value: 0.45593542
+      value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 8783882059414012188, guid: d252ca4c61fd6654c88a6e6beeb2980a, type: 3}
       propertyPath: m_LocalScale.z
-      value: 0.62091166
+      value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 8783882059414012188, guid: d252ca4c61fd6654c88a6e6beeb2980a, type: 3}
       propertyPath: m_LocalPosition.x
