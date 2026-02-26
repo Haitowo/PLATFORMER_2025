@@ -297,9 +297,7 @@ namespace Com.IsartDigital.RainbowRage.Controller
                     _EventManager.onPlayerBounce?.Invoke(lHit.collider.gameObject);
                     Bounce();
                     if (_PlayerController.stateMachine.CheckCurrentState(EState.GroundSmash))
-                    {
                         Destroy(lHit.collider.gameObject);
-                    }
                     break;
                 case ELayers.NPC:
                     lHit.collider.gameObject.GetComponent<PanicNPC>()?.TriggerKnockback(transform.forward);

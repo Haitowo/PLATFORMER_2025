@@ -47,6 +47,7 @@ namespace Com.IsartDigital.RainbowRage.Controller.State
         public override void OnExit()
         {
             base.OnExit();
+            //SoundManager.Instance?.Stop(m_Player.idleSFX, m_Player.transform.position);
         }
     }
 }

@@ -54,8 +54,7 @@ namespace Com.IsartDigital.RainbowRage.Controller.State
             m_Animator.SetBool("IsCharging", true);
             Manager.EventManager.GetInstance().onActivateParticles?.Invoke();
 
-            _SoundManager?.PlaySound(m_Player.chargeSFX, m_Player.transform.position);
-            // m_Player.trailRenderer.emitting = true;
+            m_Player.chargeInstance = _SoundManager.PlaySound(m_Player.chargeSFX, m_Player.transform.position);
         }
 
         public override void Update()
@@ -160,6 +159,8 @@ namespace Com.IsartDigital.RainbowRage.Controller.State
             {
                 _Camera.SetZoom(_Camera.GetCurrentTargetZoom());
             }
+
+            _SoundManager?.StopSound(m_Player.chargeInstance);
         }
 
         private void StartDash()

@@ -1,4 +1,5 @@
 using Com.IsartDigital.RainbowRage.Manager;
+using FMOD.Studio;
 using FMODUnity;
 using UnityEngine;
 using CustomEventManager = Com.IsartDigital.RainbowRage.Manager.EventManager;
@@ -50,7 +51,7 @@ namespace Com.IsartDigital.RainbowRage.Gameplay.Collidable
 
             _EventManager.onActivateCombo?.Invoke();
             _Spawner.SpawnOrbs();
-            _SoundManager.PlaySound(_DestroySound, transform.position);
+            _SoundManager.PlayOneShotSound(_DestroySound, transform.position);
             Destroy(_DestroyParticles.gameObject, _DestroyParticles.main.duration);
             Destroy(gameObject);
         }
