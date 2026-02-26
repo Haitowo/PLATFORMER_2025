@@ -20,7 +20,7 @@ namespace Com.IsartDigital.RainbowRage.Gameplay.Collidable
         [SerializeField] private ParticleSystem _ConfettisParticles;
 
         [Header("Piñata Swing")]
-        [SerializeField] private float _SwingAngle = 25f;
+        [SerializeField] private float _SwingAngle = 90f;
         [SerializeField] private float _SwingDuration = 0.15f;
         [SerializeField] private int _SwingCount = 3;
 
@@ -72,24 +72,25 @@ namespace Com.IsartDigital.RainbowRage.Gameplay.Collidable
         private IEnumerator SwingRoutine()
         {
             Quaternion originalRotation = _Pivot.rotation;
-            float direction = 1f;
 
-            for (int i = 0; i < _SwingCount * 2; i++)
+            float elapsed = 0f;
+            float totalDuration = _SwingCount * 0.6f;   // durée globale approximative
+
+            float frequency = 8f;      // vitesse d’oscillation (augmente pour plus rapide)
+            float damping = 2.5f;      // vitesse de perte d’énergie (augmente pour arrêter plus vite)
+
+            while (elapsed < totalDuration)
             {
-                float targetAngle = _SwingAngle * direction * (1f - i * 0.1f);
-                Quaternion targetRotation = originalRotation * Quaternion.Euler(0f, 0f, -targetAngle);
+                elapsed += Time.deltaTime;
 
-                float elapsed = 0f;
-                Quaternion startRotation = _Pivot.rotation;
+                float angle =
+                    _SwingAngle *
+                    Mathf.Exp(-damping * elapsed) *
+                    Mathf.Sin(frequency * elapsed);
 
-                while (elapsed < _SwingDuration)
-                {
-                    elapsed += Time.deltaTime;
-                    _Pivot.rotation = Quaternion.Lerp(startRotation, targetRotation, elapsed / _SwingDuration);
-                    yield return null;
-                }
+                _Pivot.rotation = originalRotation * Quaternion.Euler(0f, 0f, angle);
 
-                direction *= -1f;
+                yield return null;
             }
 
             _Pivot.rotation = originalRotation;

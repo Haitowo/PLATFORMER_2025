@@ -435,7 +435,7 @@ MonoBehaviour:
   index: 0
   _Pivot: {fileID: 8330765815741139319}
   _ConfettisParticles: {fileID: 167047677355059478}
-  _SwingAngle: 30
+  _SwingAngle: 90
   _SwingDuration: 0.25
   _SwingCount: 2
   _BrokenSprite: {fileID: -2287151041138776462, guid: 9c3cf92a443d44082856b99428e994eb, type: 3}
@@ -745,6 +745,10 @@ PrefabInstance:
     - target: {fileID: 8075467927145686393, guid: 11db8bb04a6c4fa4abed84928cb6af7b, type: 3}
       propertyPath: InitialModule.gravityModifier.scalar
       value: 3
+      objectReference: {fileID: 0}
+    - target: {fileID: 8075467927145686393, guid: 11db8bb04a6c4fa4abed84928cb6af7b, type: 3}
+      propertyPath: EmissionModule.m_Bursts.Array.data[0].countCurve.scalar
+      value: 50
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
