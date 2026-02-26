@@ -99,6 +99,7 @@ GameObject:
   - component: {fileID: 2489049860167081918}
   - component: {fileID: 894593294900254455}
   - component: {fileID: 5267053871953132433}
+  - component: {fileID: 8967843619822495134}
   m_Layer: 8
   m_Name: BounceObstacle
   m_TagString: Untagged
@@ -152,7 +153,7 @@ BoxCollider2D:
   m_CallbackLayers:
     serializedVersion: 2
     m_Bits: 4294967295
-  m_IsTrigger: 0
+  m_IsTrigger: 1
   m_UsedByEffector: 0
   m_CompositeOperation: 0
   m_CompositeOrder: 0
@@ -180,6 +181,29 @@ SortingGroup:
   m_SortingLayer: 0
   m_SortingOrder: -1
   m_SortAtRoot: 0
+--- !u!114 &8967843619822495134
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 9129860336770712528}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 7f5626644dce4314ebd78cb4015c811d, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  _Strength: 0.3
+  _Duration: 0.4
+  _Vibrato: 8
+  _Elasticity: 0.8
+  _BounceSound:
+    Guid:
+      Data1: -576958805
+      Data2: 1274538065
+      Data3: -1344200806
+      Data4: -2072428638
+    Path: event:/SFX/SFX_BOUNCE_WALL
 --- !u!1001 &8754678788510222800
 PrefabInstance:
   m_ObjectHideFlags: 0

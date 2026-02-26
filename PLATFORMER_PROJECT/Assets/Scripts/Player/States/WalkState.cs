@@ -20,7 +20,6 @@ namespace Com.IsartDigital.RainbowRage.Controller.State
             base.OnEnter();
 
             m_Animator.SetBool("IsMoving", true);
-            m_Animator.SetBool("IsFalling", false);
             _ZeroMovementTimer = 0f;
 
             m_Player.isWalking = true;

@@ -14,6 +14,7 @@ namespace Com.IsartDigital.RainbowRage.Manager
     {
         // ----------------~~~~~~~~~~~~~~~~~~~==========================# // VARIABLES
         [SerializeField] private GameObject[] _LevelsPrefab;
+        [SerializeField] private GameObject _PauseMenuPrefab;
 
         private bool _Paused;
         private const float PAUSED_TIME_VALUE = .00001f;
@@ -23,17 +24,23 @@ namespace Com.IsartDigital.RainbowRage.Manager
 
         public static GameManager Instance { get; private set; }
 
-        LevelManager _CurrentLevel;
+        private LevelManager _CurrentLevel;
 
         // ----------------~~~~~~~~~~~~~~~~~~~==========================# // READY
-        private void Awake() 
-        {
-            Instance = this;
-        }
+        private void Awake() => Instance = this;
 
         private void Start()
         {
             ConnectEvents();
+        }
+
+        private void Update()
+        {
+            if (Input.GetKeyDown(KeyCode.Escape))
+            {
+                _EventManager.onShowMenuButtonPress?.Invoke(_PauseMenuPrefab);
+                _EventManager.onPause?.Invoke();
+            }
         }
 
         private void TogglePause()
@@ -67,6 +74,8 @@ namespace Com.IsartDigital.RainbowRage.Manager
             if (_CurrentLevel != null)
             {
                 Destroy(_CurrentLevel.gameObject);
+                Time.timeScale = UNPAUSED_TIME_VALUE;
+                _CurrentLevel = null;
             }
         }
 

@@ -31,7 +31,6 @@ namespace Com.IsartDigital.RainbowRage.UI.Buttons
             m_EventManager.onLoadLevelButtonPress?.Invoke(_LevelNumber);
             SoundManager.Instance.PlaySound(m_ClickSound, transform.position);
             _Clickable = false;
-
         }
 
         private void OnReturnToMenuPress(GameObject pMenu)

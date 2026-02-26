@@ -2,6 +2,7 @@ using Com.IsartDigital.RainbowRage.Controller.State;
 using Com.IsartDigital.RainbowRage.Gameplay.ModularCam;
 using Com.IsartDigital.RainbowRage.Manager;
 using Com.IsartDigital.RainbowRage.Other;
+using FMOD.Studio;
 using FMODUnity;
 using System.Collections;
 using UnityEngine;
@@ -17,8 +18,12 @@ namespace Com.IsartDigital.RainbowRage.Controller
         [SerializeField] public EventReference jumpSFX;
         [SerializeField] public EventReference chargeSFX;
         [SerializeField] public EventReference idleSFX;
+        [SerializeField] public EventReference groundSmashSFX;
         [SerializeField] private EventReference _FootstepEvent;
         private float _StepInterval = .4f;
+
+        public EventInstance jumpInstance, chargeInstance, idleInstance, groundSmashInstance;
+        private EventInstance _FootstepInstance;
 
         [Header(Utils.HEADER_GLOBAL)]
         [Range(1f, 100f)] public float moveSpeed = 12.5f;
@@ -72,12 +77,20 @@ namespace Com.IsartDigital.RainbowRage.Controller
             _EventManager.onPlayerSpawned?.Invoke(transform);
         }
 
+        public void ChangebounceChargeFactor(float pNewBounce)
+        {
+            bounceChargeFactor = pNewBounce;
+        }
+
         private void Update()
         {
             stateMachine?.Update();
             _Camera.offsetModule.UpdateDirection(physics.velocity);
             HandleTimers();
             HandleInput();
+
+            _Animator.SetBool("IsJumpPressed", InputManager.IsJumping);
+            _Animator.SetBool("IsMovingX", InputManager.Movement.x != 0);
         }
 
         private void FixedUpdate()
@@ -120,8 +133,6 @@ namespace Com.IsartDigital.RainbowRage.Controller
 
         public void Move()
         {
-            _Animator.SetBool("IsMovingX", InputManager.Movement.x != 0);
-
             if (_IsFacingRight && InputManager.Movement.x < 0) TurnPlayer(false);
             else if (!_IsFacingRight && InputManager.Movement.x > 0) TurnPlayer(true);
             
@@ -162,9 +173,16 @@ namespace Com.IsartDigital.RainbowRage.Controller
         {
             while (isWalking)
             {
-                _SoundManager.PlaySound(_FootstepEvent, transform.position);
+                if (_FootstepInstance.isValid())
+                    _SoundManager.StopSound(_FootstepInstance, FMOD.Studio.STOP_MODE.IMMEDIATE);
+                
+                _FootstepInstance = _SoundManager.PlaySound(_FootstepEvent, transform.position);
                 yield return new WaitForSeconds(_StepInterval);
             }
+
+            if (_FootstepInstance.isValid())
+                _SoundManager.StopSound(_FootstepInstance, FMOD.Studio.STOP_MODE.IMMEDIATE);
+
         }
 
         public void StartJumpWithDelay()

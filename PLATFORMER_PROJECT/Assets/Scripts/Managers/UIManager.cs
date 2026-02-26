@@ -1,13 +1,14 @@
 using Com.IsartDigital.RainbowRage.Gameplay.ModularCam;
 using Com.IsartDigital.RainbowRage.Other;
+using DG.Tweening;
 using FMODUnity;
 using System;
 using System.Collections.Generic;
 using System.Linq;
 using UnityEditor;
 using UnityEngine;
+using UnityEngine.InputSystem;
 using UnityEngine.SceneManagement;
-using DG.Tweening;
 
 
 // Author : Maïtson PIERRE
@@ -18,6 +19,7 @@ namespace Com.IsartDigital.RainbowRage.Manager
     {
         [SerializeField] private GameObject _LoginMenu;
         [SerializeField] private GameObject _CreateAccountMenu;
+        [SerializeField] private GameObject _SettingsMenu;
 
         [SerializeField] private GameObject _Titlecard;
 
@@ -40,6 +42,8 @@ namespace Com.IsartDigital.RainbowRage.Manager
         private const float CUTOFF_VALUE_MIN = -1;
         private const float CUTOFF_VALUE_MAX = 2;
 
+        private int _CurrentLevelIndex = 0;
+
         private SoundManager _SoundManager => SoundManager.Instance;
 
         private void Start()
@@ -47,6 +51,7 @@ namespace Com.IsartDigital.RainbowRage.Manager
             ConnectEvents();
             GetLoginMenus();
 
+            
             _SoundManager.PlayMusic(_MenuMusic);
         }
 
@@ -148,7 +153,14 @@ namespace Com.IsartDigital.RainbowRage.Manager
 
         private void OnTransitionCalled(int pLevelNumber)
         {
-            _EventManager.onTransitionCalled?.Invoke(CUTOFF_VALUE_MAX, CUTOFF_VALUE_MIN, _DurationTransition, () => LoadLevel(pLevelNumber));
+            _CurrentLevelIndex = pLevelNumber;
+            _EventManager.onTransitionCalled?.Invoke(CUTOFF_VALUE_MAX, CUTOFF_VALUE_MIN, _DurationTransition, LoadPendingLevel);
+        }
+
+        private void LoadPendingLevel()
+        {
+            _SoundManager.StopAllSFX();
+            LoadLevel(_CurrentLevelIndex);
         }
 
         private void LoadLevel(int pLevelNumber)
@@ -163,6 +175,7 @@ namespace Com.IsartDigital.RainbowRage.Manager
             HideAllMenus();
             _SoundManager.PlayLevelMusic(pLevelNumber);
             _CurrentCameraLevel = FindAnyObjectByType<ModularCamera>();
+            _SettingsMenu.SetActive(false);
         }
 
         private void OnPlayerLoggedIn()
@@ -178,6 +191,8 @@ namespace Com.IsartDigital.RainbowRage.Manager
 
         private void OnReturnToMenuPress(GameObject pMenu)
         {
+            _CurrentLevel = null;
+            _CurrentCameraLevel = null;
             HideAllMenus();
             DestroyHud();
             ShowMenu(pMenu);
@@ -190,10 +205,12 @@ namespace Com.IsartDigital.RainbowRage.Manager
 
         private void SwitchLevel()
         {
-
             DestroyHud();
             Destroy(_CurrentLevel.gameObject);
+            _SoundManager.StopAllSFX();
             Destroy(_CurrentCameraLevel.gameObject);
+            _CurrentLevel = null;
+            _CurrentCameraLevel = null;
         }
 
         private void DisconnectEvents()

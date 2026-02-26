@@ -16,7 +16,6 @@ namespace Com.IsartDigital.RainbowRage.Controller.State
             base.OnEnter();
 
             m_Animator.SetBool("IsMoving", false);
-            m_Animator.SetBool("IsFalling", false);
 
             m_Player.DisableVFX();
             // m_Player.physics.velocity = Vector2.zero;
@@ -48,6 +47,7 @@ namespace Com.IsartDigital.RainbowRage.Controller.State
         public override void OnExit()
         {
             base.OnExit();
+            //SoundManager.Instance?.Stop(m_Player.idleSFX, m_Player.transform.position);
         }
     }
 }

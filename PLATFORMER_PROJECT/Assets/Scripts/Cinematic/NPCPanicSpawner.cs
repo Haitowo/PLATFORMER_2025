@@ -27,6 +27,9 @@ public class NPCPanicSpawner : MonoBehaviour
     [SerializeField] private float minPanicSpeed = 2f;
     [SerializeField] private float maxPanicSpeed = 5f;
     [SerializeField] private float panicChangeDirectionInterval = 1f;
+    [SerializeField] private float panicTiltAmount = 12f;
+    [SerializeField] private float normalTiltAmount = 8f;
+    [SerializeField] private float tiltSpeed = 5f;
 
     [Header("Panic Control")]
     [SerializeField] private bool isPanicking = false;
@@ -97,7 +100,8 @@ public class NPCPanicSpawner : MonoBehaviour
                 minNormalSpeed, maxNormalSpeed, normalChangeDirectionInterval,
                 minPanicSpeed, maxPanicSpeed, panicChangeDirectionInterval,
                 transform.position.x + boundaryStart,
-                transform.position.x + boundaryEnd, _DestroySound, _DestroyParticles
+                transform.position.x + boundaryEnd, _DestroySound, _DestroyParticles,
+                panicTiltAmount, normalTiltAmount, tiltSpeed
             );
 
             allNPCs[i] = panicScript;

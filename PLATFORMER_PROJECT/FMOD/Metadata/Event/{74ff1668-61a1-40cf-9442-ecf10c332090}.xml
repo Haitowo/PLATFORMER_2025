@@ -2,13 +2,13 @@
 <objects serializationModel="Studio.02.03.00">
 	<object class="Event" id="{74ff1668-61a1-40cf-9442-ecf10c332090}">
 		<property name="name">
-			<value>SFX_PLAYER_SPEED</value>
+			<value>SFX_PLAYER_SPEED(ref)</value>
 		</property>
 		<property name="outputFormat">
 			<value>0</value>
 		</property>
 		<relationship name="folder">
-			<destination>{10626052-c98b-4665-b391-646f2512cecd}</destination>
+			<destination>{4566d44d-280d-43a7-a3bf-2677b1de9cc8}</destination>
 		</relationship>
 		<relationship name="mixer">
 			<destination>{998fec7d-d707-4c3f-b18b-5ccc3fc44176}</destination>
@@ -30,6 +30,9 @@
 		</relationship>
 		<relationship name="timeline">
 			<destination>{68f5ea1e-a2ae-48da-a10c-74c28f7b806b}</destination>
+		</relationship>
+		<relationship name="banks">
+			<destination>{1a3d91a6-e0b9-4f71-a814-ca9a9c522abe}</destination>
 		</relationship>
 	</object>
 	<object class="EventMixer" id="{998fec7d-d707-4c3f-b18b-5ccc3fc44176}">

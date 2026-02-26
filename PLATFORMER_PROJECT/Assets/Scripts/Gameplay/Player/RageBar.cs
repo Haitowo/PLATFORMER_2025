@@ -11,7 +11,8 @@ public class RageBar : MonoBehaviour
     [SerializeField] private float _DecreaseMultiplier = 0.01f;
     [SerializeField] public float _IncreaseValue = .001f;
     private const float MAX_HEALTH_VALUE = 1f; 
-    private const float HEALTH_DEPLETED = 0f; 
+    private const float HEALTH_DEPLETED = 0f;
+    private const float DEATH_CAP = 0.2f;
 
     private Image _Image;
 
@@ -31,7 +32,7 @@ public class RageBar : MonoBehaviour
     private void Update()
     {
         _GaugeDecreaseValue = _BaseDecreaseValue * Time.deltaTime;
-        SoundManager.Instance._MusicInstance.setParameterByName("RAGE", Mathf.Clamp(_Image.fillAmount - 0.2f, 0, 1));
+        SoundManager.Instance._MusicInstance.setParameterByName("RAGE", Mathf.Clamp(_Image.fillAmount, 0, 1));
         _Image.fillAmount -= _GaugeDecreaseValue;
         _Image.fillAmount = Mathf.Clamp01(_Image.fillAmount);
 
@@ -44,7 +45,14 @@ public class RageBar : MonoBehaviour
 
     public void AddRage()
     {
-        _Image.fillAmount += _IncreaseValue;
+        if (_Image.fillAmount < DEATH_CAP)
+        {
+            _Image.fillAmount += DEATH_CAP + _IncreaseValue;
+        }
+        else
+        {
+            _Image.fillAmount += _IncreaseValue;
+        }
     }
     
     private void OnPlayerDied()

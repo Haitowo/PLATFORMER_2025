@@ -294,12 +294,10 @@ namespace Com.IsartDigital.RainbowRage.Controller
                     _EventManager.onPlayerDied?.Invoke();
                     break;
                 case ELayers.BOUNCE:
-                    _EventManager.onPlayerBounce?.Invoke();
+                    _EventManager.onPlayerBounce?.Invoke(lHit.collider.gameObject);
                     Bounce();
                     if (_PlayerController.stateMachine.CheckCurrentState(EState.GroundSmash))
-                    {
                         Destroy(lHit.collider.gameObject);
-                    }
                     break;
                 case ELayers.NPC:
                     lHit.collider.gameObject.GetComponent<PanicNPC>()?.TriggerKnockback(transform.forward);
@@ -321,7 +319,7 @@ namespace Com.IsartDigital.RainbowRage.Controller
 
         public void ForcePosition(Vector3 pPosition)
         {
-            transform.position = pPosition;
+            transform.position = new Vector3(pPosition.x, pPosition.y, 2);
             _PreviousPosition  = pPosition;
             _CurrentPosition   = pPosition;
             velocity           = Vector2.zero;
