@@ -44,8 +44,10 @@ namespace Com.IsartDigital.RainbowRage.Other
         //FMOD - PATH
         public const string BUS_MATER_PATH = "bus:/";
         public const string BUS_SFX_PATH = "bus:/SFX";
-        public const string VCA_MUSIC_PATH = "vca:/MUSIC";
+        public const string VCA_MUSIC_PATH = "vca:/Music";
         public const string VCA_SFX_PATH = "vca:/SFX";
+        public const string GLOBAL_PARAM_MUSIC_VOLUME = "MUSIC Volume";
+        public const string GLOBAL_PARAM_SFX_VOLUME = "SFX Volume";
 
         //HEADER
         public const string HEADER_BUTTON = "Buttons";

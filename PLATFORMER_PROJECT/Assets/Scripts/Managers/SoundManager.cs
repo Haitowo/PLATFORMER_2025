@@ -18,8 +18,7 @@ namespace Com.IsartDigital.RainbowRage.Manager
         [SerializeField] private EventReference[] _Snapshots;
 
         private Bus _MasterBus;
-        private VCA _MusicVCA;
-        private VCA _SFXVCA;
+        private Bus _SFXBus;
 
         public EventInstance _MusicInstance;
 
@@ -43,8 +42,6 @@ namespace Com.IsartDigital.RainbowRage.Manager
             #endregion
 
             _MasterBus = RuntimeManager.GetBus(Utils.BUS_MATER_PATH);
-            _MusicVCA = RuntimeManager.GetVCA(Utils.VCA_MUSIC_PATH);
-            _SFXVCA = RuntimeManager.GetVCA(Utils.VCA_SFX_PATH);
 
 
             SetupMusicLevels();
@@ -101,6 +98,8 @@ namespace Com.IsartDigital.RainbowRage.Manager
             }
         }
 
+        public void StopAllSFX() =>_SFXBus.stopAllEvents(STOP_MODE.IMMEDIATE);
+
         public void PlaySound(EventReference pSound, Vector3 pPosition) => RuntimeManager.PlayOneShot(pSound, pPosition);
 
         public void PlayRandomSound(EventReference[] pEventPaths, Vector3 pPosition)
@@ -111,11 +110,16 @@ namespace Com.IsartDigital.RainbowRage.Manager
             PlaySound(pEventPaths[lRandomIndex], pPosition);
         }
 
-        public void ChangeMusicVolume(float pValue) => _MusicVCA.setVolume(pValue);
+        public void ChangeMusicVolume(float pValue) => RuntimeManager.StudioSystem.setParameterByName(Utils.GLOBAL_PARAM_MUSIC_VOLUME, pValue);
 
-        public void ChangeSFXVolume(float pValue) => _SFXVCA.setVolume(pValue);
+        public void ChangeSFXVolume(float pValue) => RuntimeManager.StudioSystem.setParameterByName(Utils.GLOBAL_PARAM_SFX_VOLUME, pValue);
 
         public void ChangeMasterVolume(float pValue) => _MasterBus.setVolume(pValue);
+
+        private void ModifyGlobalParameter(string pName, float pValue)
+        {
+            RuntimeManager.StudioSystem.setParameterByName(pName, pValue);
+        }
 
     }
 }
