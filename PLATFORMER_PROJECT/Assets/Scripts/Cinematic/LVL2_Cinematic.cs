@@ -16,11 +16,15 @@ namespace Com.IsartDigital.RainbowRage.Cinematic
 
         [SerializeField] private Sprite[] _Sprites;
 
+        public bool showCinematic = true;
+
         public float _FadeDuration = 1f;
         private float _Duration = 0.5f;
 
         void Start()
         {
+            if(!showCinematic) return;
+            
             _DoorBehind.SetActive(false);
             _DoorDevant.SetActive(false);
             _CanvasGroup.alpha = 1;
