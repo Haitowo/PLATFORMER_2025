@@ -14,18 +14,13 @@ namespace Com.IsartDigital.RainbowRage.UI
         [SerializeField] private Slider _SoundSlider;
         [SerializeField] private EVolumeType _VolumeType;
 
-        private float dB;
-        private float lSliderValue;
-
         private SoundManager _SoundManager => SoundManager.Instance;
 
         // ----------------~~~~~~~~~~~~~~~~~~~==========================# // READY
         private void Start()
         {
-            _SoundSlider.minValue = -80f;
-            _SoundSlider.maxValue = 0f;
 
-            float lSaveddB = PlayerPrefs.GetFloat(_VolumeType.ToString(), -10f);
+            float lSaveddB = PlayerPrefs.GetFloat(_VolumeType.ToString(), 0.75f);
 
             _SoundSlider.SetValueWithoutNotify(lSaveddB);
             ApplyVolume(lSaveddB);
@@ -35,18 +30,16 @@ namespace Com.IsartDigital.RainbowRage.UI
 
         private void ApplyVolume(float pDbValue)
         {
-            float lLinear = Mathf.Pow(10f, pDbValue / 20f);
-
             switch (_VolumeType)
             {
                 case EVolumeType.MASTER:
-                    _SoundManager.ChangeMasterVolume(lLinear);
+                    _SoundManager.ChangeMasterVolume(pDbValue);
                     break;
                 case EVolumeType.MUSIC:
-                    _SoundManager.ChangeMusicVolume(lLinear);
+                    _SoundManager.ChangeMusicVolume(pDbValue);
                     break;
                 case EVolumeType.SFX:
-                    _SoundManager.ChangeSFXVolume(lLinear);
+                    _SoundManager.ChangeSFXVolume(pDbValue);
                     break;
             }
 
