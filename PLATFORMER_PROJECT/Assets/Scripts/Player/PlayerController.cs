@@ -77,6 +77,11 @@ namespace Com.IsartDigital.RainbowRage.Controller
             _EventManager.onPlayerSpawned?.Invoke(transform);
         }
 
+        public void ChangebounceChargeFactor(float pNewBounce)
+        {
+            bounceChargeFactor = pNewBounce;
+        }
+
         private void Update()
         {
             stateMachine?.Update();
