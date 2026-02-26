@@ -1,5 +1,32 @@
 %YAML 1.1
 %TAG !u! tag:unity3d.com,2011:
+--- !u!114 &-9208965540591949791
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ceb653cd98e289a4e8697a1af55201f2, type: 3}
+  m_Name: event:/SFX/SFX_PILLIERS_LVL_2
+  m_EditorClassIdentifier: 
+  Path: event:/SFX/SFX_PILLIERS_LVL_2
+  Guid:
+    Data1: 1648541302
+    Data2: 1327470512
+    Data3: 263678860
+    Data4: 1970571089
+  Banks:
+  - {fileID: 4600627846083348435}
+  IsStream: 0
+  Is3D: 1
+  IsOneShot: 1
+  Parameters: []
+  MinDistance: 1
+  MaxDistance: 20
+  Length: 2000
 --- !u!114 &-9125000201811796549
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -27,7 +54,7 @@ MonoBehaviour:
   MinDistance: 1
   MaxDistance: 20
   Length: 0
---- !u!114 &-8844946259777915246
+--- !u!114 &-8532289990694788099
 MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
@@ -37,23 +64,23 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: ceb653cd98e289a4e8697a1af55201f2, type: 3}
-  m_Name: event:/SFX/PLAYER_JUMP
+  m_Name: event:/SFX/SFX_LATERAL_CHARGE
   m_EditorClassIdentifier: 
-  Path: event:/SFX/PLAYER_JUMP
+  Path: event:/SFX/SFX_LATERAL_CHARGE
   Guid:
-    Data1: 1648681633
-    Data2: 1081122220
-    Data3: 183810450
-    Data4: -641303073
+    Data1: -1072724175
+    Data2: 1199528306
+    Data3: 642661794
+    Data4: -695610325
   Banks:
   - {fileID: 4600627846083348435}
   IsStream: 0
   Is3D: 0
-  IsOneShot: 1
+  IsOneShot: 0
   Parameters: []
   MinDistance: 1
   MaxDistance: 20
-  Length: 0
+  Length: 6500
 --- !u!114 &-8476502889963961969
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -78,6 +105,80 @@ MonoBehaviour:
   IsGlobal: 1
   Labels: []
   Exists: 1
+--- !u!114 &-8033804527500777635
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ceb653cd98e289a4e8697a1af55201f2, type: 3}
+  m_Name: event:/SFX/SFX_DROP_ON_FLOOR
+  m_EditorClassIdentifier: 
+  Path: event:/SFX/SFX_DROP_ON_FLOOR
+  Guid:
+    Data1: 1064767895
+    Data2: 1210263381
+    Data3: 1796471437
+    Data4: 1242108312
+  Banks:
+  - {fileID: 4600627846083348435}
+  IsStream: 0
+  Is3D: 0
+  IsOneShot: 1
+  Parameters: []
+  MinDistance: 1
+  MaxDistance: 20
+  Length: 0
+--- !u!114 &-7850472947772537377
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ceb653cd98e289a4e8697a1af55201f2, type: 3}
+  m_Name: event:/AMB/AMB_LVL_2
+  m_EditorClassIdentifier: 
+  Path: event:/AMB/AMB_LVL_2
+  Guid:
+    Data1: 954003415
+    Data2: 1317326100
+    Data3: 1697050539
+    Data4: 505079298
+  Banks:
+  - {fileID: -7775784645788233282}
+  IsStream: 0
+  Is3D: 0
+  IsOneShot: 1
+  Parameters: []
+  MinDistance: 1
+  MaxDistance: 20
+  Length: 0
+--- !u!114 &-7775784645788233282
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: c18180ecb35941f4682ae60107b85b7c, type: 3}
+  m_Name: bank:/AMB.bank
+  m_EditorClassIdentifier: 
+  Path: FMOD/Build/Desktop/AMB.bank
+  Name: AMB
+  StudioPath: bank:/AMB
+  lastModified: 639077143452546454
+  FileSizes:
+  - Name: Desktop
+    Value: 1560
+  Exists: 1
 --- !u!114 &-7373263631211486670
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -97,7 +198,7 @@ MonoBehaviour:
     Data3: -961172810
     Data4: -2099839938
   Banks:
-  - {fileID: 1821281454094003129}
+  - {fileID: 4735942598428034670}
   IsStream: 0
   Is3D: 0
   IsOneShot: 0
@@ -132,6 +233,57 @@ MonoBehaviour:
   MinDistance: 1
   MaxDistance: 20
   Length: 0
+--- !u!114 &-5586095328268223206
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ceb653cd98e289a4e8697a1af55201f2, type: 3}
+  m_Name: event:/AMB/AMB_LVL_1
+  m_EditorClassIdentifier: 
+  Path: event:/AMB/AMB_LVL_1
+  Guid:
+    Data1: 235164888
+    Data2: 1292745546
+    Data3: -2004009034
+    Data4: 1826879256
+  Banks:
+  - {fileID: -7775784645788233282}
+  IsStream: 0
+  Is3D: 0
+  IsOneShot: 1
+  Parameters: []
+  MinDistance: 1
+  MaxDistance: 20
+  Length: 0
+--- !u!114 &-5535632090639082234
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: fecb8ef7f94ca804a8ab72049b86782e, type: 3}
+  m_Name: parameter:/SFX_PLAYER_FOOTSTEP/FLOOR TYPE
+  m_EditorClassIdentifier: 
+  Name: FLOOR TYPE
+  StudioPath: 
+  Min: 0
+  Max: 2
+  Default: 0
+  ID:
+    data1: 2736659892
+    data2: 2551784287
+  Type: 1
+  IsGlobal: 0
+  Labels: []
+  Exists: 1
 --- !u!114 &-5323844979953394839
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -156,7 +308,31 @@ MonoBehaviour:
   IsGlobal: 0
   Labels: []
   Exists: 1
---- !u!114 &-4271347035144051177
+--- !u!114 &-5173709192837512554
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: fecb8ef7f94ca804a8ab72049b86782e, type: 3}
+  m_Name: parameter:/SFX_SHEEP/SHEEP DYING
+  m_EditorClassIdentifier: 
+  Name: SHEEP DYING
+  StudioPath: 
+  Min: 0
+  Max: 1
+  Default: 0
+  ID:
+    data1: 72635816
+    data2: 1482074520
+  Type: 1
+  IsGlobal: 0
+  Labels: []
+  Exists: 1
+--- !u!114 &-4321829872366978520
 MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
@@ -166,23 +342,50 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: ceb653cd98e289a4e8697a1af55201f2, type: 3}
-  m_Name: event:/SFX/COLLECTIBLE_SOUND
+  m_Name: event:/SFX/SFX_PAINS_EPICES_LVL_2
   m_EditorClassIdentifier: 
-  Path: event:/SFX/COLLECTIBLE_SOUND
+  Path: event:/SFX/SFX_PAINS_EPICES_LVL_2
   Guid:
-    Data1: -2139194085
-    Data2: 1198722546
-    Data3: -63765071
-    Data4: 243428652
+    Data1: -760220032
+    Data2: 1143010467
+    Data3: 1611880080
+    Data4: -1212419932
   Banks:
   - {fileID: 4600627846083348435}
   IsStream: 0
-  Is3D: 0
+  Is3D: 1
   IsOneShot: 1
   Parameters: []
   MinDistance: 1
   MaxDistance: 20
   Length: 0
+--- !u!114 &-4073049580013158286
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ceb653cd98e289a4e8697a1af55201f2, type: 3}
+  m_Name: event:/SFX/SFX_PLAYER_SPEED(ref)
+  m_EditorClassIdentifier: 
+  Path: event:/SFX/SFX_PLAYER_SPEED(ref)
+  Guid:
+    Data1: 1962874472
+    Data2: 1087332769
+    Data3: -236174700
+    Data4: -1876937972
+  Banks:
+  - {fileID: 4600627846083348435}
+  IsStream: 0
+  Is3D: 0
+  IsOneShot: 0
+  Parameters: []
+  MinDistance: 1
+  MaxDistance: 20
+  Length: 10000
 --- !u!114 &-3745369541607147983
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -211,6 +414,33 @@ MonoBehaviour:
   MinDistance: 1
   MaxDistance: 20
   Length: 125538
+--- !u!114 &-3700061089925812170
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ceb653cd98e289a4e8697a1af55201f2, type: 3}
+  m_Name: event:/SFX/SFX_BOUNCE_WALL
+  m_EditorClassIdentifier: 
+  Path: event:/SFX/SFX_BOUNCE_WALL
+  Guid:
+    Data1: -576958805
+    Data2: 1274538065
+    Data3: -1344200806
+    Data4: -2072428638
+  Banks:
+  - {fileID: 4600627846083348435}
+  IsStream: 0
+  Is3D: 0
+  IsOneShot: 1
+  Parameters: []
+  MinDistance: 1
+  MaxDistance: 20
+  Length: 0
 --- !u!114 &-3221244918850210666
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -238,6 +468,30 @@ MonoBehaviour:
   MinDistance: 1
   MaxDistance: 20
   Length: 97777
+--- !u!114 &-2519122599771918206
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: fecb8ef7f94ca804a8ab72049b86782e, type: 3}
+  m_Name: parameter:/SFX_PLAYER_FOOTSTEP/MC-move
+  m_EditorClassIdentifier: 
+  Name: MC-move
+  StudioPath: 
+  Min: 0
+  Max: 1
+  Default: 0
+  ID:
+    data1: 257247866
+    data2: 1183054612
+  Type: 1
+  IsGlobal: 0
+  Labels: []
+  Exists: 1
 --- !u!114 &-2233956543646142806
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -292,6 +546,60 @@ MonoBehaviour:
   MinDistance: 1
   MaxDistance: 20
   Length: 0
+--- !u!114 &-2002258370417487776
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ceb653cd98e289a4e8697a1af55201f2, type: 3}
+  m_Name: event:/SFX/SFX_PLAYER_JUMP
+  m_EditorClassIdentifier: 
+  Path: event:/SFX/SFX_PLAYER_JUMP
+  Guid:
+    Data1: 1648681633
+    Data2: 1081122220
+    Data3: 183810450
+    Data4: -641303073
+  Banks:
+  - {fileID: 4600627846083348435}
+  IsStream: 0
+  Is3D: 0
+  IsOneShot: 1
+  Parameters: []
+  MinDistance: 1
+  MaxDistance: 20
+  Length: 0
+--- !u!114 &-1404491988763264605
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ceb653cd98e289a4e8697a1af55201f2, type: 3}
+  m_Name: event:/SFX/SFX_BREAK_OBJECT
+  m_EditorClassIdentifier: 
+  Path: event:/SFX/SFX_BREAK_OBJECT
+  Guid:
+    Data1: -44426231
+    Data2: 1263661888
+    Data3: 252997295
+    Data4: 1936116381
+  Banks:
+  - {fileID: 4600627846083348435}
+  IsStream: 0
+  Is3D: 0
+  IsOneShot: 1
+  Parameters: []
+  MinDistance: 1
+  MaxDistance: 20
+  Length: 0
 --- !u!114 &-805970059695567365
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -335,12 +643,14 @@ MonoBehaviour:
   Path: FMOD/Build/Desktop/Master.strings.bank
   Name: Master.strings
   StudioPath: bank:/Master.strings
-  lastModified: 639077028035257330
+  lastModified: 639077143452550287
   FileSizes:
   - Name: Desktop
-    Value: 1802
+    Value: 2604
+  - Name: HTML5
+    Value: 2604
   - Name: Mobile
-    Value: 1802
+    Value: 2604
   Exists: 1
 --- !u!114 &-283225777356874043
 MonoBehaviour:
@@ -382,30 +692,44 @@ MonoBehaviour:
   - {fileID: -636729706919587766}
   - {fileID: 3187207218429121709}
   - {fileID: 4600627846083348435}
-  - {fileID: 1821281454094003129}
+  - {fileID: -7775784645788233282}
+  - {fileID: 4735942598428034670}
   EditorEvents:
   - {fileID: -805970059695567365}
   - {fileID: -3221244918850210666}
   - {fileID: -3745369541607147983}
-  - {fileID: 2521001968780985618}
   - {fileID: 3024074779241248363}
   - {fileID: -7040901953692307821}
   - {fileID: -9125000201811796549}
-  - {fileID: 6849727670851944513}
   - {fileID: -7373263631211486670}
-  - {fileID: 7574856491629359278}
-  - {fileID: -4271347035144051177}
-  - {fileID: 6470323332378182212}
-  - {fileID: -8844946259777915246}
+  - {fileID: -7850472947772537377}
+  - {fileID: -5586095328268223206}
+  - {fileID: -1404491988763264605}
+  - {fileID: 1623321961037249654}
+  - {fileID: 7109642142909441618}
+  - {fileID: -8532289990694788099}
+  - {fileID: 8331016200249078973}
+  - {fileID: 7339881358107466765}
+  - {fileID: 8634010880949573075}
+  - {fileID: -4073049580013158286}
+  - {fileID: -9208965540591949791}
+  - {fileID: -4321829872366978520}
+  - {fileID: -8033804527500777635}
+  - {fileID: -2002258370417487776}
+  - {fileID: -3700061089925812170}
+  - {fileID: 8137096761475979388}
+  - {fileID: 1072920018142370943}
+  - {fileID: 190160199235412350}
+  - {fileID: 1898721703579861989}
   EditorParameters:
   - {fileID: -8476502889963961969}
   - {fileID: 6336630063553600040}
-  MasterBanks:
-  - {fileID: 1821281454094003129}
+  - {fileID: 1827360446854813329}
+  MasterBanks: []
   StringsBanks:
   - {fileID: -636729706919587766}
   cacheVersion: 131857
-  cacheTime: 639077028042587362
+  cacheTime: 639077143452675086
   SerializableEventsDict:
   - key: event:/MUSIC/MUSIC_LVL_2
     index: 0
@@ -413,49 +737,53 @@ MonoBehaviour:
     index: 1
   - key: event:/MUSIC/MUSIC_LVL_1
     index: 2
-  - key: event:/SFX/CHARGING_SF_SOUND
-    index: 3
-  - key: event:/SFX/COLLECTIBLE_SOUND
-    index: 4
-  - key: event:/SFX/PLAYER_WALKING
-    index: 5
   - key: event:/SFX/UI_CLICK_SOUND
-    index: 6
-  - key: event:/SFX/PLAYER_DROP_ON_FLOOR
-    index: 7
-  - key: event:/SFX/PLAYER_JUMP
-    index: 8
+    index: 3
   - key: event:/SFX/UI_START_LEVEL_CLICK
-    index: 9
+    index: 4
   - key: event:/SFX/UI_CHANGING_SOUND_VOLUME
-    index: 10
-  - key: event:/SFX/GROUND_SF_SOUND
-    index: 11
+    index: 5
   - key: snapshot:/DESTRUCTION
+    index: 6
+  - key: event:/AMB/AMB_LVL_2
+    index: 7
+  - key: event:/AMB/AMB_LVL_1
+    index: 8
+  - key: event:/SFX/SFX_BREAK_OBJECT
+    index: 9
+  - key: event:/SFX/SFX_COLLECTIBLE_SOUND
+    index: 10
+  - key: event:/SFX/SFX_SHEEP_DYING(ref)
+    index: 11
+  - key: event:/SFX/SFX_LATERAL_CHARGE
     index: 12
---- !u!114 &1821281454094003129
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 0}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: c18180ecb35941f4682ae60107b85b7c, type: 3}
-  m_Name: bank:/Master.bank
-  m_EditorClassIdentifier: 
-  Path: FMOD/Build/Desktop/Master.bank
-  Name: Master
-  StudioPath: bank:/Master
-  lastModified: 639077028035257330
-  FileSizes:
-  - Name: Desktop
-    Value: 3778
-  - Name: Mobile
-    Value: 3778
-  Exists: 1
---- !u!114 &2521001968780985618
+  - key: event:/SFX/SFX_DOWN_CHARGE
+    index: 13
+  - key: event:/SFX/SFX_GEYSERS
+    index: 14
+  - key: event:/SFX/SFX_GIANT_BALL_LVL_2
+    index: 15
+  - key: event:/SFX/SFX_PLAYER_SPEED(ref)
+    index: 16
+  - key: event:/SFX/SFX_PILLIERS_LVL_2
+    index: 17
+  - key: event:/SFX/SFX_PAINS_EPICES_LVL_2
+    index: 18
+  - key: event:/SFX/SFX_DROP_ON_FLOOR
+    index: 19
+  - key: event:/SFX/SFX_PLAYER_JUMP
+    index: 20
+  - key: event:/SFX/SFX_BOUNCE_WALL
+    index: 21
+  - key: event:/SFX/SFX_PLAYER_FOOTSTEP
+    index: 22
+  - key: event:/SFX/UI_CLICK_BACK
+    index: 23
+  - key: event:/SFX/SFX_SHEEP
+    index: 24
+  - key: event:/SFX/SFX_SHEEP_BEEE(ref)
+    index: 25
+--- !u!114 &190160199235412350
 MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
@@ -465,14 +793,42 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: ceb653cd98e289a4e8697a1af55201f2, type: 3}
-  m_Name: event:/SFX/PLAYER_WALKING
+  m_Name: event:/SFX/SFX_SHEEP
   m_EditorClassIdentifier: 
-  Path: event:/SFX/PLAYER_WALKING
+  Path: event:/SFX/SFX_SHEEP
   Guid:
-    Data1: 338064998
-    Data2: 1263288895
-    Data3: 1122601398
-    Data4: -1595557760
+    Data1: 653386735
+    Data2: 1162255290
+    Data3: -1758644071
+    Data4: -1741450522
+  Banks:
+  - {fileID: 4600627846083348435}
+  IsStream: 0
+  Is3D: 1
+  IsOneShot: 0
+  Parameters:
+  - {fileID: -5173709192837512554}
+  MinDistance: 1
+  MaxDistance: 20
+  Length: 1375
+--- !u!114 &1072920018142370943
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ceb653cd98e289a4e8697a1af55201f2, type: 3}
+  m_Name: event:/SFX/UI_CLICK_BACK
+  m_EditorClassIdentifier: 
+  Path: event:/SFX/UI_CLICK_BACK
+  Guid:
+    Data1: -955831864
+    Data2: 1169769409
+    Data3: -2137206906
+    Data4: 2049330920
   Banks:
   - {fileID: 4600627846083348435}
   IsStream: 0
@@ -482,6 +838,85 @@ MonoBehaviour:
   MinDistance: 1
   MaxDistance: 20
   Length: 0
+--- !u!114 &1623321961037249654
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ceb653cd98e289a4e8697a1af55201f2, type: 3}
+  m_Name: event:/SFX/SFX_COLLECTIBLE_SOUND
+  m_EditorClassIdentifier: 
+  Path: event:/SFX/SFX_COLLECTIBLE_SOUND
+  Guid:
+    Data1: -2139194085
+    Data2: 1198722546
+    Data3: -63765071
+    Data4: 243428652
+  Banks:
+  - {fileID: 4600627846083348435}
+  IsStream: 0
+  Is3D: 0
+  IsOneShot: 1
+  Parameters: []
+  MinDistance: 1
+  MaxDistance: 20
+  Length: 0
+--- !u!114 &1827360446854813329
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: fecb8ef7f94ca804a8ab72049b86782e, type: 3}
+  m_Name: parameter:/SFX Volume
+  m_EditorClassIdentifier: 
+  Name: SFX Volume
+  StudioPath: parameter:/SFX Volume
+  Min: 0
+  Max: 1
+  Default: 1
+  ID:
+    data1: 3986544630
+    data2: 3718721152
+  Type: 0
+  IsGlobal: 1
+  Labels: []
+  Exists: 1
+--- !u!114 &1898721703579861989
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ceb653cd98e289a4e8697a1af55201f2, type: 3}
+  m_Name: event:/SFX/SFX_SHEEP_BEEE(ref)
+  m_EditorClassIdentifier: 
+  Path: event:/SFX/SFX_SHEEP_BEEE(ref)
+  Guid:
+    Data1: 493863158
+    Data2: 1093460529
+    Data3: -186086732
+    Data4: -766682825
+  Banks:
+  - {fileID: 4600627846083348435}
+  IsStream: 0
+  Is3D: 0
+  IsOneShot: 0
+  Parameters:
+  - {fileID: 3256583958158712408}
+  MinDistance: 1
+  MaxDistance: 20
+  Length: 750
 --- !u!114 &2975733181796748970
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -551,12 +986,36 @@ MonoBehaviour:
   Path: FMOD/Build/Desktop/Music.bank
   Name: Music
   StudioPath: bank:/Music
-  lastModified: 639077028040914311
+  lastModified: 639076352985341257
   FileSizes:
   - Name: Desktop
     Value: 25231648
   - Name: Mobile
     Value: 23525760
+  Exists: 1
+--- !u!114 &3256583958158712408
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: fecb8ef7f94ca804a8ab72049b86782e, type: 3}
+  m_Name: parameter:/SFX_SHEEP_BEEE(ref)/SHEEP DYING
+  m_EditorClassIdentifier: 
+  Name: SHEEP DYING
+  StudioPath: 
+  Min: 0
+  Max: 1
+  Default: 0
+  ID:
+    data1: 72635816
+    data2: 1482074520
+  Type: 1
+  IsGlobal: 0
+  Labels: []
   Exists: 1
 --- !u!114 &4600627846083348435
 MonoBehaviour:
@@ -573,12 +1032,34 @@ MonoBehaviour:
   Path: FMOD/Build/Desktop/SFX.bank
   Name: SFX
   StudioPath: bank:/SFX
-  lastModified: 639077028042587362
+  lastModified: 639077143452675086
   FileSizes:
   - Name: Desktop
-    Value: 682080
+    Value: 2296320
   - Name: Mobile
     Value: 887072
+  Exists: 1
+--- !u!114 &4735942598428034670
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: c18180ecb35941f4682ae60107b85b7c, type: 3}
+  m_Name: bank:/MASTER.bank
+  m_EditorClassIdentifier: 
+  Path: FMOD/Build/Desktop/MASTER.bank
+  Name: MASTER
+  StudioPath: bank:/MASTER
+  lastModified: 639077143452549036
+  FileSizes:
+  - Name: Desktop
+    Value: 4446
+  - Name: Mobile
+    Value: 4150
   Exists: 1
 --- !u!114 &6336630063553600040
 MonoBehaviour:
@@ -590,13 +1071,13 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: fecb8ef7f94ca804a8ab72049b86782e, type: 3}
-  m_Name: parameter:/SFX-Bus-Volume
+  m_Name: parameter:/MUSIC Volume
   m_EditorClassIdentifier: 
-  Name: SFX-Bus-Volume
-  StudioPath: parameter:/SFX-Bus-Volume
+  Name: MUSIC Volume
+  StudioPath: parameter:/MUSIC Volume
   Min: 0
   Max: 1
-  Default: 0
+  Default: 1
   ID:
     data1: 1637275938
     data2: 3529337777
@@ -604,7 +1085,7 @@ MonoBehaviour:
   IsGlobal: 1
   Labels: []
   Exists: 1
---- !u!114 &6470323332378182212
+--- !u!114 &7109642142909441618
 MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
@@ -614,14 +1095,14 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: ceb653cd98e289a4e8697a1af55201f2, type: 3}
-  m_Name: event:/SFX/PLAYER_DROP_ON_FLOOR
+  m_Name: event:/SFX/SFX_SHEEP_DYING(ref)
   m_EditorClassIdentifier: 
-  Path: event:/SFX/PLAYER_DROP_ON_FLOOR
+  Path: event:/SFX/SFX_SHEEP_DYING(ref)
   Guid:
-    Data1: 1064767895
-    Data2: 1210263381
-    Data3: 1796471437
-    Data4: 1242108312
+    Data1: 1894512937
+    Data2: 1293050239
+    Data3: 1624197275
+    Data4: -1746775622
   Banks:
   - {fileID: 4600627846083348435}
   IsStream: 0
@@ -630,8 +1111,8 @@ MonoBehaviour:
   Parameters: []
   MinDistance: 1
   MaxDistance: 20
-  Length: 0
---- !u!114 &6849727670851944513
+  Length: 2000
+--- !u!114 &7339881358107466765
 MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
@@ -641,50 +1122,23 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: ceb653cd98e289a4e8697a1af55201f2, type: 3}
-  m_Name: event:/SFX/GROUND_SF_SOUND
+  m_Name: event:/SFX/SFX_GEYSERS
   m_EditorClassIdentifier: 
-  Path: event:/SFX/GROUND_SF_SOUND
+  Path: event:/SFX/SFX_GEYSERS
   Guid:
-    Data1: 2118519259
-    Data2: 1295400126
-    Data3: -1499431780
-    Data4: 915316731
+    Data1: -1927643335
+    Data2: 1280283085
+    Data3: -1716311401
+    Data4: 78908442
   Banks:
   - {fileID: 4600627846083348435}
   IsStream: 0
-  Is3D: 0
-  IsOneShot: 1
+  Is3D: 1
+  IsOneShot: 0
   Parameters: []
   MinDistance: 1
   MaxDistance: 20
-  Length: 0
---- !u!114 &7574856491629359278
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 0}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: ceb653cd98e289a4e8697a1af55201f2, type: 3}
-  m_Name: event:/SFX/CHARGING_SF_SOUND
-  m_EditorClassIdentifier: 
-  Path: event:/SFX/CHARGING_SF_SOUND
-  Guid:
-    Data1: -44426231
-    Data2: 1263661888
-    Data3: 252997295
-    Data4: 1936116381
-  Banks:
-  - {fileID: 4600627846083348435}
-  IsStream: 0
-  Is3D: 0
-  IsOneShot: 1
-  Parameters: []
-  MinDistance: 1
-  MaxDistance: 20
-  Length: 0
+  Length: 3375
 --- !u!114 &7668598284608232407
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -712,3 +1166,86 @@ MonoBehaviour:
   MinDistance: 1
   MaxDistance: 20
   Length: 0
+--- !u!114 &8137096761475979388
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ceb653cd98e289a4e8697a1af55201f2, type: 3}
+  m_Name: event:/SFX/SFX_PLAYER_FOOTSTEP
+  m_EditorClassIdentifier: 
+  Path: event:/SFX/SFX_PLAYER_FOOTSTEP
+  Guid:
+    Data1: -237550164
+    Data2: 1170132534
+    Data3: 1728199834
+    Data4: -60207959
+  Banks:
+  - {fileID: 4600627846083348435}
+  IsStream: 0
+  Is3D: 0
+  IsOneShot: 0
+  Parameters:
+  - {fileID: -5535632090639082234}
+  - {fileID: -2519122599771918206}
+  MinDistance: 1
+  MaxDistance: 20
+  Length: 7000
+--- !u!114 &8331016200249078973
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ceb653cd98e289a4e8697a1af55201f2, type: 3}
+  m_Name: event:/SFX/SFX_DOWN_CHARGE
+  m_EditorClassIdentifier: 
+  Path: event:/SFX/SFX_DOWN_CHARGE
+  Guid:
+    Data1: 878387763
+    Data2: 1146442978
+    Data3: 653537203
+    Data4: -1685287526
+  Banks:
+  - {fileID: 4600627846083348435}
+  IsStream: 0
+  Is3D: 0
+  IsOneShot: 0
+  Parameters: []
+  MinDistance: 1
+  MaxDistance: 20
+  Length: 1375
+--- !u!114 &8634010880949573075
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ceb653cd98e289a4e8697a1af55201f2, type: 3}
+  m_Name: event:/SFX/SFX_GIANT_BALL_LVL_2
+  m_EditorClassIdentifier: 
+  Path: event:/SFX/SFX_GIANT_BALL_LVL_2
+  Guid:
+    Data1: -1357180846
+    Data2: 1264154384
+    Data3: 509952903
+    Data4: -1948441801
+  Banks:
+  - {fileID: 4600627846083348435}
+  IsStream: 0
+  Is3D: 1
+  IsOneShot: 1
+  Parameters: []
+  MinDistance: 1
+  MaxDistance: 20
+  Length: 6125
