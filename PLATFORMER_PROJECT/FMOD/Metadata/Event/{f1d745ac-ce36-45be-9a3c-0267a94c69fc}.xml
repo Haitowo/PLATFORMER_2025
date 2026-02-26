@@ -40,7 +40,6 @@
 		</relationship>
 		<relationship name="parameters">
 			<destination>{d2fe7aee-5a68-4c5f-812c-e4a5d4cf5938}</destination>
-			<destination>{b4dbb286-b6c3-43f2-98b3-02845ad203c6}</destination>
 		</relationship>
 		<relationship name="banks">
 			<destination>{1a3d91a6-e0b9-4f71-a814-ca9a9c522abe}</destination>
@@ -153,11 +152,6 @@
 	<object class="ParameterProxy" id="{d2fe7aee-5a68-4c5f-812c-e4a5d4cf5938}">
 		<relationship name="preset">
 			<destination>{f83946c3-38c7-4332-b675-557e5ed1ecd6}</destination>
-		</relationship>
-	</object>
-	<object class="ParameterProxy" id="{b4dbb286-b6c3-43f2-98b3-02845ad203c6}">
-		<relationship name="preset">
-			<destination>{6fb11fa0-b329-4137-b815-d42c1c8085ed}</destination>
 		</relationship>
 	</object>
 	<object class="EventMixerMaster" id="{5cafb31a-ce34-4eac-821b-fe9a5e8cd32c}">
@@ -885,9 +879,6 @@
 		<property name="nameOfPropertyBeingAutomated">
 			<value>volume</value>
 		</property>
-		<relationship name="automationCurves">
-			<destination>{eaaad8a9-5ff1-40b5-9cc1-9ed2ba29629d}</destination>
-		</relationship>
 	</object>
 	<object class="MixerBusEffectChain" id="{ff6220b9-0bef-4412-a30f-8fcbcc88d107}">
 		<relationship name="effects">
@@ -1463,15 +1454,6 @@
 			<destination>{18f4f677-96c9-47cb-9c3c-425f8ef5c8e6}</destination>
 		</relationship>
 	</object>
-	<object class="AutomationCurve" id="{eaaad8a9-5ff1-40b5-9cc1-9ed2ba29629d}">
-		<relationship name="parameter">
-			<destination>{6fb11fa0-b329-4137-b815-d42c1c8085ed}</destination>
-		</relationship>
-		<relationship name="automationPoints">
-			<destination>{e0fd6960-77a2-4b12-b0cf-2ef53c4faa5a}</destination>
-			<destination>{739c5c6a-da79-489a-8494-d5b35a77de15}</destination>
-		</relationship>
-	</object>
 	<object class="MixerBusFader" id="{af5f773d-c97e-49a6-a161-c1eb4d55bd6a}" />
 	<object class="MixerBusFader" id="{b583a985-30f7-4319-95e2-d5a8004c9e1a}" />
 	<object class="SFXReverbEffect" id="{320135da-95fb-478f-8fe9-a2043ec4ef63}">
@@ -1693,20 +1675,4 @@
 		</property>
 	</object>
 	<object class="MixerBusFader" id="{96ffdec4-4926-4f1f-a684-7eab4f5abe10}" />
-	<object class="AutomationPoint" id="{e0fd6960-77a2-4b12-b0cf-2ef53c4faa5a}">
-		<property name="position">
-			<value>0</value>
-		</property>
-		<property name="value">
-			<value>-80</value>
-		</property>
-	</object>
-	<object class="AutomationPoint" id="{739c5c6a-da79-489a-8494-d5b35a77de15}">
-		<property name="position">
-			<value>1</value>
-		</property>
-		<property name="value">
-			<value>-9</value>
-		</property>
-	</object>
 </objects>
