@@ -1,5 +1,6 @@
 using Com.IsartDigital.RainbowRage.Manager;
 using FMODUnity;
+using System;
 using UnityEngine;
 using UnityEngine.UIElements;
 
@@ -11,7 +12,12 @@ namespace Com.IsartDigital.RainbowRage.UI.Buttons
 {
     public class LoadLevelButton : AButton
     {
+        public static event Action onLoadIntro;
+
         [SerializeField] private int _LevelNumber;
+        [SerializeField] GameObject _IntroPrefab;
+        [SerializeField] private bool _LoadsIntro = true;
+
         private bool _Clickable = true;
 
         private void Start()
@@ -27,9 +33,18 @@ namespace Com.IsartDigital.RainbowRage.UI.Buttons
                 return;
             }
 
-
-            m_EventManager.onLoadLevelButtonPress?.Invoke(_LevelNumber);
-            SoundManager.Instance.PlaySound(m_ClickSound, transform.position);
+            if (_LoadsIntro)
+            {
+                onLoadIntro?.Invoke();
+                SoundManager.Instance.PlaySound(m_ClickSound, transform.position);
+                //_LoadsIntro = false;
+            }
+            else
+            {
+                m_EventManager.onLoadLevelButtonPress?.Invoke(_LevelNumber);
+                SoundManager.Instance.PlaySound(m_ClickSound, transform.position);
+            }
+            
             _Clickable = false;
         }
 

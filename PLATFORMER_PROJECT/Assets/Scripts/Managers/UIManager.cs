@@ -1,5 +1,6 @@
 using Com.IsartDigital.RainbowRage.Gameplay.ModularCam;
 using Com.IsartDigital.RainbowRage.Other;
+using Com.IsartDigital.RainbowRage.UI.Buttons;
 using DG.Tweening;
 using FMODUnity;
 using System;
@@ -23,6 +24,7 @@ namespace Com.IsartDigital.RainbowRage.Manager
 
         [SerializeField] private GameObject _Titlecard;
 
+        [SerializeField] private GameObject _IntroPrefab;
         [SerializeField] private GameObject[] _Levels;
 
         [SerializeField] private EventReference _SFXClick;
@@ -67,12 +69,15 @@ namespace Com.IsartDigital.RainbowRage.Manager
             _EventManager.onLevelRestartButtonPress += OnRestartLevelPress;
             _EventManager.onReturnToMenuPress += OnReturnToMenuPress;
             _EventManager.onHudSpawn += OnHudSpawn;
+
+            LoadLevelButton.onLoadIntro += OnLoadIntro;
         }
 
         private void GetLoginMenus()
         {
             GetAndLogExistingMenu(_CreateAccountMenu);
             GetAndLogExistingMenu(_LoginMenu);
+            GetAndLogExistingMenu(_SettingsMenu);
         }
 
         private bool IsMenuAlreadyLoaded(GameObject pMenuPrefab)
@@ -203,6 +208,13 @@ namespace Com.IsartDigital.RainbowRage.Manager
             GetHudInstance(pHud);
         }
 
+
+        private void OnLoadIntro()
+        {
+            HideAllMenus();
+            ShowMenu(_IntroPrefab);
+        }
+
         private void SwitchLevel()
         {
             DestroyHud();
@@ -222,6 +234,8 @@ namespace Com.IsartDigital.RainbowRage.Manager
             _EventManager.onLevelRestartButtonPress -= OnRestartLevelPress;
             _EventManager.onReturnToMenuPress -= OnReturnToMenuPress;
             _EventManager.onHudSpawn -= OnHudSpawn;
+
+            LoadLevelButton.onLoadIntro -= OnLoadIntro;
         }
 
         private void AnimateShowMenu(GameObject pMenu)
