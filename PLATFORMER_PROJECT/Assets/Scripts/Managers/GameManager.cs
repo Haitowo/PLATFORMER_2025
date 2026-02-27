@@ -81,12 +81,14 @@ namespace Com.IsartDigital.RainbowRage.Manager
 
         private void OnPause()
         {
-            if (_CurrentLevel == null)
-            {
-                Debug.LogError(Utils.ERR_GAMEMANAGER);
-                return;
-            }
-            else TogglePause();
+            //if (_CurrentLevel == null)
+            //{
+            //    Debug.LogError(Utils.ERR_GAMEMANAGER);
+            //    return;
+            //}
+            //else
+            //
+            TogglePause();
 
         }
 
