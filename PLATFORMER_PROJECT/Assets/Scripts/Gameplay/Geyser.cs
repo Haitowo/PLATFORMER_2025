@@ -14,6 +14,7 @@ namespace Com.IsartDigital.RainbowRage.Gameplay
         [SerializeField] private float _ActiveHeight = 5f;
         [SerializeField] private Transform _GeyserVisual;
         [SerializeField] private BoxCollider2D _GeyserCollider2D;
+        [SerializeField] private bool _IsGeyserB;
         
         private bool _IsActive = false;
         private Vector3 _OriginalScale;
@@ -65,7 +66,10 @@ namespace Com.IsartDigital.RainbowRage.Gameplay
                     _OriginalPosition.z
                 );
 
-                _GeyserVisual.GetComponent<Animator>().Play("Geyser Out");
+                if(!_IsGeyserB)
+                    _GeyserVisual.GetComponent<Animator>().Play("Geyser Out");
+                else
+                    _GeyserVisual.GetComponent<Animator>().Play("A_Geyser_Out_B");
             }
 
             if (_GeyserCollider2D != null)
