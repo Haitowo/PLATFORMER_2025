@@ -1,7 +1,5 @@
 using Com.IsartDigital.RainbowRage.Manager;
 using Com.IsartDigital.RainbowRage.UI.Buttons;
-using Unity.Android.Gradle.Manifest;
-using Unity.VisualScripting;
 using UnityEngine;
 using UnityEngine.UI;
 using UnityEngine.Video;
