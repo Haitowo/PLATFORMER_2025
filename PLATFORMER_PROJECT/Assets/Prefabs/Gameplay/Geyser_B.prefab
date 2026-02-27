@@ -296,6 +296,7 @@ GameObject:
   - component: {fileID: 3328580928960228162}
   - component: {fileID: 2299505285098154426}
   - component: {fileID: 3886705584814965355}
+  - component: {fileID: 1292424170280513011}
   m_Layer: 6
   m_Name: Geyser_B
   m_TagString: Untagged
@@ -336,12 +337,12 @@ MonoBehaviour:
   _DestroyParticles: {fileID: 0}
   _DestroySound:
     Guid:
-      Data1: 0
-      Data2: 0
-      Data3: 0
-      Data4: 0
-    Path: 
-  _Spawner: {fileID: 0}
+      Data1: -44426231
+      Data2: 1263661888
+      Data3: 252997295
+      Data4: 1936116381
+    Path: event:/SFX/SFX_BREAK_OBJECT
+  _Spawner: {fileID: 1292424170280513011}
   _PieceA: {fileID: 0}
   _PieceB: {fileID: 0}
   _BreakForce: 6
@@ -424,3 +425,18 @@ Animator:
   m_AllowConstantClipSamplingOptimization: 1
   m_KeepAnimatorStateOnDisable: 0
   m_WriteDefaultValuesOnDisable: 0
+--- !u!114 &1292424170280513011
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 8759278611329045335}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 5ec2a4b16ad55904e96737e7cbe7c558, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  orbPrefab: {fileID: 4059357180863906713, guid: 9e17c1ba662812147b7b977f0f3a1e94, type: 3}
+  orbCount: 5
+  spawnRadius: 0.5
