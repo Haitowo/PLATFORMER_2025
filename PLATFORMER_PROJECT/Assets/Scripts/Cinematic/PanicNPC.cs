@@ -1,7 +1,9 @@
 using System.Collections.Generic;
 using Com.IsartDigital.RainbowRage.Manager;
+using FMOD.Studio;
 using FMODUnity;
 using UnityEngine;
+using CustomEventManager = Com.IsartDigital.RainbowRage.Manager.EventManager;
 
 public class PanicNPC : MonoBehaviour
 {
@@ -32,7 +34,7 @@ public class PanicNPC : MonoBehaviour
     private float tiltSpeed = 5f;
     private float currentTilt = 0f;
 
-    private Com.IsartDigital.RainbowRage.Manager.EventManager _EventManager => Com.IsartDigital.RainbowRage.Manager.EventManager.GetInstance();
+    private CustomEventManager _EventManager => CustomEventManager.GetInstance();
 
     private bool isKnockedBack = false;
     private Rigidbody2D rb;
@@ -47,6 +49,7 @@ public class PanicNPC : MonoBehaviour
 
     [SerializeField] private ParticleSystem _DestroyParticles;
     [SerializeField] private EventReference _DestroySound;
+    [SerializeField] private EventReference _SheepSound;
     [SerializeField] private OrbSpawner _Spawner;
 
     [Header("Slice Effect")]
@@ -60,6 +63,8 @@ public class PanicNPC : MonoBehaviour
     [SerializeField] private float bounceYThreshold = -0.3f;  // Y velocity at which we consider it "landed"
     [SerializeField] private float shrinkDelay = 3.5f;        // wait before starting to shrink
     [SerializeField] private float shrinkDuration = 0.4f;     // how long shrink takes
+
+    private EventInstance _SheepInstance;
 
     private SoundManager _SoundManager => SoundManager.Instance;
 

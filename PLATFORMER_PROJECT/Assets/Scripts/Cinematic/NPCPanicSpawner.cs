@@ -1,6 +1,8 @@
-using System.Collections.Generic;
 using Com.IsartDigital.RainbowRage.Cinematic;
+using Com.IsartDigital.RainbowRage.Manager;
 using FMODUnity;
+using System.Collections;
+using System.Collections.Generic;
 using UnityEngine;
 
 public class NPCPanicSpawner : MonoBehaviour
@@ -34,11 +36,20 @@ public class NPCPanicSpawner : MonoBehaviour
     [Header("Panic Control")]
     [SerializeField] private bool isPanicking = false;
 
+    [Header("Sheep Settings")]
+    [SerializeField] private bool isSheep = false;
+    [SerializeField] private EventReference _SheepSound;
+    [SerializeField] private float sheepSoundIntervalMin = 2f;
+    [SerializeField] private float sheepSoundIntervalMax = 5f;
+
+    private Coroutine _SheepCoroutine;
+
     private PanicNPC[] allNPCs;
 
     void Start()
     {
         SpawnPanicNPCs();
+        SoundManager.Instance.PlayOneShotSound(_SheepSound, transform.position);
     }
 
     void Update()

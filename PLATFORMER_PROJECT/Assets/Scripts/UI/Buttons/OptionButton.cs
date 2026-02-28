@@ -12,6 +12,6 @@ namespace Com.IsartDigital.RainbowRage.UI.Buttons
     
     public class OptionButton : ShowMenuButton
     {
-
+        
     }
 }
