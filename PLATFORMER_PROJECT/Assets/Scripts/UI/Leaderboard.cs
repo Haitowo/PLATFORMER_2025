@@ -31,10 +31,10 @@ namespace Com.IsartDigital.RainbowRage.UI
         // ----------------~~~~~~~~~~~~~~~~~~~==========================# // READY
         private void Start()
         {
-            if (string.IsNullOrEmpty(SaveManager.Instance.CurrentLevel))
-                _LeaderboardLevel = "LEVEL 1";
-            else
-                _LeaderboardLevel = SaveManager.Instance.CurrentLevel;
+            //if (string.IsNullOrEmpty(SaveManager.Instance.CurrentLevel))
+            //    _LeaderboardLevel = "LEVEL 1";
+            //else
+            //    _LeaderboardLevel = SaveManager.Instance.CurrentLevel;
 
             SortLeaderboard();
             SetOnScoreboard();
