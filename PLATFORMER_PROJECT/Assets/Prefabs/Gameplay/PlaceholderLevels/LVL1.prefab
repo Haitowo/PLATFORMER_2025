@@ -2399,10 +2399,6 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 5843447663706947552}
     m_Modifications:
-    - target: {fileID: 278100991274885016, guid: 068030cd05ad9304dba7eb198397f0dc, type: 3}
-      propertyPath: m_Name
-      value: Checkpoint - 3
-      objectReference: {fileID: 0}
     - target: {fileID: 316029570696574936, guid: 068030cd05ad9304dba7eb198397f0dc, type: 3}
       propertyPath: m_LocalPosition.x
       value: 14.29
@@ -2443,9 +2439,25 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
-    - target: {fileID: 1142603198168492972, guid: 068030cd05ad9304dba7eb198397f0dc, type: 3}
-      propertyPath: m_Name
-      value: Checkpoint - 4
+    - target: {fileID: 498298642506368089, guid: 068030cd05ad9304dba7eb198397f0dc, type: 3}
+      propertyPath: _PushForce
+      value: 30
+      objectReference: {fileID: 0}
+    - target: {fileID: 498298642506368089, guid: 068030cd05ad9304dba7eb198397f0dc, type: 3}
+      propertyPath: _ActiveHeight
+      value: 13
+      objectReference: {fileID: 0}
+    - target: {fileID: 659044791103391807, guid: 068030cd05ad9304dba7eb198397f0dc, type: 3}
+      propertyPath: _ActiveHeight
+      value: 11
+      objectReference: {fileID: 0}
+    - target: {fileID: 877924266925755013, guid: 068030cd05ad9304dba7eb198397f0dc, type: 3}
+      propertyPath: m_Size.y
+      value: 0.2531904
+      objectReference: {fileID: 0}
+    - target: {fileID: 877924266925755013, guid: 068030cd05ad9304dba7eb198397f0dc, type: 3}
+      propertyPath: m_Offset.y
+      value: -0.7413259
       objectReference: {fileID: 0}
     - target: {fileID: 1373448051700858013, guid: 068030cd05ad9304dba7eb198397f0dc, type: 3}
       propertyPath: m_LocalScale.x
@@ -2461,311 +2473,91 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 1504856701759504159, guid: 068030cd05ad9304dba7eb198397f0dc, type: 3}
       propertyPath: m_LocalAABB.m_Center.x
-      value: -1.4980459
+      value: -1.4980469
       objectReference: {fileID: 0}
     - target: {fileID: 1504856701759504159, guid: 068030cd05ad9304dba7eb198397f0dc, type: 3}
       propertyPath: m_LocalAABB.m_Extent.x
-      value: 8.937529
+      value: 8.937528
       objectReference: {fileID: 0}
-    - target: {fileID: 1566634536787446364, guid: 068030cd05ad9304dba7eb198397f0dc, type: 3}
-      propertyPath: isSheep
+    - target: {fileID: 2059609896478956805, guid: 068030cd05ad9304dba7eb198397f0dc, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: 2.88
+      objectReference: {fileID: 0}
+    - target: {fileID: 2168018547205589754, guid: 068030cd05ad9304dba7eb198397f0dc, type: 3}
+      propertyPath: _FallDistance
       value: 1
       objectReference: {fileID: 0}
-    - target: {fileID: 1566634536787446364, guid: 068030cd05ad9304dba7eb198397f0dc, type: 3}
-      propertyPath: _SheepSound.Path
-      value: event:/SFX/SFX_SHEEP
+    - target: {fileID: 2570763533241499073, guid: 068030cd05ad9304dba7eb198397f0dc, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: 2.77
       objectReference: {fileID: 0}
-    - target: {fileID: 1566634536787446364, guid: 068030cd05ad9304dba7eb198397f0dc, type: 3}
-      propertyPath: _SheepSound.Guid.Data1
-      value: 653386735
+    - target: {fileID: 2583931693935707085, guid: 068030cd05ad9304dba7eb198397f0dc, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: 2.78
       objectReference: {fileID: 0}
-    - target: {fileID: 1566634536787446364, guid: 068030cd05ad9304dba7eb198397f0dc, type: 3}
-      propertyPath: _SheepSound.Guid.Data2
-      value: 1162255290
-      objectReference: {fileID: 0}
-    - target: {fileID: 1566634536787446364, guid: 068030cd05ad9304dba7eb198397f0dc, type: 3}
-      propertyPath: _SheepSound.Guid.Data3
-      value: -1758644071
-      objectReference: {fileID: 0}
-    - target: {fileID: 1566634536787446364, guid: 068030cd05ad9304dba7eb198397f0dc, type: 3}
-      propertyPath: _SheepSound.Guid.Data4
-      value: -1741450522
-      objectReference: {fileID: 0}
-    - target: {fileID: 2062087657632138456, guid: 068030cd05ad9304dba7eb198397f0dc, type: 3}
-      propertyPath: isSheep
-      value: 1
-      objectReference: {fileID: 0}
-    - target: {fileID: 2062087657632138456, guid: 068030cd05ad9304dba7eb198397f0dc, type: 3}
-      propertyPath: _SheepSound.Path
-      value: event:/SFX/SFX_SHEEP
-      objectReference: {fileID: 0}
-    - target: {fileID: 2062087657632138456, guid: 068030cd05ad9304dba7eb198397f0dc, type: 3}
-      propertyPath: _SheepSound.Guid.Data1
-      value: 653386735
-      objectReference: {fileID: 0}
-    - target: {fileID: 2062087657632138456, guid: 068030cd05ad9304dba7eb198397f0dc, type: 3}
-      propertyPath: _SheepSound.Guid.Data2
-      value: 1162255290
-      objectReference: {fileID: 0}
-    - target: {fileID: 2062087657632138456, guid: 068030cd05ad9304dba7eb198397f0dc, type: 3}
-      propertyPath: _SheepSound.Guid.Data3
-      value: -1758644071
-      objectReference: {fileID: 0}
-    - target: {fileID: 2062087657632138456, guid: 068030cd05ad9304dba7eb198397f0dc, type: 3}
-      propertyPath: _SheepSound.Guid.Data4
-      value: -1741450522
-      objectReference: {fileID: 0}
-    - target: {fileID: 2279245904284809385, guid: 068030cd05ad9304dba7eb198397f0dc, type: 3}
-      propertyPath: isSheep
-      value: 1
-      objectReference: {fileID: 0}
-    - target: {fileID: 2279245904284809385, guid: 068030cd05ad9304dba7eb198397f0dc, type: 3}
-      propertyPath: _SheepSound.Path
-      value: event:/SFX/SFX_SHEEP
-      objectReference: {fileID: 0}
-    - target: {fileID: 2279245904284809385, guid: 068030cd05ad9304dba7eb198397f0dc, type: 3}
-      propertyPath: _SheepSound.Guid.Data1
-      value: 653386735
-      objectReference: {fileID: 0}
-    - target: {fileID: 2279245904284809385, guid: 068030cd05ad9304dba7eb198397f0dc, type: 3}
-      propertyPath: _SheepSound.Guid.Data2
-      value: 1162255290
-      objectReference: {fileID: 0}
-    - target: {fileID: 2279245904284809385, guid: 068030cd05ad9304dba7eb198397f0dc, type: 3}
-      propertyPath: _SheepSound.Guid.Data3
-      value: -1758644071
-      objectReference: {fileID: 0}
-    - target: {fileID: 2279245904284809385, guid: 068030cd05ad9304dba7eb198397f0dc, type: 3}
-      propertyPath: _SheepSound.Guid.Data4
-      value: -1741450522
-      objectReference: {fileID: 0}
-    - target: {fileID: 2663634411763081327, guid: 068030cd05ad9304dba7eb198397f0dc, type: 3}
-      propertyPath: isSheep
-      value: 1
-      objectReference: {fileID: 0}
-    - target: {fileID: 2663634411763081327, guid: 068030cd05ad9304dba7eb198397f0dc, type: 3}
-      propertyPath: _SheepSound.Path
-      value: event:/SFX/SFX_SHEEP
-      objectReference: {fileID: 0}
-    - target: {fileID: 2663634411763081327, guid: 068030cd05ad9304dba7eb198397f0dc, type: 3}
-      propertyPath: _SheepSound.Guid.Data1
-      value: 653386735
-      objectReference: {fileID: 0}
-    - target: {fileID: 2663634411763081327, guid: 068030cd05ad9304dba7eb198397f0dc, type: 3}
-      propertyPath: _SheepSound.Guid.Data2
-      value: 1162255290
-      objectReference: {fileID: 0}
-    - target: {fileID: 2663634411763081327, guid: 068030cd05ad9304dba7eb198397f0dc, type: 3}
-      propertyPath: _SheepSound.Guid.Data3
-      value: -1758644071
-      objectReference: {fileID: 0}
-    - target: {fileID: 2663634411763081327, guid: 068030cd05ad9304dba7eb198397f0dc, type: 3}
-      propertyPath: _SheepSound.Guid.Data4
-      value: -1741450522
-      objectReference: {fileID: 0}
-    - target: {fileID: 2840454365756464119, guid: 068030cd05ad9304dba7eb198397f0dc, type: 3}
-      propertyPath: isSheep
-      value: 1
-      objectReference: {fileID: 0}
-    - target: {fileID: 2840454365756464119, guid: 068030cd05ad9304dba7eb198397f0dc, type: 3}
-      propertyPath: _SheepSound.Path
-      value: event:/SFX/SFX_SHEEP
-      objectReference: {fileID: 0}
-    - target: {fileID: 2840454365756464119, guid: 068030cd05ad9304dba7eb198397f0dc, type: 3}
-      propertyPath: _SheepSound.Guid.Data1
-      value: 653386735
-      objectReference: {fileID: 0}
-    - target: {fileID: 2840454365756464119, guid: 068030cd05ad9304dba7eb198397f0dc, type: 3}
-      propertyPath: _SheepSound.Guid.Data2
-      value: 1162255290
-      objectReference: {fileID: 0}
-    - target: {fileID: 2840454365756464119, guid: 068030cd05ad9304dba7eb198397f0dc, type: 3}
-      propertyPath: _SheepSound.Guid.Data3
-      value: -1758644071
-      objectReference: {fileID: 0}
-    - target: {fileID: 2840454365756464119, guid: 068030cd05ad9304dba7eb198397f0dc, type: 3}
-      propertyPath: _SheepSound.Guid.Data4
-      value: -1741450522
-      objectReference: {fileID: 0}
-    - target: {fileID: 4188321230389284474, guid: 068030cd05ad9304dba7eb198397f0dc, type: 3}
-      propertyPath: isSheep
-      value: 1
-      objectReference: {fileID: 0}
-    - target: {fileID: 4188321230389284474, guid: 068030cd05ad9304dba7eb198397f0dc, type: 3}
-      propertyPath: _SheepSound.Path
-      value: event:/SFX/SFX_SHEEP
-      objectReference: {fileID: 0}
-    - target: {fileID: 4188321230389284474, guid: 068030cd05ad9304dba7eb198397f0dc, type: 3}
-      propertyPath: _SheepSound.Guid.Data1
-      value: 653386735
-      objectReference: {fileID: 0}
-    - target: {fileID: 4188321230389284474, guid: 068030cd05ad9304dba7eb198397f0dc, type: 3}
-      propertyPath: _SheepSound.Guid.Data2
-      value: 1162255290
-      objectReference: {fileID: 0}
-    - target: {fileID: 4188321230389284474, guid: 068030cd05ad9304dba7eb198397f0dc, type: 3}
-      propertyPath: _SheepSound.Guid.Data3
-      value: -1758644071
-      objectReference: {fileID: 0}
-    - target: {fileID: 4188321230389284474, guid: 068030cd05ad9304dba7eb198397f0dc, type: 3}
-      propertyPath: _SheepSound.Guid.Data4
-      value: -1741450522
-      objectReference: {fileID: 0}
-    - target: {fileID: 4246466420259497763, guid: 068030cd05ad9304dba7eb198397f0dc, type: 3}
-      propertyPath: m_Name
-      value: Checkpoint - 1
-      objectReference: {fileID: 0}
-    - target: {fileID: 4605542931141048738, guid: 068030cd05ad9304dba7eb198397f0dc, type: 3}
-      propertyPath: isSheep
-      value: 1
-      objectReference: {fileID: 0}
-    - target: {fileID: 4605542931141048738, guid: 068030cd05ad9304dba7eb198397f0dc, type: 3}
-      propertyPath: _SheepSound.Path
-      value: event:/SFX/SFX_SHEEP
-      objectReference: {fileID: 0}
-    - target: {fileID: 4605542931141048738, guid: 068030cd05ad9304dba7eb198397f0dc, type: 3}
-      propertyPath: _SheepSound.Guid.Data1
-      value: 653386735
-      objectReference: {fileID: 0}
-    - target: {fileID: 4605542931141048738, guid: 068030cd05ad9304dba7eb198397f0dc, type: 3}
-      propertyPath: _SheepSound.Guid.Data2
-      value: 1162255290
-      objectReference: {fileID: 0}
-    - target: {fileID: 4605542931141048738, guid: 068030cd05ad9304dba7eb198397f0dc, type: 3}
-      propertyPath: _SheepSound.Guid.Data3
-      value: -1758644071
-      objectReference: {fileID: 0}
-    - target: {fileID: 4605542931141048738, guid: 068030cd05ad9304dba7eb198397f0dc, type: 3}
-      propertyPath: _SheepSound.Guid.Data4
-      value: -1741450522
-      objectReference: {fileID: 0}
-    - target: {fileID: 4659284771631873603, guid: 068030cd05ad9304dba7eb198397f0dc, type: 3}
-      propertyPath: isSheep
-      value: 1
-      objectReference: {fileID: 0}
-    - target: {fileID: 4659284771631873603, guid: 068030cd05ad9304dba7eb198397f0dc, type: 3}
-      propertyPath: _SheepSound.Path
-      value: event:/SFX/SFX_SHEEP
-      objectReference: {fileID: 0}
-    - target: {fileID: 4659284771631873603, guid: 068030cd05ad9304dba7eb198397f0dc, type: 3}
-      propertyPath: _SheepSound.Guid.Data1
-      value: 653386735
-      objectReference: {fileID: 0}
-    - target: {fileID: 4659284771631873603, guid: 068030cd05ad9304dba7eb198397f0dc, type: 3}
-      propertyPath: _SheepSound.Guid.Data2
-      value: 1162255290
-      objectReference: {fileID: 0}
-    - target: {fileID: 4659284771631873603, guid: 068030cd05ad9304dba7eb198397f0dc, type: 3}
-      propertyPath: _SheepSound.Guid.Data3
-      value: -1758644071
-      objectReference: {fileID: 0}
-    - target: {fileID: 4659284771631873603, guid: 068030cd05ad9304dba7eb198397f0dc, type: 3}
-      propertyPath: _SheepSound.Guid.Data4
-      value: -1741450522
+    - target: {fileID: 4465044288399919229, guid: 068030cd05ad9304dba7eb198397f0dc, type: 3}
+      propertyPath: _ActiveHeight
+      value: 9
       objectReference: {fileID: 0}
     - target: {fileID: 4771736164258587797, guid: 068030cd05ad9304dba7eb198397f0dc, type: 3}
       propertyPath: m_LocalAABB.m_Center.x
-      value: -2.498046
+      value: -2.4980469
       objectReference: {fileID: 0}
     - target: {fileID: 4771736164258587797, guid: 068030cd05ad9304dba7eb198397f0dc, type: 3}
       propertyPath: m_LocalAABB.m_Extent.x
-      value: 8.937529
+      value: 8.937528
       objectReference: {fileID: 0}
-    - target: {fileID: 5703668224201100581, guid: 068030cd05ad9304dba7eb198397f0dc, type: 3}
-      propertyPath: m_LocalScale.x
-      value: 0.4223163
-      objectReference: {fileID: 0}
-    - target: {fileID: 5703668224201100581, guid: 068030cd05ad9304dba7eb198397f0dc, type: 3}
-      propertyPath: m_LocalScale.y
-      value: 0.4223163
-      objectReference: {fileID: 0}
-    - target: {fileID: 5703668224201100581, guid: 068030cd05ad9304dba7eb198397f0dc, type: 3}
-      propertyPath: m_LocalScale.z
-      value: 0.4223163
-      objectReference: {fileID: 0}
-    - target: {fileID: 5703668224201100581, guid: 068030cd05ad9304dba7eb198397f0dc, type: 3}
+    - target: {fileID: 4966327804621290207, guid: 068030cd05ad9304dba7eb198397f0dc, type: 3}
       propertyPath: m_LocalPosition.x
-      value: 140.1
+      value: 0.16
       objectReference: {fileID: 0}
-    - target: {fileID: 5703668224201100581, guid: 068030cd05ad9304dba7eb198397f0dc, type: 3}
+    - target: {fileID: 4966327804621290207, guid: 068030cd05ad9304dba7eb198397f0dc, type: 3}
       propertyPath: m_LocalPosition.y
-      value: 34.96
+      value: 2.83
       objectReference: {fileID: 0}
-    - target: {fileID: 5703668224201100581, guid: 068030cd05ad9304dba7eb198397f0dc, type: 3}
-      propertyPath: m_LocalRotation.w
-      value: 1
+    - target: {fileID: 5124261808569743135, guid: 068030cd05ad9304dba7eb198397f0dc, type: 3}
+      propertyPath: m_SortingOrder
+      value: -1
       objectReference: {fileID: 0}
-    - target: {fileID: 5703668224201100581, guid: 068030cd05ad9304dba7eb198397f0dc, type: 3}
-      propertyPath: m_LocalRotation.x
+    - target: {fileID: 6541213354852577647, guid: 068030cd05ad9304dba7eb198397f0dc, type: 3}
+      propertyPath: _PushForce
+      value: 30
+      objectReference: {fileID: 0}
+    - target: {fileID: 6541213354852577647, guid: 068030cd05ad9304dba7eb198397f0dc, type: 3}
+      propertyPath: _ActiveHeight
+      value: 16
+      objectReference: {fileID: 0}
+    - target: {fileID: 6541213354852577647, guid: 068030cd05ad9304dba7eb198397f0dc, type: 3}
+      propertyPath: _IsActiveByDefault
       value: 0
       objectReference: {fileID: 0}
-    - target: {fileID: 5703668224201100581, guid: 068030cd05ad9304dba7eb198397f0dc, type: 3}
-      propertyPath: m_LocalRotation.y
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 5703668224201100581, guid: 068030cd05ad9304dba7eb198397f0dc, type: 3}
-      propertyPath: m_LocalRotation.z
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 5829358945464293303, guid: 068030cd05ad9304dba7eb198397f0dc, type: 3}
-      propertyPath: isSheep
-      value: 1
-      objectReference: {fileID: 0}
-    - target: {fileID: 5829358945464293303, guid: 068030cd05ad9304dba7eb198397f0dc, type: 3}
-      propertyPath: _SheepSound.Path
-      value: event:/SFX/SFX_SHEEP
-      objectReference: {fileID: 0}
-    - target: {fileID: 5829358945464293303, guid: 068030cd05ad9304dba7eb198397f0dc, type: 3}
-      propertyPath: _SheepSound.Guid.Data1
-      value: 653386735
-      objectReference: {fileID: 0}
-    - target: {fileID: 5829358945464293303, guid: 068030cd05ad9304dba7eb198397f0dc, type: 3}
-      propertyPath: _SheepSound.Guid.Data2
-      value: 1162255290
-      objectReference: {fileID: 0}
-    - target: {fileID: 5829358945464293303, guid: 068030cd05ad9304dba7eb198397f0dc, type: 3}
-      propertyPath: _SheepSound.Guid.Data3
-      value: -1758644071
-      objectReference: {fileID: 0}
-    - target: {fileID: 5829358945464293303, guid: 068030cd05ad9304dba7eb198397f0dc, type: 3}
-      propertyPath: _SheepSound.Guid.Data4
-      value: -1741450522
+    - target: {fileID: 6900081256836463277, guid: 068030cd05ad9304dba7eb198397f0dc, type: 3}
+      propertyPath: m_SortingOrder
+      value: -2
       objectReference: {fileID: 0}
     - target: {fileID: 7091403436236622715, guid: 068030cd05ad9304dba7eb198397f0dc, type: 3}
       propertyPath: m_Name
       value: Layer 0
       objectReference: {fileID: 0}
+    - target: {fileID: 7316592946586840999, guid: 068030cd05ad9304dba7eb198397f0dc, type: 3}
+      propertyPath: _PushForce
+      value: 30
+      objectReference: {fileID: 0}
+    - target: {fileID: 7316592946586840999, guid: 068030cd05ad9304dba7eb198397f0dc, type: 3}
+      propertyPath: _ActiveHeight
+      value: 35
+      objectReference: {fileID: 0}
+    - target: {fileID: 7316592946586840999, guid: 068030cd05ad9304dba7eb198397f0dc, type: 3}
+      propertyPath: _IsActiveByDefault
+      value: 0
+      objectReference: {fileID: 0}
     - target: {fileID: 7480165783035912788, guid: 068030cd05ad9304dba7eb198397f0dc, type: 3}
       propertyPath: m_LocalAABB.m_Center.x
-      value: -5.4967585
+      value: -5.4967594
       objectReference: {fileID: 0}
     - target: {fileID: 7480165783035912788, guid: 068030cd05ad9304dba7eb198397f0dc, type: 3}
       propertyPath: m_LocalAABB.m_Extent.x
-      value: 10.938815
-      objectReference: {fileID: 0}
-    - target: {fileID: 7710274738048191371, guid: 068030cd05ad9304dba7eb198397f0dc, type: 3}
-      propertyPath: isSheep
-      value: 1
-      objectReference: {fileID: 0}
-    - target: {fileID: 7710274738048191371, guid: 068030cd05ad9304dba7eb198397f0dc, type: 3}
-      propertyPath: _SheepSound.Path
-      value: event:/SFX/SFX_SHEEP
-      objectReference: {fileID: 0}
-    - target: {fileID: 7710274738048191371, guid: 068030cd05ad9304dba7eb198397f0dc, type: 3}
-      propertyPath: _SheepSound.Guid.Data1
-      value: 653386735
-      objectReference: {fileID: 0}
-    - target: {fileID: 7710274738048191371, guid: 068030cd05ad9304dba7eb198397f0dc, type: 3}
-      propertyPath: _SheepSound.Guid.Data2
-      value: 1162255290
-      objectReference: {fileID: 0}
-    - target: {fileID: 7710274738048191371, guid: 068030cd05ad9304dba7eb198397f0dc, type: 3}
-      propertyPath: _SheepSound.Guid.Data3
-      value: -1758644071
-      objectReference: {fileID: 0}
-    - target: {fileID: 7710274738048191371, guid: 068030cd05ad9304dba7eb198397f0dc, type: 3}
-      propertyPath: _SheepSound.Guid.Data4
-      value: -1741450522
+      value: 10.938814
       objectReference: {fileID: 0}
     - target: {fileID: 7939356454979839929, guid: 068030cd05ad9304dba7eb198397f0dc, type: 3}
       propertyPath: m_LocalPosition.x
@@ -2775,50 +2567,23 @@ PrefabInstance:
       propertyPath: m_LocalPosition.y
       value: 12.89
       objectReference: {fileID: 0}
-    - target: {fileID: 8959489718884586787, guid: 068030cd05ad9304dba7eb198397f0dc, type: 3}
-      propertyPath: isSheep
-      value: 1
+    - target: {fileID: 9187465054684088567, guid: 068030cd05ad9304dba7eb198397f0dc, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: 26.98
       objectReference: {fileID: 0}
-    - target: {fileID: 8959489718884586787, guid: 068030cd05ad9304dba7eb198397f0dc, type: 3}
-      propertyPath: _SheepSound.Path
-      value: event:/SFX/SFX_SHEEP
+    - target: {fileID: 9220760926222350075, guid: 068030cd05ad9304dba7eb198397f0dc, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: 2.8
       objectReference: {fileID: 0}
-    - target: {fileID: 8959489718884586787, guid: 068030cd05ad9304dba7eb198397f0dc, type: 3}
-      propertyPath: _SheepSound.Guid.Data1
-      value: 653386735
-      objectReference: {fileID: 0}
-    - target: {fileID: 8959489718884586787, guid: 068030cd05ad9304dba7eb198397f0dc, type: 3}
-      propertyPath: _SheepSound.Guid.Data2
-      value: 1162255290
-      objectReference: {fileID: 0}
-    - target: {fileID: 8959489718884586787, guid: 068030cd05ad9304dba7eb198397f0dc, type: 3}
-      propertyPath: _SheepSound.Guid.Data3
-      value: -1758644071
-      objectReference: {fileID: 0}
-    - target: {fileID: 8959489718884586787, guid: 068030cd05ad9304dba7eb198397f0dc, type: 3}
-      propertyPath: _SheepSound.Guid.Data4
-      value: -1741450522
-      objectReference: {fileID: 0}
-    m_RemovedComponents: []
-    m_RemovedGameObjects:
-    - {fileID: 834027191604004964, guid: 068030cd05ad9304dba7eb198397f0dc, type: 3}
+    m_RemovedComponents:
+    - {fileID: 4509994566794366461, guid: 068030cd05ad9304dba7eb198397f0dc, type: 3}
+    m_RemovedGameObjects: []
     m_AddedGameObjects: []
     m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: 068030cd05ad9304dba7eb198397f0dc, type: 3}
 --- !u!114 &2048711241301313853 stripped
 MonoBehaviour:
   m_CorrespondingSourceObject: {fileID: 3416873790649804221, guid: 068030cd05ad9304dba7eb198397f0dc, type: 3}
-  m_PrefabInstance: {fileID: 3676433314901355648}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 0}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: bdd508abc3e10b641b162e5ea817263e, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
---- !u!114 &2692033076085911942 stripped
-MonoBehaviour:
-  m_CorrespondingSourceObject: {fileID: 1610412138892401926, guid: 068030cd05ad9304dba7eb198397f0dc, type: 3}
   m_PrefabInstance: {fileID: 3676433314901355648}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 0}
@@ -2838,9 +2603,9 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: bdd508abc3e10b641b162e5ea817263e, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
---- !u!114 &3267232068311712308 stripped
+--- !u!114 &3247950746074654330 stripped
 MonoBehaviour:
-  m_CorrespondingSourceObject: {fileID: 2185049417879875252, guid: 068030cd05ad9304dba7eb198397f0dc, type: 3}
+  m_CorrespondingSourceObject: {fileID: 2168018547205589754, guid: 068030cd05ad9304dba7eb198397f0dc, type: 3}
   m_PrefabInstance: {fileID: 3676433314901355648}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 0}
@@ -3158,7 +2923,7 @@ PrefabInstance:
       objectReference: {fileID: 4396445673854825441}
     - target: {fileID: 4391540270219461938, guid: bece168ae0d8c4644987bf6d72e30112, type: 3}
       propertyPath: _CheckPointsList.Array.size
-      value: 4
+      value: 3
       objectReference: {fileID: 0}
     - target: {fileID: 4391540270219461938, guid: bece168ae0d8c4644987bf6d72e30112, type: 3}
       propertyPath: '_CheckPointsList.Array.data[0]'
@@ -3167,13 +2932,9 @@ PrefabInstance:
     - target: {fileID: 4391540270219461938, guid: bece168ae0d8c4644987bf6d72e30112, type: 3}
       propertyPath: '_CheckPointsList.Array.data[1]'
       value: 
-      objectReference: {fileID: 3267232068311712308}
+      objectReference: {fileID: 3247950746074654330}
     - target: {fileID: 4391540270219461938, guid: bece168ae0d8c4644987bf6d72e30112, type: 3}
       propertyPath: '_CheckPointsList.Array.data[2]'
-      value: 
-      objectReference: {fileID: 2692033076085911942}
-    - target: {fileID: 4391540270219461938, guid: bece168ae0d8c4644987bf6d72e30112, type: 3}
-      propertyPath: '_CheckPointsList.Array.data[3]'
       value: 
       objectReference: {fileID: 2980064909613761970}
     - target: {fileID: 5846292608397087138, guid: bece168ae0d8c4644987bf6d72e30112, type: 3}

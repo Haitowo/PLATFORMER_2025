@@ -45,7 +45,6 @@ namespace Com.IsartDigital.RainbowRage.Controller.State
             }
             else
             {
-                // Not grounded, reset the timer
                 m_GroundedTimer = 0f;
             }
 
