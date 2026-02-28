@@ -20,6 +20,7 @@ namespace Com.IsartDigital.RainbowRage.Manager
     {
         [SerializeField] private GameObject _LoginMenu;
         [SerializeField] private GameObject _CreateAccountMenu;
+        [SerializeField] private GameObject _SettingsMenu;
 
         [SerializeField] private GameObject _Titlecard;
 
@@ -74,6 +75,7 @@ namespace Com.IsartDigital.RainbowRage.Manager
 
         private void SetupSettingsMenu()
         {
+            ShowMenu(_SettingsMenu);
             ExitCurrentMenu();
         }
 
@@ -185,6 +187,7 @@ namespace Com.IsartDigital.RainbowRage.Manager
             HideAllMenus();
             _SoundManager.PlayLevelMusic(pLevelNumber);
             _CurrentCameraLevel = FindAnyObjectByType<ModularCamera>();
+            _SettingsMenu.SetActive(false);
         }
 
         private void OnPlayerLoggedIn()
