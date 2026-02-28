@@ -52,9 +52,9 @@ namespace Com.IsartDigital.RainbowRage.Manager
         {
             ConnectEvents();
             GetLoginMenus();
-
-            
+           
             _SoundManager.PlayMusic(_MenuMusic);
+            SetupSettingsMenu();
         }
 
         private void ConnectEvents()
@@ -71,6 +71,12 @@ namespace Com.IsartDigital.RainbowRage.Manager
             _EventManager.onHudSpawn += OnHudSpawn;
 
             LoadLevelButton.onLoadIntro += OnLoadIntro;
+        }
+
+        private void SetupSettingsMenu()
+        {
+            ShowMenu(_SettingsMenu);
+            ExitCurrentMenu();
         }
 
         private void GetLoginMenus()
