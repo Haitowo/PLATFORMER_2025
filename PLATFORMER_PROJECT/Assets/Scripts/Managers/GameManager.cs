@@ -32,6 +32,7 @@ namespace Com.IsartDigital.RainbowRage.Manager
         private void Start()
         {
             ConnectEvents();
+            LockScreenToLandscapeOnly();
         }
 
         private void Update()
@@ -41,6 +42,12 @@ namespace Com.IsartDigital.RainbowRage.Manager
                 _EventManager.onShowMenuButtonPress?.Invoke(_PauseMenuPrefab);
                 _EventManager.onPause?.Invoke();
             }
+        }
+
+        private void LockScreenToLandscapeOnly()
+        {
+            Screen.orientation = ScreenOrientation.AutoRotation;
+            Screen.autorotateToPortrait = Screen.autorotateToPortrait = false;
         }
 
         private void TogglePause()
