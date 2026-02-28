@@ -785,6 +785,16 @@ MonoBehaviour:
   normalTiltAmount: 8
   tiltSpeed: 5
   isPanicking: 0
+  isSheep: 0
+  _SheepSound:
+    Guid:
+      Data1: 0
+      Data2: 0
+      Data3: 0
+      Data4: 0
+    Path: 
+  sheepSoundIntervalMin: 2
+  sheepSoundIntervalMax: 5
 --- !u!1 &943028513553752680
 GameObject:
   m_ObjectHideFlags: 0
@@ -988,6 +998,16 @@ MonoBehaviour:
   normalTiltAmount: 8
   tiltSpeed: 5
   isPanicking: 0
+  isSheep: 0
+  _SheepSound:
+    Guid:
+      Data1: 0
+      Data2: 0
+      Data3: 0
+      Data4: 0
+    Path: 
+  sheepSoundIntervalMin: 2
+  sheepSoundIntervalMax: 5
 --- !u!1 &1199547450308452821
 GameObject:
   m_ObjectHideFlags: 0
@@ -2017,6 +2037,16 @@ MonoBehaviour:
   normalTiltAmount: 8
   tiltSpeed: 5
   isPanicking: 0
+  isSheep: 0
+  _SheepSound:
+    Guid:
+      Data1: 0
+      Data2: 0
+      Data3: 0
+      Data4: 0
+    Path: 
+  sheepSoundIntervalMin: 2
+  sheepSoundIntervalMax: 5
 --- !u!1 &1977404429538864901
 GameObject:
   m_ObjectHideFlags: 0
@@ -2396,6 +2426,16 @@ MonoBehaviour:
   normalTiltAmount: 8
   tiltSpeed: 5
   isPanicking: 0
+  isSheep: 0
+  _SheepSound:
+    Guid:
+      Data1: 0
+      Data2: 0
+      Data3: 0
+      Data4: 0
+    Path: 
+  sheepSoundIntervalMin: 2
+  sheepSoundIntervalMax: 5
 --- !u!1 &2267198253576322349
 GameObject:
   m_ObjectHideFlags: 0
@@ -3714,6 +3754,16 @@ MonoBehaviour:
   normalTiltAmount: 8
   tiltSpeed: 5
   isPanicking: 0
+  isSheep: 0
+  _SheepSound:
+    Guid:
+      Data1: 0
+      Data2: 0
+      Data3: 0
+      Data4: 0
+    Path: 
+  sheepSoundIntervalMin: 2
+  sheepSoundIntervalMax: 5
 --- !u!1 &3500319293651151312
 GameObject:
   m_ObjectHideFlags: 0
@@ -5387,6 +5437,16 @@ MonoBehaviour:
   normalTiltAmount: 8
   tiltSpeed: 5
   isPanicking: 0
+  isSheep: 0
+  _SheepSound:
+    Guid:
+      Data1: 0
+      Data2: 0
+      Data3: 0
+      Data4: 0
+    Path: 
+  sheepSoundIntervalMin: 2
+  sheepSoundIntervalMax: 5
 --- !u!1 &5078662009092941798
 GameObject:
   m_ObjectHideFlags: 0
@@ -6900,6 +6960,16 @@ MonoBehaviour:
   normalTiltAmount: 8
   tiltSpeed: 5
   isPanicking: 0
+  isSheep: 0
+  _SheepSound:
+    Guid:
+      Data1: 0
+      Data2: 0
+      Data3: 0
+      Data4: 0
+    Path: 
+  sheepSoundIntervalMin: 2
+  sheepSoundIntervalMax: 5
 --- !u!1 &6014866250267505335
 GameObject:
   m_ObjectHideFlags: 0
@@ -9491,6 +9561,16 @@ MonoBehaviour:
   normalTiltAmount: 8
   tiltSpeed: 5
   isPanicking: 0
+  isSheep: 0
+  _SheepSound:
+    Guid:
+      Data1: 0
+      Data2: 0
+      Data3: 0
+      Data4: 0
+    Path: 
+  sheepSoundIntervalMin: 2
+  sheepSoundIntervalMax: 5
 --- !u!1 &8095917274118634600
 GameObject:
   m_ObjectHideFlags: 0
@@ -10261,6 +10341,16 @@ MonoBehaviour:
   normalTiltAmount: 8
   tiltSpeed: 5
   isPanicking: 0
+  isSheep: 0
+  _SheepSound:
+    Guid:
+      Data1: 0
+      Data2: 0
+      Data3: 0
+      Data4: 0
+    Path: 
+  sheepSoundIntervalMin: 2
+  sheepSoundIntervalMax: 5
 --- !u!1 &8332785085246035256
 GameObject:
   m_ObjectHideFlags: 0
@@ -11446,7 +11536,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 7091403436236622715, guid: 8f024f507dee1ad4fa1fb953b8bf0035, type: 3}
       propertyPath: m_IsActive
-      value: 0
+      value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 7135954264336871810, guid: 8f024f507dee1ad4fa1fb953b8bf0035, type: 3}
       propertyPath: m_LocalPosition.y
@@ -18493,11 +18583,11 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 2364825786866207705, guid: 0459c4f88d3a2ca4ab530841590b490a, type: 3}
       propertyPath: m_LocalPosition.x
-      value: 204.8
+      value: -4
       objectReference: {fileID: 0}
     - target: {fileID: 2364825786866207705, guid: 0459c4f88d3a2ca4ab530841590b490a, type: 3}
       propertyPath: m_LocalPosition.y
-      value: -62.2
+      value: 3.09
       objectReference: {fileID: 0}
     - target: {fileID: 2364825786866207705, guid: 0459c4f88d3a2ca4ab530841590b490a, type: 3}
       propertyPath: m_LocalPosition.z
@@ -19155,7 +19245,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 7091403436236622715, guid: cca3d3c438ffb1045ba0ff991a4ed677, type: 3}
       propertyPath: m_IsActive
-      value: 0
+      value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 7481247302989020361, guid: cca3d3c438ffb1045ba0ff991a4ed677, type: 3}
       propertyPath: _Camera
