@@ -18,7 +18,7 @@ public class HeartController : MonoBehaviour
     [Header("Explosion")]
     public float explosionRadius = 3f;
     public float explosionForce = 15f;
-    public GameObject explosionEffectPrefab; // optional particle effect
+    public GameObject explosionEffectPrefab;
 
     private Vector3 baseScale;
     private float currentBeatSpeed;
@@ -29,7 +29,6 @@ public class HeartController : MonoBehaviour
     private float growTimer = 0f;
     private float growDuration = 0.2f;
 
-    // To prevent multiple hits at once
     private bool canBeHit = true;
     private float hitCooldown = 0.5f;
     private float hitCooldownTimer = 0f;
@@ -42,7 +41,6 @@ public class HeartController : MonoBehaviour
 
     void Update()
     {
-        // Hit cooldown
         if (!canBeHit)
         {
             hitCooldownTimer += Time.deltaTime;
@@ -53,7 +51,6 @@ public class HeartController : MonoBehaviour
             }
         }
 
-        // Grow animation on touch
         if (isGrowing)
         {
             growTimer += Time.deltaTime;
@@ -70,7 +67,6 @@ public class HeartController : MonoBehaviour
             return;
         }
 
-        // Beating
         beatTimer += Time.deltaTime * currentBeatSpeed;
         float beat = Mathf.Abs(Mathf.Sin(beatTimer * Mathf.PI));
         float pulse = Mathf.Pow(beat, 3f);
@@ -85,7 +81,6 @@ public class HeartController : MonoBehaviour
         canBeHit = false;
         hitCooldownTimer = 0f;
 
-        // Bounce the player
         BouncePlayer(other);
 
         if (hitCount >= 3)
@@ -94,16 +89,14 @@ public class HeartController : MonoBehaviour
             return;
         }
 
-        // Grow effect
         isGrowing = true;
         growTimer = 0f;
 
-        // Increase beat speed per stage
         switch (hitCount)
         {
             case 1:
                 currentBeatSpeed = stage1BeatSpeed;
-                baseScale = transform.localScale; // recalibrate base if needed
+                baseScale = transform.localScale;
                 Debug.Log("Stage 1 - Beating faster!");
                 break;
             case 2:
@@ -128,11 +121,9 @@ public class HeartController : MonoBehaviour
     {
         Debug.Log("BOOM! Heart exploded!");
 
-        // Spawn explosion effect if assigned
         if (explosionEffectPrefab != null)
             Instantiate(explosionEffectPrefab, transform.position, Quaternion.identity);
 
-        // Blast all players/rigidbodies in radius
         Collider2D[] hits = Physics2D.OverlapCircleAll(transform.position, explosionRadius);
         foreach (Collider2D hit in hits)
         {
@@ -145,11 +136,9 @@ public class HeartController : MonoBehaviour
             }
         }
 
-        // Destroy the heart
         Destroy(gameObject);
     }
 
-    // Visualize explosion radius in editor
     private void OnDrawGizmosSelected()
     {
         Gizmos.color = Color.red;

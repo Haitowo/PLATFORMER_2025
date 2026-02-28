@@ -16,13 +16,12 @@ public class RockBall : MonoBehaviour
     void Awake()
     {
         rb = GetComponent<Rigidbody2D>();
-        rb.bodyType = RigidbodyType2D.Static; // frozen until event
+        rb.bodyType = RigidbodyType2D.Static; 
     }
 
     public void StartRolling()
     {
         rb.bodyType = RigidbodyType2D.Dynamic;
-        // optional: give it a small nudge if the slope alone isn't enough
         rb.AddForce(new Vector2(100f, 0f), ForceMode2D.Impulse);
         _BallInstance = _SoundManager.PlaySound(_BallSFX, transform.position);
     }
