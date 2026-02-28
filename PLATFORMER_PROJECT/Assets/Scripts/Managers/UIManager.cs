@@ -77,7 +77,6 @@ namespace Com.IsartDigital.RainbowRage.Manager
         {
             GetAndLogExistingMenu(_CreateAccountMenu);
             GetAndLogExistingMenu(_LoginMenu);
-            GetAndLogExistingMenu(_SettingsMenu);
         }
 
         private bool IsMenuAlreadyLoaded(GameObject pMenuPrefab)
@@ -134,6 +133,8 @@ namespace Com.IsartDigital.RainbowRage.Manager
             {
                 ExitCurrentMenu();
             }
+
+            //_SettingsMenu.SetActive(false);
         }
 
         private void DestroyHud()

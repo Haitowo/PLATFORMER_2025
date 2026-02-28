@@ -1,5 +1,6 @@
 using Com.IsartDigital.RainbowRage.Manager;
 using Com.IsartDigital.RainbowRage.UI.Buttons;
+using FMODUnity;
 using UnityEngine;
 using UnityEngine.UI;
 using UnityEngine.Video;
@@ -7,6 +8,7 @@ using UnityEngine.Video;
 public class IntroManager : MonoBehaviour
 {
     [SerializeField] Button _SkipButton;
+    [SerializeField] private EventReference _IntroSound;
 
     private long NEAR_END_OF_VIDEO_FRAME = 1215;
     private long END_OF_VIDEO_FRAME = 1218;
@@ -46,6 +48,7 @@ public class IntroManager : MonoBehaviour
 
         _SkipButton.gameObject.SetActive(true);
         _Intro.Play();
+
     }
 
     private void TransitionToLevelOne()
@@ -56,7 +59,7 @@ public class IntroManager : MonoBehaviour
         if (_Timer >= lDuration)
         {
             _Timer = 0;
-            EventManager.GetInstance().onLoadLevelButtonPress?.Invoke(0);
+            Com.IsartDigital.RainbowRage.Manager.EventManager.GetInstance().onLoadLevelButtonPress?.Invoke(0);
             _Intro.frame = START_OF_VIDEO_FRAME;
             _Intro.Pause();
         }

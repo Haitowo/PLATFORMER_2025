@@ -29,6 +29,7 @@ public class LevelManager : MonoBehaviour
     private void ConnectEvents()
     {
         _EventManager = CustomSignals.GetInstance();
+
         _EventManager.onLevelRestartButtonPress += OnLevelRestartButtonPress;
         _EventManager.onLevelFinished += IncreaseLevelIndex;
         _EventManager.onLevelStart?.Invoke(gameObject.GetComponent<LevelManager>());
@@ -42,11 +43,13 @@ public class LevelManager : MonoBehaviour
     private void OnLevelRestartButtonPress()
     {
         SendLevelIndex();
+        Debug.Log("RESTART REQUEST");
     }
 
     private void DisconnectEvents()
     {
         _EventManager.onLevelRestartButtonPress -= OnLevelRestartButtonPress;
+        _EventManager.onLevelFinished -= IncreaseLevelIndex;
     }
 
     private void OnDisable()
