@@ -94,7 +94,7 @@ namespace Com.IsartDigital.RainbowRage.Login
                 return;
             }
 
-            string lUsername = _LoginManager.CurrentUsername.Username;
+            string lUsername = _LoginManager.CurrentUsername != null ? _LoginManager.CurrentUsername.Username : "Guest";
             string lLevelName = CurrentLevel;
 
             CheckCurrentUser();
