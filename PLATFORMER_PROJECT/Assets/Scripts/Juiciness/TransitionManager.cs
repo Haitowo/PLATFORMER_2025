@@ -19,6 +19,8 @@ namespace Com.IsartDigital.RainbowRage.Manager
         private const float CUTOFF_VALUE_MIN = -1;
         private const float CUTOFF_VALUE_MAX = 2;
 
+        private bool _IsFirstEnter = true;
+
         private EventManager _EventManager => EventManager.GetInstance();
 
         private Coroutine _CurrentTransition;
@@ -26,19 +28,23 @@ namespace Com.IsartDigital.RainbowRage.Manager
         private void Start()
         {
             _EventManager.onTransitionCalled += StartTransition;
-            StartTransition(CUTOFF_VALUE_MIN, CUTOFF_VALUE_MAX, _DurationTransition, null);
+            _TransitionMaterial.SetFloat(Utils.CUTOFF_PROPERTY, CUTOFF_VALUE_MIN);
+            StartTransition(CUTOFF_VALUE_MIN, CUTOFF_VALUE_MAX, _DurationTransition, null, .25f);
         }
         
-        public void StartTransition(float pFrom, float pTo, float pDuration, Action pOnComplete)
+        public void StartTransition(float pFrom, float pTo, float pDuration, Action pOnComplete, float pDelay = 0f)
         {
             if (_CurrentTransition != null)
                 StopCoroutine(_CurrentTransition);
 
-            _CurrentTransition = StartCoroutine(TransitionRoutine(pFrom, pTo, pDuration, pOnComplete));
+            _CurrentTransition = StartCoroutine(TransitionRoutine(pFrom, pTo, pDuration, pOnComplete, pDelay));
         }
 
-        private IEnumerator TransitionRoutine(float pFrom, float pTo, float pDuration, Action pOnComplete)
+        private IEnumerator TransitionRoutine(float pFrom, float pTo, float pDuration, Action pOnComplete, float pDelay = 0f)
         {
+            if (pDelay > 0f)
+                yield return new WaitForSecondsRealtime(pDelay);
+
             float lEpased = 0f;
 
             while (lEpased < pDuration)

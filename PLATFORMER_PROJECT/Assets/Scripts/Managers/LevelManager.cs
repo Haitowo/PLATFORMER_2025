@@ -5,7 +5,6 @@ using Com.IsartDigital.RainbowRage.Manager;
 using FMODUnity;
 using UnityEngine;
 using UnityEngine.Rendering;
-using static UnityEditor.Experimental.GraphView.GraphView;
 using CustomSignals = Com.IsartDigital.RainbowRage.Manager.EventManager;
 
 // Author : Maïtson PIERRE
