@@ -36,6 +36,7 @@ namespace Com.IsartDigital.RainbowRage.Gameplay.ModularCam
         {
             _EventManager.onActivateParticles += ActivateParticles;
             _EventManager.onDisableParticles += DisactivateParticles;
+            _EventManager.onResetCamera += SetTarget;
             _TargetZoom = _BaseZoom;
             _EventManager.onPlayerSpawned += SetTarget;
         }
@@ -76,6 +77,9 @@ namespace Com.IsartDigital.RainbowRage.Gameplay.ModularCam
 
         public void SetTarget(Transform pTarget)
         {
+            if(_Target != null)
+                _Target = null;
+
             _Target = pTarget;
         }
 
@@ -159,6 +163,7 @@ namespace Com.IsartDigital.RainbowRage.Gameplay.ModularCam
                 _EventManager.onPlayerSpawned -= SetTarget;
                 _EventManager.onActivateParticles -= ActivateParticles;
                 _EventManager.onDisableParticles -= DisactivateParticles;
+                _EventManager.onResetCamera -= SetTarget;
             }
         }
     }
