@@ -22,6 +22,7 @@ namespace Com.IsartDigital.RainbowRage.Controller.State
             m_Animator.SetBool("IsGroundSmash", true);
 
             m_Player.GroundSmash();
+            m_Player.groundSmashInstance.start();
             Manager.EventManager.GetInstance().onActivateParticles?.Invoke();
             m_Player.groundSmashInstance = _SoundManager.PlaySound(m_Player.groundSmashSFX, m_Player.transform.position);
         }
@@ -66,6 +67,7 @@ namespace Com.IsartDigital.RainbowRage.Controller.State
 
             m_Animator.SetBool("IsGroundSmash", false);
             Manager.EventManager.GetInstance().onDisableParticles?.Invoke();
+            m_Player.groundSmashInstance.stop(FMOD.Studio.STOP_MODE.IMMEDIATE);
             // m_Player.trailRenderer.emitting = false;
             _SoundManager.StopSound(m_Player.groundSmashInstance);
         }

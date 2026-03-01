@@ -56,6 +56,9 @@ namespace Com.IsartDigital.RainbowRage.Manager
         private void TogglePause()
         {
             Time.timeScale = _Paused ? UNPAUSED_TIME_VALUE : PAUSED_TIME_VALUE;
+
+            RuntimeManager.StudioSystem.setParameterByName("PAUSE", _Paused ? Mathf.Round(PAUSED_TIME_VALUE) : Mathf.Round(UNPAUSED_TIME_VALUE));
+
             _Paused = !_Paused;
         }
 

@@ -18,7 +18,6 @@ namespace Com.IsartDigital.RainbowRage.Controller.State
             m_Animator.SetBool("IsMoving", false);
 
             m_Player.DisableVFX();
-            SoundManager.Instance?.PlaySound(m_Player.idleSFX, m_Player.transform.position);
         }
 
         public override void Update()
