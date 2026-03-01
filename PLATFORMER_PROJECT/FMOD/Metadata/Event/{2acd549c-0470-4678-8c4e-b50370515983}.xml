@@ -5,7 +5,7 @@
 			<value>SFX_FACTORY_HEART</value>
 		</property>
 		<property name="outputFormat">
-			<value>1</value>
+			<value>2</value>
 		</property>
 		<relationship name="folder">
 			<destination>{4566d44d-280d-43a7-a3bf-2677b1de9cc8}</destination>
@@ -53,7 +53,7 @@
 			<destination>{3399795e-63b7-41c3-b9d8-5985cb9e66ab}</destination>
 		</relationship>
 		<relationship name="output">
-			<destination>{af9d027a-3a1f-49a8-a9ef-4cbe20673632}</destination>
+			<destination>{d320eb98-3d4a-4cd9-a001-fdb4e071c58e}</destination>
 		</relationship>
 	</object>
 	<object class="EventAutomatableProperties" id="{93342f5a-fb59-4585-bdcb-4700062e3f4d}" />
@@ -162,6 +162,7 @@
 	</object>
 	<object class="MixerBusEffectChain" id="{d9a155dd-fa4e-405c-9e54-799cebdba1ad}">
 		<relationship name="effects">
+			<destination>{01ab5b87-0dfc-4575-aee7-2488ce96f7fb}</destination>
 			<destination>{81ac9298-3971-4f12-9753-2c70aba9970f}</destination>
 			<destination>{a5d50df7-0f1d-4ffc-be61-92840d38a55f}</destination>
 			<destination>{061ecc83-8981-44a2-9e94-b560a5614218}</destination>
@@ -169,6 +170,7 @@
 	</object>
 	<object class="MixerBusPanner" id="{2442c513-ed6c-4fe1-9acf-6537d207a2b2}" />
 	<object class="MixerBusFader" id="{22d61866-13f6-437d-900a-1ed2812c3b42}" />
+	<object class="SpatialiserEffect" id="{01ab5b87-0dfc-4575-aee7-2488ce96f7fb}" />
 	<object class="MixerBusFader" id="{81ac9298-3971-4f12-9753-2c70aba9970f}" />
 	<object class="LoudnessMeter" id="{a5d50df7-0f1d-4ffc-be61-92840d38a55f}" />
 	<object class="SFXReverbEffect" id="{061ecc83-8981-44a2-9e94-b560a5614218}">
