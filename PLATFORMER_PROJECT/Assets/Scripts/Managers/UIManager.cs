@@ -2,6 +2,7 @@ using Com.IsartDigital.RainbowRage.Gameplay.ModularCam;
 using Com.IsartDigital.RainbowRage.Other;
 using Com.IsartDigital.RainbowRage.UI.Buttons;
 using DG.Tweening;
+using FMOD.Studio;
 using FMODUnity;
 using System;
 using System.Collections.Generic;
@@ -31,6 +32,7 @@ namespace Com.IsartDigital.RainbowRage.Manager
         [SerializeField] private EventReference _SFXClick;
         [SerializeField] private EventReference _MenuMusic;
 
+        private EventInstance _MenuMusicInstance;
         private GameObject _Hud;
         private GameObject _CurrentLevel;
 
@@ -53,8 +55,9 @@ namespace Com.IsartDigital.RainbowRage.Manager
         {
             ConnectEvents();
             GetLoginMenus();
-           
-            _SoundManager.PlayMusic(_MenuMusic);
+
+            _MenuMusicInstance = RuntimeManager.CreateInstance(_MenuMusic);
+            _MenuMusicInstance.start();
             SetupSettingsMenu();
         }
 
@@ -180,7 +183,7 @@ namespace Com.IsartDigital.RainbowRage.Manager
             if (_CurrentLevel != null)
                 GeneralReset();
 
-            _SoundManager.StopMusic();
+            _MenuMusicInstance.stop(FMOD.Studio.STOP_MODE.IMMEDIATE);
             _EventManager.onTransitionCalled?.Invoke(CUTOFF_VALUE_MIN, CUTOFF_VALUE_MAX, _DurationTransition, null, 0f);
             _CurrentLevel = Instantiate(_Levels[pLevelNumber]);
             _EventManager.onLevelLoaded?.Invoke();
@@ -208,6 +211,7 @@ namespace Com.IsartDigital.RainbowRage.Manager
             HideAllMenus();
             DestroyHud();
             ShowMenu(pMenu);
+            _MenuMusicInstance.start();
         }
 
         private void OnHudSpawn(GameObject pHud)
@@ -220,6 +224,7 @@ namespace Com.IsartDigital.RainbowRage.Manager
         {
             HideAllMenus();
             ShowMenu(_IntroPrefab);
+            _MenuMusicInstance.stop(FMOD.Studio.STOP_MODE.IMMEDIATE);
         }
 
         private void GeneralReset()

@@ -8,8 +8,10 @@ public class ChargeButton : AButton, IPointerUpHandler, IPointerDownHandler
     bool bClickButton = true;
     bool bIsCharging = false;
 
+    public static ChargeButton Instance;
     void Start()
     {
+        Instance = this;
         m_EventManager.onPlayerRespawn += ResetCharge;
     }
     protected override void OnClick()
@@ -17,7 +19,7 @@ public class ChargeButton : AButton, IPointerUpHandler, IPointerDownHandler
         bClickButton = true;
     }
 
-    private void ResetCharge()
+    public void ResetCharge()
     {
         bIsCharging = false;
         m_EventManager.onChargeScreenButtonPress?.Invoke(bIsCharging);

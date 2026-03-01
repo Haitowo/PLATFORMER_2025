@@ -1,5 +1,6 @@
 using Com.IsartDigital.RainbowRage.Controller;
 using Com.IsartDigital.RainbowRage.Gameplay.Collidable;
+using FMODUnity;
 using UnityEngine;
 
 // Author : Arnaud PARTAKELIDIS - Isart DIGITAL
@@ -48,6 +49,7 @@ namespace Com.IsartDigital.RainbowRage.Gameplay
             gameObject.layer = LayerMask.NameToLayer("Default");
 
             OpenGeyser();
+            GetComponent<StudioEventEmitter>().Play();
         }
 
         public void OpenGeyser()
@@ -111,17 +113,21 @@ namespace Com.IsartDigital.RainbowRage.Gameplay
         private void OnTriggerStay2D(Collider2D pCollider)
         {
             if (!_IsActive) return;
-            
+
             if (((1 << pCollider.gameObject.layer) & _PlayerLayer) != 0)
             {
                 PlayerController lPlayerMovement = pCollider.GetComponent<PlayerController>();
-                
+
                 if (lPlayerMovement != null)
                 {
                     lPlayerMovement.physics.velocity = new Vector2(
-                        lPlayerMovement.physics.velocity.x, 
+                        lPlayerMovement.physics.velocity.x,
                         _PushForce
                     );
+                    if (ChargeButton.Instance != null)
+                    {
+                        ChargeButton.Instance.ResetCharge();
+                    }
                 }
             }
         }
