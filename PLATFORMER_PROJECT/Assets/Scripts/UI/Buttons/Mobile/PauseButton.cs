@@ -3,7 +3,7 @@ using Com.IsartDigital.RainbowRage.UI.Buttons;
 using UnityEngine;
 using UnityEngine.Rendering;
 
-// Author : Maïtson PIERRE 
+// Author : MaÃ¯tson PIERRE 
 
 public class PauseButton : ShowMenuButton
 {
@@ -16,6 +16,7 @@ public class PauseButton : ShowMenuButton
         }
 
         m_EventManager.onPause?.Invoke();
+        
     }
 
 }

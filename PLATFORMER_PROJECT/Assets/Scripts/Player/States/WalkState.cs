@@ -22,6 +22,7 @@ namespace Com.IsartDigital.RainbowRage.Controller.State
             m_Animator.SetBool("IsMoving", true);
             _ZeroMovementTimer = 0f;
 
+            m_Player.StartWalk();
             m_Player.isWalking = true;
         }
 
@@ -55,6 +56,7 @@ namespace Com.IsartDigital.RainbowRage.Controller.State
         {
             m_Player.isWalking = false;
             base.OnExit();
+            m_Player.StopWalk();
         }
     }
 }
