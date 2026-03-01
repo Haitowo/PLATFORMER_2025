@@ -1,6 +1,9 @@
 using UnityEngine;
+using UnityEngine.UI;
+using System.Collections;
+using UnityEngine.InputSystem.LowLevel;
 
-public class HeartController : MonoBehaviour
+public class HeartBeat : MonoBehaviour
 {
     [Header("Beat Settings")]
     public float normalBeatSpeed = 1.2f;
@@ -20,6 +23,10 @@ public class HeartController : MonoBehaviour
     public float explosionForce = 15f;
     public GameObject explosionEffectPrefab;
 
+    [Header("Death Effect")]
+    public Image smashImage;
+    public Sprite[] smashFrames;
+
     private Vector3 baseScale;
     private float currentBeatSpeed;
     private float beatTimer;
@@ -33,14 +40,24 @@ public class HeartController : MonoBehaviour
     private float hitCooldown = 0.5f;
     private float hitCooldownTimer = 0f;
 
+    private bool isDead = false;
+    private SpriteRenderer sr;
+
     void Start()
     {
+        smashImage = GameObject.Find("BloodEffectUI").GetComponent<Image>();
+
         baseScale = transform.localScale;
         currentBeatSpeed = normalBeatSpeed;
+        sr = GetComponent<SpriteRenderer>();
+
+        // if (smashImage != null) smashImage.gameObject.SetActive(false);
     }
 
     void Update()
     {
+        if (isDead) return;
+
         if (!canBeHit)
         {
             hitCooldownTimer += Time.deltaTime;
@@ -75,7 +92,7 @@ public class HeartController : MonoBehaviour
 
     private void OnTriggerEnter2D(Collider2D other)
     {
-        if (!other.CompareTag("Player") || !canBeHit) return;
+        if (!other.CompareTag("Player") || !canBeHit || isDead) return;
 
         hitCount++;
         canBeHit = false;
@@ -96,12 +113,9 @@ public class HeartController : MonoBehaviour
         {
             case 1:
                 currentBeatSpeed = stage1BeatSpeed;
-                baseScale = transform.localScale;
-                Debug.Log("Stage 1 - Beating faster!");
                 break;
             case 2:
                 currentBeatSpeed = stage2BeatSpeed;
-                Debug.Log("Stage 2 - Beating even faster!");
                 break;
         }
     }
@@ -119,7 +133,7 @@ public class HeartController : MonoBehaviour
 
     private void Explode()
     {
-        Debug.Log("BOOM! Heart exploded!");
+        isDead = true;
 
         if (explosionEffectPrefab != null)
             Instantiate(explosionEffectPrefab, transform.position, Quaternion.identity);
@@ -136,7 +150,29 @@ public class HeartController : MonoBehaviour
             }
         }
 
-        Destroy(gameObject);
+        transform.localScale = baseScale;
+
+        if (sr != null)
+            sr.color = Color.gray;
+
+        StartCoroutine(PlaySmashEffect());
+    }
+
+    private IEnumerator PlaySmashEffect()
+    {
+        GameObject.Find("BloodEFfectManager").SetActive(false);
+        if (smashImage == null || smashFrames == null || smashFrames.Length == 0) yield break;
+
+        smashImage.enabled = true;
+        smashImage.color = Color.white;
+
+        for (int i = 0; i < smashFrames.Length; i++)
+        {
+            smashImage.sprite = smashFrames[i];
+            yield return new WaitForSeconds(0.15f);
+        }
+
+        // TODO: trigger your outro cutscene here
     }
 
     private void OnDrawGizmosSelected()
