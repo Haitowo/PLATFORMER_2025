@@ -3,11 +3,14 @@ guid: 744272c5cfd184846b4b36dc6988d698
 TextureImporter:
   internalIDToNameTable:
   - first:
-      213: 5879125694088545140
-    second: asset bar final_0
+      213: -2072522105583904532
+    second: SPR_Bar_0
   - first:
-      213: 2805639574133366527
-    second: asset bar final_1
+      213: -6991542720971341434
+    second: SPR_Bar_1
+  - first:
+      213: -15769683926944395
+    second: SPR_Bar_2
   externalObjects: {}
   serializedVersion: 13
   mipmaps:
@@ -51,7 +54,7 @@ TextureImporter:
   compressionQuality: 50
   spriteMode: 2
   spriteExtrude: 1
-  spriteMeshType: 1
+  spriteMeshType: 0
   alignment: 0
   spritePivot: {x: 0.5, y: 0.5}
   spritePixelsToUnits: 100
@@ -99,49 +102,75 @@ TextureImporter:
     ignorePlatformSupport: 0
     androidETC2FallbackOverride: 0
     forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Android
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: iOS
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
   spriteSheet:
     serializedVersion: 2
     sprites:
     - serializedVersion: 2
-      name: asset bar final_0
+      name: SPR_Bar_0
       rect:
         serializedVersion: 2
-        x: 944
-        y: 1253
-        width: 1571
-        height: 276
+        x: 0
+        y: 0
+        width: 1569
+        height: 275
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
       tessellationDetail: -1
       bones: []
-      spriteID: 473050a7ba9d69150800000000000000
-      internalID: 5879125694088545140
+      spriteID: ce8d68b202cec33e0800000000000000
+      internalID: -2072522105583904532
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: asset bar final_1
+      name: SPR_Bar_1
       rect:
         serializedVersion: 2
-        x: 2412
-        y: 1253
-        width: 6
-        height: 7
+        x: 30
+        y: 273
+        width: 1509
+        height: 254
       alignment: 0
-      pivot: {x: 0, y: 0}
-      border: {x: 0, y: 0, z: 0, w: 0}
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 179, y: 0, z: 179, w: 0}
       customData: 
       outline: []
       physicsShape: []
       tessellationDetail: -1
       bones: []
-      spriteID: ffe5ff7e352afe620800000000000000
-      internalID: 2805639574133366527
+      spriteID: 681098420fc09fe90800000000000000
+      internalID: -6991542720971341434
       vertices: []
       indices: 
       edges: []
@@ -150,7 +179,7 @@ TextureImporter:
     customData: 
     physicsShape: []
     bones: []
-    spriteID: 
+    spriteID: 9d6e1b527b6c24e379948b420cba7d0b
     internalID: 0
     vertices: []
     indices: 
@@ -160,8 +189,9 @@ TextureImporter:
     spriteCustomMetadata:
       entries: []
     nameFileIdTable:
-      asset bar final_0: 5879125694088545140
-      asset bar final_1: 2805639574133366527
+      SPR_Bar_0: -2072522105583904532
+      SPR_Bar_1: -6991542720971341434
+      SPR_Bar_2: -15769683926944395
   mipmapLimitGroupName: 
   pSDRemoveMatte: 0
   userData: 
