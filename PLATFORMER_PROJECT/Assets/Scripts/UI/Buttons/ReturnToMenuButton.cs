@@ -6,7 +6,7 @@ using UnityEngine;
 using UnityEngine.Rendering;
 
 
-// Author : Maïtson PIERRE 
+// Author : MaÃ¯tson PIERRE 
 public class ReturnToMenuButton : ShowMenuButton
 {
     [SerializeField] private EventReference _MenuMusic;
@@ -15,7 +15,6 @@ public class ReturnToMenuButton : ShowMenuButton
     {
         m_EventManager.onReturnToMenuPress?.Invoke(_MenuPrefab);
         SoundManager.Instance.StopMusic();
-        SoundManager.Instance.PlayMusic(_MenuMusic);
         SoundManager.Instance.PlaySound(m_ClickSound, transform.position);
     }
 
