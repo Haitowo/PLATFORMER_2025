@@ -195,6 +195,8 @@
 			<destination>{84c83229-db5c-4f70-b4c2-8e24bfc49d21}</destination>
 			<destination>{117d1708-2eb4-42ce-87f8-feb70c9d4c0a}</destination>
 			<destination>{bbfda484-148d-4fa2-92fe-64ef902c3f89}</destination>
+			<destination>{eb432ee9-c9d8-4d01-9b66-137d41534304}</destination>
+			<destination>{4986ce62-181b-46c4-a9b2-1be95dca7087}</destination>
 		</relationship>
 	</object>
 	<object class="ParameterProxy" id="{23135231-71a3-441c-a65c-63a8e28a0142}">
@@ -1041,7 +1043,7 @@
 			<destination>{91b45721-089e-4ab2-9f18-39889c688f03}</destination>
 		</relationship>
 		<relationship name="destination">
-			<destination>{ace9018c-16a8-4131-812b-f442b6f43cb6}</destination>
+			<destination>{4986ce62-181b-46c4-a9b2-1be95dca7087}</destination>
 		</relationship>
 		<relationship name="triggerConditions">
 			<destination>{27deb020-d876-40ef-8dfc-34eeaa001dea}</destination>
@@ -1102,6 +1104,34 @@
 		</property>
 		<property name="name">
 			<value>Music lvl 1 B</value>
+		</property>
+		<relationship name="timeline">
+			<destination>{0c0a1554-2f0b-4ba8-9ea7-21cebedffe5b}</destination>
+		</relationship>
+		<relationship name="markerTrack">
+			<destination>{fe0f9654-0933-4862-9bd4-5ef9a60b5abd}</destination>
+		</relationship>
+	</object>
+	<object class="LoopRegion" id="{eb432ee9-c9d8-4d01-9b66-137d41534304}">
+		<property name="position">
+			<value>119.6620360051196</value>
+		</property>
+		<property name="length">
+			<value>1.722588994880395</value>
+		</property>
+		<relationship name="timeline">
+			<destination>{0c0a1554-2f0b-4ba8-9ea7-21cebedffe5b}</destination>
+		</relationship>
+		<relationship name="markerTrack">
+			<destination>{39304223-39a3-40a7-88f4-ad4af1ea62d0}</destination>
+		</relationship>
+	</object>
+	<object class="NamedMarker" id="{4986ce62-181b-46c4-a9b2-1be95dca7087}">
+		<property name="position">
+			<value>155.06795247160738</value>
+		</property>
+		<property name="name">
+			<value>PAUSE B</value>
 		</property>
 		<relationship name="timeline">
 			<destination>{0c0a1554-2f0b-4ba8-9ea7-21cebedffe5b}</destination>
