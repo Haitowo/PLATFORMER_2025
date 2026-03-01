@@ -11,6 +11,7 @@ GameObject:
   - component: {fileID: 8010293896074238306}
   - component: {fileID: 7052291348017082205}
   - component: {fileID: 135344008925601811}
+  - component: {fileID: 4119486968713330400}
   m_Layer: 9
   m_Name: Bonhomme_Raph
   m_TagString: Untagged
@@ -95,6 +96,37 @@ MonoBehaviour:
   orbPrefab: {fileID: 4059357180863906713, guid: 9e17c1ba662812147b7b977f0f3a1e94, type: 3}
   orbCount: 3
   spawnRadius: 0.5
+--- !u!114 &4119486968713330400
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 5809682456434719329}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 9a6610d2e704f1648819acc8d7460285, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  CollisionTag: 
+  EventReference:
+    Guid:
+      Data1: -255914678
+      Data2: 1236049023
+      Data3: -1515617123
+      Data4: 337762894
+    Path: event:/SFX/SFX_GINGERBREAD_LVL2
+  Event: 
+  EventPlayTrigger: 1
+  EventStopTrigger: 2
+  AllowFadeout: 1
+  TriggerOnce: 0
+  Preload: 0
+  NonRigidbodyVelocity: 0
+  Params: []
+  OverrideAttenuation: 1
+  OverrideMinDistance: 0
+  OverrideMaxDistance: 20
 --- !u!1001 &2787306452464720343
 PrefabInstance:
   m_ObjectHideFlags: 0

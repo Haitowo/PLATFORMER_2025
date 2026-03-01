@@ -101,9 +101,6 @@ public class PanicNPC : MonoBehaviour
 
         _SheepSound = pSheepSound;
         _IsSheep = pIsSheep;
-
-        if (_IsSheep)
-            _SheepInstance = _SoundManager.PlaySound(_SheepSound, transform.position);
     }
 
     public void SetPanicState(bool panic)
