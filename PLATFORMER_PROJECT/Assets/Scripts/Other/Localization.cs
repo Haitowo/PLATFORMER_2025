@@ -1,13 +1,17 @@
 using System;
 using UnityEngine;
 
-public class Localization : MonoBehaviour
+
+namespace Com.IsartDigital.RainbowRage.Localization
 {
-    public enum Language
+    public class Localization : MonoBehaviour
     {
-        ENGLISH, FRENCH
+        public enum Language
+        {
+            ENGLISH, FRENCH
+        }
+
+
+        public static Language currentLanguage;
     }
-
-
-    public static Language currentLanguage;
 }

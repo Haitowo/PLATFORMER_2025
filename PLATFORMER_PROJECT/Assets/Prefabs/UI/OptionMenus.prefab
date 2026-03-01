@@ -430,6 +430,7 @@ GameObject:
   - component: {fileID: 1122422339151919805}
   - component: {fileID: 633566774907298404}
   - component: {fileID: 8711289001134899083}
+  - component: {fileID: 6721195152564165954}
   m_Layer: 5
   m_Name: FrenchButton
   m_TagString: Untagged
@@ -454,7 +455,7 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.097500004, y: 0.22365716}
   m_AnchorMax: {x: 0.4575, y: 0.5785205}
-  m_AnchoredPosition: {x: 5.799988, y: 50.914383}
+  m_AnchoredPosition: {x: 5.800049, y: 50.914368}
   m_SizeDelta: {x: -169.7833, y: -88.7004}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!222 &4727827418421899531
@@ -551,6 +552,26 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 777df33715843e846a3b2fe5d2ccc1b0, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+--- !u!114 &6721195152564165954
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1132729618442342580}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 95e40cfc28bdc2e44903bdf1daf12524, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  m_ClickSound:
+    Guid:
+      Data1: 298238842
+      Data2: 1092535096
+      Data3: -2041684561
+      Data4: 647351951
+    Path: event:/SFX/UI_CLICK_SOUND
+  _TargetLanguage: 1
 --- !u!1 &1739037580527888931
 GameObject:
   m_ObjectHideFlags: 0
@@ -682,7 +703,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 0
+  m_IsActive: 1
 --- !u!224 &1500895311613475336
 RectTransform:
   m_ObjectHideFlags: 0
@@ -1587,6 +1608,7 @@ GameObject:
   - component: {fileID: 3346337944140358352}
   - component: {fileID: 2278389171647872860}
   - component: {fileID: 6135084114886784920}
+  - component: {fileID: 2113204211668392968}
   m_Layer: 5
   m_Name: EnglishButton
   m_TagString: Untagged
@@ -1706,6 +1728,18 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 777df33715843e846a3b2fe5d2ccc1b0, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+--- !u!114 &2113204211668392968
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 5025462347095814566}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 27403755b596cc146b006968a40007d1, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
 --- !u!1 &5668440578021288872
