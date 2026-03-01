@@ -78,10 +78,6 @@ namespace Com.IsartDigital.RainbowRage.Manager
             }
 
             GameObject lLevelGO = Instantiate(_LevelsPrefab[pLevelNumber]);
-            _CurrentLevel = lLevelGO.GetComponent<LevelManager>();
-            _CurrentCameraLevel = lLevelGO.GetComponentInChildren<ModularCamera>();
-            _CurrentPlayer = lLevelGO.GetComponentInChildren<PlayerController>();
-            _CurrentCameraLevel.SetTarget(_CurrentPlayer.transform);
         }
 
         private void OnRestartLevelRequest(int pLevelNumber) => RestartLevel(pLevelNumber);

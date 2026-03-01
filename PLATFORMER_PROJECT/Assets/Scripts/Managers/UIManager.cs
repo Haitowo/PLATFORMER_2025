@@ -140,8 +140,6 @@ namespace Com.IsartDigital.RainbowRage.Manager
             {
                 ExitCurrentMenu();
             }
-
-            //_SettingsMenu.SetActive(false);
         }
 
         private void DestroyHud()
@@ -201,6 +199,10 @@ namespace Com.IsartDigital.RainbowRage.Manager
         private void OnRestartLevelPress()
         {
             DestroyHud();
+            Destroy(_CurrentCameraLevel.gameObject);
+            _CurrentCameraLevel = FindAnyObjectByType<ModularCamera>();
+            _CurrentLevel = null;
+            _CurrentCameraLevel = null;
         }
 
         private void OnReturnToMenuPress(GameObject pMenu)
