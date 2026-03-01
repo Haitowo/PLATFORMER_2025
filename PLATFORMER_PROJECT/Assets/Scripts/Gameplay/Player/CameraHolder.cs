@@ -49,7 +49,11 @@ namespace Com.IsartDigital.RainbowRage.Gameplay.CameraHolder
                 _Camera.ClearZoomOnly(this);
         }
 
-        private void FindCamera(ModularCamera pCamera) => _Camera = pCamera;
+        private void FindCamera(ModularCamera pCamera)
+        {
+            _Camera = pCamera;
+            Debug.Log(_Camera);
+        }
         
     }
 }

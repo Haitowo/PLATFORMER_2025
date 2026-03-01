@@ -33,7 +33,7 @@ namespace Com.IsartDigital.RainbowRage.Gameplay.ModularCam
 
         private EventManager _EventManager => EventManager.GetInstance();
 
-        private void Awake()
+        private void Start()
         {
             _EventManager.onActivateParticles += ActivateParticles;
             _EventManager.onDisableParticles += DisactivateParticles;
