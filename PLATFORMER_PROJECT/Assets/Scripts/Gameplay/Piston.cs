@@ -1,6 +1,8 @@
 using UnityEngine;
 using System.Collections;
 using Com.IsartDigital.RainbowRage.Gameplay.ModularCam;
+using FMODUnity;
+using FMOD.Studio;
 
 // Author : Arnaud PARTAKELIDIS
 
@@ -30,6 +32,8 @@ namespace Com.IsartDigital.RainbowRage.Environment
         public bool ShouldReverseState = false;
         public bool Activate = true;
 
+
+
         private enum EPistonState
         {
             IdleTop,      
@@ -50,7 +54,6 @@ namespace Com.IsartDigital.RainbowRage.Environment
         private void Awake()
         {
             _Rigidbody = GetComponent<Rigidbody2D>();
-
             if (_Rigidbody == null)
             {
                 _Rigidbody = gameObject.AddComponent<Rigidbody2D>();
@@ -131,7 +134,10 @@ namespace Com.IsartDigital.RainbowRage.Environment
                 case EPistonState.SlammingDown:
                     MoveTowardsTarget(_SlamSpeed);
                     if (ReachedTarget())
+                    {
                         EnterState(EPistonState.WaitingBottom);
+                        GetComponent<StudioEventEmitter>().Play();
+                    }
                     break;
 
                 case EPistonState.WaitingBottom:

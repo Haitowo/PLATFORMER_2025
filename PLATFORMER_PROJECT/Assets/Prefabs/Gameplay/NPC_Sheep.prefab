@@ -10,6 +10,7 @@ GameObject:
   m_Component:
   - component: {fileID: 1440644048391802576}
   - component: {fileID: 521181727883255978}
+  - component: {fileID: 3263061015459141184}
   m_Layer: 9
   m_Name: NPC_Sheep
   m_TagString: Untagged
@@ -79,6 +80,37 @@ BoxCollider2D:
   m_AutoTiling: 0
   m_Size: {x: 1.8788223, y: 1.3680537}
   m_EdgeRadius: 0
+--- !u!114 &3263061015459141184
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4837989144025721538}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 9a6610d2e704f1648819acc8d7460285, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  CollisionTag: 
+  EventReference:
+    Guid:
+      Data1: 0
+      Data2: 0
+      Data3: 0
+      Data4: 0
+    Path: 
+  Event: 
+  EventPlayTrigger: 0
+  EventStopTrigger: 0
+  AllowFadeout: 1
+  TriggerOnce: 0
+  Preload: 0
+  NonRigidbodyVelocity: 0
+  Params: []
+  OverrideAttenuation: 0
+  OverrideMinDistance: -1
+  OverrideMaxDistance: -1
 --- !u!1001 &5528249523729118601
 PrefabInstance:
   m_ObjectHideFlags: 0
