@@ -94,7 +94,7 @@ namespace Com.IsartDigital.RainbowRage.Login
                 return;
             }
 
-            string lUsername = _LoginManager.CurrentUsername.Username;
+            string lUsername = _LoginManager.CurrentUsername != null ? _LoginManager.CurrentUsername.Username : "Guest";
             string lLevelName = CurrentLevel;
 
             CheckCurrentUser();
@@ -107,10 +107,10 @@ namespace Com.IsartDigital.RainbowRage.Login
 
             Dictionary<string, DataSave> lLevelData = SetupDicoJson[lUsername][lLevelName];
 
-            foreach (ISaveable item in ValuesToSave)
+            foreach (ISaveable lItem in ValuesToSave)
             {
-                string key = item.SaveKey ?? item.GetType().Name;
-                lLevelData[key] = item.GetSaveData();
+                string lKey = lItem.SaveKey ?? lItem.GetType().Name;
+                lLevelData[lKey] = lItem.GetSaveData();
             }
 
             Write(_DataPath, JsonConvert.SerializeObject(SetupDicoJson, Formatting.Indented));

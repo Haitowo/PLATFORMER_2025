@@ -59,7 +59,7 @@ namespace Com.IsartDigital.RainbowRage.UI
                         UserScore lEntry = new UserScore
                         {
                             Username = lUsernames,
-                            Score = lDataSave.Score,
+                            Collectibles = lDataSave.Collectibles,
                             Time = lDataSave.Time
                         };
                         _Ranking.Add(lEntry);
@@ -76,7 +76,7 @@ namespace Com.IsartDigital.RainbowRage.UI
             for (int i = 0; i < _AllNames.Count; i++)
             {
                 if (i < _Ranking.Count)
-                    _AllNames[i].text = $"{i + 1}. {_Ranking[i].Username} - {_Ranking[i].Score} - {FormatTime(_Ranking[i].Time)}";
+                    _AllNames[i].text = $"{i + 1}. {_Ranking[i].Username} - {_Ranking[i].Collectibles} - {FormatTime(_Ranking[i].Time)}";
                 else
                     _AllNames[i].text = "";
             }
@@ -84,9 +84,11 @@ namespace Com.IsartDigital.RainbowRage.UI
 
         private int CompareScores(UserScore lFirst, UserScore lSecond)
         {
-            if (lFirst.Score > lSecond.Score) return -1;
-            if (lFirst.Score < lSecond.Score) return 1;
-            return 0;
+            int lScoreComparison = lSecond.Collectibles.CompareTo(lFirst.Collectibles);
+            if (lScoreComparison != 0)
+                return lScoreComparison;
+
+            return lFirst.Time.CompareTo(lSecond.Time);
         }
 
         private string FormatTime(float pTimeInSeconds)

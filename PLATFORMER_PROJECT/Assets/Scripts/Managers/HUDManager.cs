@@ -14,7 +14,7 @@ namespace Com.IsartDigital.RainbowRage.Manager
 
         private EventManager _EventManager => EventManager.GetInstance();
 
-        private int _CurrentCollectibles;
+        public int currentCollectibles;
 
         private const float TWEEN_PROPERTY = .25f;
 
@@ -39,8 +39,8 @@ namespace Com.IsartDigital.RainbowRage.Manager
 
         private void UpdateHUD()
         {
-            _CurrentCollectibles++;
-            _CollectibleText.text = $"x {_CurrentCollectibles.ToString()}";
+            currentCollectibles++;
+            _CollectibleText.text = $"x {currentCollectibles.ToString()}";
 
             AnimateCollectibleText();
         }
