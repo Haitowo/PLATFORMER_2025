@@ -1,5 +1,6 @@
 using Com.IsartDigital.RainbowRage.Cinematic;
 using Com.IsartDigital.RainbowRage.Manager;
+using FMOD.Studio;
 using FMODUnity;
 using System.Collections;
 using System.Collections.Generic;
@@ -14,6 +15,7 @@ public class NPCPanicSpawner : MonoBehaviour
 
     [SerializeField] private ParticleSystem _DestroyParticles;
     [SerializeField] private EventReference _DestroySound;
+    [SerializeField] private EventReference _SheepSound;
 
     [Header("Boundaries")]
     [SerializeField] private float boundaryStart = -10f; 
@@ -36,20 +38,15 @@ public class NPCPanicSpawner : MonoBehaviour
     [Header("Panic Control")]
     [SerializeField] private bool isPanicking = false;
 
-    [Header("Sheep Settings")]
-    [SerializeField] private bool isSheep = false;
-    [SerializeField] private EventReference _SheepSound;
-    [SerializeField] private float sheepSoundIntervalMin = 2f;
-    [SerializeField] private float sheepSoundIntervalMax = 5f;
+    private EventInstance _SheepSoundInstance;
 
-    private Coroutine _SheepCoroutine;
+    [SerializeField] private bool _IsSheep;
 
     private PanicNPC[] allNPCs;
 
     void Start()
     {
         SpawnPanicNPCs();
-        SoundManager.Instance.PlayOneShotSound(_SheepSound, transform.position);
     }
 
     void Update()
@@ -111,8 +108,8 @@ public class NPCPanicSpawner : MonoBehaviour
                 minNormalSpeed, maxNormalSpeed, normalChangeDirectionInterval,
                 minPanicSpeed, maxPanicSpeed, panicChangeDirectionInterval,
                 transform.position.x + boundaryStart,
-                transform.position.x + boundaryEnd, _DestroySound, _DestroyParticles,
-                panicTiltAmount, normalTiltAmount, tiltSpeed
+                transform.position.x + boundaryEnd, _DestroySound, _SheepSound, _DestroyParticles,
+                panicTiltAmount, normalTiltAmount, tiltSpeed, _IsSheep
             );
 
             allNPCs[i] = panicScript;

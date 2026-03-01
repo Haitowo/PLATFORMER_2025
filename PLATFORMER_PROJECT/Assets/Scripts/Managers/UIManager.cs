@@ -23,6 +23,7 @@ namespace Com.IsartDigital.RainbowRage.Manager
         [SerializeField] private GameObject _SettingsMenu;
 
         [SerializeField] private GameObject _Titlecard;
+        [SerializeField] private GameObject _UICamera;
 
         [SerializeField] private GameObject _IntroPrefab;
         [SerializeField] private GameObject[] _Levels;
@@ -139,8 +140,6 @@ namespace Com.IsartDigital.RainbowRage.Manager
             {
                 ExitCurrentMenu();
             }
-
-            //_SettingsMenu.SetActive(false);
         }
 
         private void DestroyHud()
@@ -172,6 +171,7 @@ namespace Com.IsartDigital.RainbowRage.Manager
         private void LoadPendingLevel()
         {
             _SoundManager.StopAllSFX();
+            _UICamera.SetActive(false);
             LoadLevel(_CurrentLevelIndex);
         }
 
@@ -199,12 +199,17 @@ namespace Com.IsartDigital.RainbowRage.Manager
         private void OnRestartLevelPress()
         {
             DestroyHud();
+            Destroy(_CurrentCameraLevel.gameObject);
+            _CurrentCameraLevel = FindAnyObjectByType<ModularCamera>();
+            _CurrentLevel = null;
+            _CurrentCameraLevel = null;
         }
 
         private void OnReturnToMenuPress(GameObject pMenu)
         {
             _CurrentLevel = null;
             _CurrentCameraLevel = null;
+            _UICamera.SetActive(true);
             HideAllMenus();
             DestroyHud();
             ShowMenu(pMenu);

@@ -49,7 +49,6 @@ public class PanicNPC : MonoBehaviour
 
     [SerializeField] private ParticleSystem _DestroyParticles;
     [SerializeField] private EventReference _DestroySound;
-    [SerializeField] private EventReference _SheepSound;
     [SerializeField] private OrbSpawner _Spawner;
 
     [Header("Slice Effect")]
@@ -62,17 +61,20 @@ public class PanicNPC : MonoBehaviour
     [SerializeField] private float bounceForce = 0.4f;        
     [SerializeField] private float bounceYThreshold = -0.3f;  
     [SerializeField] private float shrinkDelay = 3.5f;      
-    [SerializeField] private float shrinkDuration = 0.4f;   
+    [SerializeField] private float shrinkDuration = 0.4f;
 
+    private EventReference _SheepSound;
     private EventInstance _SheepInstance;
+
+    private bool _IsSheep;
 
     private SoundManager _SoundManager => SoundManager.Instance;
 
     public void Initialize(
         float minNormalSpeed, float maxNormalSpeed, float normalInterval,
         float minPanicSpeed, float maxPanicSpeed, float panicInterval,
-        float leftBound, float rightBound, EventReference pDestroySound, 
-        ParticleSystem destroyParticles, float panicTilt, float normalTilt, float tiltSpeed)
+        float leftBound, float rightBound, EventReference pDestroySound, EventReference pSheepSound,
+        ParticleSystem destroyParticles, float panicTilt, float normalTilt, float tiltSpeed, bool pIsSheep)
     {
         
         topHalf = transform.GetChild(0).Find("head").gameObject;
@@ -96,6 +98,12 @@ public class PanicNPC : MonoBehaviour
 
         SetNormalBehavior();
         moveDirection = Random.Range(0, 2) == 0 ? -1 : 1;
+
+        _SheepSound = pSheepSound;
+        _IsSheep = pIsSheep;
+
+        if (_IsSheep)
+            _SheepInstance = _SoundManager.PlaySound(_SheepSound, transform.position);
     }
 
     public void SetPanicState(bool panic)

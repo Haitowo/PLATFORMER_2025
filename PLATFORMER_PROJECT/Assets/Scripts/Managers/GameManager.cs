@@ -1,5 +1,6 @@
 using Com.IsartDigital.RainbowRage.Controller;
 using Com.IsartDigital.RainbowRage.Gameplay.Collidable;
+using Com.IsartDigital.RainbowRage.Gameplay.ModularCam;
 using Com.IsartDigital.RainbowRage.Other;
 using FMODUnity;
 using System.Collections.Generic;
@@ -22,9 +23,12 @@ namespace Com.IsartDigital.RainbowRage.Manager
 
         private EventManager _EventManager => EventManager.GetInstance();
 
+        private ModularCamera _CurrentCameraLevel;
+
         public static GameManager Instance { get; private set; }
 
         private LevelManager _CurrentLevel;
+        private PlayerController _CurrentPlayer;
 
         // ----------------~~~~~~~~~~~~~~~~~~~==========================# // READY
         private void Awake() => Instance = this;
@@ -68,10 +72,12 @@ namespace Com.IsartDigital.RainbowRage.Manager
         {
             if (_CurrentLevel != null)
             {
-                Destroy(_CurrentLevel.gameObject); 
+                Destroy(_CurrentLevel.gameObject);
+                _CurrentLevel = null;
+                _CurrentCameraLevel = null;
             }
 
-            Instantiate(_LevelsPrefab[pLevelNumber]);
+            GameObject lLevelGO = Instantiate(_LevelsPrefab[pLevelNumber]);
         }
 
         private void OnRestartLevelRequest(int pLevelNumber) => RestartLevel(pLevelNumber);
@@ -88,15 +94,7 @@ namespace Com.IsartDigital.RainbowRage.Manager
 
         private void OnPause()
         {
-            //if (_CurrentLevel == null)
-            //{
-            //    Debug.LogError(Utils.ERR_GAMEMANAGER);
-            //    return;
-            //}
-            //else
-            //
             TogglePause();
-
         }
 
         private void DisconnectEvents()
