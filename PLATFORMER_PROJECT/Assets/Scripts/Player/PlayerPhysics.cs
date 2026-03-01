@@ -256,8 +256,7 @@ namespace Com.IsartDigital.RainbowRage.Controller
             );
         }
 
-        private RaycastHit2D RaycastCheck(Vector2 pOrigin, Vector2 pDirection, LayerMask pLayer)
-            => Physics2D.Raycast(pOrigin, pDirection, OBSTACLE_DISTANCE_DESTRUCTION, pLayer);
+        private RaycastHit2D RaycastCheck(Vector2 pOrigin, Vector2 pDirection, LayerMask pLayer) => Physics2D.Raycast(pOrigin, pDirection, OBSTACLE_DISTANCE_DESTRUCTION, pLayer);
 
         public void CheckLayers(Vector2 pOrigin, Vector2 pDirection, LayerMask pLayer, bool pFromFall)
         {
@@ -267,6 +266,7 @@ namespace Com.IsartDigital.RainbowRage.Controller
                 return;
 
             int lHitLayer = lHit.collider.gameObject.layer;
+
             switch ((ELayers)lHitLayer)
             {
                 case ELayers.OBSTACLE:
@@ -286,8 +286,8 @@ namespace Com.IsartDigital.RainbowRage.Controller
                     break;
                 case ELayers.NPC:
                     lHit.collider.gameObject.GetComponent<PanicNPC>()?.TriggerKnockback(transform.forward);
-                    _PlayerController.Camera.Shake(.2f);
-                    _HitStopManager.HitStop(.03f);
+                    _PlayerController.Camera.Shake(SHAKE_POWER);
+                    _HitStopManager.HitStop(FRAME_STOP_POWER);
                     break;
                 default:
                     break;

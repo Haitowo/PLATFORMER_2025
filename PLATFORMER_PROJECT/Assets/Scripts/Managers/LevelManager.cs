@@ -48,7 +48,6 @@ public class LevelManager : MonoBehaviour
     private void OnLevelRestartButtonPress()
     {
         SendLevelIndex();
-        Debug.Log("RESTART REQUEST");
     }
 
     private void DisconnectEvents()
