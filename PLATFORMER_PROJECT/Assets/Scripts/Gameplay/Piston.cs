@@ -123,6 +123,8 @@ namespace Com.IsartDigital.RainbowRage.Environment
         public void ResetState()
         {
             EnterState(EPistonState.IdleTop);
+            Activate = false;
+            transform.position = _TargetPosition;
         }
 
         private void UpdateState()
