@@ -224,6 +224,7 @@
 	</object>
 	<object class="MixerBusEffectChain" id="{d8a82a71-ae56-4f71-8698-d4cbd037527d}">
 		<relationship name="effects">
+			<destination>{fd9cf493-09e7-44e1-8ecb-31eee37cc652}</destination>
 			<destination>{68ff3253-e14b-4ea2-b04f-f98983d71f25}</destination>
 			<destination>{5b218413-9987-4f3b-b110-59e6894de16f}</destination>
 		</relationship>
@@ -294,6 +295,7 @@
 			<value>1</value>
 		</property>
 	</object>
+	<object class="SpatialiserEffect" id="{fd9cf493-09e7-44e1-8ecb-31eee37cc652}" />
 	<object class="MixerBusFader" id="{68ff3253-e14b-4ea2-b04f-f98983d71f25}" />
 	<object class="SFXReverbEffect" id="{5b218413-9987-4f3b-b110-59e6894de16f}">
 		<property name="wetLevel">
