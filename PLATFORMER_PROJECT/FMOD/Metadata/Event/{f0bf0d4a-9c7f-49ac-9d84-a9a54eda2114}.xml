@@ -103,6 +103,9 @@
 		</relationship>
 	</object>
 	<object class="EventMixerMaster" id="{5f4f5283-fdf8-4aa7-a8d4-991d677e27f2}">
+		<property name="volume">
+			<value>-10</value>
+		</property>
 		<relationship name="effectChain">
 			<destination>{513e196a-2349-4f1c-a4ef-b2e627284abd}</destination>
 		</relationship>
@@ -135,13 +138,16 @@
 	</object>
 	<object class="EventSound" id="{3fcfa0af-3671-4a1c-8fe8-a1425956c25e}">
 		<property name="length">
-			<value>0.5</value>
+			<value>1.125</value>
 		</property>
 		<relationship name="event">
 			<destination>{6cad5c40-13b4-4457-bad5-59a3a76e9b2f}</destination>
 		</relationship>
 	</object>
 	<object class="EventMixerGroup" id="{c8db6ecf-40ae-4b1a-a1fc-47e1add9363f}">
+		<property name="volume">
+			<value>-3.5</value>
+		</property>
 		<property name="name">
 			<value>Audio 2</value>
 		</property>
@@ -185,7 +191,7 @@
 			<value>0</value>
 		</property>
 		<property name="length">
-			<value>0.5</value>
+			<value>1.125</value>
 		</property>
 		<relationship name="timeline">
 			<destination>{656d4d9f-85e6-4319-b4bf-dbb371dbf578}</destination>
@@ -213,7 +219,7 @@
 			<value>0</value>
 		</property>
 		<property name="length">
-			<value>0.5</value>
+			<value>1.125</value>
 		</property>
 		<relationship name="timeline">
 			<destination>{656d4d9f-85e6-4319-b4bf-dbb371dbf578}</destination>

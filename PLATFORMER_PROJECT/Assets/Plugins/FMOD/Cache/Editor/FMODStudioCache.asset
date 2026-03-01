@@ -121,7 +121,7 @@ MonoBehaviour:
     Data3: -961172810
     Data4: -2099839938
   Banks:
-  - {fileID: 8852458546465071216}
+  - {fileID: -5106744620324963254}
   IsStream: 0
   Is3D: 0
   IsOneShot: 0
@@ -182,7 +182,7 @@ MonoBehaviour:
   Parameters: []
   MinDistance: 1
   MaxDistance: 20
-  Length: 1625
+  Length: 4000
 --- !u!114 &-6795096350310696058
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -316,7 +316,7 @@ MonoBehaviour:
   - {fileID: 6888030711757923606}
   MinDistance: 1
   MaxDistance: 20
-  Length: 500
+  Length: 4500
 --- !u!114 &-5774912795468592960
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -392,6 +392,28 @@ MonoBehaviour:
   IsGlobal: 0
   Labels: []
   Exists: 1
+--- !u!114 &-5106744620324963254
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: c18180ecb35941f4682ae60107b85b7c, type: 3}
+  m_Name: bank:/Master.bank
+  m_EditorClassIdentifier: 
+  Path: FMOD/Build/Desktop/Master.bank
+  Name: Master
+  StudioPath: bank:/Master
+  lastModified: 639079997477391396
+  FileSizes:
+  - Name: Desktop
+    Value: 4880
+  - Name: Mobile
+    Value: 4880
+  Exists: 1
 --- !u!114 &-4913234102918893342
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -407,7 +429,7 @@ MonoBehaviour:
   Path: FMOD/Build/Desktop/AMB.bank
   Name: AMB
   StudioPath: bank:/AMB
-  lastModified: 639079808961969083
+  lastModified: 639079997477371931
   FileSizes:
   - Name: Desktop
     Value: 10098784
@@ -622,7 +644,7 @@ MonoBehaviour:
   Path: FMOD/Build/Desktop/Master.strings.bank
   Name: Master.strings
   StudioPath: bank:/Master.strings
-  lastModified: 639079850911463599
+  lastModified: 639079997477397530
   FileSizes:
   - Name: Desktop
     Value: 2832
@@ -723,7 +745,7 @@ MonoBehaviour:
   - {fileID: 3187207218429121709}
   - {fileID: 4600627846083348435}
   - {fileID: -4913234102918893342}
-  - {fileID: 8852458546465071216}
+  - {fileID: -5106744620324963254}
   EditorEvents:
   - {fileID: -805970059695567365}
   - {fileID: -3221244918850210666}
@@ -759,11 +781,11 @@ MonoBehaviour:
   - {fileID: -200381443982785293}
   - {fileID: -5444678151405714638}
   MasterBanks:
-  - {fileID: 8852458546465071216}
+  - {fileID: -5106744620324963254}
   StringsBanks:
   - {fileID: -636729706919587766}
   cacheVersion: 131857
-  cacheTime: 639079909543185786
+  cacheTime: 639079997482801828
   SerializableEventsDict:
   - key: event:/MUSIC/MUSIC_LVL_2
     index: 0
@@ -1103,7 +1125,7 @@ MonoBehaviour:
   Path: FMOD/Build/Desktop/Music.bank
   Name: Music
   StudioPath: bank:/Music
-  lastModified: 639079894257743898
+  lastModified: 639079997481840553
   FileSizes:
   - Name: Desktop
     Value: 25239840
@@ -1203,10 +1225,10 @@ MonoBehaviour:
   Path: FMOD/Build/Desktop/SFX.bank
   Name: SFX
   StudioPath: bank:/SFX
-  lastModified: 639079909543185786
+  lastModified: 639079997482801828
   FileSizes:
   - Name: Desktop
-    Value: 2378880
+    Value: 2847616
   - Name: Mobile
     Value: 2681312
   Exists: 1
@@ -1465,25 +1487,3 @@ MonoBehaviour:
   MinDistance: 1
   MaxDistance: 20
   Length: 0
---- !u!114 &8852458546465071216
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 0}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: c18180ecb35941f4682ae60107b85b7c, type: 3}
-  m_Name: bank:/Master.bank
-  m_EditorClassIdentifier: 
-  Path: FMOD/Build/Desktop/Master.bank
-  Name: Master
-  StudioPath: bank:/Master
-  lastModified: 639079850911457997
-  FileSizes:
-  - Name: Desktop
-    Value: 4880
-  - Name: Mobile
-    Value: 4880
-  Exists: 1
