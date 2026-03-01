@@ -23,9 +23,9 @@ public class RageBar : MonoBehaviour
         _Image = GetComponent<Image>();
         EventManager.GetInstance().onPlayerDied += OnPlayerDied;
 
-#if UNITY_ANDROID
-        transform.localScale = Vector3.one;
-#endif
+//#if UNITY_ANDROID
+//        transform.localScale = Vector3.one;
+//#endif
     }
 
     
