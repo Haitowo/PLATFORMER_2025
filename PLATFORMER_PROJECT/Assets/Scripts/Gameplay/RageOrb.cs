@@ -27,7 +27,6 @@ public class RageOrb : MonoBehaviour
     private Vector3 startPos;
     private Vector3 endPos;
     private Vector3 controlPoint;
-    private Vector3 _BaseScale;
 
     private Tween _CurrentPunch;
 
@@ -37,7 +36,6 @@ public class RageOrb : MonoBehaviour
     private void Start()
     {
         spawnCenter = transform.position;
-        _BaseScale = RageBar.Instance.transform.localScale;
 
         Vector2 randomOffset = Random.insideUnitCircle.normalized * strayRadius;
         strayTarget = spawnCenter + new Vector3(randomOffset.x, randomOffset.y, 0f)
@@ -125,18 +123,18 @@ public class RageOrb : MonoBehaviour
         lParent.DOKill();
 
         float lPunchMultiplier = (Application.platform == RuntimePlatform.Android) ? 0.1f * lParent.localScale.x : 0.2f * lParent.localScale.x;
-        lParent.localScale = _BaseScale;
+        lParent.localScale = RageBar.Instance.baseScale;
 
         if (_CurrentPunch != null && _CurrentPunch.IsActive())
         {
             _CurrentPunch.Kill();
-            lParent.localScale = _BaseScale;
+            lParent.localScale = RageBar.Instance.baseScale;
         }
 
         lParent.DOPunchScale(Vector3.one * lPunchMultiplier, 0.2f, 10, 1)
                .SetId("RagePunch")
                .SetEase(Ease.OutQuad)
-               .OnComplete(() => lParent.localScale = _BaseScale);
+               .OnComplete(() => lParent.localScale = RageBar.Instance.baseScale);
 
         Destroy(gameObject);
     }
