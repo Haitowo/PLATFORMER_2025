@@ -35,4 +35,18 @@ public class LocalizedText : MonoBehaviour
         else return;
     }
 
+    private void OnDisable()
+    {
+        OnLanguageChanged();
+    }
+
+    private void OnEnable()
+    {
+        OnLanguageChanged();
+    }
+
+    private void OnDestroy()
+    {
+        LocalizationButton.onLanguageChanged -= OnLanguageChanged;
+    }
 }
