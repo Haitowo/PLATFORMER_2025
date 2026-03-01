@@ -17,12 +17,11 @@ namespace Com.IsartDigital.RainbowRage.Controller
         [Header(Utils.HEADER_SFX)]
         [SerializeField] public EventReference jumpSFX;
         [SerializeField] public EventReference chargeSFX;
-        [SerializeField] public EventReference idleSFX;
         [SerializeField] public EventReference groundSmashSFX;
         [SerializeField] private EventReference _FootstepEvent;
         private float _StepInterval = .4f;
 
-        public EventInstance jumpInstance, chargeInstance, idleInstance, groundSmashInstance;
+        public EventInstance jumpInstance, chargeInstance, groundSmashInstance;
         private EventInstance _FootstepInstance;
 
         [Header(Utils.HEADER_GLOBAL)]

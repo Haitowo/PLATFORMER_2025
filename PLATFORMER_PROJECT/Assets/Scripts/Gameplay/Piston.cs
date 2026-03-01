@@ -120,6 +120,11 @@ namespace Com.IsartDigital.RainbowRage.Environment
             }
         }
 
+        public void ResetState()
+        {
+            EnterState(EPistonState.IdleTop);
+        }
+
         private void UpdateState()
         {
             _StateTimer += Time.fixedDeltaTime;
