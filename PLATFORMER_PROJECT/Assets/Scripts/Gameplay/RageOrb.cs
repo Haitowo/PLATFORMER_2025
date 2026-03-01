@@ -37,8 +37,7 @@ public class RageOrb : MonoBehaviour
     private void Start()
     {
         spawnCenter = transform.position;
-        RageBar.Instance.transform.parent.localScale = Vector3.one;
-        _BaseScale = RageBar.Instance.transform.parent.localScale;
+        _BaseScale = RageBar.Instance.transform.localScale;
 
         Vector2 randomOffset = Random.insideUnitCircle.normalized * strayRadius;
         strayTarget = spawnCenter + new Vector3(randomOffset.x, randomOffset.y, 0f)
@@ -122,10 +121,10 @@ public class RageOrb : MonoBehaviour
     {
         RageBar.Instance.AddRage();
 
-        Transform lParent = RageBar.Instance.transform.parent;
+        Transform lParent = RageBar.Instance.transform;
         lParent.DOKill();
 
-        float lPunchMultiplier = (Application.platform == RuntimePlatform.Android) ? 0.1f : 0.2f;
+        float lPunchMultiplier = (Application.platform == RuntimePlatform.Android) ? 0.1f * lParent.localScale.x : 0.2f * lParent.localScale.x;
         lParent.localScale = _BaseScale;
 
         if (_CurrentPunch != null && _CurrentPunch.IsActive())
