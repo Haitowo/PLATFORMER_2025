@@ -19,7 +19,10 @@ namespace Com.IsartDigital.RainbowRage.Data
         [SerializeField] private Text _TimeText;
         [SerializeField] private Text _ScoreText;
 
+        private HUDManager _HUDManager;
+
         private int _Score;
+        private int _Collectibles;
 
         private float _CountTime;
 
@@ -35,6 +38,7 @@ namespace Com.IsartDigital.RainbowRage.Data
         private void Start()
         {
             _SaveManager.ValuesToSave.Add(this);
+            _HUDManager = FindAnyObjectByType<HUDManager>();
         }
 
         // ----------------~~~~~~~~~~~~~~~~~~~==========================# // PROCESS
@@ -54,11 +58,9 @@ namespace Com.IsartDigital.RainbowRage.Data
         public DataSave GetSaveData()
         {
             int lTimeInSeconds = Mathf.FloorToInt(_CountTime);
-            int lCollectibles = 0;
+            int lCollectibles = _HUDManager.currentCollectibles;
 
-            int lCheckpointIndex = CheckpointManager.Instance != null
-                      ? CheckpointManager.Instance.currentCheckPointIndex
-                      : 0;
+            int lCheckpointIndex = _CheckpointManager != null ? _CheckpointManager.currentCheckPointIndex : 0;
 
             return new DataSave(_Score, lTimeInSeconds, lCollectibles, lCheckpointIndex);
         }
