@@ -17,8 +17,11 @@ public class RageBar : MonoBehaviour
     private Image _Image;
 
     private float _GaugeDecreaseValue;
+
+    public Vector3 baseScale;
     private void Awake()
     {
+        baseScale = transform.localScale;
         Instance = this;
         _Image = GetComponent<Image>();
         EventManager.GetInstance().onPlayerDied += OnPlayerDied;
