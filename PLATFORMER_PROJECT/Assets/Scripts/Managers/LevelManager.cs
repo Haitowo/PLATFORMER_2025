@@ -1,8 +1,11 @@
+using Com.IsartDigital.RainbowRage.Controller;
+using Com.IsartDigital.RainbowRage.Gameplay.ModularCam;
 using Com.IsartDigital.RainbowRage.Login;
 using Com.IsartDigital.RainbowRage.Manager;
 using FMODUnity;
 using UnityEngine;
 using UnityEngine.Rendering;
+using static UnityEditor.Experimental.GraphView.GraphView;
 using CustomSignals = Com.IsartDigital.RainbowRage.Manager.EventManager;
 
 // Author : Maïtson PIERRE
@@ -15,6 +18,8 @@ public class LevelManager : MonoBehaviour
     private const float CUTOFF_VALUE_MAX = 2;
 
     private CustomSignals _EventManager;
+
+    private ModularCamera _CurrentCameraLevel;
 
     private SoundManager _SoundManager => SoundManager.Instance;
     private SaveManager _SaveManager => SaveManager.Instance;
@@ -29,6 +34,7 @@ public class LevelManager : MonoBehaviour
     private void ConnectEvents()
     {
         _EventManager = CustomSignals.GetInstance();
+
         _EventManager.onLevelRestartButtonPress += OnLevelRestartButtonPress;
         _EventManager.onLevelFinished += IncreaseLevelIndex;
         _EventManager.onLevelStart?.Invoke(gameObject.GetComponent<LevelManager>());
@@ -47,6 +53,7 @@ public class LevelManager : MonoBehaviour
     private void DisconnectEvents()
     {
         _EventManager.onLevelRestartButtonPress -= OnLevelRestartButtonPress;
+        _EventManager.onLevelFinished -= IncreaseLevelIndex;
     }
 
     private void OnDisable()

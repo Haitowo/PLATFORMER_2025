@@ -3,36 +3,21 @@ using System.Collections;
 using UnityEngine;
 using UnityEngine.UI;
 
-/// <summary>
-/// Blood Splash Screen Effect
-/// 
-/// SETUP:
-/// 1. Create a Canvas (Screen Space - Overlay, render on top).
-/// 2. Add a child Image GameObject named "BloodSplashImage".
-/// 3. Attach this script to any GameObject (e.g., a "BloodSplashManager" GO).
-/// 4. Assign the Image component and up to 5 blood splash sprites in the Inspector.
-/// 5. Call BloodSplashEffect.Instance.TriggerSplash() from any damage/hit code.
-/// </summary>
 public class BloodSplashEffect : MonoBehaviour
 {
     public static BloodSplashEffect Instance { get; private set; }
 
     [Header("References")]
-    [Tooltip("The full-screen UI Image used to display the splash.")]
     [SerializeField] private Image splashImage;
 
     [Header("Splash Sprites (max 5)")]
-    [Tooltip("Blood splash sprites. Each trigger cycles to the next one.")]
-    [SerializeField] private Sprite[] splashSprites; // assign up to 5 in Inspector
+    [SerializeField] private Sprite[] splashSprites; 
 
     [Header("Timing")]
-    [Tooltip("How long after the last trigger before fading starts (seconds).")]
     [SerializeField] private float holdDuration = 1.5f;
 
-    [Tooltip("Duration of the fade-out animation (seconds).")]
     [SerializeField] private float fadeDuration = 1.0f;
 
-    [Tooltip("Alpha when the splash is fully visible.")]
     [SerializeField] private float maxAlpha = 0.85f;
 
     private int   _currentIndex   = -1;   
@@ -44,14 +29,6 @@ public class BloodSplashEffect : MonoBehaviour
 
     private void Awake()
     {
-        // Validate
-        if (splashImage == null)
-            Debug.LogError("[BloodSplash] No Image assigned! Attach a UI Image to 'splashImage'.");
-
-        if (splashSprites == null || splashSprites.Length == 0)
-            Debug.LogWarning("[BloodSplash] No sprites assigned in 'splashSprites'.");
-
-        // Start hidden
         SetAlpha(0f);
         splashImage.enabled = false;
 
@@ -60,7 +37,6 @@ public class BloodSplashEffect : MonoBehaviour
 
     private void Update()
     {
-        // If image is visible and not already fading, check if hold time has elapsed
         if (!_isFading && splashImage.enabled && splashImage.color.a > 0f)
         {
             if (Time.time - _lastTriggerTime >= holdDuration)
@@ -70,24 +46,16 @@ public class BloodSplashEffect : MonoBehaviour
         }
     }
 
-    // ── Public API ─────────────────────────────────────────────────
-
-    /// <summary>
-    /// Call this whenever a hit/damage occurs to show / advance the blood splash.
-    /// </summary>
     public void TriggerSplash()
     {
         if (splashSprites == null || splashSprites.Length == 0) return;
 
-        // Stop any ongoing fade
         if (_fadeCoroutine != null) { StopCoroutine(_fadeCoroutine); _fadeCoroutine = null; }
         _isFading = false;
 
-        // Advance to next sprite (wrap around within available sprites, max 5)
         int spriteCount = Mathf.Min(splashSprites.Length, 5);
         _currentIndex = (_currentIndex + 1) % spriteCount;
 
-        // Apply sprite and show
         splashImage.sprite   = splashSprites[_currentIndex];
         splashImage.enabled  = true;
         SetAlpha(maxAlpha);
@@ -95,9 +63,6 @@ public class BloodSplashEffect : MonoBehaviour
         _lastTriggerTime = Time.time;
     }
 
-    /// <summary>
-    /// Manually hide the splash immediately.
-    /// </summary>
     public void ClearSplash()
     {
         if (_fadeCoroutine != null) { StopCoroutine(_fadeCoroutine); _fadeCoroutine = null; }
@@ -106,8 +71,6 @@ public class BloodSplashEffect : MonoBehaviour
         splashImage.enabled = false;
         _currentIndex = -1;
     }
-
-    // ── Private helpers ────────────────────────────────────────────
 
     private void StartFadeOut()
     {
@@ -131,7 +94,7 @@ public class BloodSplashEffect : MonoBehaviour
         SetAlpha(0f);
         splashImage.enabled = false;
         _isFading     = false;
-        _currentIndex = -1; // reset cycle so next hit starts from splash #0
+        _currentIndex = -1;
     }
 
     private void SetAlpha(float alpha)

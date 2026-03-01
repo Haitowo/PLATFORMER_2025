@@ -12,6 +12,8 @@ namespace Com.IsartDigital.RainbowRage.Controller.State
 
         public GroundSmashState(PlayerController pPlayer, StateMachine pStateMachine, Animator pAnimator) : base(pPlayer, pStateMachine, pAnimator){}
 
+        private SoundManager _SoundManager => SoundManager.Instance;
+
         public override void OnEnter()
         {
             base.OnEnter();
@@ -20,9 +22,9 @@ namespace Com.IsartDigital.RainbowRage.Controller.State
             m_Animator.SetBool("IsGroundSmash", true);
 
             m_Player.GroundSmash();
-            m_Player.GroundSmashEventInstance.start();
+            m_Player.groundSmashInstance.start();
             Manager.EventManager.GetInstance().onActivateParticles?.Invoke();
-            // m_Player.trailRenderer.emitting = true;
+            m_Player.groundSmashInstance = _SoundManager.PlaySound(m_Player.groundSmashSFX, m_Player.transform.position);
         }
 
         private float m_GroundedTimer = 0f;
@@ -44,7 +46,6 @@ namespace Com.IsartDigital.RainbowRage.Controller.State
             }
             else
             {
-                // Not grounded, reset the timer
                 m_GroundedTimer = 0f;
             }
 
@@ -66,8 +67,9 @@ namespace Com.IsartDigital.RainbowRage.Controller.State
 
             m_Animator.SetBool("IsGroundSmash", false);
             Manager.EventManager.GetInstance().onDisableParticles?.Invoke();
-            m_Player.GroundSmashEventInstance.stop(FMOD.Studio.STOP_MODE.ALLOWFADEOUT);
+            m_Player.groundSmashInstance.stop(FMOD.Studio.STOP_MODE.IMMEDIATE);
             // m_Player.trailRenderer.emitting = false;
+            _SoundManager.StopSound(m_Player.groundSmashInstance);
         }
     }
 }

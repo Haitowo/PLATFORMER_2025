@@ -73,21 +73,12 @@ namespace Com.IsartDigital.RainbowRage.Controller
 
         private void Update()
         {
-            // _PreviousPosition = _CurrentPosition;
-
-            // Inherit platform movement first
             if (_CurrentPlatform != null)
                 transform.position += _CurrentPlatform.DeltaPosition;
 
             CheckCollisions();
             ApplyGravity(Time.deltaTime);
             Move(Time.deltaTime);
-
-            // _CurrentPosition = transform.position;
-            // transform.position = _CurrentPosition;
-
-            // float t = Mathf.Clamp01((Time.time - Time.fixedTime) / Time.fixedDeltaTime);
-            // transform.position = Vector3.Lerp(_PreviousPosition, _CurrentPosition, t);
         }
 
         private void CheckCollisions()
@@ -140,8 +131,7 @@ namespace Com.IsartDigital.RainbowRage.Controller
 
             if (lBestHit.collider != null && velocity.y <= 0f)
             {
-                // Ignore hits whose normal isn't pointing upward (i.e. wall side hits)
-                if (lBestHit.normal.y < 0.7f) return;  // <-- ADD THIS
+                if (lBestHit.normal.y < 0.7f) return;  
 
                 float lPenetration = _GroundCheckDistance - lBestHit.distance;
                 if (lPenetration > 0f)
@@ -220,8 +210,6 @@ namespace Com.IsartDigital.RainbowRage.Controller
 
             bool hit = Physics2D.OverlapBox(lCheckCenter, lCheckSize, 0f, _GroundLayer) != null;
             
-            // Debug.Log($"DetectWall {pDirection} | center={lCheckCenter} size={lCheckSize} | hit={hit} | velocity.x={velocity.x}");
-            
             return hit;
         }
 
@@ -239,9 +227,6 @@ namespace Com.IsartDigital.RainbowRage.Controller
 
         private void Move(float pDeltaTime)
         {
-            // Debug.Log($"Moving with velocity={velocity}");
-
-
             if (IsGrounded && IsOnSlope && velocity.x != 0f && velocity.y <= 0f)
             {
                 Vector2 lSlopeTangent = new Vector2(SlopeNormal.y, -SlopeNormal.x);
@@ -271,8 +256,7 @@ namespace Com.IsartDigital.RainbowRage.Controller
             );
         }
 
-        private RaycastHit2D RaycastCheck(Vector2 pOrigin, Vector2 pDirection, LayerMask pLayer)
-            => Physics2D.Raycast(pOrigin, pDirection, OBSTACLE_DISTANCE_DESTRUCTION, pLayer);
+        private RaycastHit2D RaycastCheck(Vector2 pOrigin, Vector2 pDirection, LayerMask pLayer) => Physics2D.Raycast(pOrigin, pDirection, OBSTACLE_DISTANCE_DESTRUCTION, pLayer);
 
         public void CheckLayers(Vector2 pOrigin, Vector2 pDirection, LayerMask pLayer, bool pFromFall)
         {
@@ -282,6 +266,7 @@ namespace Com.IsartDigital.RainbowRage.Controller
                 return;
 
             int lHitLayer = lHit.collider.gameObject.layer;
+
             switch ((ELayers)lHitLayer)
             {
                 case ELayers.OBSTACLE:
@@ -297,14 +282,12 @@ namespace Com.IsartDigital.RainbowRage.Controller
                     _EventManager.onPlayerBounce?.Invoke(lHit.collider.gameObject);
                     Bounce();
                     if (_PlayerController.stateMachine.CheckCurrentState(EState.GroundSmash))
-                    {
                         Destroy(lHit.collider.gameObject);
-                    }
                     break;
                 case ELayers.NPC:
                     lHit.collider.gameObject.GetComponent<PanicNPC>()?.TriggerKnockback(transform.forward);
-                    _PlayerController.Camera.Shake(.2f);
-                    _HitStopManager.HitStop(.03f);
+                    _PlayerController.Camera.Shake(SHAKE_POWER);
+                    _HitStopManager.HitStop(FRAME_STOP_POWER);
                     break;
                 default:
                     break;

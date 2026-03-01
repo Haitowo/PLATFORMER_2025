@@ -18,9 +18,12 @@ namespace Com.IsartDigital.RainbowRage.Controller
         [SerializeField] public EventReference jumpSFX;
         [SerializeField] public EventReference chargeSFX;
         [SerializeField] public EventReference idleSFX;
+        [SerializeField] public EventReference groundSmashSFX;
         [SerializeField] private EventReference _FootstepEvent;
-        [SerializeField] private EventReference _GroundSmashEvent;
         private float _StepInterval = .4f;
+
+        public EventInstance jumpInstance, chargeInstance, idleInstance, groundSmashInstance;
+        private EventInstance _FootstepInstance;
 
         [Header(Utils.HEADER_GLOBAL)]
         [Range(1f, 100f)] public float moveSpeed = 12.5f;
@@ -51,12 +54,10 @@ namespace Com.IsartDigital.RainbowRage.Controller
         [SerializeField] private Animator _Animator;
         [SerializeField] private GameObject _Visual;
 
-        [Header (Utils.HEADER_JUICINESS)]
-        // [SerializeField] public TrailRenderer trailRenderer;
-
         public StateMachine stateMachine;
         public PlayerPhysics physics;
         private Manager.EventManager _EventManager => Manager.EventManager.GetInstance();
+        private SoundManager _SoundManager => SoundManager.Instance;
 
         private bool _IsFacingRight = true;
         public bool IsFacingRight => _IsFacingRight;
@@ -64,20 +65,18 @@ namespace Com.IsartDigital.RainbowRage.Controller
         private Coroutine _RotationCoroutine;
         private const float TURN_PLAYER = 90f;
 
-        public EventInstance FootStepEventInstance;
-        public EventInstance ChargeEventInstance;
-        public EventInstance GroundSmashEventInstance;
-
         private void Start()
         {
-            FootStepEventInstance = RuntimeManager.CreateInstance(_FootstepEvent);
-            ChargeEventInstance = RuntimeManager.CreateInstance(chargeSFX);
-            GroundSmashEventInstance = RuntimeManager.CreateInstance(_GroundSmashEvent);
             physics = GetComponent<PlayerPhysics>();
             baseChargeSpeed = maxChargeSpeed;
             stateMachine = new StateMachine(this, _Animator);
             stateMachine.InitState(EState.Idle);
-            _EventManager.onPlayerSpawned?.Invoke(transform);
+            _EventManager.onPlayerSpawned?.Invoke(this);
+        }
+
+        public void ChangebounceChargeFactor(float pNewBounce)
+        {
+            bounceChargeFactor = pNewBounce;
         }
 
         private void Update()
@@ -167,15 +166,22 @@ namespace Com.IsartDigital.RainbowRage.Controller
             _RotationCoroutine = null;
         }
 
-        public void StartWalk()
+        public IEnumerator FootstepRoutine()
         {
-            FootStepEventInstance.start();
+            while (isWalking)
+            {
+                if (_FootstepInstance.isValid())
+                    _SoundManager.StopSound(_FootstepInstance, FMOD.Studio.STOP_MODE.IMMEDIATE);
+                
+                _FootstepInstance = _SoundManager.PlaySound(_FootstepEvent, transform.position);
+                yield return new WaitForSeconds(_StepInterval);
+            }
+
+            if (_FootstepInstance.isValid())
+                _SoundManager.StopSound(_FootstepInstance, FMOD.Studio.STOP_MODE.IMMEDIATE);
+
         }
 
-        public void StopWalk()
-        {
-            FootStepEventInstance.stop(FMOD.Studio.STOP_MODE.ALLOWFADEOUT);
-        }
         public void StartJumpWithDelay()
         {
             physics.currentGravity = physics.JumpGravityStrength;

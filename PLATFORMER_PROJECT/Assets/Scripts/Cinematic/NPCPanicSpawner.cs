@@ -1,6 +1,9 @@
-using System.Collections.Generic;
 using Com.IsartDigital.RainbowRage.Cinematic;
+using Com.IsartDigital.RainbowRage.Manager;
+using FMOD.Studio;
 using FMODUnity;
+using System.Collections;
+using System.Collections.Generic;
 using UnityEngine;
 
 public class NPCPanicSpawner : MonoBehaviour
@@ -12,6 +15,7 @@ public class NPCPanicSpawner : MonoBehaviour
 
     [SerializeField] private ParticleSystem _DestroyParticles;
     [SerializeField] private EventReference _DestroySound;
+    [SerializeField] private EventReference _SheepSound;
 
     [Header("Boundaries")]
     [SerializeField] private float boundaryStart = -10f; 
@@ -33,6 +37,10 @@ public class NPCPanicSpawner : MonoBehaviour
 
     [Header("Panic Control")]
     [SerializeField] private bool isPanicking = false;
+
+    private EventInstance _SheepSoundInstance;
+
+    [SerializeField] private bool _IsSheep;
 
     private PanicNPC[] allNPCs;
 
@@ -100,8 +108,8 @@ public class NPCPanicSpawner : MonoBehaviour
                 minNormalSpeed, maxNormalSpeed, normalChangeDirectionInterval,
                 minPanicSpeed, maxPanicSpeed, panicChangeDirectionInterval,
                 transform.position.x + boundaryStart,
-                transform.position.x + boundaryEnd, _DestroySound, _DestroyParticles,
-                panicTiltAmount, normalTiltAmount, tiltSpeed
+                transform.position.x + boundaryEnd, _DestroySound, _SheepSound, _DestroyParticles,
+                panicTiltAmount, normalTiltAmount, tiltSpeed, _IsSheep
             );
 
             allNPCs[i] = panicScript;

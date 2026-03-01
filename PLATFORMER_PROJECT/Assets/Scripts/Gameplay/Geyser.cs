@@ -14,6 +14,7 @@ namespace Com.IsartDigital.RainbowRage.Gameplay
         [SerializeField] private float _ActiveHeight = 5f;
         [SerializeField] private Transform _GeyserVisual;
         [SerializeField] private BoxCollider2D _GeyserCollider2D;
+        [SerializeField] private bool _IsGeyserB;
         
         private bool _IsActive = false;
         private Vector3 _OriginalScale;
@@ -53,27 +54,56 @@ namespace Com.IsartDigital.RainbowRage.Gameplay
         {
             if (_GeyserVisual != null)
             {
-                _GeyserVisual.localScale = new Vector3(
-                    _OriginalScale.x,
-                    _ActiveHeight * 6f,
-                    _OriginalScale.z
-                );
+                SpriteRenderer lSpriteRenderer = _GeyserVisual.GetComponent<SpriteRenderer>();
+                
+                if (lSpriteRenderer != null)
+                {
+                    // Get the sprite's native height in world units
+                    float lSpriteNativeHeight = lSpriteRenderer.sprite.bounds.size.y;
+                    
+                    // Current world height of the visual = scale.y * native sprite height
+                    float lOriginalWorldHeight = _OriginalScale.y * lSpriteNativeHeight;
+                    
+                    // Compute the scale needed so that scale.y * nativeHeight = _ActiveHeight
+                    float lNewScaleY = _ActiveHeight / lSpriteNativeHeight;
+                    
+                    // Bottom of original sprite in local space
+                    float lOriginalBottom = _OriginalPosition.y - lOriginalWorldHeight / 2f;
+                    
+                    // New center Y so that bottom stays at lOriginalBottom
+                    float lNewPositionY = lOriginalBottom + _ActiveHeight / 2f;
+                    
+                    _GeyserVisual.localScale = new Vector3(
+                        _OriginalScale.x,
+                        lNewScaleY,
+                        _OriginalScale.z
+                    );
+                    
+                    _GeyserVisual.localPosition = new Vector3(
+                        _OriginalPosition.x,
+                        lNewPositionY,
+                        _OriginalPosition.z
+                    );
+                }
 
-                _GeyserVisual.localPosition = new Vector3(
-                    _OriginalPosition.x,
-                    _OriginalPosition.y + (_ActiveHeight - _OriginalScale.y) / 2f,
-                    _OriginalPosition.z
-                );
-
-                _GeyserVisual.GetComponent<Animator>().Play("Geyser Out");
+                if (!_IsGeyserB)
+                    _GeyserVisual.GetComponent<Animator>().Play("Geyser Out");
+                else
+                    _GeyserVisual.GetComponent<Animator>().Play("A_Geyser_Out_B");
             }
 
             if (_GeyserCollider2D != null)
             {
-                _GeyserCollider2D.size = new Vector2(_OriginalColliderSize.x, _ActiveHeight);
+                float lOriginalBottom = _OriginalColliderOffset.y - _OriginalColliderSize.y / 2f;
+                
+                _GeyserCollider2D.size = new Vector2(
+                    _OriginalColliderSize.x,
+                    _ActiveHeight
+                );
+                
                 _GeyserCollider2D.offset = new Vector2(
                     _OriginalColliderOffset.x,
-                    _OriginalColliderOffset.y + (_ActiveHeight - _OriginalColliderSize.y) / 2f
+                    lOriginalBottom + _ActiveHeight / 2f
                 );
             }
         }

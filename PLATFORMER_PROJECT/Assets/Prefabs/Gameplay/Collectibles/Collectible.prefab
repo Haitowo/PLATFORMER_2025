@@ -95,7 +95,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   attractionRadius: 4.5
-  attractionSpeed: 5
+  attractionSpeed: 30
   accelerationFactor: 2
   minScale: 0.1
   scaleSpeed: 15
@@ -157,8 +157,8 @@ Transform:
   m_GameObject: {fileID: 1663212962203394654}
   serializedVersion: 2
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
-  m_LocalPosition: {x: 0, y: 0, z: 0}
-  m_LocalScale: {x: 1.0842447, y: 1.0842447, z: 1.0842447}
+  m_LocalPosition: {x: 0.092, y: 0, z: 0}
+  m_LocalScale: {x: 0.25237235, y: 0.25237235, z: 0.25237235}
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 8830214302806473760}
@@ -207,12 +207,12 @@ SpriteRenderer:
   m_SortingLayerID: 0
   m_SortingLayer: 0
   m_SortingOrder: -1
-  m_Sprite: {fileID: -2413806693520163455, guid: a86470a33a6bf42c4b3595704624658b, type: 3}
-  m_Color: {r: 1, g: 0.92156863, b: 0, a: 0.8}
+  m_Sprite: {fileID: 21300000, guid: 1d9946c198bf509439991dcc8f929e2f, type: 3}
+  m_Color: {r: 1, g: 1, b: 1, a: 1}
   m_FlipX: 0
   m_FlipY: 0
   m_DrawMode: 0
-  m_Size: {x: 1, y: 1}
+  m_Size: {x: 11.810678, y: 11.58}
   m_AdaptiveModeThreshold: 0.5
   m_SpriteTileMode: 0
   m_WasSpriteAssigned: 1
@@ -293,8 +293,38 @@ PrefabInstance:
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
-    m_AddedComponents: []
+    m_AddedComponents:
+    - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: ac45bc7e814ec4251afe6b19f4666c8c, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 6498069012075912396}
   m_SourcePrefab: {fileID: 100100000, guid: ac45bc7e814ec4251afe6b19f4666c8c, type: 3}
+--- !u!1 &4867452093302991136 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 919132149155446097, guid: ac45bc7e814ec4251afe6b19f4666c8c, type: 3}
+  m_PrefabInstance: {fileID: 5714434824031392881}
+  m_PrefabAsset: {fileID: 0}
+--- !u!95 &6498069012075912396
+Animator:
+  serializedVersion: 7
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4867452093302991136}
+  m_Enabled: 1
+  m_Avatar: {fileID: 0}
+  m_Controller: {fileID: 9100000, guid: d1f34c3183bf4f54397a33c8cada960e, type: 2}
+  m_CullingMode: 0
+  m_UpdateMode: 0
+  m_ApplyRootMotion: 0
+  m_LinearVelocityBlending: 0
+  m_StabilizeFeet: 0
+  m_AnimatePhysics: 0
+  m_WarningMessage: 
+  m_HasTransformHierarchy: 1
+  m_AllowConstantClipSamplingOptimization: 1
+  m_KeepAnimatorStateOnDisable: 0
+  m_WriteDefaultValuesOnDisable: 0
 --- !u!4 &5244293672584754074 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: -8679921383154817045, guid: ac45bc7e814ec4251afe6b19f4666c8c, type: 3}

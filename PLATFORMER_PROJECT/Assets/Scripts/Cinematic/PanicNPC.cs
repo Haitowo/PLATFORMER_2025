@@ -1,7 +1,9 @@
 using System.Collections.Generic;
 using Com.IsartDigital.RainbowRage.Manager;
+using FMOD.Studio;
 using FMODUnity;
 using UnityEngine;
+using CustomEventManager = Com.IsartDigital.RainbowRage.Manager.EventManager;
 
 public class PanicNPC : MonoBehaviour
 {
@@ -32,7 +34,7 @@ public class PanicNPC : MonoBehaviour
     private float tiltSpeed = 5f;
     private float currentTilt = 0f;
 
-    private Com.IsartDigital.RainbowRage.Manager.EventManager _EventManager => Com.IsartDigital.RainbowRage.Manager.EventManager.GetInstance();
+    private CustomEventManager _EventManager => CustomEventManager.GetInstance();
 
     private bool isKnockedBack = false;
     private Rigidbody2D rb;
@@ -52,22 +54,27 @@ public class PanicNPC : MonoBehaviour
     [Header("Slice Effect")]
     [SerializeField] private GameObject topHalf;
     [SerializeField] private GameObject bottomHalf;
-    [SerializeField] private float sliceUpForce = 20f;        // how fast they shoot up
-    [SerializeField] private float sliceSideSpread = 4.5f;      // how far halves spread apart sideways
-    [SerializeField] private float sliceSpin = 120f;          // rotation speed
-    [SerializeField] private float sliceGravity = 50f;        // pull back down
-    [SerializeField] private float bounceForce = 0.4f;        // 0-1, how much bounce on landing
-    [SerializeField] private float bounceYThreshold = -0.3f;  // Y velocity at which we consider it "landed"
-    [SerializeField] private float shrinkDelay = 3.5f;        // wait before starting to shrink
-    [SerializeField] private float shrinkDuration = 0.4f;     // how long shrink takes
+    [SerializeField] private float sliceUpForce = 20f;      
+    [SerializeField] private float sliceSideSpread = 4.5f;  
+    [SerializeField] private float sliceSpin = 120f;         
+    [SerializeField] private float sliceGravity = 50f;        
+    [SerializeField] private float bounceForce = 0.4f;        
+    [SerializeField] private float bounceYThreshold = -0.3f;  
+    [SerializeField] private float shrinkDelay = 3.5f;      
+    [SerializeField] private float shrinkDuration = 0.4f;
+
+    private EventReference _SheepSound;
+    private EventInstance _SheepInstance;
+
+    private bool _IsSheep;
 
     private SoundManager _SoundManager => SoundManager.Instance;
 
     public void Initialize(
         float minNormalSpeed, float maxNormalSpeed, float normalInterval,
         float minPanicSpeed, float maxPanicSpeed, float panicInterval,
-        float leftBound, float rightBound, EventReference pDestroySound, 
-        ParticleSystem destroyParticles, float panicTilt, float normalTilt, float tiltSpeed)
+        float leftBound, float rightBound, EventReference pDestroySound, EventReference pSheepSound,
+        ParticleSystem destroyParticles, float panicTilt, float normalTilt, float tiltSpeed, bool pIsSheep)
     {
         
         topHalf = transform.GetChild(0).Find("head").gameObject;
@@ -91,6 +98,12 @@ public class PanicNPC : MonoBehaviour
 
         SetNormalBehavior();
         moveDirection = Random.Range(0, 2) == 0 ? -1 : 1;
+
+        _SheepSound = pSheepSound;
+        _IsSheep = pIsSheep;
+
+        if (_IsSheep)
+            _SheepInstance = _SoundManager.PlaySound(_SheepSound, transform.position);
     }
 
     public void SetPanicState(bool panic)
@@ -120,10 +133,6 @@ public class PanicNPC : MonoBehaviour
         changeDirectionTimer = Random.Range(0, panicDirectionInterval);
     }
 
-    /// <summary>
-    /// Call this from the player script when charging into an NPC.
-    /// hitDirection should be the normalized direction from player to NPC.
-    /// </summary>
     public void TriggerKnockback(Vector2 hitDirection)
     {
         if (isKnockedBack) return;
@@ -149,25 +158,23 @@ public class PanicNPC : MonoBehaviour
         topHalf.transform.SetParent(null);
         bottomHalf.transform.SetParent(null);
 
-        // Both halves shoot up, spread slightly sideways away from each other
         Vector2 topVelocity = new Vector2(
-            hitDirection.x * sliceSideSpread + sliceSideSpread * 0.5f,   // top drifts right
+            hitDirection.x * sliceSideSpread + sliceSideSpread * 0.5f, 
             sliceUpForce
         );
 
         Vector2 botVelocity = new Vector2(
-            hitDirection.x * sliceSideSpread - sliceSideSpread * 0.5f,   // bot drifts left
+            hitDirection.x * sliceSideSpread - sliceSideSpread * 0.5f,  
             sliceUpForce
         );
 
-        // Spin opposite directions
         float topSpin = -sliceSpin;
         float botSpin = sliceSpin;
 
         Vector3 topStartScale = topHalf.transform.localScale;
         Vector3 botStartScale = bottomHalf.transform.localScale;
 
-        float floorY = transform.position.y - 0.5f;  // approximate floor at spawn position
+        float floorY = transform.position.y - 0.5f; 
         int topBounceCount = 0;
         int botBounceCount = 0;
         int maxBounces = 2;
@@ -184,14 +191,12 @@ public class PanicNPC : MonoBehaviour
             float dt = Time.deltaTime;
             timer += dt;
 
-            // --- TOP HALF ---
             if (topHalf != null)
             {
                 topVelocity.y -= sliceGravity * dt;
                 topHalf.transform.position += (Vector3)topVelocity * dt;
                 topHalf.transform.Rotate(0f, 0f, topSpin * dt);
 
-                // Bounce on floor
                 if (topHalf.transform.position.y <= floorY && topVelocity.y < 0f)
                 {
                     Vector3 pos = topHalf.transform.position;
@@ -212,7 +217,6 @@ public class PanicNPC : MonoBehaviour
                 }
             }
 
-            // --- BOTTOM HALF ---
             if (bottomHalf != null)
             {
                 botVelocity.y -= sliceGravity * dt;
@@ -239,13 +243,12 @@ public class PanicNPC : MonoBehaviour
                 }
             }
 
-            // --- SHRINK after both landed ---
             if (topLanded && botLanded)
             {
                 if (!isShrinking)
                 {
-                    shrinkTimer -= dt; // count up to shrinkDelay first
-                    if (shrinkTimer <= -shrinkDelay) // wait shrinkDelay seconds after landing
+                    shrinkTimer -= dt;
+                    if (shrinkTimer <= -shrinkDelay) 
                     {
                         isShrinking = true;
                         shrinkTimer = 0f;

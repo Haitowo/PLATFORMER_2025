@@ -23,7 +23,6 @@ namespace Com.IsartDigital.RainbowRage.Controller.State
             _ZeroMovementTimer = 0f;
 
             m_Player.isWalking = true;
-            m_Player.StartWalk();
         }
 
         public override void Update()
@@ -55,7 +54,6 @@ namespace Com.IsartDigital.RainbowRage.Controller.State
         public override void OnExit()
         {
             m_Player.isWalking = false;
-            m_Player.StopWalk();
             base.OnExit();
         }
     }

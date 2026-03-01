@@ -1,5 +1,6 @@
 using Com.IsartDigital.RainbowRage.Controller;
 using Com.IsartDigital.RainbowRage.Gameplay.Collidable;
+using Com.IsartDigital.RainbowRage.Gameplay.ModularCam;
 using Com.IsartDigital.RainbowRage.Other;
 using FMODUnity;
 using System.Collections.Generic;
@@ -22,9 +23,12 @@ namespace Com.IsartDigital.RainbowRage.Manager
 
         private EventManager _EventManager => EventManager.GetInstance();
 
+        private ModularCamera _CurrentCameraLevel;
+
         public static GameManager Instance { get; private set; }
 
         private LevelManager _CurrentLevel;
+        private PlayerController _CurrentPlayer;
 
         // ----------------~~~~~~~~~~~~~~~~~~~==========================# // READY
         private void Awake() => Instance = this;
@@ -32,6 +36,7 @@ namespace Com.IsartDigital.RainbowRage.Manager
         private void Start()
         {
             ConnectEvents();
+            LockScreenToLandscapeOnly();
         }
 
         private void Update()
@@ -43,9 +48,18 @@ namespace Com.IsartDigital.RainbowRage.Manager
             }
         }
 
+        private void LockScreenToLandscapeOnly()
+        {
+            Screen.orientation = ScreenOrientation.AutoRotation;
+            Screen.autorotateToPortrait = Screen.autorotateToPortrait = false;
+        }
+
         private void TogglePause()
         {
             Time.timeScale = _Paused ? UNPAUSED_TIME_VALUE : PAUSED_TIME_VALUE;
+
+            RuntimeManager.StudioSystem.setParameterByName("PAUSE", _Paused ? Mathf.Round(PAUSED_TIME_VALUE) : Mathf.Round(UNPAUSED_TIME_VALUE));
+
             _Paused = !_Paused;
         }
 
@@ -61,10 +75,12 @@ namespace Com.IsartDigital.RainbowRage.Manager
         {
             if (_CurrentLevel != null)
             {
-                Destroy(_CurrentLevel.gameObject); 
+                Destroy(_CurrentLevel.gameObject);
+                _CurrentLevel = null;
+                _CurrentCameraLevel = null;
             }
 
-            Instantiate(_LevelsPrefab[pLevelNumber]);
+            GameObject lLevelGO = Instantiate(_LevelsPrefab[pLevelNumber]);
         }
 
         private void OnRestartLevelRequest(int pLevelNumber) => RestartLevel(pLevelNumber);
@@ -81,13 +97,7 @@ namespace Com.IsartDigital.RainbowRage.Manager
 
         private void OnPause()
         {
-            if (_CurrentLevel == null)
-            {
-                Debug.LogError(Utils.ERR_GAMEMANAGER);
-                return;
-            }
-            else TogglePause();
-
+            TogglePause();
         }
 
         private void DisconnectEvents()

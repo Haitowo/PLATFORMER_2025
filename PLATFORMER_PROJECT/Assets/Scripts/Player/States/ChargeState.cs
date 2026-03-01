@@ -31,7 +31,6 @@ namespace Com.IsartDigital.RainbowRage.Controller.State
         public ChargeState(PlayerController pPlayer, StateMachine pStateMachine, Animator pAnimator)
             : base(pPlayer, pStateMachine, pAnimator) { }
 
-
         public override void OnEnter()
         {
             _Camera = Camera.main.GetComponent<ModularCamera>();
@@ -55,8 +54,7 @@ namespace Com.IsartDigital.RainbowRage.Controller.State
             m_Animator.SetBool("IsCharging", true);
             Manager.EventManager.GetInstance().onActivateParticles?.Invoke();
 
-            m_Player.ChargeEventInstance.start();
-            // m_Player.trailRenderer.emitting = true;
+            m_Player.chargeInstance = _SoundManager.PlaySound(m_Player.chargeSFX, m_Player.transform.position);
         }
 
         public override void Update()
@@ -161,7 +159,8 @@ namespace Com.IsartDigital.RainbowRage.Controller.State
             {
                 _Camera.SetZoom(_Camera.GetCurrentTargetZoom());
             }
-            m_Player.ChargeEventInstance.stop(FMOD.Studio.STOP_MODE.ALLOWFADEOUT);
+
+            _SoundManager?.StopSound(m_Player.chargeInstance);
         }
 
         private void StartDash()

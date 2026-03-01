@@ -20,7 +20,7 @@ namespace Com.IsartDigital.RainbowRage.Gameplay.Collidable
         [SerializeField] private ParticleSystem _ConfettisParticles;
 
         [Header("Piñata Swing")]
-        [SerializeField] private float _SwingAngle = 25f;
+        [SerializeField] private float _SwingAngle = 90f;
         [SerializeField] private float _SwingDuration = 0.15f;
         [SerializeField] private int _SwingCount = 3;
 
@@ -65,31 +65,31 @@ namespace Com.IsartDigital.RainbowRage.Gameplay.Collidable
             yield return StartCoroutine(FallRoutine());
 
             Destroy(_ConfettisParticles.gameObject, _ConfettisParticles.main.duration);
-            Destroy(gameObject);
         }
 
         // ----------------~~~~~~~~~~~~~~~~~~~==========================# // SWING
         private IEnumerator SwingRoutine()
         {
             Quaternion originalRotation = _Pivot.rotation;
-            float direction = 1f;
 
-            for (int i = 0; i < _SwingCount * 2; i++)
+            float lElapsed = 0f;
+            float lTotalDuration = _SwingCount * 0.6f;
+
+            float lFrequency = 8f;
+            float lDamping = 2.5f;
+
+            while (lElapsed < lTotalDuration)
             {
-                float targetAngle = _SwingAngle * direction * (1f - i * 0.1f);
-                Quaternion targetRotation = originalRotation * Quaternion.Euler(0f, 0f, -targetAngle);
+                lElapsed += Time.deltaTime;
 
-                float elapsed = 0f;
-                Quaternion startRotation = _Pivot.rotation;
+                float lAngle =
+                    _SwingAngle *
+                    Mathf.Exp(-lDamping * lElapsed) *
+                    Mathf.Sin(lFrequency * lElapsed);
 
-                while (elapsed < _SwingDuration)
-                {
-                    elapsed += Time.deltaTime;
-                    _Pivot.rotation = Quaternion.Lerp(startRotation, targetRotation, elapsed / _SwingDuration);
-                    yield return null;
-                }
+                _Pivot.rotation = originalRotation * Quaternion.Euler(0f, 0f, lAngle);
 
-                direction *= -1f;
+                yield return null;
             }
 
             _Pivot.rotation = originalRotation;
@@ -100,27 +100,27 @@ namespace Com.IsartDigital.RainbowRage.Gameplay.Collidable
         {
             transform.SetParent(null);
 
-            Vector3 startPos = transform.position;
-            Vector3 endPos = startPos + Vector3.down * _FallDistance;
+            Vector3 lStartPos = transform.position;
+            Vector3 lEndPos = lStartPos + Vector3.down * _FallDistance;
 
-            Quaternion startRot = transform.rotation;
-            Quaternion endRot = startRot * Quaternion.Euler(0f, 0f, _FallRotation);
+            Quaternion lStartRot = transform.rotation;
+            Quaternion lEndRot = lStartRot * Quaternion.Euler(0f, 0f, _FallRotation);
 
-            float elapsed = 0f;
+            float lElapsed = 0f;
 
-            while (elapsed < _FallDuration)
+            while (lElapsed < _FallDuration)
             {
-                elapsed += Time.deltaTime;
-                float t = elapsed / _FallDuration;
+                lElapsed += Time.deltaTime;
+                float t = lElapsed / _FallDuration;
 
-                transform.position = Vector3.Lerp(startPos, endPos, t * t);
-                transform.rotation = Quaternion.Lerp(startRot, endRot, t);
+                transform.position = Vector3.Lerp(lStartPos, lEndPos, t * t);
+                transform.rotation = Quaternion.Lerp(lStartRot, lEndRot, t);
 
                 yield return null;
             }
 
-            transform.position = endPos;
-            transform.rotation = endRot;
+            transform.position = lEndPos;
+            transform.rotation = lEndRot;
         }
     }
 }

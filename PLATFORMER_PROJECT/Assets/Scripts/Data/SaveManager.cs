@@ -56,10 +56,10 @@ namespace Com.IsartDigital.RainbowRage.Login
         {
             if (!File.Exists(_DataPath))
             {
-                string directory = Path.GetDirectoryName(_DataPath);
+                string lDirectory = Path.GetDirectoryName(_DataPath);
 
-                if (!Directory.Exists(directory))
-                    Directory.CreateDirectory(directory);
+                if (!Directory.Exists(lDirectory))
+                    Directory.CreateDirectory(lDirectory);
 
                 File.WriteAllText(_DataPath, "{}");
             }
@@ -72,9 +72,7 @@ namespace Com.IsartDigital.RainbowRage.Login
                 return;
             }
 
-            SetupDicoJson =
-                JsonConvert.DeserializeObject<Dictionary<string, Dictionary<string, Dictionary<string, DataSave>>>>(lJson)
-                ?? new();
+            SetupDicoJson = JsonConvert.DeserializeObject<Dictionary<string, Dictionary<string, Dictionary<string, DataSave>>>>(lJson) ?? new();
         }
 
         public void CheckCurrentUser()
@@ -92,7 +90,7 @@ namespace Com.IsartDigital.RainbowRage.Login
 
             if (string.IsNullOrEmpty(CurrentLevel))
             {
-                Debug.LogError("CurrentLevel is not set before saving.");
+                Debug.LogError(Utils.ERR_CURRENTLEVEL);
                 return;
             }
 

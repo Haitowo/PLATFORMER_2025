@@ -92,11 +92,11 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   m_ClickSound:
     Guid:
-      Data1: 298238842
-      Data2: 1092535096
-      Data3: -2041684561
-      Data4: 647351951
-    Path: event:/SFX/UI_CLICK_SOUND
+      Data1: -955831864
+      Data2: 1169769409
+      Data3: -2137206906
+      Data4: 2049330920
+    Path: event:/SFX/UI_CLICK_BACK
 --- !u!114 &6024204796844458065
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -274,9 +274,9 @@ MonoBehaviour:
   m_HandleRect: {fileID: 1504154435768624533}
   m_Direction: 0
   m_MinValue: 0
-  m_MaxValue: 1
-  m_WholeNumbers: 0
-  m_Value: 1
+  m_MaxValue: 10
+  m_WholeNumbers: 1
+  m_Value: 10
   m_OnValueChanged:
     m_PersistentCalls:
       m_Calls: []
@@ -294,6 +294,14 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   _SoundSlider: {fileID: 2727063218413575976}
   _VolumeType: 1
+  _Step: 0.1
+  _UIChangeVolumeSound:
+    Guid:
+      Data1: -1017629252
+      Data2: 1258944959
+      Data3: -954598526
+      Data4: 1908437044
+    Path: event:/SFX/UI_CHANGING_SOUND_VOLUME
 --- !u!1 &366571948506035794
 GameObject:
   m_ObjectHideFlags: 0
@@ -628,9 +636,9 @@ MonoBehaviour:
   m_HandleRect: {fileID: 2676529834443554485}
   m_Direction: 0
   m_MinValue: 0
-  m_MaxValue: 1
-  m_WholeNumbers: 0
-  m_Value: 1
+  m_MaxValue: 10
+  m_WholeNumbers: 1
+  m_Value: 10
   m_OnValueChanged:
     m_PersistentCalls:
       m_Calls: []
@@ -648,6 +656,14 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   _SoundSlider: {fileID: 4517082984967878798}
   _VolumeType: 2
+  _Step: 0.1
+  _UIChangeVolumeSound:
+    Guid:
+      Data1: -1017629252
+      Data2: 1258944959
+      Data3: -954598526
+      Data4: 1908437044
+    Path: event:/SFX/UI_CHANGING_SOUND_VOLUME
 --- !u!1 &1867951966831130819
 GameObject:
   m_ObjectHideFlags: 0
@@ -666,7 +682,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 1
+  m_IsActive: 0
 --- !u!224 &1500895311613475336
 RectTransform:
   m_ObjectHideFlags: 0
@@ -867,10 +883,10 @@ RectTransform:
   m_Children: []
   m_Father: {fileID: 1500895311613475336}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
-  m_AnchorMin: {x: 0.29375002, y: 0.5}
-  m_AnchorMax: {x: 0.71250004, y: 0.85119945}
-  m_AnchoredPosition: {x: 177.99998, y: -163.00002}
-  m_SizeDelta: {x: -258.4725, y: -123.0964}
+  m_AnchorMin: {x: 1, y: 0.5}
+  m_AnchorMax: {x: 1, y: 0.5}
+  m_AnchoredPosition: {x: -220, y: -92.9}
+  m_SizeDelta: {x: 76.5275, y: 34.903603}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!222 &1837477746599250819
 CanvasRenderer:
@@ -1100,10 +1116,10 @@ RectTransform:
   m_Children: []
   m_Father: {fileID: 1500895311613475336}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
-  m_AnchorMin: {x: 0.29375002, y: 0.5}
-  m_AnchorMax: {x: 0.71250004, y: 0.85119945}
-  m_AnchoredPosition: {x: 180, y: -5.7}
-  m_SizeDelta: {x: -243.7056, y: -117.6375}
+  m_AnchorMin: {x: 1, y: 0.5}
+  m_AnchorMax: {x: 1, y: 0.5}
+  m_AnchoredPosition: {x: -220, y: 72.4}
+  m_SizeDelta: {x: 91.2944, y: 40.362503}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!222 &7602499725160978279
 CanvasRenderer:
@@ -1268,9 +1284,9 @@ MonoBehaviour:
   m_HandleRect: {fileID: 7484532880569417393}
   m_Direction: 0
   m_MinValue: 0
-  m_MaxValue: 1
-  m_WholeNumbers: 0
-  m_Value: 1
+  m_MaxValue: 10
+  m_WholeNumbers: 1
+  m_Value: 10
   m_OnValueChanged:
     m_PersistentCalls:
       m_Calls: []
@@ -1288,6 +1304,14 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   _SoundSlider: {fileID: 1089520810624711234}
   _VolumeType: 0
+  _Step: 0.1
+  _UIChangeVolumeSound:
+    Guid:
+      Data1: -1017629252
+      Data2: 1258944959
+      Data3: -954598526
+      Data4: 1908437044
+    Path: event:/SFX/UI_CHANGING_SOUND_VOLUME
 --- !u!1 &4284382250004619002
 GameObject:
   m_ObjectHideFlags: 0
@@ -1428,10 +1452,10 @@ RectTransform:
   m_Children: []
   m_Father: {fileID: 1500895311613475336}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
-  m_AnchorMin: {x: 0.29375002, y: 0.5}
-  m_AnchorMax: {x: 0.71250004, y: 0.85119945}
-  m_AnchoredPosition: {x: 177.99998, y: -83.600006}
-  m_SizeDelta: {x: -258.4725, y: -123.0964}
+  m_AnchorMin: {x: 1, y: 0.5}
+  m_AnchorMax: {x: 1, y: 0.5}
+  m_AnchoredPosition: {x: -220, y: -11}
+  m_SizeDelta: {x: 76.5275, y: 34.903603}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!222 &9093142089165648557
 CanvasRenderer:

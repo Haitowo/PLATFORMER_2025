@@ -1,5 +1,6 @@
 using Com.IsartDigital.RainbowRage.Gameplay.ModularCam;
 using Com.IsartDigital.RainbowRage.Other;
+using Com.IsartDigital.RainbowRage.UI.Buttons;
 using DG.Tweening;
 using FMODUnity;
 using System;
@@ -22,7 +23,9 @@ namespace Com.IsartDigital.RainbowRage.Manager
         [SerializeField] private GameObject _SettingsMenu;
 
         [SerializeField] private GameObject _Titlecard;
+        [SerializeField] private GameObject _UICamera;
 
+        [SerializeField] private GameObject _IntroPrefab;
         [SerializeField] private GameObject[] _Levels;
 
         [SerializeField] private EventReference _SFXClick;
@@ -50,9 +53,9 @@ namespace Com.IsartDigital.RainbowRage.Manager
         {
             ConnectEvents();
             GetLoginMenus();
-
-            
+           
             _SoundManager.PlayMusic(_MenuMusic);
+            SetupSettingsMenu();
         }
 
         private void ConnectEvents()
@@ -67,6 +70,14 @@ namespace Com.IsartDigital.RainbowRage.Manager
             _EventManager.onLevelRestartButtonPress += OnRestartLevelPress;
             _EventManager.onReturnToMenuPress += OnReturnToMenuPress;
             _EventManager.onHudSpawn += OnHudSpawn;
+
+            LoadLevelButton.onLoadIntro += OnLoadIntro;
+        }
+
+        private void SetupSettingsMenu()
+        {
+            ShowMenu(_SettingsMenu);
+            ExitCurrentMenu();
         }
 
         private void GetLoginMenus()
@@ -159,13 +170,15 @@ namespace Com.IsartDigital.RainbowRage.Manager
 
         private void LoadPendingLevel()
         {
+            _SoundManager.StopAllSFX();
+            _UICamera.SetActive(false);
             LoadLevel(_CurrentLevelIndex);
         }
 
         private void LoadLevel(int pLevelNumber)
         {
             if (_CurrentLevel != null)
-                SwitchLevel();
+                GeneralReset();
 
             _SoundManager.StopMusic();
             _EventManager.onTransitionCalled?.Invoke(CUTOFF_VALUE_MIN, CUTOFF_VALUE_MAX, _DurationTransition, null);
@@ -173,7 +186,6 @@ namespace Com.IsartDigital.RainbowRage.Manager
             _EventManager.onLevelLoaded?.Invoke();
             HideAllMenus();
             _SoundManager.PlayLevelMusic(pLevelNumber);
-            _CurrentCameraLevel = FindAnyObjectByType<ModularCamera>();
             _SettingsMenu.SetActive(false);
         }
 
@@ -185,13 +197,14 @@ namespace Com.IsartDigital.RainbowRage.Manager
 
         private void OnRestartLevelPress()
         {
-            DestroyHud();
+            GeneralReset();
         }
 
         private void OnReturnToMenuPress(GameObject pMenu)
         {
             _CurrentLevel = null;
             _CurrentCameraLevel = null;
+            _UICamera.SetActive(true);
             HideAllMenus();
             DestroyHud();
             ShowMenu(pMenu);
@@ -202,12 +215,19 @@ namespace Com.IsartDigital.RainbowRage.Manager
             GetHudInstance(pHud);
         }
 
-        private void SwitchLevel()
+
+        private void OnLoadIntro()
+        {
+            HideAllMenus();
+            ShowMenu(_IntroPrefab);
+        }
+
+        private void GeneralReset()
         {
             DestroyHud();
-            Destroy(_CurrentLevel.gameObject);
+            Destroy(_CurrentLevel);
             _SoundManager.StopAllSFX();
-            Destroy(_CurrentCameraLevel.gameObject);
+            Destroy(_CurrentCameraLevel);
             _CurrentLevel = null;
             _CurrentCameraLevel = null;
         }
@@ -221,6 +241,8 @@ namespace Com.IsartDigital.RainbowRage.Manager
             _EventManager.onLevelRestartButtonPress -= OnRestartLevelPress;
             _EventManager.onReturnToMenuPress -= OnReturnToMenuPress;
             _EventManager.onHudSpawn -= OnHudSpawn;
+
+            LoadLevelButton.onLoadIntro -= OnLoadIntro;
         }
 
         private void AnimateShowMenu(GameObject pMenu)

@@ -20,6 +20,7 @@ namespace Com.IsartDigital.RainbowRage.Other
         public const string ERR_INSTANCE = "Instance already exists.Destroying the current instance.";
         public const string ERR_CHECKPOINTS = "Respawn called but no checkpoints available.";
         public const string ERR_GAMEMANAGER = "LEVEL INSTANCE INVALID! CAN'T PAUSE";
+        public const string ERR_CURRENTLEVEL = "CurrentLevel is not set before saving.";
 
         //PATH
         public const string DATA_PATH = "/Data/Data.json";

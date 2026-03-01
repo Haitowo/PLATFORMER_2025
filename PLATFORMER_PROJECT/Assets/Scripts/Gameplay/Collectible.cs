@@ -4,7 +4,7 @@ using Com.IsartDigital.RainbowRage.Manager;
 using Com.IsartDigital.RainbowRage.Other;
 using UnityEngine;
 
-// Author : Maëtson PIERRE
+// Author : Maïtson PIERRE
 
 namespace Com.IsartDigital.RainbowRage.Gameplay.Collidable
 {
@@ -31,7 +31,7 @@ namespace Com.IsartDigital.RainbowRage.Gameplay.Collidable
         private void Awake()
         {
             _initialScale = transform.localScale;
-            _EventManager.onLevelLoaded += FindPlayer;
+            _EventManager.onPlayerSpawned += FindPlayer;
         }
 
         private void MoveTowardPlayer(float lDistanceToPlayer)
@@ -84,16 +84,15 @@ namespace Com.IsartDigital.RainbowRage.Gameplay.Collidable
             Gizmos.DrawWireSphere(transform.position, attractionRadius);
         }
 
-        private void FindPlayer()
+        private void FindPlayer(PlayerController pPlayer)
         {
-            PlayerController lPlayer = FindAnyObjectByType<PlayerController>();
-            _PlayerPrefab = lPlayer.transform;
+            _PlayerPrefab = pPlayer.transform;
         }
 
         private void OnDestroy()
         {
             _PlayerPrefab = null;
-            _EventManager.onLevelLoaded -= FindPlayer;
+            _EventManager.onPlayerSpawned -= FindPlayer;
         }
     }
 }

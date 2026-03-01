@@ -1,7 +1,6 @@
 using Com.IsartDigital.RainbowRage.Manager;
-using Unity.VisualScripting;
+using FMODUnity;
 using UnityEngine;
-using UnityEngine.Rendering;
 using UnityEngine.UI;
 
 public class RageBar : MonoBehaviour
@@ -14,31 +13,44 @@ public class RageBar : MonoBehaviour
     private const float HEALTH_DEPLETED = 0f;
     private const float DEATH_CAP = 0.2f;
 
-    private Image _Image;
+    public Image _Image;
 
     private float _GaugeDecreaseValue;
+
+    public Vector3 baseScale;
+    public bool _Paused20HP;
     private void Awake()
     {
+        baseScale = transform.localScale;
         Instance = this;
         _Image = GetComponent<Image>();
-        EventManager.GetInstance().onPlayerDied += OnPlayerDied;
+        Com.IsartDigital.RainbowRage.Manager.EventManager.GetInstance().onPlayerDied += OnPlayerDied;
 
-#if UNITY_ANDROID
-        transform.localScale = Vector3.one;
-#endif
+//#if UNITY_ANDROID
+//        transform.localScale = Vector3.one;
+//#endif
     }
 
     
     private void Update()
     {
         _GaugeDecreaseValue = _BaseDecreaseValue * Time.deltaTime;
-        SoundManager.Instance._MusicInstance.setParameterByName("RAGE", Mathf.Clamp(_Image.fillAmount, 0, 1));
+        SoundManager.Instance._MusicInstance.setParameterByName("RAGE", _Image.fillAmount);
         _Image.fillAmount -= _GaugeDecreaseValue;
         _Image.fillAmount = Mathf.Clamp01(_Image.fillAmount);
 
+        if(_Image.fillAmount <= DEATH_CAP)
+        {
+            _Paused20HP = true;
+        }
+        else
+        {
+            _Paused20HP = false;
+        }
+
         if (_Image.fillAmount <= HEALTH_DEPLETED)
         {
-            EventManager.GetInstance().onPlayerDied?.Invoke();
+            Com.IsartDigital.RainbowRage.Manager.EventManager.GetInstance().onPlayerDied?.Invoke();
         }
 
     }
