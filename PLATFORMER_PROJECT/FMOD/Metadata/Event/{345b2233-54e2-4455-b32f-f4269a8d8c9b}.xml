@@ -143,7 +143,10 @@
 	</object>
 	<object class="SingleSound" id="{03e32443-37c0-46ad-9175-edd41808192e}">
 		<property name="length">
-			<value>4.723208333333333</value>
+			<value>3.254458333333333</value>
+		</property>
+		<property name="timelockedOffset">
+			<value>1.4687500000000002</value>
 		</property>
 		<relationship name="audioFile">
 			<destination>{0ba6069c-ab5b-465d-8220-12507237f5c5}</destination>
@@ -151,7 +154,7 @@
 	</object>
 	<object class="EventMixerGroup" id="{30c6645b-c0ce-4513-baac-207ad1ac4223}">
 		<property name="volume">
-			<value>-12.5</value>
+			<value>5</value>
 		</property>
 		<property name="name">
 			<value>Audio 1</value>
@@ -191,9 +194,6 @@
 		</relationship>
 	</object>
 	<object class="EventMixerGroup" id="{e05bce78-7d5a-4792-ab9e-d4cded8bbdc2}">
-		<property name="volume">
-			<value>-11</value>
-		</property>
 		<property name="name">
 			<value>Audio 2</value>
 		</property>
@@ -209,7 +209,7 @@
 	</object>
 	<object class="LoopRegion" id="{014b013d-0a92-4319-b299-34764080287a}">
 		<property name="position">
-			<value>1.46875</value>
+			<value>0</value>
 		</property>
 		<property name="length">
 			<value>3.1875</value>
@@ -279,7 +279,11 @@
 			<destination>{5217f402-9173-471b-acbe-63d179becca6}</destination>
 		</relationship>
 	</object>
-	<object class="MixerBusPanner" id="{0a2ebdf0-979f-4017-a3f0-ea579f423224}" />
+	<object class="MixerBusPanner" id="{0a2ebdf0-979f-4017-a3f0-ea579f423224}">
+		<property name="overridingOutputFormat">
+			<value>1</value>
+		</property>
+	</object>
 	<object class="MixerBusEffectChain" id="{5578bd27-d62f-491e-86c5-742e68921abd}">
 		<relationship name="effects">
 			<destination>{2371febb-d1e4-46b5-b02b-ffdefe57cc55}</destination>
@@ -340,11 +344,20 @@
 		</property>
 	</object>
 	<object class="ThreeEQEffect" id="{487ceee0-0c8b-455e-a7f2-4ca3fef53534}">
+		<property name="lowGain">
+			<value>-10.5</value>
+		</property>
+		<property name="midGain">
+			<value>-17</value>
+		</property>
 		<property name="highGain">
-			<value>-4</value>
+			<value>10</value>
+		</property>
+		<property name="lowCrossover">
+			<value>100</value>
 		</property>
 		<property name="highCrossover">
-			<value>7500</value>
+			<value>8500</value>
 		</property>
 	</object>
 	<object class="MixerBusFader" id="{a500a804-b035-4940-9834-d6784418550b}" />
