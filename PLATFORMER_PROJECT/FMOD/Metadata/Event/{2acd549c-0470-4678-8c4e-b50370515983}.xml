@@ -31,6 +31,9 @@
 		<relationship name="timeline">
 			<destination>{a94dceba-ead6-4f34-9179-4fd72fea2217}</destination>
 		</relationship>
+		<relationship name="parameters">
+			<destination>{da8f0230-51b6-4cec-9881-a54902910f56}</destination>
+		</relationship>
 		<relationship name="banks">
 			<destination>{1a3d91a6-e0b9-4f71-a814-ca9a9c522abe}</destination>
 		</relationship>
@@ -41,6 +44,9 @@
 		</relationship>
 	</object>
 	<object class="MasterTrack" id="{7f330f5b-4b2a-468e-868d-43bce21abb25}">
+		<relationship name="automationTracks">
+			<destination>{e463eb1e-2e48-4a8c-a876-36162d726d05}</destination>
+		</relationship>
 		<relationship name="mixerGroup">
 			<destination>{d682777f-4310-4356-a137-f351c5c571dc}</destination>
 		</relationship>
@@ -74,7 +80,15 @@
 			<destination>{9abd40f7-6860-44bb-8bf5-fda4ec0d50ce}</destination>
 		</relationship>
 	</object>
+	<object class="ParameterProxy" id="{da8f0230-51b6-4cec-9881-a54902910f56}">
+		<relationship name="preset">
+			<destination>{0f36f5c0-8fc4-4c9d-96b3-3837e2a8904b}</destination>
+		</relationship>
+	</object>
 	<object class="EventMixerMaster" id="{d682777f-4310-4356-a137-f351c5c571dc}">
+		<relationship name="automators">
+			<destination>{5409722b-3eb4-463a-9e4e-1cc569771df9}</destination>
+		</relationship>
 		<relationship name="effectChain">
 			<destination>{3c9a5659-24c5-4225-8492-ca245c90c012}</destination>
 		</relationship>
@@ -83,6 +97,11 @@
 		</relationship>
 		<relationship name="mixer">
 			<destination>{e2ba6a6c-e6de-421b-96ea-4256c6731fba}</destination>
+		</relationship>
+	</object>
+	<object class="AutomationTrack" id="{e463eb1e-2e48-4a8c-a876-36162d726d05}">
+		<relationship name="automator">
+			<destination>{5409722b-3eb4-463a-9e4e-1cc569771df9}</destination>
 		</relationship>
 	</object>
 	<object class="MixerBusEffectChain" id="{9bd3aeb9-fd0c-4aeb-ac15-08734cfe743d}">
@@ -136,6 +155,14 @@
 			<destination>{f3ff0be9-4cb9-4e4c-b189-0599b8211ab0}</destination>
 		</relationship>
 	</object>
+	<object class="Automator" id="{5409722b-3eb4-463a-9e4e-1cc569771df9}">
+		<property name="nameOfPropertyBeingAutomated">
+			<value>pitch</value>
+		</property>
+		<relationship name="automationCurves">
+			<destination>{0991677c-1f37-4c76-bfd7-f9fe70fe5267}</destination>
+		</relationship>
+	</object>
 	<object class="MixerBusEffectChain" id="{3c9a5659-24c5-4225-8492-ca245c90c012}">
 		<relationship name="effects">
 			<destination>{22d61866-13f6-437d-900a-1ed2812c3b42}</destination>
@@ -169,6 +196,16 @@
 		</relationship>
 	</object>
 	<object class="MixerBusPanner" id="{2442c513-ed6c-4fe1-9acf-6537d207a2b2}" />
+	<object class="AutomationCurve" id="{0991677c-1f37-4c76-bfd7-f9fe70fe5267}">
+		<relationship name="parameter">
+			<destination>{0f36f5c0-8fc4-4c9d-96b3-3837e2a8904b}</destination>
+		</relationship>
+		<relationship name="automationPoints">
+			<destination>{d52c551c-3b0c-4c54-b95f-5fffccabd554}</destination>
+			<destination>{817dd396-d02c-47c4-be3a-ab564a6d7f98}</destination>
+			<destination>{061cae37-06ec-4fec-85a6-f81c6fd3a4ba}</destination>
+		</relationship>
+	</object>
 	<object class="MixerBusFader" id="{22d61866-13f6-437d-900a-1ed2812c3b42}" />
 	<object class="SpatialiserEffect" id="{01ab5b87-0dfc-4575-aee7-2488ce96f7fb}" />
 	<object class="MixerBusFader" id="{81ac9298-3971-4f12-9753-2c70aba9970f}" />
@@ -194,6 +231,30 @@
 		</property>
 		<property name="wetLevel">
 			<value>-8.5</value>
+		</property>
+	</object>
+	<object class="AutomationPoint" id="{d52c551c-3b0c-4c54-b95f-5fffccabd554}">
+		<property name="position">
+			<value>0</value>
+		</property>
+		<property name="value">
+			<value>0</value>
+		</property>
+	</object>
+	<object class="AutomationPoint" id="{817dd396-d02c-47c4-be3a-ab564a6d7f98}">
+		<property name="position">
+			<value>1</value>
+		</property>
+		<property name="value">
+			<value>3</value>
+		</property>
+	</object>
+	<object class="AutomationPoint" id="{061cae37-06ec-4fec-85a6-f81c6fd3a4ba}">
+		<property name="position">
+			<value>2</value>
+		</property>
+		<property name="value">
+			<value>6</value>
 		</property>
 	</object>
 </objects>
