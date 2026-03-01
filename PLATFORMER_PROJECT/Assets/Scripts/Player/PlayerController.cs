@@ -67,6 +67,7 @@ namespace Com.IsartDigital.RainbowRage.Controller
 
         private void Start()
         {
+            _FootstepInstance = RuntimeManager.CreateInstance(_FootstepEvent);
             physics = GetComponent<PlayerPhysics>();
             baseChargeSpeed = maxChargeSpeed;
             stateMachine = new StateMachine(this, _Animator);
@@ -166,20 +167,14 @@ namespace Com.IsartDigital.RainbowRage.Controller
             _RotationCoroutine = null;
         }
 
-        public IEnumerator FootstepRoutine()
+        public void StartWalk()
         {
-            while (isWalking)
-            {
-                if (_FootstepInstance.isValid())
-                    _SoundManager.StopSound(_FootstepInstance, FMOD.Studio.STOP_MODE.IMMEDIATE);
-                
-                _FootstepInstance = _SoundManager.PlaySound(_FootstepEvent, transform.position);
-                yield return new WaitForSeconds(_StepInterval);
-            }
+            _FootstepInstance.start();
+        }
 
-            if (_FootstepInstance.isValid())
-                _SoundManager.StopSound(_FootstepInstance, FMOD.Studio.STOP_MODE.IMMEDIATE);
-
+        public void StopWalk()
+        {
+            _FootstepInstance.stop(FMOD.Studio.STOP_MODE.IMMEDIATE);
         }
 
         public void StartJumpWithDelay()
