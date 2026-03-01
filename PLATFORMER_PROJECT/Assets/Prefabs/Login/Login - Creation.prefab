@@ -12,6 +12,7 @@ GameObject:
   - component: {fileID: 163175673569422733}
   - component: {fileID: 7338887389173344331}
   - component: {fileID: 1847178526344303337}
+  - component: {fileID: 1186338046326044588}
   m_Layer: 5
   m_Name: Confirm Password - Creation
   m_TagString: Untagged
@@ -36,7 +37,7 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.5, y: 0.3092668}
   m_AnchorMax: {x: 0.5, y: 0.3092668}
-  m_AnchoredPosition: {x: 0, y: -0.08000183}
+  m_AnchoredPosition: {x: 0, y: -0.079956055}
   m_SizeDelta: {x: 190, y: 32}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!222 &163175673569422733
@@ -178,6 +179,21 @@ MonoBehaviour:
   isAlert: 0
   m_InputValidator: {fileID: 0}
   m_ShouldActivateOnSelect: 1
+--- !u!114 &1186338046326044588
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 417427788437786491}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ddcb2108c49a754488c23e4f2160bb22, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  _PlaceholderText: {fileID: 2622233622782461814}
+  _FrText: Confirmer mot de passe...
+  _EngText: Enter password again...
 --- !u!1 &736037544230220336
 GameObject:
   m_ObjectHideFlags: 0
@@ -190,6 +206,7 @@ GameObject:
   - component: {fileID: 9088331714574835852}
   - component: {fileID: 2622233622782461814}
   - component: {fileID: 5457060998017076203}
+  - component: {fileID: 1194897086534120434}
   m_Layer: 5
   m_Name: Placeholder
   m_TagString: Untagged
@@ -335,6 +352,21 @@ MonoBehaviour:
   m_FlexibleWidth: -1
   m_FlexibleHeight: -1
   m_LayoutPriority: 1
+--- !u!114 &1194897086534120434
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 736037544230220336}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ddcb2108c49a754488c23e4f2160bb22, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  _PlaceholderText: {fileID: 0}
+  _FrText: Confirmer mot de passe...
+  _EngText: Enter password again...
 --- !u!1 &954422488201197729
 GameObject:
   m_ObjectHideFlags: 0
@@ -346,6 +378,7 @@ GameObject:
   - component: {fileID: 2470849327598904829}
   - component: {fileID: 3071343571317021238}
   - component: {fileID: 7240803424543241574}
+  - component: {fileID: 2443088135964347397}
   m_Layer: 5
   m_Name: Text (TMP) (1)
   m_TagString: Untagged
@@ -471,6 +504,21 @@ MonoBehaviour:
   m_hasFontAssetChanged: 0
   m_baseMaterial: {fileID: 0}
   m_maskOffset: {x: 0, y: 0, z: 0, w: 0}
+--- !u!114 &2443088135964347397
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 954422488201197729}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ddcb2108c49a754488c23e4f2160bb22, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  _PlaceholderText: {fileID: 7240803424543241574}
+  _FrText: Mot de Passe
+  _EngText: Password
 --- !u!1 &1853323413239789471
 GameObject:
   m_ObjectHideFlags: 0
@@ -1587,6 +1635,7 @@ GameObject:
   - component: {fileID: 2048524583258932105}
   - component: {fileID: 6219711057833074796}
   - component: {fileID: 2105599958840627620}
+  - component: {fileID: 9060278028637573174}
   m_Layer: 5
   m_Name: Password - Creation
   m_TagString: Untagged
@@ -1609,10 +1658,10 @@ RectTransform:
   - {fileID: 8809754889679089528}
   m_Father: {fileID: 904840864786614053}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
-  m_AnchorMin: {x: 0.38125002, y: 0.52900004}
-  m_AnchorMax: {x: 0.6175, y: 0.606}
-  m_AnchoredPosition: {x: 0.5, y: -0.5}
-  m_SizeDelta: {x: 1, y: -2}
+  m_AnchorMin: {x: 0.5, y: 0.564}
+  m_AnchorMax: {x: 0.5, y: 0.564}
+  m_AnchoredPosition: {x: 0, y: 1}
+  m_SizeDelta: {x: 190, y: 31}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!222 &2048524583258932105
 CanvasRenderer:
@@ -1753,6 +1802,21 @@ MonoBehaviour:
   isAlert: 0
   m_InputValidator: {fileID: 0}
   m_ShouldActivateOnSelect: 1
+--- !u!114 &9060278028637573174
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4653013286883402921}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ddcb2108c49a754488c23e4f2160bb22, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  _PlaceholderText: {fileID: 1116953925002515990}
+  _FrText: Entrer mot de passe...
+  _EngText: Enter password...
 --- !u!1 &4790173009395935164
 GameObject:
   m_ObjectHideFlags: 0
@@ -1764,6 +1828,7 @@ GameObject:
   - component: {fileID: 8057179109371212103}
   - component: {fileID: 273508309872782617}
   - component: {fileID: 4387002346477536118}
+  - component: {fileID: 7695131342356888388}
   m_Layer: 5
   m_Name: Text (TMP)
   m_TagString: Untagged
@@ -1889,6 +1954,21 @@ MonoBehaviour:
   m_hasFontAssetChanged: 0
   m_baseMaterial: {fileID: 0}
   m_maskOffset: {x: 0, y: 0, z: 0, w: 0}
+--- !u!114 &7695131342356888388
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4790173009395935164}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ddcb2108c49a754488c23e4f2160bb22, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  _PlaceholderText: {fileID: 4387002346477536118}
+  _FrText: "Cr\xE9er"
+  _EngText: Create
 --- !u!1 &4970885021954473126
 GameObject:
   m_ObjectHideFlags: 0
@@ -1952,6 +2032,7 @@ GameObject:
   - component: {fileID: 2723470835551507588}
   - component: {fileID: 5683303634961746108}
   - component: {fileID: 1158922688286949305}
+  - component: {fileID: 4810938824671225643}
   m_Layer: 5
   m_Name: Text (TMP) (2)
   m_TagString: Untagged
@@ -2077,6 +2158,21 @@ MonoBehaviour:
   m_hasFontAssetChanged: 0
   m_baseMaterial: {fileID: 0}
   m_maskOffset: {x: 0, y: 0, z: 0, w: 0}
+--- !u!114 &4810938824671225643
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 5022290013467618038}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ddcb2108c49a754488c23e4f2160bb22, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  _PlaceholderText: {fileID: 1158922688286949305}
+  _FrText: Confirmer mot de passe
+  _EngText: Confirm Password
 --- !u!1 &5867049208489959954
 GameObject:
   m_ObjectHideFlags: 0
@@ -2088,6 +2184,7 @@ GameObject:
   - component: {fileID: 1702115729523115490}
   - component: {fileID: 7971592865711612365}
   - component: {fileID: 3476547915911026072}
+  - component: {fileID: 685882232527173420}
   m_Layer: 5
   m_Name: Text (TMP)
   m_TagString: Untagged
@@ -2213,6 +2310,21 @@ MonoBehaviour:
   m_hasFontAssetChanged: 0
   m_baseMaterial: {fileID: 0}
   m_maskOffset: {x: 0, y: 0, z: 0, w: 0}
+--- !u!114 &685882232527173420
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 5867049208489959954}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ddcb2108c49a754488c23e4f2160bb22, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  _PlaceholderText: {fileID: 3476547915911026072}
+  _FrText: Retour
+  _EngText: Back
 --- !u!1 &6861141451809710119
 GameObject:
   m_ObjectHideFlags: 0
@@ -2225,6 +2337,7 @@ GameObject:
   - component: {fileID: 8911025037294683909}
   - component: {fileID: 1878320906074266132}
   - component: {fileID: 2678546279632029673}
+  - component: {fileID: 3964318109449879226}
   m_Layer: 5
   m_Name: Account - Creation
   m_TagString: Untagged
@@ -2249,7 +2362,7 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.5, y: 0.8037332}
   m_AnchorMax: {x: 0.5, y: 0.8037332}
-  m_AnchoredPosition: {x: 0, y: -1.9454803}
+  m_AnchoredPosition: {x: 0, y: -1.9454956}
   m_SizeDelta: {x: 190, y: 32}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!222 &8911025037294683909
@@ -2391,6 +2504,21 @@ MonoBehaviour:
   isAlert: 0
   m_InputValidator: {fileID: 0}
   m_ShouldActivateOnSelect: 1
+--- !u!114 &3964318109449879226
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 6861141451809710119}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ddcb2108c49a754488c23e4f2160bb22, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  _PlaceholderText: {fileID: 2661846039908644500}
+  _FrText: Entrer pseudo...
+  _EngText: Enter account name...
 --- !u!1 &6996235397011600776
 GameObject:
   m_ObjectHideFlags: 0
@@ -2611,6 +2739,7 @@ GameObject:
   - component: {fileID: 9087762166596365374}
   - component: {fileID: 7903723858067030683}
   - component: {fileID: 3310219589313633969}
+  - component: {fileID: 8694068890286698227}
   m_Layer: 5
   m_Name: Text (TMP)
   m_TagString: Untagged
@@ -2738,3 +2867,18 @@ MonoBehaviour:
   m_hasFontAssetChanged: 0
   m_baseMaterial: {fileID: 0}
   m_maskOffset: {x: 0, y: 0, z: 0, w: 0}
+--- !u!114 &8694068890286698227
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 8394952820234346703}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ddcb2108c49a754488c23e4f2160bb22, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  _PlaceholderText: {fileID: 3310219589313633969}
+  _FrText: Pseudo
+  _EngText: Account
