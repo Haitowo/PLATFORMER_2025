@@ -11,12 +11,14 @@ public class LocalizedText : MonoBehaviour
     [SerializeField] private string _FrText;
     [SerializeField] private string _EngText;
 
+
+
     private void Start()
     {
         LocalizationButton.onLanguageChanged += OnLanguageChanged;
 
         TryGetComponent<Text>(out _LegacyText);
-        //TryGetComponent<TMP_InputField>(out _TextMesh);
+        OnLanguageChanged();
     }
 
 
@@ -43,10 +45,5 @@ public class LocalizedText : MonoBehaviour
     private void OnEnable()
     {
         OnLanguageChanged();
-    }
-
-    private void OnDestroy()
-    {
-        LocalizationButton.onLanguageChanged -= OnLanguageChanged;
     }
 }
