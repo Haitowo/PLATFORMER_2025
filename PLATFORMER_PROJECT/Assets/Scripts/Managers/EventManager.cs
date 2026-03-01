@@ -23,6 +23,7 @@ namespace Com.IsartDigital.RainbowRage.Manager
         public Action onShowLeaderboardButtonPress;
         public Action<LevelManager> onLevelStart;
         public Action<int> onRestartLevelRequest;
+        public Action<Transform> onResetCamera;
         public Action<GameObject> onHudSpawn;
         public Action<bool> onJumpScreenButtonPress;
         public Action<bool> onChargeScreenButtonPress;
