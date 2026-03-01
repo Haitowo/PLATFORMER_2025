@@ -11,10 +11,18 @@ namespace Com.IsartDigital.RainbowRage.Localization
             ENGLISH, FRENCH
         }
 
-
         public static Language currentLanguage;
 
-        public const string FR_ENGLISH_BUTTON = "Anglais";
-        public const string ENG_ENGLISH_BUTTON = "English";
+
+        private void Start()
+        {
+            ActivateEnglishLanguage();
+        }
+
+        private void ActivateEnglishLanguage()
+        {
+            currentLanguage = Language.ENGLISH;
+            LocalizationButton.onLanguageChanged?.Invoke();
+        }
     }
 }
