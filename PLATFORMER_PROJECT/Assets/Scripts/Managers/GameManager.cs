@@ -15,7 +15,7 @@ namespace Com.IsartDigital.RainbowRage.Manager
     {
         // ----------------~~~~~~~~~~~~~~~~~~~==========================# // VARIABLES
         [SerializeField] private GameObject[] _LevelsPrefab;
-        [SerializeField] private GameObject _PauseMenuPrefab;
+        private GameObject _PauseMenuPrefab;
 
         private bool _Paused;
         private const float PAUSED_TIME_VALUE = .00001f;
@@ -28,7 +28,6 @@ namespace Com.IsartDigital.RainbowRage.Manager
         public static GameManager Instance { get; private set; }
 
         private LevelManager _CurrentLevel;
-        private PlayerController _CurrentPlayer;
 
         // ----------------~~~~~~~~~~~~~~~~~~~==========================# // READY
         private void Awake() => Instance = this;

@@ -3582,6 +3582,10 @@ PrefabInstance:
       propertyPath: m_Size.x
       value: 30.384651
       objectReference: {fileID: 0}
+    - target: {fileID: 3554315826157012747, guid: 7d46aa572d8731147a4fab426a12f717, type: 3}
+      propertyPath: m_Layer
+      value: 3
+      objectReference: {fileID: 0}
     - target: {fileID: 3929950880946980365, guid: 7d46aa572d8731147a4fab426a12f717, type: 3}
       propertyPath: _Camera
       value: 
@@ -3601,13 +3605,67 @@ PrefabInstance:
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
-    m_AddedComponents: []
+    m_AddedComponents:
+    - targetCorrespondingSourceObject: {fileID: 3554315826157012747, guid: 7d46aa572d8731147a4fab426a12f717, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 5191136642393865932}
   m_SourcePrefab: {fileID: 100100000, guid: 7d46aa572d8731147a4fab426a12f717, type: 3}
 --- !u!4 &5127070936036871697 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: 316029570696574936, guid: 7d46aa572d8731147a4fab426a12f717, type: 3}
   m_PrefabInstance: {fileID: 4847492651959089609}
   m_PrefabAsset: {fileID: 0}
+--- !u!1 &8220959980911935170 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 3554315826157012747, guid: 7d46aa572d8731147a4fab426a12f717, type: 3}
+  m_PrefabInstance: {fileID: 4847492651959089609}
+  m_PrefabAsset: {fileID: 0}
+--- !u!61 &5191136642393865932
+BoxCollider2D:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 8220959980911935170}
+  m_Enabled: 1
+  serializedVersion: 3
+  m_Density: 1
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_LayerOverridePriority: 0
+  m_ForceSendLayers:
+    serializedVersion: 2
+    m_Bits: 4294967295
+  m_ForceReceiveLayers:
+    serializedVersion: 2
+    m_Bits: 4294967295
+  m_ContactCaptureLayers:
+    serializedVersion: 2
+    m_Bits: 4294967295
+  m_CallbackLayers:
+    serializedVersion: 2
+    m_Bits: 4294967295
+  m_IsTrigger: 0
+  m_UsedByEffector: 0
+  m_CompositeOperation: 0
+  m_CompositeOrder: 0
+  m_Offset: {x: -1.4122162, y: -0.00000059604645}
+  m_SpriteTilingProperty:
+    border: {x: 0, y: 2.2462442, z: 0.140625, w: 2.0196664}
+    pivot: {x: 0.5, y: 0.5}
+    oldSize: {x: 4.7890625, y: 6.0980644}
+    newSize: {x: 19.23268, y: 7.1828732}
+    adaptiveTilingThreshold: 0.5
+    drawMode: 1
+    adaptiveTiling: 0
+  m_AutoTiling: 0
+  m_Size: {x: 16.633568, y: 7.3350325}
+  m_EdgeRadius: 0
 --- !u!1001 &6596216478653449328
 PrefabInstance:
   m_ObjectHideFlags: 0
