@@ -97,7 +97,7 @@ public class NPCPanicSpawner : MonoBehaviour
             Vector3 spawnPos = new Vector3(
                 transform.position.x + spawnX,
                 transform.position.y + spawnHeight,
-                30f  // use Z depth directly
+                0  // use Z depth directly
             );
 
             GameObject npc = Instantiate(npcPrefab, spawnPos, Quaternion.identity, transform);

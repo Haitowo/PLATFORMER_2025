@@ -57,7 +57,7 @@
 			<destination>{8beb7cfa-6f2e-4137-b7a2-f492345d20be}</destination>
 		</relationship>
 		<relationship name="output">
-			<destination>{af9d027a-3a1f-49a8-a9ef-4cbe20673632}</destination>
+			<destination>{d320eb98-3d4a-4cd9-a001-fdb4e071c58e}</destination>
 		</relationship>
 	</object>
 	<object class="EventAutomatableProperties" id="{5ec11f1e-e29b-42fa-af83-db4cd64492cc}" />
@@ -81,6 +81,9 @@
 		</relationship>
 	</object>
 	<object class="EventMixerMaster" id="{7e09d87b-6bb1-4fb9-99f8-66f22cca13c6}">
+		<property name="volume">
+			<value>-2</value>
+		</property>
 		<relationship name="effectChain">
 			<destination>{e70dbf8b-2cfd-4b1d-abbd-6cb3cb4b7641}</destination>
 		</relationship>
@@ -139,7 +142,7 @@
 	</object>
 	<object class="EventMixerGroup" id="{30c6645b-c0ce-4513-baac-207ad1ac4223}">
 		<property name="volume">
-			<value>-3</value>
+			<value>-5.5</value>
 		</property>
 		<property name="name">
 			<value>Audio 1</value>
@@ -159,10 +162,10 @@
 	</object>
 	<object class="LoopRegion" id="{014b013d-0a92-4319-b299-34764080287a}">
 		<property name="position">
-			<value>1</value>
+			<value>0.875</value>
 		</property>
 		<property name="length">
-			<value>0.25</value>
+			<value>0.375</value>
 		</property>
 		<relationship name="timeline">
 			<destination>{3d085ce8-8c1c-4d57-86e4-4d58b840fbdc}</destination>
@@ -230,6 +233,7 @@
 	</object>
 	<object class="MixerBusEffectChain" id="{cf857e1f-107d-40e5-bc2e-8b773e53068d}">
 		<relationship name="effects">
+			<destination>{487ceee0-0c8b-455e-a7f2-4ca3fef53534}</destination>
 			<destination>{a500a804-b035-4940-9834-d6784418550b}</destination>
 			<destination>{fd9c86da-f6c4-4a48-95ea-792106a98fc0}</destination>
 			<destination>{ee4d92fa-4896-4aff-952b-c984b60e14bf}</destination>
@@ -303,6 +307,14 @@
 		</property>
 		<property name="value">
 			<value>1</value>
+		</property>
+	</object>
+	<object class="ThreeEQEffect" id="{487ceee0-0c8b-455e-a7f2-4ca3fef53534}">
+		<property name="highGain">
+			<value>-4</value>
+		</property>
+		<property name="highCrossover">
+			<value>7500</value>
 		</property>
 	</object>
 	<object class="MixerBusFader" id="{a500a804-b035-4940-9834-d6784418550b}" />

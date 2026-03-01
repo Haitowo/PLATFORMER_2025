@@ -17,12 +17,11 @@ namespace Com.IsartDigital.RainbowRage.Controller
         [Header(Utils.HEADER_SFX)]
         [SerializeField] public EventReference jumpSFX;
         [SerializeField] public EventReference chargeSFX;
-        [SerializeField] public EventReference idleSFX;
         [SerializeField] public EventReference groundSmashSFX;
         [SerializeField] private EventReference _FootstepEvent;
         private float _StepInterval = .4f;
 
-        public EventInstance jumpInstance, chargeInstance, idleInstance, groundSmashInstance;
+        public EventInstance jumpInstance, chargeInstance, groundSmashInstance;
         private EventInstance _FootstepInstance;
 
         [Header(Utils.HEADER_GLOBAL)]
@@ -67,6 +66,7 @@ namespace Com.IsartDigital.RainbowRage.Controller
 
         private void Start()
         {
+            _FootstepInstance = RuntimeManager.CreateInstance(_FootstepEvent);
             physics = GetComponent<PlayerPhysics>();
             baseChargeSpeed = maxChargeSpeed;
             stateMachine = new StateMachine(this, _Animator);
@@ -166,20 +166,14 @@ namespace Com.IsartDigital.RainbowRage.Controller
             _RotationCoroutine = null;
         }
 
-        public IEnumerator FootstepRoutine()
+        public void StartWalk()
         {
-            while (isWalking)
-            {
-                if (_FootstepInstance.isValid())
-                    _SoundManager.StopSound(_FootstepInstance, FMOD.Studio.STOP_MODE.IMMEDIATE);
-                
-                _FootstepInstance = _SoundManager.PlaySound(_FootstepEvent, transform.position);
-                yield return new WaitForSeconds(_StepInterval);
-            }
+            _FootstepInstance.start();
+        }
 
-            if (_FootstepInstance.isValid())
-                _SoundManager.StopSound(_FootstepInstance, FMOD.Studio.STOP_MODE.IMMEDIATE);
-
+        public void StopWalk()
+        {
+            _FootstepInstance.stop(FMOD.Studio.STOP_MODE.IMMEDIATE);
         }
 
         public void StartJumpWithDelay()

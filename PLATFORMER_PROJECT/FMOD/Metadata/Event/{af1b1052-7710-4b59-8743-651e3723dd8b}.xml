@@ -53,7 +53,7 @@
 			<destination>{56a0682d-4f11-4460-815c-da1e7c73df4f}</destination>
 		</relationship>
 		<relationship name="output">
-			<destination>{af9d027a-3a1f-49a8-a9ef-4cbe20673632}</destination>
+			<destination>{d320eb98-3d4a-4cd9-a001-fdb4e071c58e}</destination>
 		</relationship>
 	</object>
 	<object class="EventAutomatableProperties" id="{ac00ef48-0964-4eb9-b84b-1b7eebdff8a3}" />
@@ -103,6 +103,9 @@
 		</relationship>
 	</object>
 	<object class="EventMixerGroup" id="{f2b9d875-516b-4842-ae68-a5e2997cba0b}">
+		<property name="volume">
+			<value>3</value>
+		</property>
 		<property name="name">
 			<value>Audio 1</value>
 		</property>
@@ -137,6 +140,7 @@
 	<object class="MixerBusEffectChain" id="{f347aab4-cc7a-4da9-93f2-76fa6e325a83}">
 		<relationship name="effects">
 			<destination>{b1201e5c-4511-4748-acb4-9eab7c3ab2cf}</destination>
+			<destination>{db1962b1-21ae-461c-9e9e-90d2ce85c487}</destination>
 		</relationship>
 	</object>
 	<object class="MixerBusPanner" id="{2da50f6d-2228-4a0d-b987-9da073ecd4dc}" />
@@ -193,4 +197,5 @@
 		</property>
 	</object>
 	<object class="MixerBusFader" id="{b1201e5c-4511-4748-acb4-9eab7c3ab2cf}" />
+	<object class="SpatialiserEffect" id="{db1962b1-21ae-461c-9e9e-90d2ce85c487}" />
 </objects>

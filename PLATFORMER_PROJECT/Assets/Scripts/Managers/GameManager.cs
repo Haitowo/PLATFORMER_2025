@@ -50,13 +50,15 @@ namespace Com.IsartDigital.RainbowRage.Manager
 
         private void LockScreenToLandscapeOnly()
         {
-            Screen.orientation = ScreenOrientation.AutoRotation;
-            Screen.autorotateToPortrait = Screen.autorotateToPortrait = false;
+            Screen.orientation = ScreenOrientation.LandscapeRight;
         }
 
         private void TogglePause()
         {
             Time.timeScale = _Paused ? UNPAUSED_TIME_VALUE : PAUSED_TIME_VALUE;
+
+            RuntimeManager.StudioSystem.setParameterByName("PAUSE", _Paused ? Mathf.Round(PAUSED_TIME_VALUE) : Mathf.Round(UNPAUSED_TIME_VALUE));
+
             _Paused = !_Paused;
         }
 
