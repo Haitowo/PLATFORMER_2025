@@ -1,3 +1,5 @@
+using Com.IsartDigital.RainbowRage.Controller;
+using Com.IsartDigital.RainbowRage.Gameplay.ModularCam;
 using System;
 using System.Xml.Linq;
 using UnityEngine;
@@ -23,7 +25,6 @@ namespace Com.IsartDigital.RainbowRage.Manager
         public Action onShowLeaderboardButtonPress;
         public Action<LevelManager> onLevelStart;
         public Action<int> onRestartLevelRequest;
-        public Action<Transform> onResetCamera;
         public Action<GameObject> onHudSpawn;
         public Action<bool> onJumpScreenButtonPress;
         public Action<bool> onChargeScreenButtonPress;
@@ -45,10 +46,11 @@ namespace Com.IsartDigital.RainbowRage.Manager
         public Action<int> onSwitchLevel;
         public Action<float, float, float, Action> onTransitionCalled;
         public Action onTransitionFinished;
-        public Action<Transform> onPlayerSpawned;
+        public Action<PlayerController> onPlayerSpawned;
         public Action onPlayerRespawn;
         public Action<int> onCallLevelToLoad;
         public Action onSplashBlood;
+        public Action<ModularCamera> onCameraSpawn;
 
         private void Awake()
         {

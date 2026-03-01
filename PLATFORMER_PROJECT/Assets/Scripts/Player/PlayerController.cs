@@ -54,9 +54,6 @@ namespace Com.IsartDigital.RainbowRage.Controller
         [SerializeField] private Animator _Animator;
         [SerializeField] private GameObject _Visual;
 
-        [Header (Utils.HEADER_JUICINESS)]
-        // [SerializeField] public TrailRenderer trailRenderer;
-
         public StateMachine stateMachine;
         public PlayerPhysics physics;
         private Manager.EventManager _EventManager => Manager.EventManager.GetInstance();
@@ -74,7 +71,7 @@ namespace Com.IsartDigital.RainbowRage.Controller
             baseChargeSpeed = maxChargeSpeed;
             stateMachine = new StateMachine(this, _Animator);
             stateMachine.InitState(EState.Idle);
-            _EventManager.onPlayerSpawned?.Invoke(transform);
+            _EventManager.onPlayerSpawned?.Invoke(this);
         }
 
         public void ChangebounceChargeFactor(float pNewBounce)

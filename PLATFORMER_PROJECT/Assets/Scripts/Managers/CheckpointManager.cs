@@ -36,10 +36,7 @@ namespace Com.IsartDigital.RainbowRage.Manager
 
         private void OnEnable() => EventManager.GetInstance().onLevelLoaded += ResetCheckpoint;
 
-        private void ResetCheckpoint()
-        {
-            currentCheckPointIndex = 0;
-        }
+        private void ResetCheckpoint() => currentCheckPointIndex = 0;
 
         private void SavePlayerPos(int pCheckpointIndex)
         {
@@ -75,7 +72,7 @@ namespace Com.IsartDigital.RainbowRage.Manager
             _CheckPointsList.Clear();
         }
 
-        private void OnDisable() => EventManager.GetInstance().onLevelLoaded -= ResetCheckpoint;
+        private void OnDisable() => _EventManager.onLevelLoaded -= ResetCheckpoint;
         
     }
 }
