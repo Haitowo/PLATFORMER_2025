@@ -44,7 +44,7 @@ namespace Com.IsartDigital.RainbowRage.Manager
         public Action<GameObject> onPlayerBounce;
         public Action onLevelFinished;
         public Action<int> onSwitchLevel;
-        public Action<float, float, float, Action> onTransitionCalled;
+        public Action<float, float, float, Action, float> onTransitionCalled;
         public Action onTransitionFinished;
         public Action<PlayerController> onPlayerSpawned;
         public Action onPlayerRespawn;

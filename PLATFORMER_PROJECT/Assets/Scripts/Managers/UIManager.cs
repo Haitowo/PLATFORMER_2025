@@ -165,7 +165,7 @@ namespace Com.IsartDigital.RainbowRage.Manager
         private void OnTransitionCalled(int pLevelNumber)
         {
             _CurrentLevelIndex = pLevelNumber;
-            _EventManager.onTransitionCalled?.Invoke(CUTOFF_VALUE_MAX, CUTOFF_VALUE_MIN, _DurationTransition, LoadPendingLevel);
+            _EventManager.onTransitionCalled?.Invoke(CUTOFF_VALUE_MAX, CUTOFF_VALUE_MIN, _DurationTransition, LoadPendingLevel, 0f);
         }
 
         private void LoadPendingLevel()
@@ -181,7 +181,7 @@ namespace Com.IsartDigital.RainbowRage.Manager
                 GeneralReset();
 
             _SoundManager.StopMusic();
-            _EventManager.onTransitionCalled?.Invoke(CUTOFF_VALUE_MIN, CUTOFF_VALUE_MAX, _DurationTransition, null);
+            _EventManager.onTransitionCalled?.Invoke(CUTOFF_VALUE_MIN, CUTOFF_VALUE_MAX, _DurationTransition, null, 0f);
             _CurrentLevel = Instantiate(_Levels[pLevelNumber]);
             _EventManager.onLevelLoaded?.Invoke();
             HideAllMenus();
