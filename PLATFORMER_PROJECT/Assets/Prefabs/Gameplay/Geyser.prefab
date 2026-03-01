@@ -208,6 +208,8 @@ GameObject:
   - component: {fileID: 825881192708805338}
   - component: {fileID: 3328580928960228162}
   - component: {fileID: 2299505285098154426}
+  - component: {fileID: 8881389782398589451}
+  - component: {fileID: 5527513154134290579}
   m_Layer: 6
   m_Name: Geyser
   m_TagString: Untagged
@@ -314,3 +316,49 @@ BoxCollider2D:
   m_AutoTiling: 0
   m_Size: {x: 1.2683563, y: 0.44539535}
   m_EdgeRadius: 0
+--- !u!114 &8881389782398589451
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 8759278611329045335}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 5ec2a4b16ad55904e96737e7cbe7c558, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  orbPrefab: {fileID: 4059357180863906713, guid: 9e17c1ba662812147b7b977f0f3a1e94, type: 3}
+  orbCount: 5
+  spawnRadius: 0.5
+--- !u!114 &5527513154134290579
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 8759278611329045335}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 9a6610d2e704f1648819acc8d7460285, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  CollisionTag: 
+  EventReference:
+    Guid:
+      Data1: -1927643335
+      Data2: 1280283085
+      Data3: -1716311401
+      Data4: 78908442
+    Path: event:/SFX/SFX_GEYSERS
+  Event: 
+  EventPlayTrigger: 0
+  EventStopTrigger: 0
+  AllowFadeout: 1
+  TriggerOnce: 0
+  Preload: 0
+  NonRigidbodyVelocity: 0
+  Params: []
+  OverrideAttenuation: 1
+  OverrideMinDistance: 0
+  OverrideMaxDistance: 30

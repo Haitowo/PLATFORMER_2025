@@ -1,5 +1,6 @@
 using Com.IsartDigital.RainbowRage.Controller;
 using Com.IsartDigital.RainbowRage.Gameplay.Collidable;
+using FMODUnity;
 using UnityEngine;
 
 // Author : Arnaud PARTAKELIDIS - Isart DIGITAL
@@ -48,6 +49,7 @@ namespace Com.IsartDigital.RainbowRage.Gameplay
             gameObject.layer = LayerMask.NameToLayer("Default");
 
             OpenGeyser();
+            GetComponent<StudioEventEmitter>().Play();
         }
 
         public void OpenGeyser()
