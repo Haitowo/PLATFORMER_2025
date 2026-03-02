@@ -34,7 +34,6 @@ public class JumpButton : AButton, IPointerUpHandler, IPointerDownHandler
             gameObject.SetActive(true);
         }
         else gameObject.SetActive(false);
-
     }
    
 

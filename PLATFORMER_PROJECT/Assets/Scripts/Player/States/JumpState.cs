@@ -25,8 +25,7 @@ namespace Com.IsartDigital.RainbowRage.Controller.State
         {
             
             if (InputManager.IsDoingGroundSmash) m_StateMachine.ChangeState(EState.GroundSmash);
-
-            if (m_Player.physics.velocity.y <= 0.5f) m_StateMachine.ChangeState(EState.Fall);
+            else if (m_Player.physics.velocity.y <= 0.5f) m_StateMachine.ChangeState(EState.Fall);
         }
 
         public override void FixedUpdate()

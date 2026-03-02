@@ -2,8 +2,6 @@ using UnityEngine;
 using UnityEngine.UI;
 using System.Collections;
 using UnityEngine.InputSystem.LowLevel;
-using System;
-using Com.IsartDigital.RainbowRage.Manager;
 
 public class HeartBeat : MonoBehaviour
 {
@@ -12,8 +10,8 @@ public class HeartBeat : MonoBehaviour
     public float beatScaleAmount = 0.15f;
 
     [Header("Stage Beat Speeds")]
-    public float stage1BeatSpeed = 2.0f;
-    public float stage2BeatSpeed = 3.5f;
+    public float stage1BeatSpeed = 1.42f;
+    public float stage2BeatSpeed = 1.69f;
     public float stage3BeatSpeed = 6.0f;
 
     [Header("Touch Settings")]
@@ -45,12 +43,14 @@ public class HeartBeat : MonoBehaviour
     private bool isDead = false;
     private SpriteRenderer sr;
 
-    public static event Action onHeartExplosion;
+    [SerializeField] private EventReference hitHeartSFX;
+    EventInstance hitInstance;
 
     void Start()
     {
+        hitInstance = RuntimeManager.CreateInstance(hitHeartSFX);
         smashImage = GameObject.Find("BloodEffectUI").GetComponent<Image>();
-
+        RuntimeManager.StudioSystem.setParameterByName("HEARTBEAT", 0);
         baseScale = transform.localScale;
         currentBeatSpeed = normalBeatSpeed;
         sr = GetComponent<SpriteRenderer>();
@@ -98,10 +98,11 @@ public class HeartBeat : MonoBehaviour
     {
         if (!other.CompareTag("Player") || !canBeHit || isDead) return;
 
+        hitInstance.start();
+        Com.IsartDigital.RainbowRage.Manager.EventManager.GetInstance().onSplashBlood?.Invoke();
         hitCount++;
         canBeHit = false;
         hitCooldownTimer = 0f;
-
         BouncePlayer(other);
 
         if (hitCount >= 3)
@@ -117,9 +118,11 @@ public class HeartBeat : MonoBehaviour
         {
             case 1:
                 currentBeatSpeed = stage1BeatSpeed;
+                RuntimeManager.StudioSystem.setParameterByName("HEARTBEAT", 1);
                 break;
             case 2:
                 currentBeatSpeed = stage2BeatSpeed;
+                RuntimeManager.StudioSystem.setParameterByName("HEARTBEAT", 2);
                 break;
         }
     }
@@ -138,7 +141,7 @@ public class HeartBeat : MonoBehaviour
     private void Explode()
     {
         isDead = true;
-
+        GetComponent<StudioEventEmitter>().Stop();
         if (explosionEffectPrefab != null)
             Instantiate(explosionEffectPrefab, transform.position, Quaternion.identity);
 
