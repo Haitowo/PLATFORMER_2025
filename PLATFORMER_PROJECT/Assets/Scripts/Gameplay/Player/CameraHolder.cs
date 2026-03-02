@@ -1,4 +1,5 @@
 using Com.IsartDigital.RainbowRage.Gameplay.ModularCam;
+using Com.IsartDigital.RainbowRage.Manager;
 using Com.IsartDigital.RainbowRage.Other;
 using UnityEngine;
 
@@ -19,9 +20,11 @@ namespace Com.IsartDigital.RainbowRage.Gameplay.CameraHolder
 
         private ModularCamera _Camera;
 
+        private EventManager _EventManager => EventManager.GetInstance();
+
         private void Awake()
         {
-            _Camera = Camera.main.GetComponent<ModularCamera>();
+            _EventManager.onCameraSpawn += FindCamera;
         }
 
         private void OnTriggerEnter2D(Collider2D pCollision)
@@ -31,7 +34,7 @@ namespace Com.IsartDigital.RainbowRage.Gameplay.CameraHolder
             if (lockCameraPosition)
                 _Camera.LockCamera(lockPosition, zoom, this);
             else
-                _Camera.SetZoomOnly(zoom, this); 
+                _Camera.SetZoomOnly(zoom, this);
 
             _Camera.offsetModule._BaseY = cameraYOffset;
             _Camera.offsetModule._HorizontalOffset = cameraHorizontalOffset;
@@ -44,6 +47,16 @@ namespace Com.IsartDigital.RainbowRage.Gameplay.CameraHolder
                 _Camera.UnlockCamera(this);
             else
                 _Camera.ClearZoomOnly(this);
+
+            _Camera.offsetModule._BaseY = _Camera.offsetModule._BaseYOffset;
+            _Camera.offsetModule._HorizontalOffset = _Camera.offsetModule._BaseHorizontalOffset;
         }
+
+        private void FindCamera(ModularCamera pCamera)
+        {
+            _Camera = pCamera;
+            //Debug.Log(_Camera);
+        }
+        
     }
 }

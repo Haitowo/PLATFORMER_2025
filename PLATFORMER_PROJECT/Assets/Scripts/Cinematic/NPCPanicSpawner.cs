@@ -1,6 +1,9 @@
-using System.Collections.Generic;
 using Com.IsartDigital.RainbowRage.Cinematic;
+using Com.IsartDigital.RainbowRage.Manager;
+using FMOD.Studio;
 using FMODUnity;
+using System.Collections;
+using System.Collections.Generic;
 using UnityEngine;
 
 public class NPCPanicSpawner : MonoBehaviour
@@ -12,6 +15,7 @@ public class NPCPanicSpawner : MonoBehaviour
 
     [SerializeField] private ParticleSystem _DestroyParticles;
     [SerializeField] private EventReference _DestroySound;
+    [SerializeField] private EventReference _SheepSound;
 
     [Header("Boundaries")]
     [SerializeField] private float boundaryStart = -10f; 
@@ -27,11 +31,16 @@ public class NPCPanicSpawner : MonoBehaviour
     [SerializeField] private float minPanicSpeed = 2f;
     [SerializeField] private float maxPanicSpeed = 5f;
     [SerializeField] private float panicChangeDirectionInterval = 1f;
+    [SerializeField] private float panicTiltAmount = 12f;
+    [SerializeField] private float normalTiltAmount = 8f;
+    [SerializeField] private float tiltSpeed = 5f;
 
     [Header("Panic Control")]
     [SerializeField] private bool isPanicking = false;
-    [SerializeField] private List<Sprite> npcSprites = new List<Sprite>();
-    [SerializeField] private int spawnNPCZIndex = -30;
+
+    private EventInstance _SheepSoundInstance;
+
+    [SerializeField] private bool _IsSheep;
 
     private PanicNPC[] allNPCs;
 
@@ -88,19 +97,19 @@ public class NPCPanicSpawner : MonoBehaviour
             Vector3 spawnPos = new Vector3(
                 transform.position.x + spawnX,
                 transform.position.y + spawnHeight,
-                0
+                0  // use Z depth directly
             );
 
-            GameObject npc = Instantiate(npcPrefab, spawnPos, Quaternion.identity);
+            GameObject npc = Instantiate(npcPrefab, spawnPos, Quaternion.identity, transform);
 
-            npc.GetComponent<SpriteRenderer>().sortingOrder = spawnNPCZIndex;
 
             PanicNPC panicScript = npc.AddComponent<PanicNPC>();
             panicScript.Initialize(
                 minNormalSpeed, maxNormalSpeed, normalChangeDirectionInterval,
                 minPanicSpeed, maxPanicSpeed, panicChangeDirectionInterval,
                 transform.position.x + boundaryStart,
-                transform.position.x + boundaryEnd, npcSprites, _DestroySound, _DestroyParticles
+                transform.position.x + boundaryEnd, _DestroySound, _SheepSound, _DestroyParticles,
+                panicTiltAmount, normalTiltAmount, tiltSpeed, _IsSheep
             );
 
             allNPCs[i] = panicScript;

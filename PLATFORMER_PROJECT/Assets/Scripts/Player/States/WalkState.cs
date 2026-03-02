@@ -20,11 +20,10 @@ namespace Com.IsartDigital.RainbowRage.Controller.State
             base.OnEnter();
 
             m_Animator.SetBool("IsMoving", true);
-            m_Animator.SetBool("IsFalling", false);
             _ZeroMovementTimer = 0f;
 
+            m_Player.StartWalk();
             m_Player.isWalking = true;
-            m_Player.StartCoroutine(m_Player.FootstepRoutine());
         }
 
         public override void Update()
@@ -56,8 +55,8 @@ namespace Com.IsartDigital.RainbowRage.Controller.State
         public override void OnExit()
         {
             m_Player.isWalking = false;
-            m_Player.StopCoroutine(m_Player.FootstepRoutine());
             base.OnExit();
+            m_Player.StopWalk();
         }
     }
 }

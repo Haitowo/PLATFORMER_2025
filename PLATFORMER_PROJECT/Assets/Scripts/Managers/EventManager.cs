@@ -1,6 +1,9 @@
+using Com.IsartDigital.RainbowRage.Controller;
+using Com.IsartDigital.RainbowRage.Gameplay.ModularCam;
 using System;
 using System.Xml.Linq;
 using UnityEngine;
+using UnityEngine.UI;
 
 
 // Author : Ma�tson PIERRE
@@ -21,7 +24,7 @@ namespace Com.IsartDigital.RainbowRage.Manager
         public Action<GameObject> onReturnToMenuPress;
         public Action onLevelRestartButtonPress;
         public Action onShowLeaderboardButtonPress;
-        public Action<LevelManager> onLevelStart;
+        public Action<GameObject> onLevelStart;
         public Action<int> onRestartLevelRequest;
         public Action<GameObject> onHudSpawn;
         public Action<bool> onJumpScreenButtonPress;
@@ -39,13 +42,20 @@ namespace Com.IsartDigital.RainbowRage.Manager
         public Action onSavingInfos;
         public Action onActivateParticles;
         public Action onDisableParticles;
-        public Action onPlayerBounce;
+        public Action<GameObject> onPlayerBounce;
         public Action onLevelFinished;
         public Action<int> onSwitchLevel;
-        public Action<float, float, float, Action> onTransitionCalled;
+        public Action<float, float, float, Action, float, Texture2D> onTransitionCalled;
         public Action onTransitionFinished;
-        public Action<Transform> onPlayerSpawned;
+        public Action<PlayerController> onPlayerSpawned;
         public Action onPlayerRespawn;
+        public Action<int> onCallLevelToLoad;
+        public Action onSplashBlood;
+        public Action onGameOver;
+        public Action<ModularCamera> onCameraSpawn;
+
+        public Action onHeartExplosion;
+        public Action onOutroEnd;
 
         private void Awake()
         {

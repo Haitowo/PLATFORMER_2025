@@ -16,17 +16,15 @@ namespace Com.IsartDigital.RainbowRage.Environment
         public bool Evaluate()
         {
             if (TargetComponent == null || string.IsNullOrEmpty(BoolFieldOrPropertyName))
-                return true; // No condition = always pass
+                return true; 
 
             System.Type lType = TargetComponent.GetType();
 
-            // Check property first
             PropertyInfo lProp = lType.GetProperty(BoolFieldOrPropertyName,
                 BindingFlags.Public | BindingFlags.NonPublic | BindingFlags.Instance);
             if (lProp != null && lProp.PropertyType == typeof(bool))
                 return (bool)lProp.GetValue(TargetComponent);
 
-            // Then check field
             FieldInfo lField = lType.GetField(BoolFieldOrPropertyName,
                 BindingFlags.Public | BindingFlags.NonPublic | BindingFlags.Instance);
             if (lField != null && lField.FieldType == typeof(bool))
@@ -133,7 +131,7 @@ namespace Com.IsartDigital.RainbowRage.Environment
             Gizmos.color = _PlayerInside && lConditionsMet
                 ? Color.green
                 : _PlayerInside
-                    ? Color.yellow  // Inside but conditions not met
+                    ? Color.yellow  
                     : new Color(1f, 0.5f, 0f, 0.3f);
 
             if (lCollider is BoxCollider2D lBox)

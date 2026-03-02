@@ -1,7 +1,9 @@
 using System.Collections.Generic;
 using Com.IsartDigital.RainbowRage.Manager;
+using FMOD.Studio;
 using FMODUnity;
 using UnityEngine;
+using CustomEventManager = Com.IsartDigital.RainbowRage.Manager.EventManager;
 
 public class PanicNPC : MonoBehaviour
 {
@@ -24,13 +26,15 @@ public class PanicNPC : MonoBehaviour
     private float changeDirectionTimer;
     private float changeDirectionInterval;
     private int moveDirection;
+    private float walkingTiltSpeed = 8f;
+    private float panicTitlSpeed = 12f;
 
     private float normalTiltAmount = 5f;
     private float panicTiltAmount = 15f;
     private float tiltSpeed = 5f;
     private float currentTilt = 0f;
 
-    private Com.IsartDigital.RainbowRage.Manager.EventManager _EventManager => Com.IsartDigital.RainbowRage.Manager.EventManager.GetInstance();
+    private CustomEventManager _EventManager => CustomEventManager.GetInstance();
 
     private bool isKnockedBack = false;
     private Rigidbody2D rb;
@@ -47,22 +51,44 @@ public class PanicNPC : MonoBehaviour
     [SerializeField] private EventReference _DestroySound;
     [SerializeField] private OrbSpawner _Spawner;
 
+    [Header("Slice Effect")]
+    [SerializeField] private GameObject topHalf;
+    [SerializeField] private GameObject bottomHalf;
+    [SerializeField] private float sliceUpForce = 20f;      
+    [SerializeField] private float sliceSideSpread = 4.5f;  
+    [SerializeField] private float sliceSpin = 120f;         
+    [SerializeField] private float sliceGravity = 50f;        
+    [SerializeField] private float bounceForce = 0.4f;        
+    [SerializeField] private float bounceYThreshold = -0.3f;  
+    [SerializeField] private float shrinkDelay = 3.5f;      
+    [SerializeField] private float shrinkDuration = 0.4f;
+
+    private EventReference _SheepSound;
+    private EventInstance _SheepInstance;
+
+    private bool _IsSheep;
+
     private SoundManager _SoundManager => SoundManager.Instance;
 
     public void Initialize(
         float minNormalSpeed, float maxNormalSpeed, float normalInterval,
         float minPanicSpeed, float maxPanicSpeed, float panicInterval,
-        float leftBound, float rightBound, List<Sprite> sprites, EventReference pDestroySound, ParticleSystem destroyParticles)
+        float leftBound, float rightBound, EventReference pDestroySound, EventReference pSheepSound,
+        ParticleSystem destroyParticles, float panicTilt, float normalTilt, float tiltSpeed, bool pIsSheep)
     {
-
+        
+        topHalf = transform.GetChild(0).Find("head").gameObject;
+        bottomHalf = transform.GetChild(0).Find("toes").gameObject;
         _Spawner = GetComponent<OrbSpawner>();
         _DestroyParticles = destroyParticles;
         _DestroySound = pDestroySound;
+        this.tiltSpeed = tiltSpeed;
+        panicTiltAmount = panicTilt;
+        normalTiltAmount = normalTilt;
         normalMinSpeed = minNormalSpeed;
         normalMaxSpeed = maxNormalSpeed;
         normalDirectionInterval = normalInterval;
 
-        SpriteList = sprites;
         panicMinSpeed = minPanicSpeed;
         panicMaxSpeed = maxPanicSpeed;
         panicDirectionInterval = panicInterval;
@@ -72,6 +98,9 @@ public class PanicNPC : MonoBehaviour
 
         SetNormalBehavior();
         moveDirection = Random.Range(0, 2) == 0 ? -1 : 1;
+
+        _SheepSound = pSheepSound;
+        _IsSheep = pIsSheep;
     }
 
     public void SetPanicState(bool panic)
@@ -87,7 +116,7 @@ public class PanicNPC : MonoBehaviour
 
     void SetNormalBehavior()
     {
-        GetComponent<SpriteRenderer>().sprite = SpriteList[0];
+        // GetComponent<SpriteRenderer>().sprite = SpriteList[0];
         moveSpeed = Random.Range(normalMinSpeed, normalMaxSpeed);
         changeDirectionInterval = normalDirectionInterval;
         changeDirectionTimer = Random.Range(0, normalDirectionInterval);
@@ -95,55 +124,167 @@ public class PanicNPC : MonoBehaviour
 
     void SetPanicBehavior()
     {
-        GetComponent<SpriteRenderer>().sprite = SpriteList[1];
+        // GetComponent<SpriteRenderer>().sprite = SpriteList[1];
         moveSpeed = Random.Range(panicMinSpeed, panicMaxSpeed);
         changeDirectionInterval = panicDirectionInterval;
         changeDirectionTimer = Random.Range(0, panicDirectionInterval);
     }
 
-    /// <summary>
-    /// Call this from the player script when charging into an NPC.
-    /// hitDirection should be the normalized direction from player to NPC.
-    /// </summary>
     public void TriggerKnockback(Vector2 hitDirection)
     {
-        BoxCollider2D collider = GetComponent<BoxCollider2D>();
-        collider.enabled = false;
         if (isKnockedBack) return;
-
         isKnockedBack = true;
 
-        
-        enabled = false; 
-
-        rb = GetComponent<Rigidbody2D>();
-        if (rb == null)
-            rb = gameObject.AddComponent<Rigidbody2D>();
+        GetComponent<Collider2D>().enabled = false;
+        enabled = false;
 
         _DestroyParticles.transform.parent = null;
         _DestroyParticles.Play();
+        _EventManager.onSplashBlood?.Invoke();
 
         _EventManager.onActivateCombo?.Invoke();
         _Spawner.SpawnOrbs();
         _SoundManager.PlaySound(_DestroySound, transform.position);
 
-        rb.gravityScale = 2f;
-        rb.collisionDetectionMode = CollisionDetectionMode2D.Continuous;
+        StartCoroutine(SliceRoutine(hitDirection));
+    }
 
-        Vector2 force = new Vector2(
-            hitDirection.x * knockbackForceX,
-            knockbackForceY  
+
+    private System.Collections.IEnumerator SliceRoutine(Vector2 hitDirection)
+    {
+        topHalf.transform.SetParent(null);
+        bottomHalf.transform.SetParent(null);
+
+        Vector2 topVelocity = new Vector2(
+            hitDirection.x * sliceSideSpread + sliceSideSpread * 0.5f, 
+            sliceUpForce
         );
 
-        rb.AddForce(force, ForceMode2D.Impulse);
+        Vector2 botVelocity = new Vector2(
+            hitDirection.x * sliceSideSpread - sliceSideSpread * 0.5f,  
+            sliceUpForce
+        );
 
-        StartCoroutine(KnockbackRoutine());
+        float topSpin = -sliceSpin;
+        float botSpin = sliceSpin;
+
+        Vector3 topStartScale = topHalf.transform.localScale;
+        Vector3 botStartScale = bottomHalf.transform.localScale;
+
+        float floorY = transform.position.y - 0.5f; 
+        int topBounceCount = 0;
+        int botBounceCount = 0;
+        int maxBounces = 2;
+
+        float shrinkTimer = 0f;
+        bool isShrinking = false;
+        bool topLanded = false;
+        bool botLanded = false;
+
+        float timer = 0f;
+
+        while (true)
+        {
+            float dt = Time.deltaTime;
+            timer += dt;
+
+            if (topHalf != null)
+            {
+                topVelocity.y -= sliceGravity * dt;
+                topHalf.transform.position += (Vector3)topVelocity * dt;
+                topHalf.transform.Rotate(0f, 0f, topSpin * dt);
+
+                if (topHalf.transform.position.y <= floorY && topVelocity.y < 0f)
+                {
+                    Vector3 pos = topHalf.transform.position;
+                    pos.y = floorY;
+                    topHalf.transform.position = pos;
+
+                    topVelocity.y = -topVelocity.y * bounceForce;
+                    topVelocity.x = Mathf.Lerp(topVelocity.x, 0f, 0.4f);
+                    topSpin *= 0.5f;
+                    topBounceCount++;
+
+                    if (topBounceCount >= maxBounces)
+                    {
+                        topVelocity = Vector2.zero;
+                        topSpin = 0f;
+                        topLanded = true;
+                    }
+                }
+            }
+
+            if (bottomHalf != null)
+            {
+                botVelocity.y -= sliceGravity * dt;
+                bottomHalf.transform.position += (Vector3)botVelocity * dt;
+                bottomHalf.transform.Rotate(0f, 0f, botSpin * dt);
+
+                if (bottomHalf.transform.position.y <= floorY && botVelocity.y < 0f)
+                {
+                    Vector3 pos = bottomHalf.transform.position;
+                    pos.y = floorY;
+                    bottomHalf.transform.position = pos;
+
+                    botVelocity.y = -botVelocity.y * bounceForce;
+                    botVelocity.x = Mathf.Lerp(botVelocity.x, 0f, 0.4f);
+                    botSpin *= 0.5f;
+                    botBounceCount++;
+
+                    if (botBounceCount >= maxBounces)
+                    {
+                        botVelocity = Vector2.zero;
+                        botSpin = 0f;
+                        botLanded = true;
+                    }
+                }
+            }
+
+            if (topLanded && botLanded)
+            {
+                if (!isShrinking)
+                {
+                    shrinkTimer -= dt;
+                    if (shrinkTimer <= -shrinkDelay) 
+                    {
+                        isShrinking = true;
+                        shrinkTimer = 0f;
+                    }
+                }
+                else
+                {
+                    shrinkTimer += dt;
+                    float shrinkProgress = Mathf.Clamp01(shrinkTimer / shrinkDuration);
+
+                    if (topHalf != null)
+                        topHalf.transform.localScale = Vector3.Lerp(topStartScale, Vector3.zero, shrinkProgress);
+                    if (bottomHalf != null)
+                        bottomHalf.transform.localScale = Vector3.Lerp(botStartScale, Vector3.zero, shrinkProgress);
+
+                    if (shrinkProgress >= 1f)
+                    {
+                        if (topHalf != null) Destroy(topHalf);
+                        if (bottomHalf != null) Destroy(bottomHalf);
+                        Destroy(gameObject);
+                        yield break;
+                    }
+                }
+            }
+
+            yield return null;
+        }
     }
+
+
+
 
     private System.Collections.IEnumerator KnockbackRoutine()
     {
-        Vector3 startPos = transform.position;
-        GetComponent<SpriteRenderer>().sortingOrder = 20;
+        Vector3 startPos = new Vector3(
+            transform.position.x,
+            transform.position.y,
+            20f
+        );
 
         while (true)
         {
@@ -212,7 +353,7 @@ public class PanicNPC : MonoBehaviour
     void WalkingTilt()
     {
         float tiltAmount = isPanicking ? panicTiltAmount : normalTiltAmount;
-        float speedMultiplier = isPanicking ? 12f : 8f;
+        float speedMultiplier = isPanicking ? panicTitlSpeed : walkingTiltSpeed;
 
         currentTilt += tiltSpeed * Time.deltaTime * moveDirection * speedMultiplier;
         float tilt = Mathf.Sin(currentTilt) * tiltAmount;

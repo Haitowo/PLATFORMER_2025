@@ -77,7 +77,7 @@ SpriteRenderer:
   m_SortingLayerID: 0
   m_SortingLayer: 0
   m_SortingOrder: 1
-  m_Sprite: {fileID: 2214683806062304926, guid: 5ec7c703ac0e5cb4b84bc29f960f8b00, type: 3}
+  m_Sprite: {fileID: 21300000, guid: 35e45b8fe206fd844bdf4e756da52804, type: 3}
   m_Color: {r: 1, g: 0, b: 0, a: 1}
   m_FlipX: 0
   m_FlipY: 0
@@ -103,5 +103,9 @@ MonoBehaviour:
   delayBeforeAttract: 0.8
   travelDuration: 0.4
   arcHeight: 4
-  strayRadius: 3
-  strayEaseDuration: 0.6
+  strayRadius: 2
+  strayEaseDuration: 0.2
+  gravity: -10
+  floorY: -1
+  bounceDamping: 0.4
+  orbRadius: 0.4

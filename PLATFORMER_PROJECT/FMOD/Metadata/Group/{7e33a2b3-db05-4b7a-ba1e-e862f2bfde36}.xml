@@ -1,6 +1,9 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <objects serializationModel="Studio.02.03.00">
 	<object class="MixerGroup" id="{7e33a2b3-db05-4b7a-ba1e-e862f2bfde36}">
+		<property name="volume">
+			<value>-3</value>
+		</property>
 		<property name="name">
 			<value>Music</value>
 		</property>
@@ -28,6 +31,59 @@
 	<object class="MultibandEqEffect" id="{3f6e3315-f520-4728-abb5-f00f69322496}">
 		<property name="frequencyA">
 			<value>22000</value>
+		</property>
+		<relationship name="automators">
+			<destination>{3ea84767-3f3f-47eb-88e6-e791f2b6d02b}</destination>
+		</relationship>
+		<relationship name="modulators">
+			<destination>{1b8e4716-3676-46e5-9fe4-65d9ec9b35f5}</destination>
+		</relationship>
+	</object>
+	<object class="Automator" id="{3ea84767-3f3f-47eb-88e6-e791f2b6d02b}">
+		<property name="nameOfPropertyBeingAutomated">
+			<value>frequencyA</value>
+		</property>
+		<relationship name="automationCurves">
+			<destination>{3e4741d8-9407-4896-943b-94f6359bb61c}</destination>
+		</relationship>
+	</object>
+	<object class="SeekModulator" id="{1b8e4716-3676-46e5-9fe4-65d9ec9b35f5}">
+		<property name="nameOfPropertyBeingModulated">
+			<value>frequencyA</value>
+		</property>
+		<property name="speedAscending">
+			<value>1.5</value>
+		</property>
+		<property name="speedDescending">
+			<value>0.98999994993209839</value>
+		</property>
+		<property name="asymmetric">
+			<value>true</value>
+		</property>
+	</object>
+	<object class="AutomationCurve" id="{3e4741d8-9407-4896-943b-94f6359bb61c}">
+		<relationship name="parameter">
+			<destination>{09384e13-8c6b-4c69-85e2-09697659b5cd}</destination>
+		</relationship>
+		<relationship name="automationPoints">
+			<destination>{74ce43df-e1cd-44ca-be27-968197e05cd8}</destination>
+			<destination>{4e571298-8581-4e32-93dd-a8580ac5a859}</destination>
+		</relationship>
+	</object>
+	<object class="AutomationPoint" id="{74ce43df-e1cd-44ca-be27-968197e05cd8}">
+		<property name="position">
+			<value>0</value>
+		</property>
+		<property name="value">
+			<value>22000</value>
+		</property>
+	</object>
+	<object class="AutomationPoint" id="{4e571298-8581-4e32-93dd-a8580ac5a859}">
+		<property name="position">
+			<value>1</value>
+		</property>
+		<property name="value">
+			<value>399.999939</value>
 		</property>
 	</object>
 </objects>

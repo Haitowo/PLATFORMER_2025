@@ -1,3 +1,5 @@
+using Com.IsartDigital.RainbowRage.Controller;
+using Com.IsartDigital.RainbowRage.Gameplay.ModularCam;
 using Com.IsartDigital.RainbowRage.Login;
 using Com.IsartDigital.RainbowRage.Manager;
 using FMODUnity;
@@ -9,10 +11,6 @@ using CustomSignals = Com.IsartDigital.RainbowRage.Manager.EventManager;
 public class LevelManager : MonoBehaviour
 {
     [SerializeField] private int _LevelNumber;
-
-    private float _DurationTransition = 1f;
-    private const float CUTOFF_VALUE_MIN = -1;
-    private const float CUTOFF_VALUE_MAX = 2;
 
     private CustomSignals _EventManager;
 
@@ -29,9 +27,10 @@ public class LevelManager : MonoBehaviour
     private void ConnectEvents()
     {
         _EventManager = CustomSignals.GetInstance();
+
         _EventManager.onLevelRestartButtonPress += OnLevelRestartButtonPress;
         _EventManager.onLevelFinished += IncreaseLevelIndex;
-        _EventManager.onLevelStart?.Invoke(gameObject.GetComponent<LevelManager>());
+        _EventManager.onLevelStart?.Invoke(gameObject);
     }
 
     private void SendLevelIndex()
@@ -47,6 +46,7 @@ public class LevelManager : MonoBehaviour
     private void DisconnectEvents()
     {
         _EventManager.onLevelRestartButtonPress -= OnLevelRestartButtonPress;
+        _EventManager.onLevelFinished -= IncreaseLevelIndex;
     }
 
     private void OnDisable()

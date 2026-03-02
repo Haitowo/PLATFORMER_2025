@@ -12,7 +12,7 @@ namespace Com.IsartDigital.RainbowRage.Gameplay.MovingPlatform
             _PreviousPosition = transform.position;
         }
 
-        private void FixedUpdate()
+        private void Update()
         {
             DeltaPosition     = transform.position - _PreviousPosition;
             _PreviousPosition = transform.position;

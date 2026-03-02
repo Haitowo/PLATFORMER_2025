@@ -2,13 +2,14 @@ using System.Collections;
 using Com.IsartDigital.RainbowRage.Controller;
 using Com.IsartDigital.RainbowRage.Gameplay.CameraHolder;
 using Com.IsartDigital.RainbowRage.Gameplay.ModularCam;
+using FMODUnity;
 using UnityEngine;
 
 namespace Com.IsartDigital.RainbowRage.Cinematic
 {
     public class LVL2_Cinematic : MonoBehaviour
     {
-        [SerializeField] private GameObject _Player, _PlayerStartPos, _DoorBehind, _PlayerFinalPos;
+        [SerializeField] private GameObject _Player, _PlayerStartPos, _DoorBehind, _DoorDevant, _PlayerFinalPos;
         [SerializeField] private SpriteRenderer _DoorRenderer;
         [SerializeField] private ModularCamera _Camera;
         [SerializeField] private CanvasGroup _CanvasGroup;
@@ -16,12 +17,17 @@ namespace Com.IsartDigital.RainbowRage.Cinematic
 
         [SerializeField] private Sprite[] _Sprites;
 
+        public bool showCinematic = true;
+
         public float _FadeDuration = 1f;
         private float _Duration = 0.5f;
 
         void Start()
         {
+            if(!showCinematic) return;
+            
             _DoorBehind.SetActive(false);
+            _DoorDevant.SetActive(false);
             _CanvasGroup.alpha = 1;
 
             _Player.transform.position = _PlayerStartPos.transform.position;
@@ -34,6 +40,8 @@ namespace Com.IsartDigital.RainbowRage.Cinematic
         {
             _DoorRenderer.sprite = _Sprites[0];
             _DoorBehind.SetActive(true);
+            _DoorDevant.SetActive(true);
+            GetComponent<StudioEventEmitter>().Play();
         }
 
         private IEnumerator Fade(float pStartAlpha, float pEndAlpha)
@@ -55,7 +63,7 @@ namespace Com.IsartDigital.RainbowRage.Cinematic
             _Camera.SetZoom(10f);
             _CameraHolder.lockPosition = _CameraHolder.transform.position + new Vector3(10f, 3, 0);
             _CameraHolder.zoom = 10f;
-            _Player.GetComponent<Animator>().SetBool("InCinematic", true);
+            _Player.GetComponent<Animator>().Play("NO TOUCH - Cinematic Charge");
             StartCoroutine(MoveToPoint());
 
             yield return new WaitForSeconds(0.1f);

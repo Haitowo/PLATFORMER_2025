@@ -4,8 +4,47 @@
 		<property name="name">
 			<value>MUSIC</value>
 		</property>
+		<relationship name="automators">
+			<destination>{0d76ef46-f366-49b0-8f94-765b6a8d602a}</destination>
+		</relationship>
 		<relationship name="mixer">
 			<destination>{204ed808-83ea-42f4-b502-9b293dd2b6ba}</destination>
 		</relationship>
+	</object>
+	<object class="Automator" id="{0d76ef46-f366-49b0-8f94-765b6a8d602a}">
+		<property name="nameOfPropertyBeingAutomated">
+			<value>volume</value>
+		</property>
+		<relationship name="automationCurves">
+			<destination>{eef6cfb5-1372-47d1-8f5d-3e6e0fb3bad8}</destination>
+		</relationship>
+	</object>
+	<object class="AutomationCurve" id="{eef6cfb5-1372-47d1-8f5d-3e6e0fb3bad8}">
+		<relationship name="parameter">
+			<destination>{b6d30e4a-17c1-49c4-98b8-c8836a8199c7}</destination>
+		</relationship>
+		<relationship name="automationPoints">
+			<destination>{a2c77434-fc07-4c30-b56d-63b1c5149fca}</destination>
+			<destination>{ac68eac9-0290-4569-9c8a-fdfad96fe352}</destination>
+		</relationship>
+	</object>
+	<object class="AutomationPoint" id="{a2c77434-fc07-4c30-b56d-63b1c5149fca}">
+		<property name="position">
+			<value>0</value>
+		</property>
+		<property name="value">
+			<value>-80</value>
+		</property>
+		<property name="curveShape">
+			<value>-0.344432861</value>
+		</property>
+	</object>
+	<object class="AutomationPoint" id="{ac68eac9-0290-4569-9c8a-fdfad96fe352}">
+		<property name="position">
+			<value>0.99293785310734461</value>
+		</property>
+		<property name="value">
+			<value>-9.53674316e-07</value>
+		</property>
 	</object>
 </objects>

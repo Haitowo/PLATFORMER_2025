@@ -29,12 +29,11 @@ public class JumpButton : AButton, IPointerUpHandler, IPointerDownHandler
     {
         bCanGroundSmash = pIsGrounded;
 
-        if (bCanGroundSmash && !PlayerController.CanJump)
+        if (bCanGroundSmash)
         {
-            gameObject.gameObject.SetActive(true);
+            gameObject.SetActive(true);
         }
-        else if (!bCanGroundSmash) gameObject.SetActive(false);
-
+        else gameObject.SetActive(false);
     }
    
 

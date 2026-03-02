@@ -42,6 +42,12 @@ namespace Com.IsartDigital.RainbowRage.Login
             Instance = this;
             DontDestroyOnLoad(this);
             #endregion
+
+#if UNITY_ANDROID
+            Application.targetFrameRate = 60;
+#else
+            Application.targetFrameRate = -1;
+#endif
         }
 
         private void Start() => _EventManager.onSavingInfos += HandleSave;
@@ -50,10 +56,10 @@ namespace Com.IsartDigital.RainbowRage.Login
         {
             if (!File.Exists(_DataPath))
             {
-                string directory = Path.GetDirectoryName(_DataPath);
+                string lDirectory = Path.GetDirectoryName(_DataPath);
 
-                if (!Directory.Exists(directory))
-                    Directory.CreateDirectory(directory);
+                if (!Directory.Exists(lDirectory))
+                    Directory.CreateDirectory(lDirectory);
 
                 File.WriteAllText(_DataPath, "{}");
             }
@@ -66,9 +72,7 @@ namespace Com.IsartDigital.RainbowRage.Login
                 return;
             }
 
-            SetupDicoJson =
-                JsonConvert.DeserializeObject<Dictionary<string, Dictionary<string, Dictionary<string, DataSave>>>>(lJson)
-                ?? new();
+            SetupDicoJson = JsonConvert.DeserializeObject<Dictionary<string, Dictionary<string, Dictionary<string, DataSave>>>>(lJson) ?? new();
         }
 
         public void CheckCurrentUser()
@@ -86,11 +90,11 @@ namespace Com.IsartDigital.RainbowRage.Login
 
             if (string.IsNullOrEmpty(CurrentLevel))
             {
-                Debug.LogError("CurrentLevel is not set before saving.");
+                Debug.LogError(Utils.ERR_CURRENTLEVEL);
                 return;
             }
 
-            string lUsername = _LoginManager.CurrentUsername.Username;
+            string lUsername = _LoginManager.CurrentUsername != null ? _LoginManager.CurrentUsername.Username : "Guest";
             string lLevelName = CurrentLevel;
 
             CheckCurrentUser();
@@ -103,10 +107,10 @@ namespace Com.IsartDigital.RainbowRage.Login
 
             Dictionary<string, DataSave> lLevelData = SetupDicoJson[lUsername][lLevelName];
 
-            foreach (ISaveable item in ValuesToSave)
+            foreach (ISaveable lItem in ValuesToSave)
             {
-                string key = item.SaveKey ?? item.GetType().Name;
-                lLevelData[key] = item.GetSaveData();
+                string lKey = lItem.SaveKey ?? lItem.GetType().Name;
+                lLevelData[lKey] = lItem.GetSaveData();
             }
 
             Write(_DataPath, JsonConvert.SerializeObject(SetupDicoJson, Formatting.Indented));

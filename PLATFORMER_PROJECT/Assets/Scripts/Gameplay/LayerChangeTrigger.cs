@@ -1,3 +1,5 @@
+using Com.IsartDigital.RainbowRage.Controller;
+using Com.IsartDigital.RainbowRage.Controller.State;
 using Com.IsartDigital.RainbowRage.Manager;
 using UnityEngine;
 
@@ -17,7 +19,7 @@ public class LayerChangeTrigger : MonoBehaviour
 
     private void Update()
     {
-        if (InputManager.Movement.y < 0)
+        if (InputManager.Movement.y < -0.3f)
         {
             gameobjectTraversable.layer = LayerMask.NameToLayer(layerOnExit);
         }

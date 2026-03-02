@@ -50,12 +50,11 @@ namespace Com.IsartDigital.RainbowRage.Controller.State
             _ChargeDirection = m_Player.IsFacingRight ? 1f : -1f;
             m_Player.currentChargeDirection = Vector2.right * _ChargeDirection;
 
-            m_Animator.SetBool("IsFalling", false);
+            
             m_Animator.SetBool("IsCharging", true);
             Manager.EventManager.GetInstance().onActivateParticles?.Invoke();
 
-            _SoundManager?.PlaySound(m_Player.chargeSFX, m_Player.transform.position);
-            // m_Player.trailRenderer.emitting = true;
+            m_Player.chargeInstance = _SoundManager.PlaySound(m_Player.chargeSFX, m_Player.transform.position);
         }
 
         public override void Update()
@@ -154,18 +153,20 @@ namespace Com.IsartDigital.RainbowRage.Controller.State
         {
             base.OnExit();
             m_Animator.SetBool("IsCharging", false);
+            m_Animator.SetBool("IsFalling", false);
             // m_Player.trailRenderer.emitting = false;
             if (!_Camera.IsCameraLocked)
             {
                 _Camera.SetZoom(_Camera.GetCurrentTargetZoom());
             }
+
+            _SoundManager?.StopSound(m_Player.chargeInstance);
         }
 
         private void StartDash()
         {
             _IsCharging = true;
             _DashTimer = 0f;
-            m_Animator.SetTrigger("ChargeRelease");
         }
 
         private void StopDash()

@@ -4,8 +4,47 @@
 		<property name="name">
 			<value>SFX</value>
 		</property>
+		<relationship name="automators">
+			<destination>{1b9afaf7-6d80-41bc-9016-d9671d6d77a2}</destination>
+		</relationship>
 		<relationship name="mixer">
 			<destination>{204ed808-83ea-42f4-b502-9b293dd2b6ba}</destination>
 		</relationship>
+	</object>
+	<object class="Automator" id="{1b9afaf7-6d80-41bc-9016-d9671d6d77a2}">
+		<property name="nameOfPropertyBeingAutomated">
+			<value>volume</value>
+		</property>
+		<relationship name="automationCurves">
+			<destination>{0a26c581-8c77-4498-acec-d50e062106ab}</destination>
+		</relationship>
+	</object>
+	<object class="AutomationCurve" id="{0a26c581-8c77-4498-acec-d50e062106ab}">
+		<relationship name="parameter">
+			<destination>{f631b4e9-bef1-41ce-a994-3ac3997d98ba}</destination>
+		</relationship>
+		<relationship name="automationPoints">
+			<destination>{415ec1f9-6ccf-4010-a2d9-d79cabb4ffba}</destination>
+			<destination>{5d8b9d0d-36c8-4bee-85f9-34e72d297923}</destination>
+		</relationship>
+	</object>
+	<object class="AutomationPoint" id="{415ec1f9-6ccf-4010-a2d9-d79cabb4ffba}">
+		<property name="position">
+			<value>0</value>
+		</property>
+		<property name="value">
+			<value>-80</value>
+		</property>
+		<property name="curveShape">
+			<value>-0.344432861</value>
+		</property>
+	</object>
+	<object class="AutomationPoint" id="{5d8b9d0d-36c8-4bee-85f9-34e72d297923}">
+		<property name="position">
+			<value>0.99293785310734461</value>
+		</property>
+		<property name="value">
+			<value>-9.53674316e-07</value>
+		</property>
 	</object>
 </objects>

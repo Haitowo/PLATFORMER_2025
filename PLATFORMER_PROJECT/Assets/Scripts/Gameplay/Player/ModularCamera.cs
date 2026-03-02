@@ -1,3 +1,4 @@
+using Com.IsartDigital.RainbowRage.Controller;
 using Com.IsartDigital.RainbowRage.Manager;
 using Com.IsartDigital.RainbowRage.Other;
 using UnityEngine;
@@ -38,6 +39,8 @@ namespace Com.IsartDigital.RainbowRage.Gameplay.ModularCam
             _EventManager.onDisableParticles += DisactivateParticles;
             _TargetZoom = _BaseZoom;
             _EventManager.onPlayerSpawned += SetTarget;
+
+            _EventManager.onCameraSpawn?.Invoke(this);
         }
 
         private void LateUpdate()
@@ -74,9 +77,12 @@ namespace Com.IsartDigital.RainbowRage.Gameplay.ModularCam
         }
 
 
-        public void SetTarget(Transform pTarget)
+        public void SetTarget(PlayerController pTarget)
         {
-            _Target = pTarget;
+            if(_Target != null)
+                _Target = null;
+
+            _Target = pTarget.transform;
         }
 
 

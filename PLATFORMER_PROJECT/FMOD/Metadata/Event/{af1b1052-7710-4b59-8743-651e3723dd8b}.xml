@@ -1,0 +1,182 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<objects serializationModel="Studio.02.03.00">
+	<object class="Event" id="{af1b1052-7710-4b59-8743-651e3723dd8b}">
+		<property name="name">
+			<value>SFX_GIANT_BALL_LVL_2</value>
+		</property>
+		<property name="outputFormat">
+			<value>2</value>
+		</property>
+		<relationship name="folder">
+			<destination>{4566d44d-280d-43a7-a3bf-2677b1de9cc8}</destination>
+		</relationship>
+		<relationship name="mixer">
+			<destination>{a061ccce-a27e-4d9f-9041-f57d295c68a5}</destination>
+		</relationship>
+		<relationship name="masterTrack">
+			<destination>{b41f59b4-b112-4fdf-a068-bcfb9327b620}</destination>
+		</relationship>
+		<relationship name="mixerInput">
+			<destination>{aee30bb8-7375-409a-9ff2-5828f3cbe8bc}</destination>
+		</relationship>
+		<relationship name="automatableProperties">
+			<destination>{ac00ef48-0964-4eb9-b84b-1b7eebdff8a3}</destination>
+		</relationship>
+		<relationship name="markerTracks">
+			<destination>{b5a50c59-12ff-4148-9ad5-0a5463d2c826}</destination>
+		</relationship>
+		<relationship name="groupTracks">
+			<destination>{883e6956-47d3-457f-bf45-5220fef6eb7c}</destination>
+		</relationship>
+		<relationship name="timeline">
+			<destination>{9e0acb8c-74a6-42a5-930b-0b6191d30c66}</destination>
+		</relationship>
+		<relationship name="banks">
+			<destination>{1a3d91a6-e0b9-4f71-a814-ca9a9c522abe}</destination>
+		</relationship>
+	</object>
+	<object class="EventMixer" id="{a061ccce-a27e-4d9f-9041-f57d295c68a5}">
+		<relationship name="masterBus">
+			<destination>{72e01ff2-5eb1-41cf-a1aa-6a13aa7c947c}</destination>
+		</relationship>
+	</object>
+	<object class="MasterTrack" id="{b41f59b4-b112-4fdf-a068-bcfb9327b620}">
+		<relationship name="mixerGroup">
+			<destination>{72e01ff2-5eb1-41cf-a1aa-6a13aa7c947c}</destination>
+		</relationship>
+	</object>
+	<object class="MixerInput" id="{aee30bb8-7375-409a-9ff2-5828f3cbe8bc}">
+		<relationship name="effectChain">
+			<destination>{99677f99-88e8-4232-a8c1-ff576f570bc5}</destination>
+		</relationship>
+		<relationship name="panner">
+			<destination>{56a0682d-4f11-4460-815c-da1e7c73df4f}</destination>
+		</relationship>
+		<relationship name="output">
+			<destination>{d320eb98-3d4a-4cd9-a001-fdb4e071c58e}</destination>
+		</relationship>
+	</object>
+	<object class="EventAutomatableProperties" id="{ac00ef48-0964-4eb9-b84b-1b7eebdff8a3}" />
+	<object class="MarkerTrack" id="{b5a50c59-12ff-4148-9ad5-0a5463d2c826}" />
+	<object class="GroupTrack" id="{883e6956-47d3-457f-bf45-5220fef6eb7c}">
+		<relationship name="modules">
+			<destination>{6077c603-f50c-4098-9e65-84fb4fd646a1}</destination>
+		</relationship>
+		<relationship name="mixerGroup">
+			<destination>{f2b9d875-516b-4842-ae68-a5e2997cba0b}</destination>
+		</relationship>
+	</object>
+	<object class="Timeline" id="{9e0acb8c-74a6-42a5-930b-0b6191d30c66}">
+		<relationship name="modules">
+			<destination>{6077c603-f50c-4098-9e65-84fb4fd646a1}</destination>
+		</relationship>
+	</object>
+	<object class="EventMixerMaster" id="{72e01ff2-5eb1-41cf-a1aa-6a13aa7c947c}">
+		<property name="volume">
+			<value>-7</value>
+		</property>
+		<relationship name="effectChain">
+			<destination>{0e8a0960-0271-4691-a381-b5e3f2678b32}</destination>
+		</relationship>
+		<relationship name="panner">
+			<destination>{11fef9eb-e3bc-4ca6-ba3d-604357e8f5b0}</destination>
+		</relationship>
+		<relationship name="mixer">
+			<destination>{a061ccce-a27e-4d9f-9041-f57d295c68a5}</destination>
+		</relationship>
+	</object>
+	<object class="MixerBusEffectChain" id="{99677f99-88e8-4232-a8c1-ff576f570bc5}">
+		<relationship name="effects">
+			<destination>{2fd6e7cd-bd11-4faa-b980-db71941ed62b}</destination>
+		</relationship>
+	</object>
+	<object class="MixerBusPanner" id="{56a0682d-4f11-4460-815c-da1e7c73df4f}" />
+	<object class="SingleSound" id="{6077c603-f50c-4098-9e65-84fb4fd646a1}">
+		<property name="length">
+			<value>11</value>
+		</property>
+		<relationship name="audioFile">
+			<destination>{8b2bdf27-a0c9-4353-8a4c-86d7fad21d51}</destination>
+		</relationship>
+	</object>
+	<object class="EventMixerGroup" id="{f2b9d875-516b-4842-ae68-a5e2997cba0b}">
+		<property name="volume">
+			<value>10</value>
+		</property>
+		<property name="name">
+			<value>Audio 1</value>
+		</property>
+		<relationship name="effectChain">
+			<destination>{f347aab4-cc7a-4da9-93f2-76fa6e325a83}</destination>
+		</relationship>
+		<relationship name="panner">
+			<destination>{2da50f6d-2228-4a0d-b987-9da073ecd4dc}</destination>
+		</relationship>
+		<relationship name="output">
+			<destination>{72e01ff2-5eb1-41cf-a1aa-6a13aa7c947c}</destination>
+		</relationship>
+	</object>
+	<object class="MixerBusEffectChain" id="{0e8a0960-0271-4691-a381-b5e3f2678b32}">
+		<relationship name="effects">
+			<destination>{68d256f0-0db1-4498-9431-97359ee71140}</destination>
+			<destination>{ab26da8f-bc83-4df7-8b70-2acd05e4f70d}</destination>
+			<destination>{b21d0d2f-ddc2-46ca-8334-0f51acc61037}</destination>
+			<destination>{92504d08-aa66-44ed-880b-e87e3d6a2896}</destination>
+			<destination>{422dd26f-3dca-446a-86e7-13c15e2db675}</destination>
+		</relationship>
+	</object>
+	<object class="MixerBusPanner" id="{11fef9eb-e3bc-4ca6-ba3d-604357e8f5b0}" />
+	<object class="MixerBusFader" id="{2fd6e7cd-bd11-4faa-b980-db71941ed62b}" />
+	<object class="MixerBusEffectChain" id="{f347aab4-cc7a-4da9-93f2-76fa6e325a83}">
+		<relationship name="effects">
+			<destination>{b1201e5c-4511-4748-acb4-9eab7c3ab2cf}</destination>
+			<destination>{db1962b1-21ae-461c-9e9e-90d2ce85c487}</destination>
+		</relationship>
+	</object>
+	<object class="MixerBusPanner" id="{2da50f6d-2228-4a0d-b987-9da073ecd4dc}" />
+	<object class="MixerBusFader" id="{68d256f0-0db1-4498-9431-97359ee71140}" />
+	<object class="SpatialiserEffect" id="{ab26da8f-bc83-4df7-8b70-2acd05e4f70d}" />
+	<object class="MultibandEqEffect" id="{b21d0d2f-ddc2-46ca-8334-0f51acc61037}">
+		<property name="filterTypeA">
+			<value>6</value>
+		</property>
+		<property name="filterTypeB">
+			<value>7</value>
+		</property>
+		<property name="filterTypeD">
+			<value>13</value>
+		</property>
+		<property name="frequencyA">
+			<value>20.0000019</value>
+		</property>
+		<property name="frequencyB">
+			<value>203.623886</value>
+		</property>
+		<property name="frequencyD">
+			<value>1756.47424</value>
+		</property>
+		<property name="qualityA">
+			<value>0.267448276</value>
+		</property>
+		<property name="qualityD">
+			<value>0.351172417</value>
+		</property>
+		<property name="gainB">
+			<value>-3.10344887</value>
+		</property>
+	</object>
+	<object class="SFXReverbEffect" id="{92504d08-aa66-44ed-880b-e87e3d6a2896}">
+		<property name="lowShelfGain">
+			<value>-27.5</value>
+		</property>
+		<property name="highCut">
+			<value>5200</value>
+		</property>
+		<property name="wetLevel">
+			<value>-11.5</value>
+		</property>
+	</object>
+	<object class="LoudnessMeter" id="{422dd26f-3dca-446a-86e7-13c15e2db675}" />
+	<object class="MixerBusFader" id="{b1201e5c-4511-4748-acb4-9eab7c3ab2cf}" />
+	<object class="SpatialiserEffect" id="{db1962b1-21ae-461c-9e9e-90d2ce85c487}" />
+</objects>

@@ -2,6 +2,7 @@ using Com.IsartDigital.RainbowRage.Controller.State;
 using Com.IsartDigital.RainbowRage.Gameplay.ModularCam;
 using Com.IsartDigital.RainbowRage.Manager;
 using Com.IsartDigital.RainbowRage.Other;
+using FMOD.Studio;
 using FMODUnity;
 using System.Collections;
 using UnityEngine;
@@ -16,9 +17,12 @@ namespace Com.IsartDigital.RainbowRage.Controller
         [Header(Utils.HEADER_SFX)]
         [SerializeField] public EventReference jumpSFX;
         [SerializeField] public EventReference chargeSFX;
-        [SerializeField] public EventReference idleSFX;
+        [SerializeField] public EventReference groundSmashSFX;
         [SerializeField] private EventReference _FootstepEvent;
         private float _StepInterval = .4f;
+
+        public EventInstance jumpInstance, chargeInstance, groundSmashInstance;
+        private EventInstance _FootstepInstance;
 
         [Header(Utils.HEADER_GLOBAL)]
         [Range(1f, 100f)] public float moveSpeed = 12.5f;
@@ -49,9 +53,6 @@ namespace Com.IsartDigital.RainbowRage.Controller
         [SerializeField] private Animator _Animator;
         [SerializeField] private GameObject _Visual;
 
-        [Header (Utils.HEADER_JUICINESS)]
-        // [SerializeField] public TrailRenderer trailRenderer;
-
         public StateMachine stateMachine;
         public PlayerPhysics physics;
         private Manager.EventManager _EventManager => Manager.EventManager.GetInstance();
@@ -65,11 +66,17 @@ namespace Com.IsartDigital.RainbowRage.Controller
 
         private void Start()
         {
+            _FootstepInstance = RuntimeManager.CreateInstance(_FootstepEvent);
             physics = GetComponent<PlayerPhysics>();
             baseChargeSpeed = maxChargeSpeed;
             stateMachine = new StateMachine(this, _Animator);
             stateMachine.InitState(EState.Idle);
-            _EventManager.onPlayerSpawned?.Invoke(transform);
+            _EventManager.onPlayerSpawned?.Invoke(this);
+        }
+
+        public void ChangebounceChargeFactor(float pNewBounce)
+        {
+            bounceChargeFactor = pNewBounce;
         }
 
         private void Update()
@@ -78,6 +85,9 @@ namespace Com.IsartDigital.RainbowRage.Controller
             _Camera.offsetModule.UpdateDirection(physics.velocity);
             HandleTimers();
             HandleInput();
+
+            _Animator.SetBool("IsJumpPressed", InputManager.IsJumping);
+            _Animator.SetBool("IsMovingX", InputManager.Movement.x != 0);
         }
 
         private void FixedUpdate()
@@ -120,8 +130,6 @@ namespace Com.IsartDigital.RainbowRage.Controller
 
         public void Move()
         {
-            _Animator.SetBool("IsMovingX", InputManager.Movement.x != 0);
-
             if (_IsFacingRight && InputManager.Movement.x < 0) TurnPlayer(false);
             else if (!_IsFacingRight && InputManager.Movement.x > 0) TurnPlayer(true);
             
@@ -158,13 +166,14 @@ namespace Com.IsartDigital.RainbowRage.Controller
             _RotationCoroutine = null;
         }
 
-        public IEnumerator FootstepRoutine()
+        public void StartWalk()
         {
-            while (isWalking)
-            {
-                _SoundManager.PlaySound(_FootstepEvent, transform.position);
-                yield return new WaitForSeconds(_StepInterval);
-            }
+            _FootstepInstance.start();
+        }
+
+        public void StopWalk()
+        {
+            _FootstepInstance.stop(FMOD.Studio.STOP_MODE.IMMEDIATE);
         }
 
         public void StartJumpWithDelay()

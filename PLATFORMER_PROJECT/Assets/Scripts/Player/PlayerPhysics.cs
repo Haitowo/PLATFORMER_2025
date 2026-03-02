@@ -2,7 +2,9 @@ using Com.IsartDigital.RainbowRage.Controller.State;
 using Com.IsartDigital.RainbowRage.Gameplay.MovingPlatform;
 using Com.IsartDigital.RainbowRage.Manager;
 using Com.IsartDigital.RainbowRage.Other;
+using FMODUnity;
 using UnityEngine;
+using CustomEventManager = Com.IsartDigital.RainbowRage.Manager.EventManager;
 
 // Author : Arnaud PARTAKELIDIS - Isart DIGITAL
 // DATE : 06/02/2026 - Beginning of the class
@@ -12,6 +14,8 @@ namespace Com.IsartDigital.RainbowRage.Controller
     [RequireComponent(typeof(BoxCollider2D), typeof(PlayerController))]
     public class PlayerPhysics : MonoBehaviour
     {
+        [SerializeField] private Texture2D _TransitionTexture;
+
         [Header(Utils.HEADER_PHYSICS)]
         [SerializeField] private float _DefaultGravityStrength = -9.81f;
         [SerializeField] private float _JumpGravityStrength = -25f;
@@ -29,8 +33,9 @@ namespace Com.IsartDigital.RainbowRage.Controller
 
         private BoxCollider2D _BoxCollider2D;
         private PlayerController _PlayerController;
-        private EventManager _EventManager => EventManager.GetInstance();
+        private CustomEventManager _EventManager => CustomEventManager.GetInstance();
         private HitStopManager _HitStopManager => HitStopManager.Instance;
+        private SoundManager SoundManager => SoundManager.Instance;
 
         private MovingPlatform _CurrentPlatform;
 
@@ -42,6 +47,8 @@ namespace Com.IsartDigital.RainbowRage.Controller
         public bool HitCeiling    { get; private set; }
         public bool IsOnSlope     { get; private set; }
 
+        private bool _IsTransitioning;
+
         public Vector2 SlopeNormal { get; private set; } = Vector2.up;
 
         [HideInInspector] public Vector2 velocity;
@@ -50,9 +57,14 @@ namespace Com.IsartDigital.RainbowRage.Controller
         [HideInInspector] public LayerMask layerNPCKillzone;
         [HideInInspector] public LayerMask layerKillzone;
 
+        [SerializeField] private EventReference _PlayerDeathSFX;
+
         private const float OBSTACLE_DISTANCE_DESTRUCTION = .7f;
         private const float SHAKE_POWER = .3f;
         private const float FRAME_STOP_POWER = .05f;
+        private float _DurationTransition = 1f;
+        private const float CUTOFF_VALUE_MIN = -1;
+        private const float CUTOFF_VALUE_MAX = 2;
 
         private void Awake()
         {
@@ -73,21 +85,12 @@ namespace Com.IsartDigital.RainbowRage.Controller
 
         private void Update()
         {
-            // _PreviousPosition = _CurrentPosition;
-
-            // Inherit platform movement first
             if (_CurrentPlatform != null)
                 transform.position += _CurrentPlatform.DeltaPosition;
 
             CheckCollisions();
             ApplyGravity(Time.deltaTime);
             Move(Time.deltaTime);
-
-            // _CurrentPosition = transform.position;
-            // transform.position = _CurrentPosition;
-
-            // float t = Mathf.Clamp01((Time.time - Time.fixedTime) / Time.fixedDeltaTime);
-            // transform.position = Vector3.Lerp(_PreviousPosition, _CurrentPosition, t);
         }
 
         private void CheckCollisions()
@@ -140,8 +143,7 @@ namespace Com.IsartDigital.RainbowRage.Controller
 
             if (lBestHit.collider != null && velocity.y <= 0f)
             {
-                // Ignore hits whose normal isn't pointing upward (i.e. wall side hits)
-                if (lBestHit.normal.y < 0.7f) return;  // <-- ADD THIS
+                if (lBestHit.normal.y < 0.7f) return;  
 
                 float lPenetration = _GroundCheckDistance - lBestHit.distance;
                 if (lPenetration > 0f)
@@ -220,8 +222,6 @@ namespace Com.IsartDigital.RainbowRage.Controller
 
             bool hit = Physics2D.OverlapBox(lCheckCenter, lCheckSize, 0f, _GroundLayer) != null;
             
-            // Debug.Log($"DetectWall {pDirection} | center={lCheckCenter} size={lCheckSize} | hit={hit} | velocity.x={velocity.x}");
-            
             return hit;
         }
 
@@ -239,9 +239,6 @@ namespace Com.IsartDigital.RainbowRage.Controller
 
         private void Move(float pDeltaTime)
         {
-            // Debug.Log($"Moving with velocity={velocity}");
-
-
             if (IsGrounded && IsOnSlope && velocity.x != 0f && velocity.y <= 0f)
             {
                 Vector2 lSlopeTangent = new Vector2(SlopeNormal.y, -SlopeNormal.x);
@@ -271,8 +268,7 @@ namespace Com.IsartDigital.RainbowRage.Controller
             );
         }
 
-        private RaycastHit2D RaycastCheck(Vector2 pOrigin, Vector2 pDirection, LayerMask pLayer)
-            => Physics2D.Raycast(pOrigin, pDirection, OBSTACLE_DISTANCE_DESTRUCTION, pLayer);
+        private RaycastHit2D RaycastCheck(Vector2 pOrigin, Vector2 pDirection, LayerMask pLayer) => Physics2D.Raycast(pOrigin, pDirection, OBSTACLE_DISTANCE_DESTRUCTION, pLayer);
 
         public void CheckLayers(Vector2 pOrigin, Vector2 pDirection, LayerMask pLayer, bool pFromFall)
         {
@@ -282,6 +278,7 @@ namespace Com.IsartDigital.RainbowRage.Controller
                 return;
 
             int lHitLayer = lHit.collider.gameObject.layer;
+
             switch ((ELayers)lHitLayer)
             {
                 case ELayers.OBSTACLE:
@@ -291,20 +288,21 @@ namespace Com.IsartDigital.RainbowRage.Controller
                     _HitStopManager.HitStop(FRAME_STOP_POWER);
                     break;
                 case ELayers.KILLZONE:
-                    _EventManager.onPlayerDied?.Invoke();
+                    if(_IsTransitioning) return;
+                    _IsTransitioning = true;
+                    _EventManager.onTransitionCalled?.Invoke(CUTOFF_VALUE_MAX, CUTOFF_VALUE_MIN, .5f, FinishTransition, 0f, _TransitionTexture);
+                    SoundManager.PlayOneShotSound(_PlayerDeathSFX, transform.position);
                     break;
                 case ELayers.BOUNCE:
-                    _EventManager.onPlayerBounce?.Invoke();
+                    _EventManager.onPlayerBounce?.Invoke(lHit.collider.gameObject);
                     Bounce();
                     if (_PlayerController.stateMachine.CheckCurrentState(EState.GroundSmash))
-                    {
                         Destroy(lHit.collider.gameObject);
-                    }
                     break;
                 case ELayers.NPC:
                     lHit.collider.gameObject.GetComponent<PanicNPC>()?.TriggerKnockback(transform.forward);
-                    _PlayerController.Camera.Shake(.2f);
-                    _HitStopManager.HitStop(.03f);
+                    _PlayerController.Camera.Shake(SHAKE_POWER);
+                    _HitStopManager.HitStop(FRAME_STOP_POWER);
                     break;
                 default:
                     break;
@@ -319,9 +317,17 @@ namespace Com.IsartDigital.RainbowRage.Controller
             return new Vector2(lX, lY);
         }
 
+        private void FinishTransition()
+        {
+            _EventManager.onPlayerDied?.Invoke();
+            _EventManager.onTransitionCalled?.Invoke(CUTOFF_VALUE_MIN, CUTOFF_VALUE_MAX, _DurationTransition, EndTransition, 0f, _TransitionTexture);
+        }
+
+        private void EndTransition() => _IsTransitioning = false;
+
         public void ForcePosition(Vector3 pPosition)
         {
-            transform.position = pPosition;
+            transform.position = new Vector3(pPosition.x, pPosition.y, 2);
             _PreviousPosition  = pPosition;
             _CurrentPosition   = pPosition;
             velocity           = Vector2.zero;

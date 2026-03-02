@@ -20,10 +20,12 @@ namespace Com.IsartDigital.RainbowRage.Other
         public const string ERR_INSTANCE = "Instance already exists.Destroying the current instance.";
         public const string ERR_CHECKPOINTS = "Respawn called but no checkpoints available.";
         public const string ERR_GAMEMANAGER = "LEVEL INSTANCE INVALID! CAN'T PAUSE";
+        public const string ERR_CURRENTLEVEL = "CurrentLevel is not set before saving.";
 
         //PATH
         public const string DATA_PATH = "/Data/Data.json";
         public const string USERNAME_PATH = "/Data/Username.json";
+        public const string SCENE_GAME = "TitleCard";
 
         //TAG
         public const string PLAYER_TAG = "Player";
@@ -46,6 +48,8 @@ namespace Com.IsartDigital.RainbowRage.Other
         public const string BUS_SFX_PATH = "bus:/SFX";
         public const string VCA_MUSIC_PATH = "vca:/Music";
         public const string VCA_SFX_PATH = "vca:/SFX";
+        public const string GLOBAL_PARAM_MUSIC_VOLUME = "MUSIC Volume";
+        public const string GLOBAL_PARAM_SFX_VOLUME = "SFX Volume";
 
         //HEADER
         public const string HEADER_BUTTON = "Buttons";
