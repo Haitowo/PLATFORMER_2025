@@ -2,6 +2,7 @@ using System.Collections;
 using Com.IsartDigital.RainbowRage.Controller;
 using Com.IsartDigital.RainbowRage.Gameplay.CameraHolder;
 using Com.IsartDigital.RainbowRage.Gameplay.ModularCam;
+using FMODUnity;
 using UnityEngine;
 
 namespace Com.IsartDigital.RainbowRage.Cinematic
@@ -40,6 +41,7 @@ namespace Com.IsartDigital.RainbowRage.Cinematic
             _DoorRenderer.sprite = _Sprites[0];
             _DoorBehind.SetActive(true);
             _DoorDevant.SetActive(true);
+            GetComponent<StudioEventEmitter>().Play();
         }
 
         private IEnumerator Fade(float pStartAlpha, float pEndAlpha)
