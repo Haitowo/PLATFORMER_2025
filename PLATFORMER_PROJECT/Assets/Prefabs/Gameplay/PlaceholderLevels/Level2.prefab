@@ -2062,6 +2062,7 @@ GameObject:
   m_Component:
   - component: {fileID: 4431444245404322146}
   - component: {fileID: 5493628119227971583}
+  - component: {fileID: 5014467080206469576}
   m_Layer: 0
   m_Name: Cinematic
   m_TagString: Untagged
@@ -2110,6 +2111,37 @@ MonoBehaviour:
   - {fileID: -3530475913808744686, guid: 73a8e2d679818a245b4624e71f269bcb, type: 3}
   showCinematic: 1
   _FadeDuration: 1
+--- !u!114 &5014467080206469576
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2091105575534687876}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 9a6610d2e704f1648819acc8d7460285, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  CollisionTag: 
+  EventReference:
+    Guid:
+      Data1: 596121476
+      Data2: 1097200884
+      Data3: -1835125878
+      Data4: 1014341274
+    Path: event:/SFX/SFX_DOOR_OPEN
+  Event: 
+  EventPlayTrigger: 0
+  EventStopTrigger: 0
+  AllowFadeout: 1
+  TriggerOnce: 0
+  Preload: 0
+  NonRigidbodyVelocity: 0
+  Params: []
+  OverrideAttenuation: 0
+  OverrideMinDistance: 1
+  OverrideMaxDistance: 20
 --- !u!1 &2133630496791908702
 GameObject:
   m_ObjectHideFlags: 0
