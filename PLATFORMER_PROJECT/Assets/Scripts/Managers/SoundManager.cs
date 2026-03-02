@@ -44,7 +44,7 @@ namespace Com.IsartDigital.RainbowRage.Manager
             #endregion
 
             _MasterBus = RuntimeManager.GetBus(Utils.BUS_MATER_PATH);
-
+            EventManager.GetInstance().onGameOver += () => StopAllSFX(STOP_MODE.IMMEDIATE);
             SetupMusicLevels();
         }
 
