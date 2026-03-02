@@ -142,6 +142,7 @@
 	</object>
 	<object class="MixerBusEffectChain" id="{e88acaca-2d8f-43e4-9094-2c3a5c32610a}">
 		<relationship name="effects">
+			<destination>{40803168-a873-4c5a-baa1-0ad0526fd6a9}</destination>
 			<destination>{7a5b0d3c-a3e2-4572-87b2-dc555884c925}</destination>
 		</relationship>
 	</object>
@@ -183,6 +184,14 @@
 		</property>
 		<property name="wetLevel">
 			<value>-22</value>
+		</property>
+	</object>
+	<object class="ThreeEQEffect" id="{40803168-a873-4c5a-baa1-0ad0526fd6a9}">
+		<property name="highGain">
+			<value>5</value>
+		</property>
+		<property name="highCrossover">
+			<value>7000</value>
 		</property>
 	</object>
 	<object class="MixerBusFader" id="{7a5b0d3c-a3e2-4572-87b2-dc555884c925}" />
