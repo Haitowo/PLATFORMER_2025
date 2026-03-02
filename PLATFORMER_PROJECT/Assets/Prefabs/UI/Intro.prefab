@@ -531,7 +531,7 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0, y: 0.5}
   m_AnchorMax: {x: 1, y: 0.5}
-  m_AnchoredPosition: {x: -0.00091552734, y: -0.000011444}
+  m_AnchoredPosition: {x: -0.0008544922, y: -0.000011444}
   m_SizeDelta: {x: 0.002, y: 1147.542}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!222 &455754041662401943
@@ -581,10 +581,10 @@ AudioSource:
   m_GameObject: {fileID: 7370656070641484764}
   m_Enabled: 1
   serializedVersion: 4
-  OutputAudioMixerGroup: {fileID: 0}
+  OutputAudioMixerGroup: {fileID: 24300002, guid: 3b969998d98ef5b4ebc28261024767d6, type: 2}
   m_audioClip: {fileID: 0}
   m_Resource: {fileID: 8300000, guid: f7e003d0a786ed949875760b0057d189, type: 3}
-  m_PlayOnAwake: 1
+  m_PlayOnAwake: 0
   m_Volume: 1
   m_Pitch: 1
   Loop: 0
@@ -680,6 +680,7 @@ GameObject:
   - component: {fileID: 8537121208014471820}
   - component: {fileID: 753186860390085747}
   - component: {fileID: 848049430856977943}
+  - component: {fileID: 8062627612707748258}
   m_Layer: 0
   m_Name: Intro
   m_TagString: Untagged
@@ -725,9 +726,9 @@ VideoPlayer:
   m_DataSource: 0
   m_TimeUpdateMode: 2
   m_PlaybackSpeed: 1
-  m_AudioOutputMode: 2
+  m_AudioOutputMode: 1
   m_TargetAudioSources:
-  - {fileID: 0}
+  - {fileID: 7918079867001486753}
   m_DirectAudioVolumes:
   - 1
   m_Url: 
@@ -753,10 +754,15 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   _SkipButton: {fileID: 7334482698209336544}
-  _IntroSound:
-    Guid:
-      Data1: 0
-      Data2: 0
-      Data3: 0
-      Data4: 0
-    Path: 
+  _IntroTrack: {fileID: 7918079867001486753}
+  NEAR_END_OF_VIDEO_SECONDS: 38.5
+  END_OF_VIDEO_SECONDS: 40.6
+  START_OF_VIDEO_SECONDS: 0
+--- !u!81 &8062627612707748258
+AudioListener:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 9157140473857405546}
+  m_Enabled: 1
