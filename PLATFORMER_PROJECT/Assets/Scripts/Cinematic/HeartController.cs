@@ -101,6 +101,7 @@ public class HeartBeat : MonoBehaviour
     {
         if (!other.CompareTag("Player") || !canBeHit || isDead) return;
 
+        IntroManager._IsIntro = false;
         hitInstance.start();
         Com.IsartDigital.RainbowRage.Manager.EventManager.GetInstance().onSplashBlood?.Invoke();
         hitCount++;
