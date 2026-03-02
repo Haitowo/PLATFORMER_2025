@@ -31,6 +31,8 @@ namespace Com.IsartDigital.RainbowRage.UI
         {
             _RectTransform = _CreditsText.rectTransform;
             _CanvasRect = GetComponentInParent<Canvas>().GetComponent<RectTransform>();
+
+            gameObject.SetActive(false);
         }
 
         // ----------------~~~~~~~~~~~~~~~~~~~==========================# // PROCESS
