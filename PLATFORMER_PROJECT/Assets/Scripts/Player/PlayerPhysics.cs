@@ -290,7 +290,7 @@ namespace Com.IsartDigital.RainbowRage.Controller
                 case ELayers.KILLZONE:
                     if(_IsTransitioning) return;
                     _IsTransitioning = true;
-                    _EventManager.onTransitionCalled?.Invoke(CUTOFF_VALUE_MAX, CUTOFF_VALUE_MIN, _DurationTransition, FinishTransition, 0f, _TransitionTexture);
+                    _EventManager.onTransitionCalled?.Invoke(CUTOFF_VALUE_MAX, CUTOFF_VALUE_MIN, .5f, FinishTransition, 0f, _TransitionTexture);
                     SoundManager.PlayOneShotSound(_PlayerDeathSFX, transform.position);
                     break;
                 case ELayers.BOUNCE:

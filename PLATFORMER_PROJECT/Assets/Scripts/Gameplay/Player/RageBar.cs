@@ -85,4 +85,9 @@ public class RageBar : MonoBehaviour
         worldPos.z = 0f;
         return worldPos;
     }
+
+    private void OnDestroy()
+    {
+        CustomEventManager.GetInstance().onPlayerDied -= OnPlayerDied;
+    }
 }
