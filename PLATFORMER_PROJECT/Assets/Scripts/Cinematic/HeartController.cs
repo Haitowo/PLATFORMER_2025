@@ -4,6 +4,7 @@ using System.Collections;
 using UnityEngine.InputSystem.LowLevel;
 using FMODUnity;
 using Com.IsartDigital.RainbowRage.Manager;
+using FMOD.Studio;
 
 public class HeartBeat : MonoBehaviour
 {
@@ -45,8 +46,12 @@ public class HeartBeat : MonoBehaviour
     private bool isDead = false;
     private SpriteRenderer sr;
 
+    [SerializeField] private EventReference hitHeartSFX;
+    EventInstance hitInstance;
+
     void Start()
     {
+        hitInstance = RuntimeManager.CreateInstance(hitHeartSFX);
         smashImage = GameObject.Find("BloodEffectUI").GetComponent<Image>();
         RuntimeManager.StudioSystem.setParameterByName("HEARTBEAT", 0);
         baseScale = transform.localScale;
@@ -96,6 +101,7 @@ public class HeartBeat : MonoBehaviour
     {
         if (!other.CompareTag("Player") || !canBeHit || isDead) return;
 
+        hitInstance.start();
         Com.IsartDigital.RainbowRage.Manager.EventManager.GetInstance().onSplashBlood?.Invoke();
         hitCount++;
         canBeHit = false;
