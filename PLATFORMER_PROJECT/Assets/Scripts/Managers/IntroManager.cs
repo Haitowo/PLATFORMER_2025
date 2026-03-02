@@ -10,6 +10,7 @@ public class IntroManager : MonoBehaviour
 {
     [SerializeField] Button _SkipButton;
     [SerializeField] private AudioSource _IntroTrack;
+    public static float introVolume = 1f;
 
     [SerializeField] private float NEAR_END_OF_VIDEO_SECONDS;
     [SerializeField] private float END_OF_VIDEO_SECONDS;
@@ -39,11 +40,21 @@ public class IntroManager : MonoBehaviour
     private void Update()
     {
         if (_Intro.frame >= SecondsToFrames(END_OF_VIDEO_SECONDS)) TransitionToLevelOne();
+        _IntroTrack.volume = introVolume;
+        Debug.Log(_IntroTrack.volume);
     }
 
+    private float DbToLinear(float pDecibels)
+    {
+        return pDecibels / 10f;
+    }
     private long SecondsToFrames(float pSeconds, int pVideoFrameRate = 30)
     {
         return (long)(pSeconds * pVideoFrameRate);
+    }
+
+    public void OnSettingsClick()
+    {
     }
 
     private void OnClick()
@@ -51,6 +62,7 @@ public class IntroManager : MonoBehaviour
         _Intro.frame = SecondsToFrames(NEAR_END_OF_VIDEO_SECONDS);
         _SkipButton.gameObject.SetActive(false);
         //_IntroTrack.time = SecondsToFrame(END_OF_VIDEO_SECONDS);
+        
     }
 
     private void OnLoadIntro()

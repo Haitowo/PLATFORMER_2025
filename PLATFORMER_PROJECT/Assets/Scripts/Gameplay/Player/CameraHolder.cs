@@ -55,7 +55,7 @@ namespace Com.IsartDigital.RainbowRage.Gameplay.CameraHolder
         private void FindCamera(ModularCamera pCamera)
         {
             _Camera = pCamera;
-            Debug.Log(_Camera);
+            //Debug.Log(_Camera);
         }
         
     }
