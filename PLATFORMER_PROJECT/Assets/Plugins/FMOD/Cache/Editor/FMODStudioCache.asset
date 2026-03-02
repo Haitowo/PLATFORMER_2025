@@ -121,7 +121,7 @@ MonoBehaviour:
     Data3: -961172810
     Data4: -2099839938
   Banks:
-  - {fileID: -5897299860415033794}
+  - {fileID: 140031016807520879}
   IsStream: 0
   Is3D: 0
   IsOneShot: 0
@@ -317,28 +317,6 @@ MonoBehaviour:
   MinDistance: 1
   MaxDistance: 20
   Length: 4500
---- !u!114 &-5897299860415033794
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 0}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: c18180ecb35941f4682ae60107b85b7c, type: 3}
-  m_Name: bank:/MASTER.bank
-  m_EditorClassIdentifier: 
-  Path: FMOD/Build/Desktop/MASTER.bank
-  Name: MASTER
-  StudioPath: bank:/MASTER
-  lastModified: 639079998061469130
-  FileSizes:
-  - Name: Desktop
-    Value: 4880
-  - Name: Mobile
-    Value: 4880
-  Exists: 1
 --- !u!114 &-5774912795468592960
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -429,7 +407,7 @@ MonoBehaviour:
   Path: FMOD/Build/Desktop/AMB.bank
   Name: AMB
   StudioPath: bank:/AMB
-  lastModified: 639080073250800240
+  lastModified: 639080073130308994
   FileSizes:
   - Name: Desktop
     Value: 10098784
@@ -629,6 +607,33 @@ MonoBehaviour:
   MinDistance: 1
   MaxDistance: 20
   Length: 256000
+--- !u!114 &-717590410873603100
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ceb653cd98e289a4e8697a1af55201f2, type: 3}
+  m_Name: event:/SFX/SFX_DOOR_OPEN
+  m_EditorClassIdentifier: 
+  Path: event:/SFX/SFX_DOOR_OPEN
+  Guid:
+    Data1: 596121476
+    Data2: 1097200884
+    Data3: -1835125878
+    Data4: 1014341274
+  Banks:
+  - {fileID: 4600627846083348435}
+  IsStream: 0
+  Is3D: 0
+  IsOneShot: 1
+  Parameters: []
+  MinDistance: 1
+  MaxDistance: 20
+  Length: 1466
 --- !u!114 &-636729706919587766
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -644,12 +649,14 @@ MonoBehaviour:
   Path: FMOD/Build/Desktop/Master.strings.bank
   Name: Master.strings
   StudioPath: bank:/Master.strings
-  lastModified: 639079998061479161
+  lastModified: 639080098718121226
   FileSizes:
   - Name: Desktop
-    Value: 2832
+    Value: 2966
+  - Name: HTML5
+    Value: 2966
   - Name: Mobile
-    Value: 2832
+    Value: 2966
   Exists: 1
 --- !u!114 &-504988328633083811
 MonoBehaviour:
@@ -671,13 +678,13 @@ MonoBehaviour:
     Data4: -1948441801
   Banks:
   - {fileID: 4600627846083348435}
-  IsStream: 0
+  IsStream: 1
   Is3D: 1
   IsOneShot: 1
   Parameters: []
   MinDistance: 1
   MaxDistance: 20
-  Length: 6125
+  Length: 11000
 --- !u!114 &-283225777356874043
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -743,7 +750,7 @@ MonoBehaviour:
   - {fileID: 3187207218429121709}
   - {fileID: 4600627846083348435}
   - {fileID: -4913234102918893342}
-  - {fileID: -5897299860415033794}
+  - {fileID: 140031016807520879}
   EditorEvents:
   - {fileID: -805970059695567365}
   - {fileID: -3221244918850210666}
@@ -773,16 +780,20 @@ MonoBehaviour:
   - {fileID: 2991027996397898952}
   - {fileID: 2526923279699910416}
   - {fileID: 890015015142090280}
+  - {fileID: -717590410873603100}
+  - {fileID: 8729045528218092747}
   EditorParameters:
   - {fileID: -8476502889963961969}
   - {fileID: 6336630063553600040}
   - {fileID: -200381443982785293}
   - {fileID: -5444678151405714638}
-  MasterBanks: []
+  - {fileID: 6197900308362485031}
+  MasterBanks:
+  - {fileID: 140031016807520879}
   StringsBanks:
   - {fileID: -636729706919587766}
   cacheVersion: 131857
-  cacheTime: 639080073251002601
+  cacheTime: 639080098721259812
   SerializableEventsDict:
   - key: event:/MUSIC/MUSIC_LVL_2
     index: 0
@@ -840,6 +851,32 @@ MonoBehaviour:
     index: 26
   - key: event:/SFX/SFX_PLAYER_DEATH
     index: 27
+  - key: event:/SFX/SFX_DOOR_OPEN
+    index: 28
+  - key: event:/SFX/SFX_FACTORY_HEART
+    index: 29
+--- !u!114 &140031016807520879
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: c18180ecb35941f4682ae60107b85b7c, type: 3}
+  m_Name: bank:/Master.bank
+  m_EditorClassIdentifier: 
+  Path: FMOD/Build/Desktop/Master.bank
+  Name: Master
+  StudioPath: bank:/Master
+  lastModified: 639080098718113425
+  FileSizes:
+  - Name: Desktop
+    Value: 5034
+  - Name: Mobile
+    Value: 4880
+  Exists: 1
 --- !u!114 &270727727635961200
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -971,6 +1008,30 @@ MonoBehaviour:
   MinDistance: 1
   MaxDistance: 20
   Length: 7000
+--- !u!114 &1480250898242894861
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: fecb8ef7f94ca804a8ab72049b86782e, type: 3}
+  m_Name: parameter:/SFX_FACTORY_HEART/HEARTBEAT
+  m_EditorClassIdentifier: 
+  Name: HEARTBEAT
+  StudioPath: 
+  Min: 0
+  Max: 2
+  Default: 0
+  ID:
+    data1: 503413874
+    data2: 2636733743
+  Type: 1
+  IsGlobal: 1
+  Labels: []
+  Exists: 1
 --- !u!114 &2526923279699910416
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -1122,7 +1183,7 @@ MonoBehaviour:
   Path: FMOD/Build/Desktop/Music.bank
   Name: Music
   StudioPath: bank:/Music
-  lastModified: 639079998062453819
+  lastModified: 639080073131678874
   FileSizes:
   - Name: Desktop
     Value: 25239840
@@ -1222,10 +1283,10 @@ MonoBehaviour:
   Path: FMOD/Build/Desktop/SFX.bank
   Name: SFX
   StudioPath: bank:/SFX
-  lastModified: 639080073251002601
+  lastModified: 639080098721259812
   FileSizes:
   - Name: Desktop
-    Value: 2847296
+    Value: 5007520
   - Name: Mobile
     Value: 2681312
   Exists: 1
@@ -1275,6 +1336,30 @@ MonoBehaviour:
     data2: 2551784287
   Type: 1
   IsGlobal: 0
+  Labels: []
+  Exists: 1
+--- !u!114 &6197900308362485031
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: fecb8ef7f94ca804a8ab72049b86782e, type: 3}
+  m_Name: parameter:/HEARTBEAT
+  m_EditorClassIdentifier: 
+  Name: HEARTBEAT
+  StudioPath: parameter:/HEARTBEAT
+  Min: 0
+  Max: 2
+  Default: 0
+  ID:
+    data1: 503413874
+    data2: 2636733743
+  Type: 1
+  IsGlobal: 1
   Labels: []
   Exists: 1
 --- !u!114 &6336630063553600040
@@ -1456,7 +1541,7 @@ MonoBehaviour:
   Parameters: []
   MinDistance: 1
   MaxDistance: 20
-  Length: 1375
+  Length: 3254
 --- !u!114 &8719854640719460876
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -1484,3 +1569,31 @@ MonoBehaviour:
   MinDistance: 1
   MaxDistance: 20
   Length: 0
+--- !u!114 &8729045528218092747
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ceb653cd98e289a4e8697a1af55201f2, type: 3}
+  m_Name: event:/SFX/SFX_FACTORY_HEART
+  m_EditorClassIdentifier: 
+  Path: event:/SFX/SFX_FACTORY_HEART
+  Guid:
+    Data1: 718099612
+    Data2: 1182270576
+    Data3: 62213772
+    Data4: -2091298448
+  Banks:
+  - {fileID: 4600627846083348435}
+  IsStream: 1
+  Is3D: 1
+  IsOneShot: 0
+  Parameters:
+  - {fileID: 1480250898242894861}
+  MinDistance: 1
+  MaxDistance: 20
+  Length: 25781
