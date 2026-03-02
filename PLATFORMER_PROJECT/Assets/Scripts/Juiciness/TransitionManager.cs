@@ -14,12 +14,11 @@ namespace Com.IsartDigital.RainbowRage.Manager
     {
         // ----------------~~~~~~~~~~~~~~~~~~~==========================# // VARIABLES
         [SerializeField] private Material _TransitionMaterial;
+        [SerializeField] private Texture2D _TextureToUse;
 
         private float _DurationTransition = 1f;
         private const float CUTOFF_VALUE_MIN = -1;
         private const float CUTOFF_VALUE_MAX = 2;
-
-        private bool _IsFirstEnter = true;
 
         private EventManager _EventManager => EventManager.GetInstance();
 
@@ -29,13 +28,16 @@ namespace Com.IsartDigital.RainbowRage.Manager
         {
             _EventManager.onTransitionCalled += StartTransition;
             _TransitionMaterial.SetFloat(Utils.CUTOFF_PROPERTY, CUTOFF_VALUE_MIN);
-            StartTransition(CUTOFF_VALUE_MIN, CUTOFF_VALUE_MAX, _DurationTransition, null, .25f);
+            StartTransition(CUTOFF_VALUE_MIN, CUTOFF_VALUE_MAX, _DurationTransition, null, .25f, _TextureToUse);
         }
         
-        public void StartTransition(float pFrom, float pTo, float pDuration, Action pOnComplete, float pDelay = 0f)
+        public void StartTransition(float pFrom, float pTo, float pDuration, Action pOnComplete, float pDelay = 0f, Texture2D pTexture = null)
         {
             if (_CurrentTransition != null)
                 StopCoroutine(_CurrentTransition);
+
+            if (pTexture != null)
+                _TransitionMaterial.SetTexture("_TransitionTexture", pTexture);
 
             _CurrentTransition = StartCoroutine(TransitionRoutine(pFrom, pTo, pDuration, pOnComplete, pDelay));
         }
