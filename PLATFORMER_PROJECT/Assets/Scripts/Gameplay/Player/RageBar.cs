@@ -2,6 +2,7 @@ using Com.IsartDigital.RainbowRage.Manager;
 using FMODUnity;
 using UnityEngine;
 using UnityEngine.UI;
+using CustomEventManager = Com.IsartDigital.RainbowRage.Manager.EventManager;
 
 public class RageBar : MonoBehaviour
 {
@@ -19,12 +20,14 @@ public class RageBar : MonoBehaviour
 
     public Vector3 baseScale;
     public bool _Paused20HP;
+    public bool _HasTriggeredGameOver;
+
     private void Awake()
     {
         baseScale = transform.localScale;
         Instance = this;
         _Image = GetComponent<Image>();
-        Com.IsartDigital.RainbowRage.Manager.EventManager.GetInstance().onPlayerDied += OnPlayerDied;
+        CustomEventManager.GetInstance().onPlayerDied += OnPlayerDied;
 
 //#if UNITY_ANDROID
 //        transform.localScale = Vector3.one;
@@ -48,9 +51,10 @@ public class RageBar : MonoBehaviour
             _Paused20HP = false;
         }
 
-        if (_Image.fillAmount <= HEALTH_DEPLETED)
+        if (_Image.fillAmount <= HEALTH_DEPLETED && !_HasTriggeredGameOver)
         {
-            Com.IsartDigital.RainbowRage.Manager.EventManager.GetInstance().onPlayerDied?.Invoke();
+            _HasTriggeredGameOver = true;
+            CustomEventManager.GetInstance().onGameOver?.Invoke();
         }
 
     }
@@ -70,6 +74,7 @@ public class RageBar : MonoBehaviour
     private void OnPlayerDied()
     {
         _Image.fillAmount = MAX_HEALTH_VALUE;
+        _HasTriggeredGameOver = false;
     }
 
     public Vector3 GetWorldPosition()
@@ -79,5 +84,10 @@ public class RageBar : MonoBehaviour
         Vector3 worldPos = Camera.main.ScreenToWorldPoint(new Vector3(screenPos.x, screenPos.y, 0f));
         worldPos.z = 0f;
         return worldPos;
+    }
+
+    private void OnDestroy()
+    {
+        CustomEventManager.GetInstance().onPlayerDied -= OnPlayerDied;
     }
 }

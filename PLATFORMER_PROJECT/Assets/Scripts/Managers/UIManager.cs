@@ -32,6 +32,8 @@ namespace Com.IsartDigital.RainbowRage.Manager
         [SerializeField] private EventReference _SFXClick;
         [SerializeField] private EventReference _MenuMusic;
 
+        [SerializeField] private Texture2D _TransitionTexture;
+
         private EventInstance _MenuMusicInstance;
         private GameObject _Hud;
         private GameObject _CurrentLevel;
@@ -168,7 +170,7 @@ namespace Com.IsartDigital.RainbowRage.Manager
         private void OnTransitionCalled(int pLevelNumber)
         {
             _CurrentLevelIndex = pLevelNumber;
-            _EventManager.onTransitionCalled?.Invoke(CUTOFF_VALUE_MAX, CUTOFF_VALUE_MIN, _DurationTransition, LoadPendingLevel, 0f);
+            _EventManager.onTransitionCalled?.Invoke(CUTOFF_VALUE_MAX, CUTOFF_VALUE_MIN, _DurationTransition, LoadPendingLevel, 0f, _TransitionTexture);
         }
 
         private void LoadPendingLevel()
@@ -184,7 +186,7 @@ namespace Com.IsartDigital.RainbowRage.Manager
                 GeneralReset();
 
             _MenuMusicInstance.stop(FMOD.Studio.STOP_MODE.IMMEDIATE);
-            _EventManager.onTransitionCalled?.Invoke(CUTOFF_VALUE_MIN, CUTOFF_VALUE_MAX, _DurationTransition, null, 0f);
+            _EventManager.onTransitionCalled?.Invoke(CUTOFF_VALUE_MIN, CUTOFF_VALUE_MAX, _DurationTransition, null, 0f, _TransitionTexture);
             _CurrentLevel = Instantiate(_Levels[pLevelNumber]);
             _EventManager.onLevelLoaded?.Invoke();
             HideAllMenus();
@@ -201,6 +203,7 @@ namespace Com.IsartDigital.RainbowRage.Manager
         private void OnRestartLevelPress()
         {
             GeneralReset();
+            _CurrentLevel = Instantiate(_Levels[_CurrentLevelIndex]);
         }
 
         private void OnReturnToMenuPress(GameObject pMenu)
@@ -254,7 +257,6 @@ namespace Com.IsartDigital.RainbowRage.Manager
         {
             pMenu.SetActive(true);
 
-            // Récupère tous les enfants directs (UI) pour les animer
             foreach (Transform lChild in pMenu.transform)
             {
                 if (lChild.name == "Background")

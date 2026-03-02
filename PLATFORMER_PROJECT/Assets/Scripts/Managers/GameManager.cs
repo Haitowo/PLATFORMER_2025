@@ -15,9 +15,11 @@ namespace Com.IsartDigital.RainbowRage.Manager
     {
         // ----------------~~~~~~~~~~~~~~~~~~~==========================# // VARIABLES
         [SerializeField] private GameObject[] _LevelsPrefab;
-        private GameObject _PauseMenuPrefab;
+        [SerializeField] private GameObject _PauseMenuPrefab;
+        [SerializeField] private GameObject _GameOverPrefab;
 
         private bool _Paused;
+        public bool gameOver;
         private const float PAUSED_TIME_VALUE = .00001f;
         private const float UNPAUSED_TIME_VALUE = 1f;
 
@@ -27,7 +29,7 @@ namespace Com.IsartDigital.RainbowRage.Manager
 
         public static GameManager Instance { get; private set; }
 
-        private LevelManager _CurrentLevel;
+        private GameObject _CurrentLevel;
 
         // ----------------~~~~~~~~~~~~~~~~~~~==========================# // READY
         private void Awake() => Instance = this;
@@ -66,6 +68,7 @@ namespace Com.IsartDigital.RainbowRage.Manager
             _EventManager.onRestartLevelRequest += OnRestartLevelRequest;
             _EventManager.onReturnToMenuPress += OnReturnToMenuPress;
             _EventManager.onLevelStart += OnLevelStart;
+            _EventManager.onGameOver += OnGameOver;
             _EventManager.onPause += OnPause;
         }
 
@@ -77,8 +80,6 @@ namespace Com.IsartDigital.RainbowRage.Manager
                 _CurrentLevel = null;
                 _CurrentCameraLevel = null;
             }
-
-            GameObject lLevelGO = Instantiate(_LevelsPrefab[pLevelNumber]);
         }
 
         private void OnRestartLevelRequest(int pLevelNumber) => RestartLevel(pLevelNumber);
@@ -87,10 +88,16 @@ namespace Com.IsartDigital.RainbowRage.Manager
         {
             if (_CurrentLevel != null)
             {
+                gameOver = false;
                 Destroy(_CurrentLevel.gameObject);
-                Time.timeScale = UNPAUSED_TIME_VALUE;
                 _CurrentLevel = null;
             }
+        }
+
+        private void OnGameOver()
+        {
+            _EventManager.onShowMenuButtonPress?.Invoke(_GameOverPrefab);
+            gameOver = true;
         }
 
         private void OnPause()
@@ -103,10 +110,11 @@ namespace Com.IsartDigital.RainbowRage.Manager
             _EventManager.onRestartLevelRequest -= OnRestartLevelRequest;
             _EventManager.onReturnToMenuPress -= OnReturnToMenuPress;
             _EventManager.onLevelStart -= OnLevelStart;
+            _EventManager.onGameOver -= OnGameOver;
             _EventManager.onPause -= OnPause;
         }
 
-        private void OnLevelStart(LevelManager pLevel) => _CurrentLevel = pLevel;
+        private void OnLevelStart(GameObject pLevel) => _CurrentLevel = pLevel;
         
         private void OnDisable() => DisconnectEvents();
     }

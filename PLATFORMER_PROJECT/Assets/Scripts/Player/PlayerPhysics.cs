@@ -2,7 +2,9 @@ using Com.IsartDigital.RainbowRage.Controller.State;
 using Com.IsartDigital.RainbowRage.Gameplay.MovingPlatform;
 using Com.IsartDigital.RainbowRage.Manager;
 using Com.IsartDigital.RainbowRage.Other;
+using FMODUnity;
 using UnityEngine;
+using CustomEventManager = Com.IsartDigital.RainbowRage.Manager.EventManager;
 
 // Author : Arnaud PARTAKELIDIS - Isart DIGITAL
 // DATE : 06/02/2026 - Beginning of the class
@@ -12,6 +14,8 @@ namespace Com.IsartDigital.RainbowRage.Controller
     [RequireComponent(typeof(BoxCollider2D), typeof(PlayerController))]
     public class PlayerPhysics : MonoBehaviour
     {
+        [SerializeField] private Texture2D _TransitionTexture;
+
         [Header(Utils.HEADER_PHYSICS)]
         [SerializeField] private float _DefaultGravityStrength = -9.81f;
         [SerializeField] private float _JumpGravityStrength = -25f;
@@ -29,8 +33,9 @@ namespace Com.IsartDigital.RainbowRage.Controller
 
         private BoxCollider2D _BoxCollider2D;
         private PlayerController _PlayerController;
-        private EventManager _EventManager => EventManager.GetInstance();
+        private CustomEventManager _EventManager => CustomEventManager.GetInstance();
         private HitStopManager _HitStopManager => HitStopManager.Instance;
+        private SoundManager SoundManager => SoundManager.Instance;
 
         private MovingPlatform _CurrentPlatform;
 
@@ -42,6 +47,8 @@ namespace Com.IsartDigital.RainbowRage.Controller
         public bool HitCeiling    { get; private set; }
         public bool IsOnSlope     { get; private set; }
 
+        private bool _IsTransitioning;
+
         public Vector2 SlopeNormal { get; private set; } = Vector2.up;
 
         [HideInInspector] public Vector2 velocity;
@@ -50,9 +57,14 @@ namespace Com.IsartDigital.RainbowRage.Controller
         [HideInInspector] public LayerMask layerNPCKillzone;
         [HideInInspector] public LayerMask layerKillzone;
 
+        [SerializeField] private EventReference _PlayerDeathSFX;
+
         private const float OBSTACLE_DISTANCE_DESTRUCTION = .7f;
         private const float SHAKE_POWER = .3f;
         private const float FRAME_STOP_POWER = .05f;
+        private float _DurationTransition = 1f;
+        private const float CUTOFF_VALUE_MIN = -1;
+        private const float CUTOFF_VALUE_MAX = 2;
 
         private void Awake()
         {
@@ -276,7 +288,10 @@ namespace Com.IsartDigital.RainbowRage.Controller
                     _HitStopManager.HitStop(FRAME_STOP_POWER);
                     break;
                 case ELayers.KILLZONE:
-                    _EventManager.onPlayerDied?.Invoke();
+                    if(_IsTransitioning) return;
+                    _IsTransitioning = true;
+                    _EventManager.onTransitionCalled?.Invoke(CUTOFF_VALUE_MAX, CUTOFF_VALUE_MIN, .5f, FinishTransition, 0f, _TransitionTexture);
+                    SoundManager.PlayOneShotSound(_PlayerDeathSFX, transform.position);
                     break;
                 case ELayers.BOUNCE:
                     _EventManager.onPlayerBounce?.Invoke(lHit.collider.gameObject);
@@ -301,6 +316,14 @@ namespace Com.IsartDigital.RainbowRage.Controller
             float lY = lBounds.center.y;
             return new Vector2(lX, lY);
         }
+
+        private void FinishTransition()
+        {
+            _EventManager.onPlayerDied?.Invoke();
+            _EventManager.onTransitionCalled?.Invoke(CUTOFF_VALUE_MIN, CUTOFF_VALUE_MAX, _DurationTransition, EndTransition, 0f, _TransitionTexture);
+        }
+
+        private void EndTransition() => _IsTransitioning = false;
 
         public void ForcePosition(Vector3 pPosition)
         {

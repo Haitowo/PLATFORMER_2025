@@ -713,6 +713,7 @@ GameObject:
   - component: {fileID: 1058811860539680499}
   - component: {fileID: 5300745147705291232}
   - component: {fileID: 1609327728634138765}
+  - component: {fileID: 156349392775071970}
   m_Layer: 5
   m_Name: OptionMenus
   m_TagString: Untagged
@@ -814,6 +815,21 @@ MonoBehaviour:
   m_BlockingMask:
     serializedVersion: 2
     m_Bits: 4294967295
+--- !u!114 &156349392775071970
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1867951966831130819}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e33a831f15e2f1f4dad986e166fea63d, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  _BackgroundImagePC: {fileID: 2800000, guid: 6273eb1633dad6d4096cbbb37f49793b, type: 3}
+  _BackgroundImageMobile: {fileID: 2800000, guid: 9e25f08a115123b4496ea7f00d4613f0, type: 3}
+  _CurrentBackground: {fileID: 3619438387633547702}
 --- !u!1 &2535959882930369729
 GameObject:
   m_ObjectHideFlags: 0

@@ -23,7 +23,7 @@ namespace Com.IsartDigital.RainbowRage.Manager
         public Action<GameObject> onReturnToMenuPress;
         public Action onLevelRestartButtonPress;
         public Action onShowLeaderboardButtonPress;
-        public Action<LevelManager> onLevelStart;
+        public Action<GameObject> onLevelStart;
         public Action<int> onRestartLevelRequest;
         public Action<GameObject> onHudSpawn;
         public Action<bool> onJumpScreenButtonPress;
@@ -44,12 +44,13 @@ namespace Com.IsartDigital.RainbowRage.Manager
         public Action<GameObject> onPlayerBounce;
         public Action onLevelFinished;
         public Action<int> onSwitchLevel;
-        public Action<float, float, float, Action, float> onTransitionCalled;
+        public Action<float, float, float, Action, float, Texture2D> onTransitionCalled;
         public Action onTransitionFinished;
         public Action<PlayerController> onPlayerSpawned;
         public Action onPlayerRespawn;
         public Action<int> onCallLevelToLoad;
         public Action onSplashBlood;
+        public Action onGameOver;
         public Action<ModularCamera> onCameraSpawn;
 
         private void Awake()
