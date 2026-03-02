@@ -1,3 +1,4 @@
+using Com.IsartDigital.RainbowRage.Manager;
 using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
@@ -13,6 +14,7 @@ namespace Com.IsartDigital.RainbowRage.UI
     {
         // ----------------~~~~~~~~~~~~~~~~~~~==========================# // VARIABLES
         [SerializeField] private Text _CreditsText;
+        [SerializeField] private GameObject _TitleCardPrfab;
         private float _SpeedMovement = 100f;
 
         private RectTransform _RectTransform;
@@ -21,6 +23,8 @@ namespace Com.IsartDigital.RainbowRage.UI
         private bool _HasFinished = false;
 
         private Vector3[] _Corners = new Vector3[4];
+
+        private EventManager _EventManager => EventManager.GetInstance();
 
         // ----------------~~~~~~~~~~~~~~~~~~~==========================# // READY
         private void Awake()
@@ -45,7 +49,7 @@ namespace Com.IsartDigital.RainbowRage.UI
             if (lTextBottomWorld >= lCanvasTopWorld)
             {
                 _HasFinished = true;
-                Debug.Log("Credits finished");
+                _EventManager.onReturnToMenuPress?.Invoke(_TitleCardPrfab);
             }
         }
     }
