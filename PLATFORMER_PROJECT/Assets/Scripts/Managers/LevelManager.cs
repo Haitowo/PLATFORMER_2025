@@ -12,13 +12,7 @@ public class LevelManager : MonoBehaviour
 {
     [SerializeField] private int _LevelNumber;
 
-    private float _DurationTransition = 1f;
-    private const float CUTOFF_VALUE_MIN = -1;
-    private const float CUTOFF_VALUE_MAX = 2;
-
     private CustomSignals _EventManager;
-
-    private ModularCamera _CurrentCameraLevel;
 
     private SoundManager _SoundManager => SoundManager.Instance;
     private SaveManager _SaveManager => SaveManager.Instance;
@@ -36,7 +30,7 @@ public class LevelManager : MonoBehaviour
 
         _EventManager.onLevelRestartButtonPress += OnLevelRestartButtonPress;
         _EventManager.onLevelFinished += IncreaseLevelIndex;
-        _EventManager.onLevelStart?.Invoke(gameObject.GetComponent<LevelManager>());
+        _EventManager.onLevelStart?.Invoke(gameObject);
     }
 
     private void SendLevelIndex()

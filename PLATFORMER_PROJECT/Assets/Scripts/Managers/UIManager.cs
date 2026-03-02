@@ -201,6 +201,7 @@ namespace Com.IsartDigital.RainbowRage.Manager
         private void OnRestartLevelPress()
         {
             GeneralReset();
+            _CurrentLevel = Instantiate(_Levels[_CurrentLevelIndex]);
         }
 
         private void OnReturnToMenuPress(GameObject pMenu)
@@ -254,7 +255,6 @@ namespace Com.IsartDigital.RainbowRage.Manager
         {
             pMenu.SetActive(true);
 
-            // Récupère tous les enfants directs (UI) pour les animer
             foreach (Transform lChild in pMenu.transform)
             {
                 if (lChild.name == "Background")
