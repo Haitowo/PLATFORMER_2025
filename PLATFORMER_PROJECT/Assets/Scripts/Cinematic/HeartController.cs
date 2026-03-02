@@ -2,6 +2,9 @@ using UnityEngine;
 using UnityEngine.UI;
 using System.Collections;
 using UnityEngine.InputSystem.LowLevel;
+using FMODUnity;
+using FMOD.Studio;
+using Com.IsartDigital.RainbowRage.Manager;
 
 public class HeartBeat : MonoBehaviour
 {
@@ -180,7 +183,7 @@ public class HeartBeat : MonoBehaviour
         }
 
         // TODO: trigger your outro cutscene here
-        EventManager.GetInstance().onHeartExplosion?.Invoke();
+        Com.IsartDigital.RainbowRage.Manager.EventManager.GetInstance().onHeartExplosion?.Invoke();
         SoundManager.Instance.StopMusic();
         Debug.Log("dleded");
 
