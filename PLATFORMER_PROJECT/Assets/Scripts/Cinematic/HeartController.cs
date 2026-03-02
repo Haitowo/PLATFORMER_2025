@@ -98,7 +98,7 @@ public class HeartBeat : MonoBehaviour
         hitCount++;
         canBeHit = false;
         hitCooldownTimer = 0f;
-
+        BloodSplashEffect.Instance.TriggerSplash();
         BouncePlayer(other);
 
         if (hitCount >= 3)
