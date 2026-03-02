@@ -57,6 +57,7 @@ namespace Com.IsartDigital.RainbowRage.UI
             {
                 case EVolumeType.MASTER:
                     _SoundManager.ChangeMasterVolume(pDbValue);
+                    IntroManager.introVolume = pDbValue;
                     break;
                 case EVolumeType.MUSIC:
                     _SoundManager.ChangeMusicVolume(pDbValue);

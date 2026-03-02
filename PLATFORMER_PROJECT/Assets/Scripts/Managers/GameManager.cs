@@ -70,6 +70,8 @@ namespace Com.IsartDigital.RainbowRage.Manager
             _EventManager.onLevelStart += OnLevelStart;
             _EventManager.onGameOver += OnGameOver;
             _EventManager.onPause += OnPause;
+
+            //_EventManager.onHeartExplosion += OnHeartExplosion;
         }
 
         private void RestartLevel(int pLevelNumber)
@@ -103,6 +105,11 @@ namespace Com.IsartDigital.RainbowRage.Manager
         private void OnPause()
         {
             TogglePause();
+        }
+
+        private void OnHeartExplosion()
+        {
+            Destroy(_CurrentLevel);
         }
 
         private void DisconnectEvents()

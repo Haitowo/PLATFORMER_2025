@@ -3,6 +3,7 @@ using Com.IsartDigital.RainbowRage.Gameplay.ModularCam;
 using System;
 using System.Xml.Linq;
 using UnityEngine;
+using UnityEngine.UI;
 
 
 // Author : Ma�tson PIERRE
@@ -52,6 +53,9 @@ namespace Com.IsartDigital.RainbowRage.Manager
         public Action onSplashBlood;
         public Action onGameOver;
         public Action<ModularCamera> onCameraSpawn;
+
+        public Action onHeartExplosion;
+        public Action onOutroEnd;
 
         private void Awake()
         {

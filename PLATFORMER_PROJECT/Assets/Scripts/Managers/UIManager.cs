@@ -27,6 +27,7 @@ namespace Com.IsartDigital.RainbowRage.Manager
         [SerializeField] private GameObject _UICamera;
 
         [SerializeField] private GameObject _IntroPrefab;
+        [SerializeField] private GameObject _OutroPrefab;
         [SerializeField] private GameObject[] _Levels;
 
         [SerializeField] private EventReference _SFXClick;
@@ -58,6 +59,7 @@ namespace Com.IsartDigital.RainbowRage.Manager
             ConnectEvents();
             GetLoginMenus();
 
+
             _MenuMusicInstance = RuntimeManager.CreateInstance(_MenuMusic);
             _MenuMusicInstance.start();
             SetupSettingsMenu();
@@ -77,6 +79,7 @@ namespace Com.IsartDigital.RainbowRage.Manager
             _EventManager.onHudSpawn += OnHudSpawn;
 
             LoadLevelButton.onLoadIntro += OnLoadIntro;
+            EventManager.GetInstance().onHeartExplosion += OnHeartExplosion;
         }
 
         private void SetupSettingsMenu()
@@ -228,6 +231,12 @@ namespace Com.IsartDigital.RainbowRage.Manager
             HideAllMenus();
             ShowMenu(_IntroPrefab);
             _MenuMusicInstance.stop(FMOD.Studio.STOP_MODE.IMMEDIATE);
+        }
+
+        private void OnHeartExplosion()
+        {
+            Debug.Log("EXPLODE");
+            ShowMenu(_OutroPrefab);
         }
 
         private void GeneralReset()

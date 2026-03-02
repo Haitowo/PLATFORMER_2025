@@ -2,6 +2,8 @@ using UnityEngine;
 using UnityEngine.UI;
 using System.Collections;
 using UnityEngine.InputSystem.LowLevel;
+using System;
+using Com.IsartDigital.RainbowRage.Manager;
 
 public class HeartBeat : MonoBehaviour
 {
@@ -42,6 +44,8 @@ public class HeartBeat : MonoBehaviour
 
     private bool isDead = false;
     private SpriteRenderer sr;
+
+    public static event Action onHeartExplosion;
 
     void Start()
     {
@@ -173,6 +177,10 @@ public class HeartBeat : MonoBehaviour
         }
 
         // TODO: trigger your outro cutscene here
+        EventManager.GetInstance().onHeartExplosion?.Invoke();
+        SoundManager.Instance.StopMusic();
+        Debug.Log("dleded");
+
     }
 
     private void OnDrawGizmosSelected()
