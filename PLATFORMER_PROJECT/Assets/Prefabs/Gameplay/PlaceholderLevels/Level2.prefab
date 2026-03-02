@@ -11190,7 +11190,7 @@ MonoBehaviour:
   Params: []
   OverrideAttenuation: 1
   OverrideMinDistance: 0
-  OverrideMaxDistance: 70
+  OverrideMaxDistance: 100
 --- !u!1001 &841228861047039979
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -13041,6 +13041,14 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 15
       objectReference: {fileID: 0}
+    - target: {fileID: 832529533877507863, guid: d5c1e76e8abdb744d852cb457ee80678, type: 3}
+      propertyPath: stage1BeatSpeed
+      value: 1.42
+      objectReference: {fileID: 0}
+    - target: {fileID: 832529533877507863, guid: d5c1e76e8abdb744d852cb457ee80678, type: 3}
+      propertyPath: stage2BeatSpeed
+      value: 1.69
+      objectReference: {fileID: 0}
     - target: {fileID: 866688665000670618, guid: d5c1e76e8abdb744d852cb457ee80678, type: 3}
       propertyPath: m_IsTrigger
       value: 1
@@ -13308,7 +13316,10 @@ PrefabInstance:
     - {fileID: 957855507027225426, guid: d5c1e76e8abdb744d852cb457ee80678, type: 3}
     - {fileID: 6709093681065521394, guid: d5c1e76e8abdb744d852cb457ee80678, type: 3}
     m_AddedGameObjects: []
-    m_AddedComponents: []
+    m_AddedComponents:
+    - targetCorrespondingSourceObject: {fileID: 4763079442614279588, guid: d5c1e76e8abdb744d852cb457ee80678, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 8012877387427457772}
   m_SourcePrefab: {fileID: 100100000, guid: d5c1e76e8abdb744d852cb457ee80678, type: 3}
 --- !u!114 &10360544628479068 stripped
 MonoBehaviour:
@@ -13887,6 +13898,42 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: d4fde83cd17023e4683957d082c605dd, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+--- !u!1 &7008355537697298252 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 4763079442614279588, guid: d5c1e76e8abdb744d852cb457ee80678, type: 3}
+  m_PrefabInstance: {fileID: 2547759475963169512}
+  m_PrefabAsset: {fileID: 0}
+--- !u!114 &8012877387427457772
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 7008355537697298252}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 9a6610d2e704f1648819acc8d7460285, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  CollisionTag: 
+  EventReference:
+    Guid:
+      Data1: 718099612
+      Data2: 1182270576
+      Data3: 62213772
+      Data4: -2091298448
+    Path: event:/SFX/SFX_FACTORY_HEART
+  Event: 
+  EventPlayTrigger: 1
+  EventStopTrigger: 2
+  AllowFadeout: 1
+  TriggerOnce: 0
+  Preload: 0
+  NonRigidbodyVelocity: 0
+  Params: []
+  OverrideAttenuation: 1
+  OverrideMinDistance: 1
+  OverrideMaxDistance: 100
 --- !u!114 &7145592298076988832 stripped
 MonoBehaviour:
   m_CorrespondingSourceObject: {fileID: 4643576153373601608, guid: d5c1e76e8abdb744d852cb457ee80678, type: 3}
