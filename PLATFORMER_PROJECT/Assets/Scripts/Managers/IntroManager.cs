@@ -24,6 +24,7 @@ public class IntroManager : MonoBehaviour
 
     private float _Timer = 0;
     public static bool _IsIntro = true;
+    public static bool _IsOutro;
 
     private void Awake()
     {
@@ -41,7 +42,7 @@ public class IntroManager : MonoBehaviour
     private void Update()
     {
         if (_Cutscene.frame >= SecondsToFrames(END_OF_VIDEO_SECONDS) && _IsIntro) TransitionToLevelOne();
-        if (_Cutscene.frame >= SecondsToFrames(END_OF_VIDEO_SECONDS) && !_IsIntro) StopOutro();
+        if (_Cutscene.frame >= SecondsToFrames(END_OF_VIDEO_SECONDS) && _IsOutro) StopOutro();
 
         _CutsceneTrack.volume = introVolume;
         Debug.Log(_CutsceneTrack.volume);
@@ -60,7 +61,7 @@ public class IntroManager : MonoBehaviour
         {
             _Timer = 0;
             _Cutscene.frame = SecondsToFrames(START_OF_VIDEO_SECONDS);
-            if (!_IsIntro)
+            if (_IsOutro)
             {
                 Com.IsartDigital.RainbowRage.Manager.EventManager.GetInstance().onOutroEnd?.Invoke();
             }
@@ -84,6 +85,7 @@ public class IntroManager : MonoBehaviour
         _IsIntro = false;
         _SkipButton.gameObject.SetActive(true);
         _Cutscene.Play();
+        _IsOutro = true;
     }
 
     private void OnClick()

@@ -27,7 +27,7 @@ public class HeartBeat : MonoBehaviour
     public GameObject explosionEffectPrefab;
 
     [Header("Death Effect")]
-    public Image smashImage;
+    [SerializeField] public Image smashImage;
     public Sprite[] smashFrames;
 
     private Vector3 baseScale;
@@ -52,7 +52,6 @@ public class HeartBeat : MonoBehaviour
     void Start()
     {
         hitInstance = RuntimeManager.CreateInstance(hitHeartSFX);
-        smashImage = GameObject.Find("BloodEffectUI").GetComponent<Image>();
         RuntimeManager.StudioSystem.setParameterByName("HEARTBEAT", 0);
         baseScale = transform.localScale;
         currentBeatSpeed = normalBeatSpeed;
@@ -101,7 +100,6 @@ public class HeartBeat : MonoBehaviour
     {
         if (!other.CompareTag("Player") || !canBeHit || isDead) return;
 
-        IntroManager._IsIntro = false;
         hitInstance.start();
         Com.IsartDigital.RainbowRage.Manager.EventManager.GetInstance().onSplashBlood?.Invoke();
         hitCount++;
@@ -145,6 +143,7 @@ public class HeartBeat : MonoBehaviour
     private void Explode()
     {
         isDead = true;
+        smashImage = GameObject.Find("BloodEffectUI").GetComponent<Image>();
         GetComponent<StudioEventEmitter>().Stop();
         if (explosionEffectPrefab != null)
             Instantiate(explosionEffectPrefab, transform.position, Quaternion.identity);
@@ -171,6 +170,20 @@ public class HeartBeat : MonoBehaviour
 
     private IEnumerator PlaySmashEffect()
     {
+        Debug.Log("Coroutine started");
+
+        if (smashImage == null)
+        {
+            Debug.LogError("smashImage is NULL");
+            yield break;
+        }
+
+        if (smashFrames == null || smashFrames.Length == 0)
+        {
+            Debug.LogError("smashFrames empty");
+            yield break;
+        }
+
         GameObject.Find("BloodEFfectManager").SetActive(false);
         if (smashImage == null || smashFrames == null || smashFrames.Length == 0) yield break;
 
