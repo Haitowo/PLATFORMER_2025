@@ -52,6 +52,7 @@ namespace Com.IsartDigital.RainbowRage.UI
             {
                 _HasFinished = true;
                 _EventManager.onReturnToMenuPress?.Invoke(_TitleCardPrfab);
+                gameObject.SetActive(false);
             }
         }
     }

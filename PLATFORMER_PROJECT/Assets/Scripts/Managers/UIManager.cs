@@ -35,6 +35,8 @@ namespace Com.IsartDigital.RainbowRage.Manager
 
         [SerializeField] private Texture2D _TransitionTexture;
 
+        [SerializeField] private GameObject _Credits;
+
         private EventInstance _MenuMusicInstance;
         private GameObject _Hud;
         private GameObject _CurrentLevel;
@@ -77,6 +79,7 @@ namespace Com.IsartDigital.RainbowRage.Manager
             _EventManager.onLevelRestartButtonPress += OnRestartLevelPress;
             _EventManager.onReturnToMenuPress += OnReturnToMenuPress;
             _EventManager.onHudSpawn += OnHudSpawn;
+            _EventManager.onOutroEnd += ActivateCredits;
 
             LoadLevelButton.onLoadIntro += OnLoadIntro;
             EventManager.GetInstance().onHeartExplosion += OnHeartExplosion;
@@ -296,6 +299,8 @@ namespace Com.IsartDigital.RainbowRage.Manager
                 });
             }
         }
+
+        private void ActivateCredits() => _Credits.gameObject.SetActive(true);
 
         private void OnDisable()
         {

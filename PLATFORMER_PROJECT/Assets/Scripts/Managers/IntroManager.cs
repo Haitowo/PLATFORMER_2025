@@ -41,8 +41,9 @@ public class IntroManager : MonoBehaviour
     private void Update()
     {
         if (_Cutscene.frame >= SecondsToFrames(END_OF_VIDEO_SECONDS) && _IsIntro) TransitionToLevelOne();
-        if (_Cutscene.frame >= SecondsToFrames(END_OF_VIDEO_SECONDS) && !_IsIntro) 
-            
+        if (_Cutscene.frame >= SecondsToFrames(END_OF_VIDEO_SECONDS) && !_IsIntro) StopOutro();
+
+
         _CutsceneTrack.volume = introVolume;
         Debug.Log(_CutsceneTrack.volume);
     }
@@ -51,6 +52,7 @@ public class IntroManager : MonoBehaviour
     {
         _Timer += Time.deltaTime;
         float lDuration = 1.5f;
+        RageBar.Instance._BaseDecreaseValue = 0;
 
         if (_Timer >= lDuration)
         {

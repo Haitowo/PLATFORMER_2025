@@ -7,7 +7,7 @@ using CustomEventManager = Com.IsartDigital.RainbowRage.Manager.EventManager;
 public class RageBar : MonoBehaviour
 {
     public static RageBar Instance;
-    [SerializeField] private float _BaseDecreaseValue = .01f;
+    [SerializeField] public float _BaseDecreaseValue = .01f;
     [SerializeField] private float _DecreaseMultiplier = 0.01f;
     [SerializeField] public float _IncreaseValue = .001f;
     private const float MAX_HEALTH_VALUE = 1f; 
