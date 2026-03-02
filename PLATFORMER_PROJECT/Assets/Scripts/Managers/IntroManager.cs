@@ -40,8 +40,8 @@ public class IntroManager : MonoBehaviour
 
     private void Update()
     {
-        if (_Cutscene.frame >= SecondsToFrames(END_OF_VIDEO_SECONDS) && _IsIntro) TransitionToLevelOne();
-        if (_Cutscene.frame >= SecondsToFrames(END_OF_VIDEO_SECONDS) && !_IsIntro) StopOutro();
+        if (_Cutscene.frame >= SecondsToFrames(END_OF_VIDEO_SECONDS) && !_IsIntro) TransitionToLevelOne();
+        if (_Cutscene.frame >= SecondsToFrames(END_OF_VIDEO_SECONDS) && _IsIntro) StopOutro();
 
 
         _CutsceneTrack.volume = introVolume;
@@ -52,13 +52,19 @@ public class IntroManager : MonoBehaviour
     {
         _Timer += Time.deltaTime;
         float lDuration = 1.5f;
-        RageBar.Instance._BaseDecreaseValue = 0;
+        if (RageBar.Instance != null)
+        {
+            RageBar.Instance._BaseDecreaseValue = 0;
+        }
 
         if (_Timer >= lDuration)
         {
             _Timer = 0;
             _Cutscene.frame = SecondsToFrames(START_OF_VIDEO_SECONDS);
-            Com.IsartDigital.RainbowRage.Manager.EventManager.GetInstance().onOutroEnd?.Invoke();
+            if (_IsIntro)
+            {
+                Com.IsartDigital.RainbowRage.Manager.EventManager.GetInstance().onOutroEnd?.Invoke();
+            }
             _Cutscene.Pause();
 
         }
@@ -113,7 +119,7 @@ public class IntroManager : MonoBehaviour
             _Cutscene.frame = SecondsToFrames(START_OF_VIDEO_SECONDS);
             //_IntroTrack.time = 0f;
 
-           // _IntroTrack.Pause();
+           //_IntroTrack.Pause();
             _Cutscene.Pause();
         }
     }
