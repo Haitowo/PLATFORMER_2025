@@ -1,1 +1,12 @@
-# 2025_ga2gdp2ms2_gdp2ga2ms3platformer2026-bleudetermignon
+Platformer Project made at ISART DIGITAL during the school year 2025-2026.
+
+CREDITS :
+
+GAME PROGRAMMERS
+PIERRE Maïtson, SECLET Axel, PARTAKELIDIS Arnaud, MAJCHER Florian
+
+MUSIC & SOUND DESIGN
+DURAND-LIBERATOIRE Alexis, COSTA CUNHA Raphaël
+
+GAME ARTISTS
+MCDONALD Maxime, PHILIPPE Tom, FREMONT CAZALA Baptiste, HA-BERTHELOT Léo, LIN Alice, PEBORDE Arthur, PETER Gabriel
